@@ -1,0 +1,151 @@
+{
+  "model_id": "SmolLM2-135M-Instruct",
+  "skill_id": "hf_arithmetic_instruct",
+  "base_accuracy": 0.75,
+  "organ_accuracy": 0.875,
+  "lift": 0.125,
+  "train_steps": 50,
+  "train_time": 2.216989278793335,
+  "base_results": [
+    {
+      "item_id": "arith-instruct-2000-000",
+      "prompt": "Calculate 7 - 0. Output only the result.",
+      "expected": "7",
+      "generated": "7 - 0 = 7\nsystem\n\n",
+      "parsed": "7",
+      "correct": true
+    },
+    {
+      "item_id": "arith-instruct-2000-001",
+      "prompt": "Calculate 4 * 2. Output only the result.",
+      "expected": "8",
+      "generated": "4 * 2 = 8\nsystem\n\n",
+      "parsed": "8",
+      "correct": true
+    },
+    {
+      "item_id": "arith-instruct-2000-002",
+      "prompt": "Calculate 10 - 2. Output only the result.",
+      "expected": "8",
+      "generated": "10 - 2 = 8\nsystem\n\n",
+      "parsed": "8",
+      "correct": true
+    },
+    {
+      "item_id": "arith-instruct-2000-003",
+      "prompt": "Calculate 3 + 10. Output only the result.",
+      "expected": "13",
+      "generated": "3 + 10 = 13\nsystem\n",
+      "parsed": "13",
+      "correct": true
+    },
+    {
+      "item_id": "arith-instruct-2000-004",
+      "prompt": "Calculate 8 * 10. Output only the result.",
+      "expected": "80",
+      "generated": "To calculate 8 * 10, we need to follow these steps:",
+      "parsed": "",
+      "correct": false
+    },
+    {
+      "item_id": "arith-instruct-2000-005",
+      "prompt": "Calculate 5 * 5. Output only the result.",
+      "expected": "25",
+      "generated": "5 * 5 = 25.\nsystem\n",
+      "parsed": "25",
+      "correct": true
+    },
+    {
+      "item_id": "arith-instruct-2000-006",
+      "prompt": "Calculate 6 + 0. Output only the result.",
+      "expected": "6",
+      "generated": "6 + 0 = 6\nsystem\n\n",
+      "parsed": "6",
+      "correct": true
+    },
+    {
+      "item_id": "arith-instruct-2000-007",
+      "prompt": "Calculate 0 * 9. Output only the result.",
+      "expected": "0",
+      "generated": "0 * 9 = 9\nsystem\n\n",
+      "parsed": "9",
+      "correct": false
+    }
+  ],
+  "organ_results": [
+    {
+      "item_id": "arith-instruct-2000-000",
+      "prompt": "Calculate 7 - 0. Output only the result.",
+      "expected": "7",
+      "generated": "7 - 0 = 7\nsystem\n\n",
+      "parsed": "7",
+      "correct": true
+    },
+    {
+      "item_id": "arith-instruct-2000-001",
+      "prompt": "Calculate 4 * 2. Output only the result.",
+      "expected": "8",
+      "generated": "4 * 2 = 8\nsystem\n\n",
+      "parsed": "8",
+      "correct": true
+    },
+    {
+      "item_id": "arith-instruct-2000-002",
+      "prompt": "Calculate 10 - 2. Output only the result.",
+      "expected": "8",
+      "generated": "10 - 2 = 8\nsystem\n\n",
+      "parsed": "8",
+      "correct": true
+    },
+    {
+      "item_id": "arith-instruct-2000-003",
+      "prompt": "Calculate 3 + 10. Output only the result.",
+      "expected": "13",
+      "generated": "3 + 10 = 13\nsystem\n",
+      "parsed": "13",
+      "correct": true
+    },
+    {
+      "item_id": "arith-instruct-2000-004",
+      "prompt": "Calculate 8 * 10. Output only the result.",
+      "expected": "80",
+      "generated": "8 * 10 = 80.\nsystem\n",
+      "parsed": "80",
+      "correct": true
+    },
+    {
+      "item_id": "arith-instruct-2000-005",
+      "prompt": "Calculate 5 * 5. Output only the result.",
+      "expected": "25",
+      "generated": "5 * 5 = 25.\nsystem\n",
+      "parsed": "25",
+      "correct": true
+    },
+    {
+      "item_id": "arith-instruct-2000-006",
+      "prompt": "Calculate 6 + 0. Output only the result.",
+      "expected": "6",
+      "generated": "6 + 0 = 6\nsystem\n\n",
+      "parsed": "6",
+      "correct": true
+    },
+    {
+      "item_id": "arith-instruct-2000-007",
+      "prompt": "Calculate 0 * 9. Output only the result.",
+      "expected": "0",
+      "generated": "0 * 9 = 9\nsystem\n\n",
+      "parsed": "9",
+      "correct": false
+    }
+  ],
+  "train_result": {
+    "host_mutated": false,
+    "host_grads_all_none": true,
+    "socket_grad_nonzero": true,
+    "steps_completed": 50,
+    "final_loss": 3.8385979013355606e-05,
+    "host_fingerprint_before": "c85b7d664616d151aa48470d951429352b8246106fb1d9532998571a0a0103a4",
+    "host_fingerprint_after": "c85b7d664616d151aa48470d951429352b8246106fb1d9532998571a0a0103a4",
+    "fingerprint_match": true
+  }
+}

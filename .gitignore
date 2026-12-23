@@ -1,0 +1,16 @@
+# Python build artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# GGUF model files (large binaries, referenced by absolute path)
+gguf/
+gguf
+models/
+demo_output/
+hf_cache

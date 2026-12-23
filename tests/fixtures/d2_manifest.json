@@ -1,0 +1,47 @@
+{
+  "manifest_id": "d2-punch-above-weight-v1",
+  "title": "D2 Punch-Above-Weight Evidence",
+  "description": "Pre-registered comparison: Qwen3.5-0.8B + repair/tool loop vs raw Qwen3.5-2B on CRUXEval-O, HumanEval, GSM8K-with-calculator-tool. Paired stats, Holm correction, per-item outcomes sealed.",
+  "models": {
+    "small": {
+      "id": "qwen3.5-0.8b",
+      "gguf_path_env": "ORGANFORGE_GGUF_PATH",
+      "gguf_filename": "Qwen_Qwen3.5-0.8B-Q4_K_M.gguf",
+      "modes": ["repair", "tool"],
+      "max_repair_iterations": 4,
+      "tool_spec": "calculator"
+    },
+    "large": {
+      "id": "qwen3.5-2b",
+      "gguf_path_env": "ORGANFORGE_GGUF_PATH",
+      "gguf_filename": "Qwen_Qwen3.5-2B-Q4_K_M.gguf",
+      "modes": ["plain"],
+      "max_repair_iterations": 0
+    }
+  },
+  "slice": {
+    "name": "punch-above-weight-slice",
+    "size": 96,
+    "source": "CRUXEval-O (32) + HumanEval (32) + GSM8K-with-calculator (32)",
+    "families": ["crux_eval", "human_eval", "gsm8k"]
+  },
+  "seeds": [7, 42, 123],
+  "stats": {
+    "effect_floor": 0.0,
+    "primary_p_threshold": 0.05,
+    "confidence": 0.95,
+    "primary_metric": "pass_at_1",
+    "correction": "holm"
+  },
+  "leakage_audit": {
+    "programmatic": true,
+    "rule": "no training data overlaps with eval; exact_parser grounding for all tasks",
+    "holdout_reuse": false
+  },
+  "hold_rules": {
+    "no_real_gguf": "HOLD: required GGUF not configured (ORGANFORGE_GGUF_PATH)",
+    "floor_missed": "HOLD: paired effect below floor or primary p >= threshold",
+    "leakage_detected": "HOLD: reference found in a prompt (leakage)",
+    "model_mismatch": "HOLD: model fingerprint mismatch"
+  }
+}

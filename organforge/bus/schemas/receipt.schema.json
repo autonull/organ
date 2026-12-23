@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Receipt",
+  "type": "object",
+  "required": ["manifest_hash", "verdict", "i0_report", "void", "metrics", "cost"],
+  "properties": {
+    "manifest_hash": {"type": "string"},
+    "verdict": {
+      "type": "string",
+      "enum": ["STRONG_PASS", "PASS", "PARTIAL", "HOLD", "FAIL"]
+    },
+    "holm_adjusted_p": {"type": "number"},
+    "i0_report": {"type": "object"},
+    "void": {"type": "boolean"},
+    "metrics": {"type": "object"},
+    "cost": {"type": "object"},
+    "sha256": {"type": "string"},
+    "event_id": {"type": "string"}
+  },
+  "additionalProperties": false
+}

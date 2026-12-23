@@ -1,0 +1,450 @@
+References
+- https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/index.html
+- https://github.com/autonull/senars12/blob/main/TODO.organ.md
+
+# OrganForge — Cognition Workbench
+## Final Development Specification v1.0 · Implementable · Self-Contained
+
+**Status of this revision.** v1.0 closes every gap from the v0.1 audit (G1–G7). It is **complete and implementable for the deliverable product**: a turnkey, auditable skill-growth workbench on the checkable fraction, with *guided* autonomy as the default. The research-dependent capabilities (simultaneous multi-organ composition, fully unattended arbitrary-skill induction) are **fully specified but gated behind pre-registered acceptance tests** and shipped disabled. This is how the spec becomes honest *and* complete: nothing is hand-waved, and nothing unproven is enabled by default.
+
+**Product in one sentence.** Load any model → train verified skills from chosen or self-generated data → tune performance/architecture → run guarded inference — every gain receipt-sealed, every change reversible, the base model provably untouched, all on one modest machine.
+
+---
+
+## 0. Principles & Deliverable Scope
+
+**Non-negotiable principles**
+1. **Frozen host by default** — skill training never mutates base weights (`BaseMut=0`).
+2. **Spec, not repo** — depend on the bus contract; vendor reference code (MIT) for cross-check only; no runtime import of CORTEX/SeNARS.
+3. **Generic seams** — `ModelAdapter`/`Core`/`Organ`/`Mind` are protocols.
+4. **Ratchets are the product** — independent verifier, gated admission, firewall, bounded budget, reversibility.
+5. **Honest boundaries are features** — HOLD is valid; scope limits are surfaced in the UI.
+
+**Deliverable scope (ships enabled)**
+- Arbitrary model choice; Tier-A closed-loop inference on any backend; Tier-B organ bus on native backends.
+- Skill training on the **checkable fraction** with exact or verified-grounding perception.
+- **Conservative composition**: many organs mounted, **at most one fires per request**, interference-gated mounting.
+- **Guided autonomy** (human approves mounts); tuning; full evidence/verification; sandboxed execution.
+
+**Gated research tracks (shipped disabled, `experimental.*`)**
+- Simultaneous multi-organ composition (§7.3).
+- Fully unattended autonomy (§10.6), enabled only after S10-G1 passes.
+- Genesis from-scratch training is **research/educational**, not a capability route (§8.6).
+
+---
+
+## 1. Architecture
+
+### 1.1 Layers
+| Layer | Responsibility | Package |
+|---|---|---|
+| Mechanism | cores, sockets, hook bus, router, sandbox | `organforge-core` |
+| Governance | truth ledger, firewall, budget, mounting, trust-α, autonomy | `organforge-mind` |
+| Contract | schemas, invariants, firing/composition protocol, conformance | `organforge-bus` |
+
+### 1.2 Processes
+```
+organforge serve
+├── dashboard-server   FastAPI + bundled SPA (:8765)
+├── inference-daemon   ModelAdapter pool, hot-swap (:8766)
+├── training-worker    single background process, GPU-arbitrated
+├── growth-service     failure-mine → induce → Crucible → propose mount
+├── gpu-arbiter        PulseFlow-governed mutual exclusion (§15.2)
+├── event-log          SQLite WAL, hash-chained, fsync (§15.1)
+└── verifier           stdlib subprocess, zero training deps, CPU
+```
+
+### 1.3 Protocols (normative)
+```python
+class ModelAdapter(Protocol):
+    id: str; family: str; n_params: int; d_model: int; n_layers: int
+    capabilities: CapabilitySet
+    def fingerprint(self) -> str: ...                 # SHA-256 sorted param bytes
+    def generate(self, prompt, cfg) -> Iterator[Token]: ...
+    def hidden_states(self, prompt) -> Tensor | None: ...
+    def register_hook(self, layer: int, fn) -> Handle | None: ...
+    def freeze(self) -> None: ...
+
+class Core(Protocol):
+    spec_hash: str
+    admission: CoreAdmission                          # §5
+    def run(self, ci: CoreInput) -> State: ...
+    def answer(self, s: State) -> Answer: ...
+    def derivation(self, s: State) -> Trace: ...
+
+class Organ(Protocol):
+    manifest: Manifest; core: Core; slot: int
+    def route(self, h_last) -> Decision: ...          # Law-18; silent ⇒ no-op
+    def delta(self, s: State) -> Tensor: ...
+    def fire(self, adapter, s, alpha) -> None: ...    # only if active_slot == self.slot
+
+class Mind(Protocol):
+    def admit(self, organ, receipt) -> bool: ...
+    def alpha(self, truth) -> float: ...              # 0 ⇒ base
+    def record(self, event) -> None: ...
+    def believe(self, proposal, provenance) -> None: ...
+    def budget(self) -> Budget: ...
+```
+
+---
+
+## 2. Model Abstraction — Arbitrary Model Choice
+
+### 2.1 Capability matrix (normative)
+| Backend | hidden | hooks | train | quant | Tier |
+|---|---|---|---|---|---|
+| HF/PyTorch | ✓ | ✓ | ✓ | bf16/bnb-NF4 | A+B |
+| Mamba/SSM (HF) | ✓ | ✓ | ✓ | bf16 | A+B |
+| llama.cpp | pooled | ✗ | ✗ | GGUF | A |
+| Ollama/LM Studio | embed | ✗ | ✗ | GGUF | A |
+| vLLM | config | limited | ✗ | AWQ/GPTQ/FP8 | A(+partial B) |
+| Cloud BYOK | ✗ | ✗ | ✗ | provider | A, degraded-flag |
+
+Tier B requires native hidden states + hooks. Pooled embeddings degrade perception; UI shows the tier and **never claims KL=0 on an uncertifiable backend**.
+
+### 2.2 Adapter conformance suite (closes G7)
+Each adapter must pass, before registration:
+- **C1** fingerprint stability across reloads (DET).
+- **C2** I0 determinism pre-flight: run-vs-run, cached-vs-uncached, bs1-vs-padded; record `certified_paths`.
+- **C3** capability truthfulness: declared hooks/hidden actually work or return `None`.
+- **C4** streaming parity: greedy output identical via stream vs batch on certified paths.
+- **C5** freeze correctness: after `freeze()`, all host `requires_grad=False`.
+Adapters failing C1–C5 are rejected; no silent fallback.
+
+### 2.3 Discovery & hardware-aware selection
+Scan `:11434/:1234/:8000/:8082/:8766`, HF cache, cloud keys. VRAM probe → recommend model+quant (§19). Fingerprint on load; re-check after every operation.
+
+---
+
+## 3. Bus Contract & Invariants
+
+### 3.1 Invariants (normative, all DET unless noted)
+| ID | Invariant | Test |
+|---|---|---|
+| I0 | host determinism pre-flight | certified paths recorded |
+| I1 | frozen host | fingerprint before==after |
+| I2 | gated neutrality | router-silent ⇒ ids bit-identical + KL<1e-6 on certified path |
+| I3 | gradient isolation | host grads None; organ grad≠0; 1 injection/routed prefill |
+| I4 | zero-init no-op | untrained socket ⇒ bit-identical (at init) |
+| I5 | prefill-only default | decode injects 0 (except clocked track) |
+| I6 | evidence independence | organ output flagged dependent; never upgrades belief confidence |
+| I7 | revertable loaded-data | versioned, enumerable, empty-runnable |
+| I8 | budget accounting | every train/fire charges a dimension; refusal names reason |
+
+### 3.2 Firing protocol
+Bus hook at layer L: `if active_slot != self.slot or h.shape[1]==1: return output`; else `delta = alpha * socket(core_state)`; mask last prefill position; zero-init socket. `alpha=0 ⇒ base`.
+
+### 3.3 Schemas
+`Manifest`, `Receipt`, nine-field replay payload — see §9 and §18.
+
+---
+
+## 4. Skill, Grounding & Data Contracts
+
+### 4.1 SkillSpec
+```json
+{
+  "id": "z8_ledger", "domain": "state_tracking",
+  "core_impl": "module:Class | metta:file | prolog:file",
+  "grounding": Grounding,
+  "curriculum": {"levels":[2,4,6,8], "generator":"ref", "n_per_level":64},
+  "data_source": DataSource,
+  "target": {"host":"qwen2.5-1.5b","bus_layer":18,"position":"last_prefill"},
+  "gates": {"primary_gate":"capability_lift","effect_floor":0.20,
+            "shams":2,"nulls":["shuffled","haar"],"N":96,"seeds":[7],"correction":"holm"}
+}
+```
+
+### 4.2 Grounding contract (closes G2)
+A skill MUST declare how raw input becomes `CoreInput`:
+```json
+Grounding: {
+  "mode": "exact_parser | sensory_socket | host_extract",
+  "parser_ref": "fn(text)->CoreInput",          // exact_parser
+  "grounding_panel": {"N":128, "heldout_wild":true},
+  "floor": 0.90                                   // sensory_socket/host_extract
+}
+```
+- **exact_parser**: deterministic; must pass grounding panel **N/N (DET)**. Used for structured/synthetic tasks.
+- **sensory_socket**: trained map host-hidden→CoreInput; admission requires held-out **wild** grounding accuracy ≥ floor vs core-verified answers.
+- **host_extract**: host proposes fields; core verifies; accuracy measured.
+**Grounding is a primary confirmatory gate for wild skills.** Below floor ⇒ HOLD, no admission. Self-labeling is permitted **only** when grounding is `exact_parser` or verified ≥ floor *and* the core is non-provisional (§5).
+
+### 4.3 DataSource
+```json
+{"kind":"synthetic_generator|user_upload|self_label|failure_mine",
+ "ref":"...", "leakage_audit":{"against":"bbh|cruxeval|custom","item_overlap":0,"name_overlap":0},
+ "provenance":"derivationId required for self_label"}
+```
+
+---
+
+## 5. Core Admission & Correctness (closes G4)
+
+```json
+CoreAdmission: {
+  "oracle": "independent_impl | property_invariants | formal_spec | none",
+  "exactness_audit": {"N":128, "required":"N/N"},
+  "derivation_verifier": "stdlib checker ref",
+  "status": "CERTIFIED | PROVISIONAL"
+}
+```
+- **CERTIFIED**: independent oracle (or formal/property proof) + N/N exactness + standalone derivation verifier. May self-label.
+- **PROVISIONAL** (no independent oracle): usable for inference-assist only; **cannot generate self-labels**; receipts marked provisional; excluded from autonomy. This blocks self-delusion for user-supplied cores.
+Core `spec_hash` frozen at admission; any change re-opens admission.
+
+---
+
+## 6. Composition & Routing (closes G1)
+
+### 6.1 Conservative composition (ships)
+- Organs occupy router slots `1..K`; slot `0 = QUIET_HOST`.
+- **Per request, at most one slot fires.** Law-18 two-stage gate:
+  `s*=argmax P(slot|h_last); fire iff p*≥p_min AND cos(h_last,μ_s*)≥τ_s*` else QUIET_HOST.
+- Non-selected hooks are inert (`active_slot` check). QUIET_HOST ⇒ bit-identical.
+
+### 6.2 Interference panel (mount gate, DET+STAT)
+Mounting organ `K+1` requires, on a frozen panel:
+- **Own-task recall ≥ 0.90** (STAT, effect floor).
+- **False-fire = 0 exactly** on (a) every existing organ's task prompts, (b) neutral chat (N≥100).
+- **Route-steal = 0**: existing organs' recall must not drop > pre-registered ε (target 0).
+- Neutral KL ≤ ε (target exact 0) on certified paths.
+Failure ⇒ `organ.rejected`, no mount. This is the concrete mechanism that makes a growing library safe **without** simultaneous composition.
+
+### 6.3 Simultaneous composition (research track, disabled)
+`experimental.composition`: summing multiple deltas requires a pairwise interference matrix, KL-under-composition, dose-response, and a pre-registered `S-comp` spec. May HOLD. Not enabled by default.
+
+---
+
+## 7. Training Subsystem
+
+### 7.1 Modes
+| Mode | What | Backend | Default |
+|---|---|---|---|
+| Organ-from-nothing | socket+core on frozen host | native | enabled |
+| Self-bootstrap | 0-human-label curriculum | native + CERTIFIED core + verified grounding | guided |
+| Genesis | from-scratch transformer | PyTorch | **research/educational** |
+
+### 7.2 Pipeline
+```
+SkillSpec+DataSource → curriculum → [self_label: host labels L≤k → verifier checks]
+→ socket train (frozen host; grad→socket only; zero-init; bf16 host/fp32 grad)
+→ grounding gate (§4.2) → Crucible (§9) → interference panel (§6.2)
+→ deficit-gated mount decision (Law 19) → receipt + event + revertable row
+```
+
+### 7.3 Exposed hyperparameters
+Socket rank/width, target layers, LR, steps, α_max, bus locus; curriculum levels/N; grounding floor.
+
+### 7.4 Worker
+Single background process; job queue; atomic checkpoints; **GPU-arbitrated** (§15.2); PulseFlow-governed; every job charges budget (I8) and names `TerminationReason` on refusal.
+
+### 7.5 Self-label safety
+Allowed only if: core CERTIFIED, grounding verified, leakage audit 0, every label carries `derivationId` with `verifyRecord.ok`. Human-label count must be **0** for the autonomy claim.
+
+### 7.6 Genesis (closes G6)
+Marked research/educational. Architecture search (d/L/heads, spectral packing, matched-`d√L` controls) for study only; **not** a route to competitive capability on modest hardware. UI banner states this.
+
+---
+
+## 8. Crucible & Evidence
+
+### 8.1 Verdict ladder
+`STRONG_PASS` (all DET + primary p<0.01 + effect≥floor) · `PASS` (p<0.05+floor) · `PARTIAL` (primary met, secondary missed) · `HOLD` (honest null, valid) · `FAIL` (any DET violated).
+
+### 8.2 Statistical machinery (pre-registered)
+One ★primary gate/spec; Holm-corrected secondaries; effect floors; two mandatory shams (`sham≤chance+0.10` and `organ−sham≥0.30`); hand-checkable sign-test count table; min-N rule (E[fixes]≥2×threshold); Wilson anchors. Post-hoc threshold/N/seed/primary change ⇒ `receipt.void=true`.
+
+### 8.3 Effect floors (default)
+Capability lift: organ≥0.90, base≤0.60, Δ≥20pp · suppression≥70% rel., FP≤1/64 · router recall≥0.90 with false-fire=0 · grounding≥0.90 · decode/transfer fidelity≥0.95 (N≥200).
+
+### 8.4 Receipt & replay
+Nine-field payload: `{organ_id, version, host_fingerprint, router_decision, state_hash, alpha, seed, path_id, output_ids_hash}`. Receipt adds `manifest_hash, verdict, holm_adjusted_p, i0_report, void, metrics, cost, sha256, event_id`.
+
+### 8.5 Standalone verifier
+Pure-stdlib, zero training deps, CPU. Re-checks hashes, gates, invariants, replay. `organforge verify`; CI on every commit.
+
+### 8.6 Event log
+Append-only hash-chained SQLite (WAL, fsync); every mount/fire/train/revert/void is an event; crash-consistent (§15.1).
+
+---
+
+## 9. Governance Kernel (Mind)
+
+| Component | Function | Invariant |
+|---|---|---|
+| Truth/provenance ledger | beliefs carry derivation provenance | I6 |
+| Epistemic firewall | organ output dependent; never upgrades confidence | I6/G2 |
+| Budget | charges declared dimension; refusal names reason | I8/AIKR |
+| Deficit-gated mount | mount iff organ>host on **OOD** probes | Law 19/19B |
+| Trust-α | `e=c(f−0.5)+0.5; α=α_max·clamp(2e−1,0,1)` | S9 |
+| Reversibility | revertable table; unmount⇒bit-identical | I7 |
+| Sabotage/laundering benches | reject poisoned organs; no double-count | G1/G3 |
+
+### 9.1 Autonomy state machine (closes G3)
+```
+MANUAL → GUIDED(default) → AUTONOMOUS(flag)
+```
+- **GUIDED**: system proposes a mount with full receipt; human approves.
+- **AUTONOMOUS** enabled only after **S10-G1** passes: ≥1 organ end-to-end, 0 human labels, core CERTIFIED, grounding verified, interference panel passed, Crucible passed, sabotage/laundering/replay pass, budget OK, firewall active.
+- Any DET violation ⇒ auto-revert + halt autonomy + alert.
+SeNARS adapter implements `Mind` with NAL/MeTTa; minimal kernel ships standalone.
+
+---
+
+## 10. Inference Subsystem
+
+### 10.1 Modes
+| Mode | Mechanism | Backend |
+|---|---|---|
+| Plain host | frozen, no organs | any |
+| Organ bus (B) | prefill hook α·δ | native |
+| Closed-loop repair (A) | generate→sandbox→discrepancy→repair (K≤4) | any |
+| Execution-as-core | sandbox IS answer | any |
+| Tool-use | schema-validate→simulate→repair | any |
+| Halt | impossible/irrelevant ⇒ refusal | any |
+
+### 10.2 Guarded generation
+Verifier-gated KV-cached fork; **zero-leakage feedback** (exception type only, never hidden assertions); strict word-boundary/negation-aware verifier; missing probs ⇒ `null`, never fake confidence.
+
+### 10.3 Tool-use
+Schema validation (exact), argument math (core), multi-turn state tracker, dry-run/simulate, repair loop; irrelevance detection via router/halt (false-fire=0).
+
+---
+
+## 11. Tuning & Auto-Tuner
+
+Surfaces: inference perf (quant/batch/KV/ctx/decoding), bus locus, socket rank/layers, router thresholds, trust-α, Genesis arch. **Every sweep pre-registered, reversible, receipt-gated**; one primary, Holm, effect floors; post-hoc change voids receipt. Auto-tuner *proposes*; GUIDED approves; AUTONOMOUS gates decide.
+
+**Profiler:** latency, tokens/s, peak VRAM, **joules/correct-answer** (integrate GPU power), train wall-time, trainable params, inference tokens/answer → into every receipt cost column.
+
+**PulseFlow:** live RAM/VRAM, TDR redlines, competing processes, FP32 canary, bounded dwells, `agent_brief` JSON.
+
+---
+
+## 12. Sandbox Security (closes G5)
+
+**Threat model:** arbitrary generated/user code; must not access network, FS outside jail, spawn processes, exhaust resources, or escape. **Primary boundary is OS isolation, not AST.**
+
+| Platform | Isolation |
+|---|---|
+| Linux | bubblewrap/nsjail + seccomp-bpf (deny socket/clone/ptrace/mount); netns none; read-only root; tmpfs workdir; rlimits |
+| macOS | sandbox-exec (deny network*, file-write* outside jail); rlimits; timeout |
+| Windows | restricted token + job object limits; WFP no-network; or container |
+| Fallback | Docker/Podman `--network none --read-only --memory --cpus --pids-limit` |
+
+**Limits (default):** CPU 5s, AS 512MB, FSIZE 1MB, NPROC 0, wall timeout kill. **AST whitelist** = defense-in-depth (reject `os/sys/subprocess/socket`, `eval/exec/compile`, `__import__`, `open` outside jail). Output sanitized/capped. **Escape-fuzz suite** of known patterns must all be contained before shipping. Resource use charges budget.
+
+---
+
+## 13. Eval Harness & Benchmarks (closes G7)
+
+- **Loaders:** BBH (27 subtasks), CRUXEval-O/I, HumanEval, GSM8K, BFCL, τ-bench (optional).
+- **Graders:** exact-match (BBH), execution-based via sandbox (CRUXEval/HumanEval), pass@1.
+- **Leakage audit:** item-hash + entity-name overlap vs training = **0** (programmatic, pre-run).
+- **Pre-registered panels** with frozen manifests; cost column emitted.
+- **Honest scope banner:** checkable-fraction gains; quiet semantic tasks pass through (Law 20); generation host-bound.
+
+---
+
+## 14. Reliability (closes G7)
+
+### 14.1 Crash consistency
+SQLite WAL + fsync; hash-chain verified on recovery; torn writes detected and truncated to last consistent hash. Checkpoints atomic (tmp+rename) with manifest hash; resume from last sealed checkpoint.
+
+### 14.2 GPU scheduling
+Single `gpu-arbiter`: mutual exclusion for CUDA-heavy jobs; priority to interactive inference; training pauses on VRAM redline/TDR risk; bounded dwells; one heavy job at a time. Training/inference never contend uncontrolled.
+
+---
+
+## 15. Dashboard UI
+
+| Workspace | Function |
+|---|---|
+| Models | discover/load/hot-swap; capability tier, VRAM fit, fingerprint |
+| Skills/Train | pick template/custom; grounding+data config; launch; watch Crucible |
+| Tune | pre-registered sweeps; profiler; joules/correct-answer |
+| Infer/Chat | guarded chat; mode select; live entropy/logit-lens; repair; halt |
+| Grow | autonomy toggle; failure feed; growth timelapse; proposal approval; morning report |
+| Evidence/Verify | receipt browser; one-click CPU verify; replay; revert |
+| System/PulseFlow | homeostasis; budget; agent brief; degradation flags |
+
+**UX:** install→load→(pick skill)→train→approve mount→chat. **Morning report:** *"3 patterns found, 2 skills verified (0 human labels), A mounted (+18pp, 0 regressions), B honestly stalled (reason). Base byte-identical. One-click revert."*
+
+---
+
+## 16. API / CLI / SDK
+
+**REST/WS:** `/models`, `/models/load`, `/skills`, `/train`, `/tune/sweep`, `/infer`(WS), `/grow/start|stop`, `/organs/mount|revert`, `/receipts`, `/verify`, `/system/pulseflow/agent_brief`.
+**CLI:** `organforge serve|verify|train|tune|infer|mount|revert|export-bundle|verify-bundle`.
+**SDK:** `Workbench.load/train/infer/mount/revert/verify`.
+
+---
+
+## 17. Data Model (SQLite DDL, abridged)
+```sql
+models(id, family, n_params, d_model, n_layers, fingerprint, capabilities_json, tier);
+skills(id, spec_json, grounding_json, core_spec_hash, core_status);
+organs(id, skill_id, slot, manifest_hash, status, mounted_at);
+receipts(id, manifest_hash, verdict, void, metrics_json, cost_json, sha256, event_id);
+events(seq, prev_hash, hash, type, payload_json, ts);           -- hash-chained
+revertable(id, organ_id, table_snapshot, created_at);
+budget(id, dimension, charged, cap, termination_reason);
+```
+
+---
+
+## 18. Hardware Tiers & Auto-Config
+| Tier | Example | Runs |
+|---|---|---|
+| 10GB GPU | RTX 3080 | 0.5–1.7B bf16 train+infer; 7B-Q4 infer; full small-host A+B |
+| CPU-only | any laptop | Tier A small GGUF; **all verification**; X-ray (0 VRAM) |
+| Cloud degraded | BYOK | Tier A only; flagged, no KL=0 (G7) |
+
+Auto-config: VRAM probe→quant recommendation→I0 pre-flight→tier badge. Never silently relax a bit-identity gate; redefine pre-run or HOLD.
+
+---
+
+## 19. Build Phases & Acceptance (gap-closure mapped)
+
+| Phase | Deliverable | Acceptance | Closes |
+|---|---|---|---|
+| 0 | bus contract, I0, F-G0 anchor, log, verifier | reproduce B0 ±1 item, KL=0 | — |
+| 1 | adapters+conformance, Tier A, sandbox | C1–C5 pass; CRUXEval/HumanEval repair; escape-fuzz contained | G5,G7 |
+| 2 | core admission, grounding, socket train, Crucible | N/N exactness; grounding≥floor; B0 gates; shams collapse | G2,G4 |
+| 3 | conservative composition, interference panel | recall≥0.90, false-fire=0, route-steal=0 | G1 |
+| 4 | tuning, profiler, PulseFlow, GPU arbiter, crash recovery | pre-registered sweeps; joules; crash-consistent | G7 |
+| 5 | Mind kernel, guided self-bootstrap | 0-label induction; human-approved mount; revert; firewall | G3 |
+| 6 | autonomy flag (S10-G1), composition research track | end-to-end 0-label, replayable, revertible; benches pass | G3,G1 |
+
+**Seven-point finish-line package** (one sealed, one-command artifact): (1) punch-above-weight on pre-registered official slice, zero CoT, cost column; (2) non-interference; (3) certifiable capability; (4) portability ≥2 families, identical hashes; (5) one machine/one command/offline verify; (6) corrigible growth 0-labels; (7) governed truth. Items 1–5 reproduce proven atoms; 6–7 gated research — honest HOLDs publishable.
+
+---
+
+## 20. Non-Claims (UI banners)
+Checkable-fraction gains only; quiet semantic tasks pass through (Law 20); generation host-bound; outcome-only supervision stalls (S11); composition conservative; router statistical (false-fire=0); Genesis educational; "artificial cognition" = engineering discipline, not a mind; no consciousness claims.
+
+---
+
+## 21. Repository & Stack
+```
+organforge/{bus,core,mind,adapters,train,tune,infer,evidence,dashboard,cli,install}
+core/reference/   # vendored MIT NCPU module (cross-check only)
+mind/senars_adapter/  # optional
+```
+Python 3.10+, FastAPI, PyTorch+transformers+PEFT, llama-cpp-python, bundled SPA, SQLite(WAL), stdlib verifier, OS-isolated sandbox. Packaging: `pip install organforge`, one-click installers, optional Docker.
+
+---
+
+## 22. Risk Register & Research Tracks
+| Risk | Mitigation | Track |
+|---|---|---|
+| Composition interference | conservative single-active + interference panel | `experimental.composition` (S-comp) |
+| Wild grounding | grounding gate; HOLD below floor | sensory-socket research |
+| Autonomy safety | ratchets + S10-G1 gate; GUIDED default | autonomy flag |
+| Custom-core truth | CERTIFIED/PROVISIONAL split | formal/property oracles |
+| Sandbox escape | OS isolation + escape-fuzz | continuous fuzzing |
+
+---
+
+**Verdict posture.** v1.0 is **complete and implementable for the deliverable scope** — every audit gap is closed with a concrete mechanism, gate, or honest re-scope. The full autonomous, arbitrary-skill, simultaneous-composition vision remains a **gated research program**, specified but disabled until its pre-registered tests pass. That is the discipline applied to itself: the spec ships what it can prove, gates what it cannot, and names every boundary. Build Phases 0–2 first (a real, safe, deliverable wrapper); composition and autonomy follow the ratchets, never the reverse.

@@ -1,0 +1,119 @@
+{
+  "model_id": "smollm2-135m",
+  "skill_id": "hf_completion",
+  "base_accuracy": 0.0,
+  "organ_accuracy": 0.0,
+  "lift": 0.0,
+  "train_steps": 10,
+  "train_time": 4.474796295166016,
+  "base_results": [
+    {
+      "item_id": "comp-2000-000",
+      "prompt": "Fortune favors the -> bold",
+      "expected": "bold",
+      "generated": ", the -> bold, the -> bold, the -> bold, the -> bold, the -> bold, the -> bold, the -> bold, the -> ",
+      "parsed": "bold, the -> bold, the -> bold, the -> bold, the -> bold, the -> bold, the -> bold, the -> bold, the -> bold",
+      "correct": false
+    },
+    {
+      "item_id": "comp-2000-001",
+      "prompt": "Hello world this is -> a test message",
+      "expected": "a test message",
+      "generated": "\n\nThe first line of the message is the message itself. The second line is the message body. The thir",
+      "parsed": "a test message\n\nThe first line of the message is the message itself. The second line is the message body. The third line is the message body. The fourth line",
+      "correct": false
+    },
+    {
+      "item_id": "comp-2000-002",
+      "prompt": "Honesty is the best -> policy",
+      "expected": "policy",
+      "generated": "\n\nThe best policy is the one that is the most honest.\n\nThe best policy is the one that is the most h",
+      "parsed": "policy\n\nThe best policy is the one that is the most honest.\n\nThe best policy is the one that is the most honest.\n\nThe best",
+      "correct": false
+    },
+    {
+      "item_id": "comp-2000-003",
+      "prompt": "Birds of a feather flock -> together",
+      "expected": "together",
+      "generated": "\n\nThe word \"flock\" is a noun, and the word \"feather\" is a verb.\n\nThe word \"flock\" is",
+      "parsed": "together\n\nThe word \"flock\" is a noun, and the word \"feather\" is a verb.\n\nThe word \"flock\" is",
+      "correct": false
+    },
+    {
+      "item_id": "comp-2000-004",
+      "prompt": "To be or not to -> be",
+      "expected": "be",
+      "generated": " or not to\n\nThe first two are the same as the second two.\n\nThe third is the same as the second two.\n",
+      "parsed": "be or not to\n\nThe first two are the same as the second two.\n\nThe third is the same as the second two.\n\nThe fourth",
+      "correct": false
+    },
+    {
+      "item_id": "comp-2000-005",
+      "prompt": "The cat sat on the -> mat",
+      "expected": "mat",
+      "generated": ".\n\nThe cat sat on the mat.\n\nThe cat sat on the mat.\n\nThe cat sat on the mat.\n\nThe cat",
+      "parsed": "mat.\n\nThe cat sat on the mat.\n\nThe cat sat on the mat.\n\nThe cat sat on the mat.\n\nThe cat",
+      "correct": false
+    }
+  ],
+  "organ_results": [
+    {
+      "item_id": "comp-2000-000",
+      "prompt": "Fortune favors the -> bold",
+      "expected": "bold",
+      "generated": ", the -> bold, the -> bold, the -> bold, the -> bold, the -> bold, the -> bold, the -> bold, the -> ",
+      "parsed": "bold, the -> bold, the -> bold, the -> bold, the -> bold, the -> bold, the -> bold, the -> bold, the -> bold",
+      "correct": false
+    },
+    {
+      "item_id": "comp-2000-001",
+      "prompt": "Hello world this is -> a test message",
+      "expected": "a test message",
+      "generated": "\n\nThe first line of the message is the message itself. The second line is the message body. The thir",
+      "parsed": "a test message\n\nThe first line of the message is the message itself. The second line is the message body. The third line is the message body. The fourth line",
+      "correct": false
+    },
+    {
+      "item_id": "comp-2000-002",
+      "prompt": "Honesty is the best -> policy",
+      "expected": "policy",
+      "generated": "\n\nThe best policy is the one that is the most honest.\n\nThe best policy is the one that is the most h",
+      "parsed": "policy\n\nThe best policy is the one that is the most honest.\n\nThe best policy is the one that is the most honest.\n\nThe best",
+      "correct": false
+    },
+    {
+      "item_id": "comp-2000-003",
+      "prompt": "Birds of a feather flock -> together",
+      "expected": "together",
+      "generated": "\n\nThe word \"flock\" is a noun, and the word \"feather\" is a verb.\n\nThe word \"flock\" is",
+      "parsed": "together\n\nThe word \"flock\" is a noun, and the word \"feather\" is a verb.\n\nThe word \"flock\" is",
+      "correct": false
+    },
+    {
+      "item_id": "comp-2000-004",
+      "prompt": "To be or not to -> be",
+      "expected": "be",
+      "generated": " or not to\n\nThe first two are the same as the second two.\n\nThe third is the same as the second two.\n",
+      "parsed": "be or not to\n\nThe first two are the same as the second two.\n\nThe third is the same as the second two.\n\nThe fourth",
+      "correct": false
+    },
+    {
+      "item_id": "comp-2000-005",
+      "prompt": "The cat sat on the -> mat",
+      "expected": "mat",
+      "generated": ".\n\nThe cat sat on the mat.\n\nThe cat sat on the mat.\n\nThe cat sat on the mat.\n\nThe cat",
+      "parsed": "mat.\n\nThe cat sat on the mat.\n\nThe cat sat on the mat.\n\nThe cat sat on the mat.\n\nThe cat",
+      "correct": false
+    }
+  ],
+  "train_result": {
+    "host_mutated": false,
+    "host_grads_all_none": false,
+    "socket_grad_nonzero": true,
+    "steps_completed": 10,
+    "final_loss": 0.008500490930495156,
+    "host_fingerprint_before": "f1f553b7292463c75b0b5047d3a436bcb46f519de0e0e02703449682849012c1",
+    "host_fingerprint_after": "f1f553b7292463c75b0b5047d3a436bcb46f519de0e0e02703449682849012c1",
+    "fingerprint_match": true
+  }
+}

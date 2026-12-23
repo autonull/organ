@@ -1,0 +1,239 @@
+{
+  "generated_at": "2026-12-23T02:30:00.000000+00:00",
+  "git_revision": "126dc51f3cdab55e42848a2f2531cb0699ced916",
+  "git_branch": "main",
+  "package_version": "0.1.0",
+  "capabilities": [
+    {
+      "path": "tier_a_inference_gguf",
+      "description": "Tier-A inference using local GGUF via llama.cpp",
+      "backend": "llama.cpp",
+      "evidence_tier": "HOLD",
+      "required_dependencies": ["GGUF model files", "llama-cpp-python"],
+      "current_status": "No models downloaded; ORGANFORGE_GGUF_PATH not set",
+      "artifact": null,
+      "receipt": null,
+      "hold_reason": "GGUF models not available; user must download from hf.co"
+    },
+    {
+      "path": "tier_a_inference_server",
+      "description": "Tier-A inference using llama-server HTTP API",
+      "backend": "llama-server",
+      "evidence_tier": "HOLD",
+      "required_dependencies": ["llama-server binary", "GGUF model files"],
+      "current_status": "Adapter implemented; server starts but no models loaded",
+      "artifact": null,
+      "receipt": null,
+      "hold_reason": "Models unavailable; ORGANFORGE_LLAMA_SERVER_SMALL/LARGE not set"
+    },
+    {
+      "path": "tier_b_inference_fixture",
+      "description": "Tier-B inference using offline SmallAttentionHost fixture",
+      "backend": "SmallAttentionHost (4L/4H/d=256)",
+      "evidence_tier": "TESTED_FIXTURE",
+      "required_dependencies": [],
+      "current_status": "Working; zero-init sockets; CharTokenizer",
+      "artifact": "tests/fixtures/finish_line.db",
+      "receipt": "p15-repair-evidence-v1",
+      "hold_reason": null
+    },
+    {
+      "path": "organ_mount_tier_b",
+      "description": "Organ mount on Tier-B fixture host with governed path",
+      "backend": "SmallAttentionHost + Law-18 router",
+      "evidence_tier": "TESTED_FIXTURE",
+      "required_dependencies": [],
+      "current_status": "Working; interference-gated; dynamic slot allocation; prefill-only injection",
+      "artifact": "tests/fixtures/finish_line.db",
+      "receipt": "p15-repair-evidence-v1",
+      "hold_reason": null
+    },
+    {
+      "path": "training_tier_b",
+      "description": "Task-loss socket training on frozen Tier-B host",
+      "backend": "SmallAttentionHost + bf16/fp32 grad",
+      "evidence_tier": "TESTED_FIXTURE",
+      "required_dependencies": [],
+      "current_status": "Working; deterministic shuffling; atomic checkpoints; resume from sealed",
+      "artifact": "tests/fixtures/finish_line.db",
+      "receipt": "p15-repair-evidence-v1",
+      "hold_reason": null
+    },
+    {
+      "path": "crucible_evaluation",
+      "description": "Paired host-vs-organ evaluation with shams and Holm correction",
+      "backend": "Any (fixture or real)",
+      "evidence_tier": "TESTED_FIXTURE",
+      "required_dependencies": [],
+      "current_status": "Working; effect floors; min-N; one primary gate; Holm secondaries; post-hoc ⇒ void ⇒ HOLD",
+      "artifact": "tests/unit/evidence/test_guided_mount.py (fixture)",
+      "receipt": null,
+      "hold_reason": null
+    },
+    {
+      "path": "bundle_export_verify",
+      "description": "Deterministic evidence bundle export and offline stdlib verification",
+      "backend": "stdlib (zip + SQLite)",
+      "evidence_tier": "TESTED_FIXTURE",
+      "required_dependencies": [],
+      "current_status": "Working; tamper detection; replay verification; hash-chained events",
+      "artifact": "demo_output/offline_demo_bundle.zip (generated at runtime)",
+      "receipt": null,
+      "hold_reason": null
+    },
+    {
+      "path": "promotion_protocols",
+      "description": "Pre-registered promotion protocols for 5 experimental flags",
+      "backend": "N/A (governance)",
+      "evidence_tier": "TESTED_FIXTURE",
+      "required_dependencies": [],
+      "current_status": "Implemented; all 16 tests pass; lazy imports avoid torch at top level",
+      "artifact": null,
+      "receipt": null,
+      "hold_reason": "All flags disabled by default; no promotion artifacts sealed"
+    },
+    {
+      "path": "sandbox_isolation",
+      "description": "OS-level code execution sandbox",
+      "backend": "bubblewrap/nsjail (not implemented)",
+      "evidence_tier": "HOLD",
+      "required_dependencies": ["bubblewrap or nsjail"],
+      "current_status": "P1-1 scaffolded; no OS isolation available in CI/runtime",
+      "artifact": null,
+      "receipt": null,
+      "hold_reason": "Sandbox not yet implemented (P1-1)"
+    },
+    {
+      "path": "d2_punch_above_weight",
+      "description": "Qwen3.5-0.8B+repair/tool vs Qwen3.5-2B raw on CRUXEval-O/HumanEval/GSM8K",
+      "backend": "llama-server (server mode)",
+      "evidence_tier": "HOLD",
+      "required_dependencies": ["Qwen3.5-0.8B GGUF", "Qwen3.5-2B GGUF", "llama-server"],
+      "current_status": "Both arms 0.0 pass@1; effect=0.0; leakage false positive; verdict=HOLD",
+      "artifact": "artifacts/d2_punch_above_weight.db",
+      "receipt": "d2-evidence-d2-punch-above-weight-v1",
+      "hold_reason": "Non-discriminating evaluation (both arms floor); leakage detection false positive; slice size mismatch (36 vs 96 manifest)"
+    },
+    {
+      "path": "tier_b_organ_evidence",
+      "description": "Multi-seed replication, OOD probes, interference, revert bit-identity on fixture host",
+      "backend": "SmallAttentionHost",
+      "evidence_tier": "TESTED_FIXTURE",
+      "required_dependencies": [],
+      "current_status": "Working; sealed organ.report receipt; offline stdlib verify passes",
+      "artifact": "tests/integration/evidence/test_organ_report.py (fixture)",
+      "receipt": "organ.report (fixture)",
+      "hold_reason": null
+    },
+    {
+      "path": "dual_family_portability",
+      "description": "Identical receipt semantics across Qwen + Llama families",
+      "backend": "llama.cpp (Qwen) + llama.cpp (Llama, subprocess)",
+      "evidence_tier": "TESTED_FIXTURE + HOLD",
+      "required_dependencies": ["Qwen GGUF", "Llama GGUF"],
+      "current_status": "Qwen in-process works; Llama subprocess skipped with HOLD (model unavailable)",
+      "artifact": "tests/integration/evidence/test_portability.py",
+      "receipt": null,
+      "hold_reason": "Llama-3.2-3B GGUF not available in test environment"
+    },
+    {
+      "path": "self_labeling_pipeline",
+      "description": "Generator → host labels → CERTIFIED-core verification → dataset",
+      "backend": "Any CERTIFIED core",
+      "evidence_tier": "TESTED_FIXTURE",
+      "required_dependencies": [],
+      "current_status": "Working; enforces core=CERTIFIED, grounding N/N, leakage=0; PROVISIONAL cannot self-label",
+      "artifact": "tests/unit/train/test_pipeline.py (10 tests)",
+      "receipt": null,
+      "hold_reason": null
+    },
+    {
+      "path": "builtin_skills",
+      "description": "Three certified builtin skills: z8_ledger, z4_kv_arith, z2_tool_args",
+      "backend": "N/A (skill specs)",
+      "evidence_tier": "TESTED_FIXTURE",
+      "required_dependencies": [],
+      "current_status": "Working; ExactParserGrounding N/N panel; independent oracle; curriculum; leakage audit",
+      "artifact": "tests/unit/skills/test_builtin_skills.py",
+      "receipt": null,
+      "hold_reason": null
+    },
+    {
+      "path": "job_queue",
+      "description": "Persistent job table with serialization, cancellation, checkpoint resume",
+      "backend": "SQLite WAL",
+      "evidence_tier": "TESTED_FIXTURE",
+      "required_dependencies": [],
+      "current_status": "Working; one-heavy-job serialization; GPU/CPU arbiter; progress callbacks",
+      "artifact": "tests/unit/runtime/test_jobs.py",
+      "receipt": null,
+      "hold_reason": null
+    },
+    {
+      "path": "morning_report_pulseflow",
+      "description": "Live morning report from receipts/events with receipt drill-down",
+      "backend": "WorkbenchService + PulseFlow",
+      "evidence_tier": "TESTED_FIXTURE",
+      "required_dependencies": [],
+      "current_status": "Working; host fingerprint, mounted organs, budget, interference, bench scores, autonomy state",
+      "artifact": "tests/integration/mind/test_morning_report.py (8 tests)",
+      "receipt": null,
+      "hold_reason": null
+    },
+    {
+      "path": "governed_sweeps",
+      "description": "Pre-registered parameter grid sweeps with Holm correction and budget enforcement",
+      "backend": "Job queue + WorkbenchService",
+      "evidence_tier": "TESTED_FIXTURE",
+      "required_dependencies": [],
+      "current_status": "Working; sweep manifest sealed as receipt; auto-revert on violation",
+      "artifact": "tests/integration/runtime/test_sweeps.py (10 tests)",
+      "receipt": null,
+      "hold_reason": null
+    },
+    {
+      "path": "auto_revert_det",
+      "description": "Auto-revert on DET invariant violation (bit-identity, gradient isolation, etc.)",
+      "backend": "WorkbenchService hooks",
+      "evidence_tier": "TESTED_FIXTURE",
+      "required_dependencies": [],
+      "current_status": "Working; negative tests show no bypass; violation receipts sealed",
+      "artifact": "tests/integration/governance/test_auto_revert.py (14 tests)",
+      "receipt": null,
+      "hold_reason": null
+    },
+    {
+      "path": "live_benches",
+      "description": "SabotageBench, LaunderingGuard, ReplayBench against real service",
+      "backend": "WorkbenchService",
+      "evidence_tier": "TESTED_FIXTURE",
+      "required_dependencies": [],
+      "current_status": "Working; run as background jobs; results sealed as receipts",
+      "artifact": "tests/unit/mind/test_benches.py (7 tests)",
+      "receipt": null,
+      "hold_reason": null
+    },
+    {
+      "path": "bypass_audit",
+      "description": "Negative test suite attempting mutations outside WorkbenchService",
+      "backend": "N/A (governance)",
+      "evidence_tier": "TESTED_FIXTURE",
+      "required_dependencies": [],
+      "current_status": "Working; 15 tests covering direct router, adapter, CLI, SDK bypass attempts",
+      "artifact": "tests/unit/governance/test_bypass.py (15 tests)",
+      "receipt": null,
+      "hold_reason": null
+    },
+    {
+      "path": "skill_sdk",
+      "description": "Third-party skill scaffolding, validation, authoring guides",
+      "backend": "N/A (CLI)",
+      "evidence_tier": "TESTED_FIXTURE",
+      "required_dependencies": [],
+      "current_status": "Working; organforge skill new/validate/list; SKILLS.md, ADAPTERS.md, ARCHITECTURE.md",
+      "artifact": "tests/unit/skills/test_skill_sdk.py (7 tests)",
+      "receipt": null,
+      "hold_reason": null
+    }
+  ]
+}

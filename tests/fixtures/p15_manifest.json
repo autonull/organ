@@ -1,0 +1,38 @@
+{
+  "manifest_id": "p15-repair-evidence-v1",
+  "title": "P1-5 Pre-registered Repair Evidence Run #1",
+  "description": "Raw vs repair on a small checkable slice, fixed seeds, paired stats, sealed artifact.",
+  "slice": {
+    "name": "p15-smoke-slice",
+    "size": 8,
+    "source": "offline fixture (stand-in for CRUXEval-O/HumanEval/GSM8K)",
+    "items": [
+      {"id": "item-1", "prompt": "2 + 2 =", "reference": "four", "answer_type": "exact", "task_type": "plain"},
+      {"id": "item-2", "prompt": "10 - 3 =", "reference": "seven", "answer_type": "exact", "task_type": "plain"},
+      {"id": "item-3", "prompt": "6 * 8 =", "reference": "forty-eight", "answer_type": "exact", "task_type": "plain"},
+      {"id": "item-4", "prompt": "100 / 4 =", "reference": "twenty-five", "answer_type": "exact", "task_type": "plain"},
+      {"id": "item-5", "prompt": "17 prime?", "reference": "yes", "answer_type": "exact", "task_type": "plain"},
+      {"id": "item-6", "prompt": "3^2 + 4^2 =", "reference": "twenty-five", "answer_type": "exact", "task_type": "plain"},
+      {"id": "item-7", "prompt": "15 + 27 =", "reference": "forty-two", "answer_type": "exact", "task_type": "plain"},
+      {"id": "item-8", "prompt": "50 - 8 =", "reference": "forty-two", "answer_type": "exact", "task_type": "plain"}
+    ]
+  },
+  "seeds": [7, 42],
+  "strategy": "exact",
+  "max_repair_iterations": 4,
+  "stats": {
+    "effect_floor": 0.20,
+    "primary_p_threshold": 0.05,
+    "confidence": 0.95
+  },
+  "leakage_audit": {
+    "programmatic": true,
+    "rule": "reference answer never embedded in repair prompts; no cross-item holdout reuse",
+    "holdout_reuse": false
+  },
+  "hold_rules": {
+    "no_real_gguf": "HOLD: Qwen3.5-0.8B GGUF not configured (ORGANFORGE_GGUF_PATH); ran on offline torch fixture instead",
+    "floor_missed": "HOLD: paired effect below floor or primary p >= threshold",
+    "leakage_detected": "HOLD: reference found in a repair prompt"
+  }
+}

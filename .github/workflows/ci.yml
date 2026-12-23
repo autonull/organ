@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install organforge (editable, zero training deps)
+        run: pip install -e .
+      - name: Run fast unit suite (CPU, no network, no GPU)
+        run: python -m pytest tests/unit -q
+
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+          cache: pip
+      - name: Install organforge
+        run: pip install -e .
+      - name: Seal the README §19 finish-line artifact
+        run: python tools/seal_finish_line.py --out /tmp/finish_line.db
+      - name: organforge verify seals the run offline on CPU
+        run: organforge verify /tmp/finish_line.db

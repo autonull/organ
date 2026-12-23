@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Manifest",
+  "type": "object",
+  "required": ["id", "name", "version", "core_impl", "grounding", "data_source", "target", "gates"],
+  "properties": {
+    "id": {"type": "string"},
+    "name": {"type": "string"},
+    "version": {"type": "string"},
+    "core_impl": {"type": "string"},
+    "grounding": {
+      "type": "object",
+      "required": ["mode"],
+      "properties": {
+        "mode": {"type": "string"},
+        "parser_ref": {"type": "string"},
+        "grounding_panel": {"type": "object"},
+        "floor": {"type": "number"}
+      }
+    },
+    "data_source": {
+      "type": "object",
+      "required": ["kind", "ref"],
+      "properties": {
+        "kind": {"type": "string"},
+        "ref": {"type": "string"},
+        "leakage_audit": {"type": "object"},
+        "provenance": {"type": "string"}
+      }
+    },
+    "target": {"type": "object"},
+    "gates": {"type": "object"}
+  },
+  "additionalProperties": false
+}

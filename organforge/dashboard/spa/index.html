@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OrganForge — Cognition Workbench</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+         margin: 0; background: #0b0c10; color: #c5c6c7; }
+  header { background: #1f2833; padding: 1rem 2rem; display: flex;
+           align-items: center; gap: 1rem; border-bottom: 1px solid #45a29e; }
+  header h1 { font-size: 1.1rem; letter-spacing: 0.15em; color: #66fcf1; margin: 0; }
+  header .tag { font-size: 0.75rem; color: #45a29e; }
+  nav { display: flex; gap: 0.5rem; padding: 0.5rem 2rem;
+        background: #111; border-bottom: 1px solid #333; }
+  nav button { background: transparent; color: #c5c6c7; border: 1px solid #45a29e;
+               border-radius: 4px; padding: 0.4rem 0.8rem; cursor: pointer;
+               font-size: 0.85rem; }
+  nav button.active { background: #45a29e; color: #0b0c10; }
+  nav button:hover { background: #333; }
+  .workspaces { padding: 1rem 2rem; display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+                gap: 1rem; }
+  .workspace { background: #111; border: 1px solid #333; border-radius: 8px;
+               padding: 1rem; display: none; }
+  .workspace.active { display: block; }
+  .workspace h2 { margin-top: 0; font-size: 1rem; color: #66fcf1;
+                  border-bottom: 1px solid #333; padding-bottom: 0.4rem; }
+  .workspace p { font-size: 0.85rem; color: #a4b6be; line-height: 1.5; }
+  .btn { background: #45a29e; color: #0b0c10; border: none; border-radius: 4px;
+         padding: 0.4rem 0.8rem; cursor: pointer; font-weight: 600;
+         margin-top: 0.6rem; }
+  .btn.secondary { background: transparent; color: #66fcf1; border: 1px solid #66fcf1; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .badge { display: inline-block; font-size: 0.7rem; padding: 0.1rem 0.4rem;
+           border-radius: 3px; margin-left: 0.4rem; }
+  .tier-a { background: #0f5132; color: #bbf7d0; }
+  .tier-b { background: #1d4ed8; color: #bfdbfe; }
+  .morning-report { background: #111; border: 1px solid #333; border-radius: 8px;
+                    padding: 1rem 2rem; margin-top: 1rem; }
+  .morning-report pre { white-space: pre-wrap; font-size: 0.85rem; color: #a4b6be; }
+  .status { font-size: 0.8rem; color: #45a29e; font-weight: 600; margin-top: 0.4rem; }
+  .status.bad { color: #f87171; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.8rem; margin-top: 0.5rem; }
+  th, td { text-align: left; padding: 0.4rem 0.6rem; border-bottom: 1px solid #333; }
+  th { color: #66fcf1; }
+  input, select { background: #0b0c10; color: #c5c6c7; border: 1px solid #45a29e;
+                  border-radius: 4px; padding: 0.3rem 0.5rem; }
+  #log { font-family: ui-monospace, Menlo, monospace; font-size: 0.75rem;
+         height: 200px; overflow: auto; background: #05070a; border: 1px solid #333;
+         border-radius: 4px; padding: 0.5rem; color: #a4b6be; }
+  #log div { margin: 0.2rem 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>OrganForge</h1>
+  <span class="tag">Cognition Workbench &middot; v0.1.0</span>
+</header>
+<nav>
+  <button onclick="show('models')" id="nav-models" class="active">Models</button>
+  <button onclick="show('skills')" id="nav-skills">Skills / Train</button>
+  <button onclick="show('infer')" id="nav-infer">Infer / Chat</button>
+  <button onclick="show('evidence')" id="nav-evidence">Evidence / Verify</button>
+  <button onclick="show('system')" id="nav-system">System / PulseFlow</button>
+</nav>
+<div class="workspaces">
+  <!-- Models -->
+  <section id="ws-models" class="workspace active">
+    <h2>Models <span class="badge tier-a" id="models-tier">Tier A</span></h2>
+    <p>Load GGUF/HF models; view tier, fingerprint, VRAM fit.</p>
+    <label>Model id <input id="mid" value="gguf-7b"></label>
+    <label>Family <select id="mfam"><option>llama.cpp</option><option>hf</option></select></label>
+    <label>Tier <select id="mtier"><option>A</option><option>B</option></select></label>
+    <button class="btn" onclick="loadModel()">Load model</button>
+    <div id="models-out"></div>
+  </section>
+  <!-- Skills / Train -->
+  <section id="ws-skills" class="workspace">
+    <h2>Skills / Train</h2>
+    <p>Skill template, grounding, launch, watch Crucible.</p>
+    <label>Skill id <input id="sid" value="z8_ledger"></label>
+    <label>Grounding <select id="gmode"><option>exact_parser</option></select></label>
+    <button class="btn" onclick="launchTrain()">Launch training</button>
+    <button class="btn secondary" onclick="watchCrucible()">Watch Crucible</button>
+    <div id="skills-out"></div>
+  </section>
+  <!-- Infer / Chat -->
+  <section id="ws-infer" class="workspace">
+    <h2>Infer / Chat</h2>
+    <p>Guarded chat, mode select, halt.</p>
+    <label>Mode <select id="imode"><option>guarded</option><option>plain</option></select></label>
+    <label>Prompt <input id="iprompt" value="Hello, OrganForge."></label>
+    <button class="btn" onclick="sendInfer()">Send</button>
+    <button class="btn secondary" onclick="haltInfer()">Halt</button>
+    <div id="infer-out" style="margin-top:0.6rem; font-family:ui-monospace; white-space:pre-wrap; font-size:0.8rem; color:#a4b6be;"></div>
+  </section>
+  <!-- Evidence / Verify -->
+  <section id="ws-evidence" class="workspace">
+    <h2>Evidence / Verify</h2>
+    <p>Receipt browser, one-click CPU verify, replay, revert.</p>
+    <button class="btn" onclick="runVerify()">One-click verify</button>
+    <button class="btn secondary" onclick="loadReceipts()">Refresh receipts</button>
+    <div id="verify-out" style="margin-top:0.6rem;"></div>
+    <table id="receipts-table"><thead><tr><th>Event</th><th>Type</th><th>Hash</th><th>Ts</th></tr></thead><tbody></tbody></table>
+  </section>
+  <!-- System / PulseFlow -->
+  <section id="ws-system" class="workspace">
+    <h2>System / PulseFlow</h2>
+    <p>Budget, agent brief, morning report.</p>
+    <button class="btn" onclick="loadBrief()">Refresh agent brief</button>
+    <div id="system-out" style="margin-top:0.6rem;"></div>
+    <div class="morning-report">
+      <strong>Morning report:</strong>
+      <pre id="morning-report">Loading&hellip;</pre>
+    </div>
+  </section>
+</div>
+<script>
+  const BASE = "";
+  let ws = null;
+  function show(name) {
+    document.querySelectorAll(".workspace").forEach(el => el.classList.remove("active"));
+    document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+    document.getElementById("ws-" + name).classList.add("active");
+    document.getElementById("nav-" + name).classList.add("active");
+  }
+  function log(msg) {
+    const el = document.getElementById("infer-out");
+    const d = document.createElement("div");
+    d.textContent = msg;
+    el.appendChild(d);
+  }
+  async function loadModel() {
+    const mid = document.getElementById("mid").value;
+    const fam = document.getElementById("mfam").value;
+    const tier = document.getElementById("mtier").value;
+    const r = await fetch(BASE + "/api/models/load", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({id: mid, family: fam, tier: tier}),
+    });
+    const j = await r.json();
+    document.getElementById("models-out").textContent =
+      "Loaded " + j.id + " (tier " + j.tier + ", fp " + j.fingerprint + ")";
+    document.getElementById("models-tier").textContent = "Tier " + j.tier;
+    document.getElementById("models-tier").className = "badge tier-" + j.tier.toLowerCase();
+  }
+  async function launchTrain() {
+    const sid = document.getElementById("sid").value;
+    const r = await fetch(BASE + "/api/train", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({skill_id: sid}),
+    });
+    const j = await r.json();
+    document.getElementById("skills-out").textContent =
+      "Training " + j.skill_id + ": " + j.status;
+  }
+  function watchCrucible() {
+    log("Crucible: watching&hellip; (view via Evidence / Verify)");
+  }
+  async function sendInfer() {
+    const prompt = document.getElementById("iprompt").value;
+    const mode = document.getElementById("imode").value;
+    if (!ws || ws.readyState !== WebSocket.OPEN) {
+      ws = new WebSocket(BASE.replace(/^http/, "ws") + "/api/infer");
+    }
+    log("> " + prompt);
+    ws.send(JSON.stringify({prompt: prompt, mode: mode}));
+    ws.onmessage = (ev) => {
+      const j = JSON.parse(ev.data);
+      log("< " + j.text + (j.halt ? " [halted]" : ""));
+    };
+  }
+  function haltInfer() {
+    if (ws) ws.close();
+    log("halt requested");
+  }
+  async function runVerify() {
+    const out = document.getElementById("verify-out");
+    out.textContent = "Verifying&hellip;";
+    const r = await fetch(BASE + "/api/verify", {method: "POST"});
+    const j = await r.json();
+    out.innerHTML = "<span class='status " + (j.sealed ? "" : "bad") + "'>" +
+      (j.sealed ? "Verify OK — run sealed" : "Verify FAILED") + "</span>";
+    loadReceipts();
+  }
+  async function loadReceipts() {
+    const r = await fetch(BASE + "/api/receipts");
+    const j = await r.json();
+    const tb = document.querySelector("#receipts-table tbody");
+    tb.innerHTML = "";
+    for (const ev of j.receipts) {
+      const tr = document.createElement("tr");
+      tr.innerHTML = "<td>" + ev.event_id + "</td><td>" + ev.type +
+        "</td><td>" + (ev.hash || "").slice(0, 12) + "&hellip;</td><td>" +
+        ev.ts + "</td>";
+      tb.appendChild(tr);
+    }
+  }
+  async function loadBrief() {
+    const r = await fetch(BASE + "/api/system/pulseflow/agent_brief");
+    const j = await r.json();
+    const out = document.getElementById("system-out");
+    out.innerHTML = "<b>Mode:</b> " + j.mode + " &middot; <b>Firewall:</b> " +
+      j.firewall + " &middot; <b>Budget:</b> " +
+      j.budget.consumed + "/" + j.budget.limit + " " + j.budget.dimension;
+    document.getElementById("morning-report").textContent = j.morning_report;
+  }
+  // Init
+  loadModel();
+  loadReceipts();
+  loadBrief();
+</script>
+</body>
+</html>

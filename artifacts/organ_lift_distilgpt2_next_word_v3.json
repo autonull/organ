@@ -1,0 +1,119 @@
+{
+  "model_id": "distilgpt2",
+  "skill_id": "hf_next_word",
+  "base_accuracy": 0.16666666666666666,
+  "organ_accuracy": 0.0,
+  "lift": -0.16666666666666666,
+  "train_steps": 10,
+  "train_time": 7.420392990112305,
+  "base_results": [
+    {
+      "item_id": "nextword-2000-000",
+      "prompt": "Fortune favors",
+      "expected": "the",
+      "generated": " the use of the term \"the most powerful\" in the United States.\n",
+      "parsed": "States.",
+      "correct": false
+    },
+    {
+      "item_id": "nextword-2000-001",
+      "prompt": "Hello world",
+      "expected": "this",
+      "generated": ".\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+      "parsed": "world.",
+      "correct": false
+    },
+    {
+      "item_id": "nextword-2000-002",
+      "prompt": "Honesty is",
+      "expected": "the",
+      "generated": " a good thing.\n\n\n\n\n\n\n\n\n\n\n\n",
+      "parsed": "thing.",
+      "correct": false
+    },
+    {
+      "item_id": "nextword-2000-003",
+      "prompt": "Birds of a",
+      "expected": "feather",
+      "generated": " Feather, a Feather, a Feather, a Feather, a Feather, a Feather",
+      "parsed": "Feather",
+      "correct": true
+    },
+    {
+      "item_id": "nextword-2000-004",
+      "prompt": "To be or",
+      "expected": "not",
+      "generated": " not, the only thing that matters is that the people who are in charge of",
+      "parsed": "of",
+      "correct": false
+    },
+    {
+      "item_id": "nextword-2000-005",
+      "prompt": "The cat sat on",
+      "expected": "the",
+      "generated": " the floor of the house, and the cat sat on the floor of the house",
+      "parsed": "house",
+      "correct": false
+    }
+  ],
+  "organ_results": [
+    {
+      "item_id": "nextword-2000-000",
+      "prompt": "Fortune favors",
+      "expected": "the",
+      "generated": " the use of the term \"the most powerful\" in the United States.\n",
+      "parsed": "States.",
+      "correct": false
+    },
+    {
+      "item_id": "nextword-2000-001",
+      "prompt": "Hello world",
+      "expected": "this",
+      "generated": ".\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+      "parsed": "world.",
+      "correct": false
+    },
+    {
+      "item_id": "nextword-2000-002",
+      "prompt": "Honesty is",
+      "expected": "the",
+      "generated": " a very important part of our society. It is a very important part of our",
+      "parsed": "our",
+      "correct": false
+    },
+    {
+      "item_id": "nextword-2000-003",
+      "prompt": "Birds of a",
+      "expected": "feather",
+      "generated": " New World,\ufffd\ufffd said the New York Times. \ufffd\ufffdWe\ufffd\ufffd",
+      "parsed": "\ufffd\ufffdWe\ufffd\ufffd",
+      "correct": false
+    },
+    {
+      "item_id": "nextword-2000-004",
+      "prompt": "To be or",
+      "expected": "not",
+      "generated": " not, the only thing that matters is that the people who are in charge of",
+      "parsed": "of",
+      "correct": false
+    },
+    {
+      "item_id": "nextword-2000-005",
+      "prompt": "The cat sat on",
+      "expected": "the",
+      "generated": " the floor of the house, and the cat sat on the floor of the house",
+      "parsed": "house",
+      "correct": false
+    }
+  ],
+  "train_result": {
+    "host_mutated": false,
+    "host_grads_all_none": false,
+    "socket_grad_nonzero": true,
+    "steps_completed": 10,
+    "final_loss": 0.0009865285127792353,
+    "host_fingerprint_before": "8a987e6f2fe97ef62e93c0d6fc1ca219c30d0e92b4f0df48cce5cac6be67ada3",
+    "host_fingerprint_after": "8a987e6f2fe97ef62e93c0d6fc1ca219c30d0e92b4f0df48cce5cac6be67ada3",
+    "fingerprint_match": true
+  }
+}

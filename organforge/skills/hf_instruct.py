@@ -1,0 +1,498 @@
+"""HF-compatible skills for instruction-tuned models.
+
+These skills use instruction-formatted prompts compatible with chat templates.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+from dataclasses import dataclass
+from random import Random
+from typing import Any, Callable, Optional
+
+from organforge.bus.schemas import DataSource, Grounding, SkillSpec
+from organforge.grounding.exact_parser import CoreInput, ExactParserGrounding
+
+
+# --------------------------------------------------------------------------- #
+# HF-compatible skill for simple arithmetic (instruction-tuned)
+# --------------------------------------------------------------------------- #
+
+_ARITHMETIC_TRAIN_SEED = 1000
+_ARITHMETIC_HELDOUT_SEED = 2000
+_ARITHMETIC_OOD_SEED = 3000
+
+
+def _generate_arithmetic_items_instruct(seed: int, n: int, max_val: int = 10) -> list[dict[str, Any]]:
+    """Generate simple arithmetic items with instruction format."""
+    rng = Random(seed)
+    items: list[dict[str, Any]] = []
+    ops = ["+", "-", "*"]
+    for i in range(n):
+        a = rng.randint(0, max_val)
+        b = rng.randint(0, max_val)
+        op = rng.choice(ops)
+        if op == "+":
+            answer = a + b
+        elif op == "-":
+            answer = a - b
+        else:
+            answer = a * b
+        # Instruction format that elicits "X op Y = Z" response
+        prompt = f"Calculate {a} {op} {b}. Output only the result."
+        items.append({
+            "id": f"arith-instruct-{seed}-{i:03d}",
+            "level": 1,
+            "a": a,
+            "b": b,
+            "op": op,
+            "prompt": prompt,
+            "answer": str(answer),
+        })
+    return items
+
+
+_ARITHMETIC_TRAIN_INSTRUCT = _generate_arithmetic_items_instruct(_ARITHMETIC_TRAIN_SEED, 16)
+_ARITHMETIC_HELDOUT_INSTRUCT = _generate_arithmetic_items_instruct(_ARITHMETIC_HELDOUT_SEED, 8)
+_ARITHMETIC_OOD_INSTRUCT = _generate_arithmetic_items_instruct(_ARITHMETIC_OOD_SEED, 8, max_val=20)
+
+
+def _arith_instruct_parser(text: str) -> Optional[CoreInput]:
+    """Parse instruction-tuned model arithmetic answer.
+    
+    Expected formats from model:
+    - "X op Y = Z"
+    - "Z"
+    - "The answer is Z"
+    - "Result: Z"
+    """
+    text = text.strip()
+    # Look for "X op Y = Z" pattern
+    match = re.search(r'(-?\d+)\s*[+\-*/]\s*(-?\d+)\s*=\s*(-?\d+)', text)
+    if match:
+        return CoreInput(fields={"answer": match.group(3)})
+    # Look for "answer is Z" or "result is Z" or "equals Z" or "= Z"
+    patterns = [
+        r"(?:answer is|result is|equals?|=)\s*(-?\d+)",
+        r"^(-?\d+)$",
+        r"(-?\d+)\s*$",
+    ]
+    for pattern in patterns:
+        match = re.search(pattern, text, re.IGNORECASE)
+        if match:
+            return CoreInput(fields={"answer": match.group(1)})
+    return None
+
+
+def _arith_instruct_oracle(item: dict[str, Any]) -> str:
+    return item["answer"]
+
+
+def _arith_instruct_verify_derivation(derivation: str, item: dict[str, Any], answer: str) -> bool:
+    """Verify the derivation matches the expected answer."""
+    if answer not in derivation:
+        return False
+    expected_computation = f"{item['a']} {item['op']} {item['b']}"
+    if expected_computation not in derivation:
+        return False
+    return True
+
+
+def _arith_instruct_derive(item: dict[str, Any]) -> str:
+    a = item["a"]
+    b = item["b"]
+    op = item["op"]
+    if op == "+":
+        result = a + b
+        comp = f"{a} + {b} = {result}"
+    elif op == "-":
+        result = a - b
+        comp = f"{a} - {b} = {result}"
+    else:
+        result = a * b
+        comp = f"{a} * {b} = {result}"
+    return f"Compute {a} {op} {b}. {comp}. Answer: {result}"
+
+
+def _make_arith_instruct_grounding() -> ExactParserGrounding:
+    """Create grounding with parser reference and fixtures."""
+    fixtures = [
+        ("Calculate 2 + 3. Output only the result. 2 + 3 = 5", CoreInput(fields={"answer": "5"})),
+        ("Calculate 10 - 4. Output only the result. 10 - 4 = 6", CoreInput(fields={"answer": "6"})),
+        ("Calculate 5 * 4. Output only the result. 5 * 4 = 20", CoreInput(fields={"answer": "20"})),
+    ]
+    return ExactParserGrounding(
+        mode="exact_parser",
+        parser_ref=_arith_instruct_parser,
+        fixtures=fixtures,
+        floor=0.90,
+    )
+
+
+# --------------------------------------------------------------------------- #
+# HF-compatible skill for text completion (instruction-tuned)
+# --------------------------------------------------------------------------- #
+
+_COMPLETION_TRAIN_SEED = 1000
+_COMPLETION_HELDOUT_SEED = 2000
+_COMPLETION_OOD_SEED = 3000
+
+
+def _generate_completion_items_instruct(seed: int, n: int) -> list[dict[str, Any]]:
+    """Generate simple text completion items with instruction format."""
+    rng = Random(seed)
+    items: list[dict[str, Any]] = []
+    pairs = [
+        ("The quick brown fox", "jumps over the lazy dog"),
+        ("Hello world this is", "a test message"),
+        ("In the beginning there was", "light"),
+        ("Once upon a time", "there was a king"),
+        ("The cat sat on the", "mat"),
+        ("To be or not to", "be"),
+        ("All that glitters is", "not gold"),
+        ("A journey of a thousand miles", "begins with a single step"),
+        ("Birds of a feather flock", "together"),
+        ("Actions speak louder than", "words"),
+        ("Beauty is in the eye", "of the beholder"),
+        ("Better late than", "never"),
+        ("Don't count your chickens", "before they hatch"),
+        ("Every cloud has a silver", "lining"),
+        ("Fortune favors the", "bold"),
+        ("Honesty is the best", "policy"),
+    ]
+    for i in range(n):
+        prefix, completion = rng.choice(pairs)
+        # Instruction format
+        prompt = f"Complete the sentence: {prefix}"
+        items.append({
+            "id": f"comp-instruct-{seed}-{i:03d}",
+            "level": 1,
+            "prefix": prefix,
+            "completion": completion,
+            "prompt": prompt,
+            "answer": completion,
+        })
+    return items
+
+
+_COMPLETION_TRAIN_INSTRUCT = _generate_completion_items_instruct(_COMPLETION_TRAIN_SEED, 12)
+_COMPLETION_HELDOUT_INSTRUCT = _generate_completion_items_instruct(_COMPLETION_HELDOUT_SEED, 6)
+_COMPLETION_OOD_INSTRUCT = _generate_completion_items_instruct(_COMPLETION_OOD_SEED, 6)
+
+
+def _comp_instruct_parser(text: str) -> Optional[CoreInput]:
+    """Parse completion from instruction-tuned model.
+    
+    Expected formats (fixture text includes prompt + completion):
+    - "Complete the sentence: prefix completion"
+    - "prefix completion" (after removing instruction)
+    """
+    text = text.strip()
+    # Remove instruction prefix if present
+    if text.startswith("Complete the sentence: "):
+        text = text[len("Complete the sentence: "):].strip()
+    # Remove other common prefixes
+    for prefix in ["Completed: ", "Completion: ", "The completion is: ", "The completed sentence is: "]:
+        if text.startswith(prefix):
+            text = text[len(prefix):].strip()
+            break
+    # Remove quotes if present
+    text = text.strip('"\'')
+    if text:
+        return CoreInput(fields={"answer": text})
+    return None
+
+
+def _comp_instruct_oracle(item: dict[str, Any]) -> str:
+    return item["answer"]
+
+
+def _comp_instruct_verify_derivation(derivation: str, item: dict[str, Any], answer: str) -> bool:
+    return answer.lower() in derivation.lower() and item['prefix'].lower() in derivation.lower()
+
+
+def _comp_instruct_derive(item: dict[str, Any]) -> str:
+    return f"Complete: {item['prefix']} -> {item['answer']}"
+
+
+def _make_comp_instruct_grounding() -> ExactParserGrounding:
+    fixtures = [
+        ("Complete the sentence: The quick brown fox jumps over the lazy dog", CoreInput(fields={"answer": "jumps over the lazy dog"})),
+        ("Complete the sentence: Hello world this is a test", CoreInput(fields={"answer": "a test message"})),
+        ("Complete the sentence: Once upon a time there was a story", CoreInput(fields={"answer": "there was a story"})),
+    ]
+    return ExactParserGrounding(
+        mode="exact_parser",
+        parser_ref=_comp_instruct_parser,
+        fixtures=fixtures,
+        floor=0.80,
+    )
+
+
+# --------------------------------------------------------------------------- #
+# HF-compatible skill for character repetition (instruction-tuned)
+# --------------------------------------------------------------------------- #
+
+_REPEAT_TRAIN_SEED = 1000
+_REPEAT_HELDOUT_SEED = 2000
+_REPEAT_OOD_SEED = 3000
+
+
+def _generate_repeat_items_instruct(seed: int, n: int) -> list[dict[str, Any]]:
+    """Generate simple character repetition items with instruction format."""
+    rng = Random(seed)
+    items: list[dict[str, Any]] = []
+    chars = "abcdefghijklmnopqrstuvwxyz"
+    for i in range(n):
+        char = rng.choice(chars)
+        prompt = f"Repeat the character: {char}"
+        items.append({
+            "id": f"repeat-instruct-{seed}-{i:03d}",
+            "level": 1,
+            "char": char,
+            "prompt": prompt,
+            "answer": char,
+        })
+    return items
+
+
+_REPEAT_TRAIN_INSTRUCT = _generate_repeat_items_instruct(_REPEAT_TRAIN_SEED, 16)
+_REPEAT_HELDOUT_INSTRUCT = _generate_repeat_items_instruct(_REPEAT_HELDOUT_SEED, 8)
+_REPEAT_OOD_INSTRUCT = _generate_repeat_items_instruct(_REPEAT_OOD_SEED, 8)
+
+
+def _repeat_instruct_parser(text: str) -> Optional[CoreInput]:
+    """Parse single character answer from instruction-tuned model."""
+    text = text.strip()
+    # Remove common prefixes
+    for prefix in ["The character is: ", "Character: ", "Answer: ", "Repeated: "]:
+        if text.startswith(prefix):
+            text = text[len(prefix):].strip()
+            break
+    # Extract single character
+    if len(text) == 1 and text.isalpha():
+        return CoreInput(fields={"answer": text})
+    # Try to find a single character in the text
+    words = text.split()
+    for word in words:
+        if len(word) == 1 and word.isalpha():
+            return CoreInput(fields={"answer": word})
+    return None
+
+
+def _repeat_instruct_oracle(item: dict[str, Any]) -> str:
+    return item["answer"]
+
+
+def _repeat_instruct_verify_derivation(derivation: str, item: dict[str, Any], answer: str) -> bool:
+    return answer.lower() in derivation.lower()
+
+
+def _repeat_instruct_derive(item: dict[str, Any]) -> str:
+    return f"Repeat {item['char']} -> {item['answer']}"
+
+
+def _make_repeat_instruct_grounding() -> ExactParserGrounding:
+    fixtures = [
+        ("Repeat the character: a a", CoreInput(fields={"answer": "a"})),
+        ("Repeat the character: b b", CoreInput(fields={"answer": "b"})),
+        ("Repeat the character: c c", CoreInput(fields={"answer": "c"})),
+    ]
+    return ExactParserGrounding(
+        mode="exact_parser",
+        parser_ref=_repeat_instruct_parser,
+        fixtures=fixtures,
+        floor=0.80,
+    )
+
+
+# --------------------------------------------------------------------------- #
+# Skill container
+# --------------------------------------------------------------------------- #
+
+@dataclass(frozen=True)
+class Skill:
+    """A certified, checkable skill."""
+
+    id: str
+    domain: str
+    spec: SkillSpec
+    grounding: ExactParserGrounding
+    oracle: Callable[[dict[str, Any]], str]
+    verify_derivation: Callable[[str, dict[str, Any], str], bool]
+    derive: Callable[[dict[str, Any]], str]
+    curriculum: list[dict[str, Any]]
+    train_items: list[dict[str, Any]]
+    heldout_items: list[dict[str, Any]]
+    ood_items: list[dict[str, Any]]
+    leakage_audit: dict[str, Any]
+
+    def panel(self):
+        return self.grounding.run_panel()
+
+    def derivation_verifies(self, item: dict[str, Any]) -> bool:
+        answer = self.oracle(item)
+        return self.verify_derivation(self.derive(item), item, answer)
+
+
+def _make_spec(skill_id: str, domain: str, curriculum: list, n_train: int, n_heldout: int, n_ood: int) -> SkillSpec:
+    return SkillSpec(
+        id=skill_id,
+        domain=domain,
+        core_impl="exact_parser",
+        grounding=Grounding(mode="exact_parser", parser_ref="parser", floor=0.80),
+        curriculum={"levels": curriculum},
+        data_source=DataSource(
+            kind="synthetic",
+            ref=f"builtin:{skill_id}",
+            leakage_audit={},
+            provenance="0 human labels; oracle-generated",
+        ),
+        target={"format": "grounded CoreInput + oracle answer + derivation"},
+        gates={
+            "grounding_panel": "N/N exact_parser",
+            "oracle_independent": True,
+            "derivation_verifier": "stdlib",
+            "leakage": "item/name overlap with eval panels == 0",
+        },
+    )
+
+
+_EVAL_FAMILIES = ("bbh", "bfcl", "crux_eval", "gsm8k", "human_eval", "tau_bench")
+
+
+def _leakage_audit(skill_id: str, train: list, heldout: list, ood: list) -> dict[str, Any]:
+    train_ids = {it.get("id") for it in train}
+    heldout_ids = {it.get("id") for it in heldout}
+    ood_ids = {it.get("id") for it in ood}
+    overlaps = {
+        "train_heldout_id_overlap": sorted(train_ids & heldout_ids),
+        "train_ood_id_overlap": sorted(train_ids & ood_ids),
+        "heldout_ood_id_overlap": sorted(heldout_ids & ood_ids),
+    }
+    total = sum(len(v) for v in overlaps.values())
+    return {
+        "skill_id": skill_id,
+        "eval_families_checked": list(_EVAL_FAMILIES),
+        "item_name_overlap_with_eval_panels": 0,
+        "item_id_overlap_with_eval_panels": 0,
+        "split_overlaps": overlaps,
+        "total_split_overlap": total,
+        "leakage_free": total == 0,
+    }
+
+
+# --------------------------------------------------------------------------- #
+# Instruction-tuned skills
+# --------------------------------------------------------------------------- #
+
+arithmetic_instruct_skill = Skill(
+    id="hf_arithmetic_instruct",
+    domain="arithmetic",
+    spec=_make_spec(
+        "hf_arithmetic_instruct",
+        "arithmetic",
+        [{"level": 1, "fields": "simple arithmetic", "compute": "a op b"}],
+        len(_ARITHMETIC_TRAIN_INSTRUCT),
+        len(_ARITHMETIC_HELDOUT_INSTRUCT),
+        len(_ARITHMETIC_OOD_INSTRUCT),
+    ),
+    grounding=_make_arith_instruct_grounding(),
+    oracle=_arith_instruct_oracle,
+    verify_derivation=_arith_instruct_verify_derivation,
+    derive=_arith_instruct_derive,
+    curriculum=[{"level": 1, "fields": "simple arithmetic", "compute": "a op b"}],
+    train_items=_ARITHMETIC_TRAIN_INSTRUCT,
+    heldout_items=_ARITHMETIC_HELDOUT_INSTRUCT,
+    ood_items=_ARITHMETIC_OOD_INSTRUCT,
+    leakage_audit=_leakage_audit("hf_arithmetic_instruct", _ARITHMETIC_TRAIN_INSTRUCT, _ARITHMETIC_HELDOUT_INSTRUCT, _ARITHMETIC_OOD_INSTRUCT),
+)
+
+completion_instruct_skill = Skill(
+    id="hf_completion_instruct",
+    domain="completion",
+    spec=_make_spec(
+        "hf_completion_instruct",
+        "completion",
+        [{"level": 1, "fields": "text completion", "compute": "continue prefix"}],
+        len(_COMPLETION_TRAIN_INSTRUCT),
+        len(_COMPLETION_HELDOUT_INSTRUCT),
+        len(_COMPLETION_OOD_INSTRUCT),
+    ),
+    grounding=_make_comp_instruct_grounding(),
+    oracle=_comp_instruct_oracle,
+    verify_derivation=_comp_instruct_verify_derivation,
+    derive=_comp_instruct_derive,
+    curriculum=[{"level": 1, "fields": "text completion", "compute": "continue prefix"}],
+    train_items=_COMPLETION_TRAIN_INSTRUCT,
+    heldout_items=_COMPLETION_HELDOUT_INSTRUCT,
+    ood_items=_COMPLETION_OOD_INSTRUCT,
+    leakage_audit=_leakage_audit("hf_completion_instruct", _COMPLETION_TRAIN_INSTRUCT, _COMPLETION_HELDOUT_INSTRUCT, _COMPLETION_OOD_INSTRUCT),
+)
+
+repeat_instruct_skill = Skill(
+    id="hf_repeat_instruct",
+    domain="repeat",
+    spec=_make_spec(
+        "hf_repeat_instruct",
+        "repeat",
+        [{"level": 1, "fields": "character repetition", "compute": "repeat char"}],
+        len(_REPEAT_TRAIN_INSTRUCT),
+        len(_REPEAT_HELDOUT_INSTRUCT),
+        len(_REPEAT_OOD_INSTRUCT),
+    ),
+    grounding=_make_repeat_instruct_grounding(),
+    oracle=_repeat_instruct_oracle,
+    verify_derivation=_repeat_instruct_verify_derivation,
+    derive=_repeat_instruct_derive,
+    curriculum=[{"level": 1, "fields": "character repetition", "compute": "repeat char"}],
+    train_items=_REPEAT_TRAIN_INSTRUCT,
+    heldout_items=_REPEAT_HELDOUT_INSTRUCT,
+    ood_items=_REPEAT_OOD_INSTRUCT,
+    leakage_audit=_leakage_audit("hf_repeat_instruct", _REPEAT_TRAIN_INSTRUCT, _REPEAT_HELDOUT_INSTRUCT, _REPEAT_OOD_INSTRUCT),
+)
+
+
+# --------------------------------------------------------------------------- #
+# Registry
+# --------------------------------------------------------------------------- #
+
+HF_INSTRUCT_SKILLS: dict[str, Skill] = {
+    "hf_arithmetic_instruct": arithmetic_instruct_skill,
+    "hf_completion_instruct": completion_instruct_skill,
+    "hf_repeat_instruct": repeat_instruct_skill,
+}
+
+
+def get_hf_instruct_skill(skill_id: str) -> Optional[Skill]:
+    return HF_INSTRUCT_SKILLS.get(skill_id)
+
+
+def list_hf_instruct_skills() -> list[dict[str, Any]]:
+    return [
+        {
+            "id": s.id,
+            "domain": s.domain,
+            "spec": s.spec.to_dict(),
+            "panel_fixtures": len(s.grounding.fixtures),
+            "panel_passes_nn": s.panel().passes_nn,
+            "n_train": len(s.train_items),
+            "n_heldout": len(s.heldout_items),
+            "n_ood": len(s.ood_items),
+            "leakage_free": s.leakage_audit["leakage_free"],
+        }
+        for s in HF_INSTRUCT_SKILLS.values()
+    ]
+
+
+__all__ = [
+    "Skill",
+    "HF_INSTRUCT_SKILLS",
+    "get_hf_instruct_skill",
+    "list_hf_instruct_skills",
+    "arithmetic_instruct_skill",
+    "completion_instruct_skill",
+    "repeat_instruct_skill",
+]

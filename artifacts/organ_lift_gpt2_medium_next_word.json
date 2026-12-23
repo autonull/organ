@@ -1,0 +1,119 @@
+{
+  "model_id": "gpt2-medium",
+  "skill_id": "hf_next_word",
+  "base_accuracy": 0.16666666666666666,
+  "organ_accuracy": 0.16666666666666666,
+  "lift": 0.0,
+  "train_steps": 10,
+  "train_time": 135.79531955718994,
+  "base_results": [
+    {
+      "item_id": "nextword-2000-000",
+      "prompt": "Fortune favors",
+      "expected": "the",
+      "generated": " the bold.\n\nThe New York Times, in a recent article, reported",
+      "parsed": "Fortune",
+      "correct": false
+    },
+    {
+      "item_id": "nextword-2000-001",
+      "prompt": "Hello world",
+      "expected": "this",
+      "generated": ", I'm a girl!\"\n\n\"I'm a boy!\"\n\n",
+      "parsed": "Hello",
+      "correct": false
+    },
+    {
+      "item_id": "nextword-2000-002",
+      "prompt": "Honesty is",
+      "expected": "the",
+      "generated": " the best policy,\" he said.\n\n\"I think it's important to",
+      "parsed": "Honesty",
+      "correct": false
+    },
+    {
+      "item_id": "nextword-2000-003",
+      "prompt": "Birds of a",
+      "expected": "feather",
+      "generated": " Feather\"\n\n\"The Last of the Mohicans\"\n\n\"The",
+      "parsed": "Birds",
+      "correct": false
+    },
+    {
+      "item_id": "nextword-2000-004",
+      "prompt": "To be or",
+      "expected": "not",
+      "generated": " not to be?\n\nThe question of whether or not to be or not",
+      "parsed": "To",
+      "correct": false
+    },
+    {
+      "item_id": "nextword-2000-005",
+      "prompt": "The cat sat on",
+      "expected": "the",
+      "generated": " the floor, staring at the ceiling.\n\n\"I'm sorry, I",
+      "parsed": "The",
+      "correct": true
+    }
+  ],
+  "organ_results": [
+    {
+      "item_id": "nextword-2000-000",
+      "prompt": "Fortune favors",
+      "expected": "the",
+      "generated": " the bold.\n\nThe New York Times, in a story about the new",
+      "parsed": "Fortune",
+      "correct": false
+    },
+    {
+      "item_id": "nextword-2000-001",
+      "prompt": "Hello world",
+      "expected": "this",
+      "generated": ", hello world, hello world, hello world, hello world, hello world,",
+      "parsed": "Hello",
+      "correct": false
+    },
+    {
+      "item_id": "nextword-2000-002",
+      "prompt": "Honesty is",
+      "expected": "the",
+      "generated": " the best policy,\" he said.\n\n\"I think it's important to",
+      "parsed": "Honesty",
+      "correct": false
+    },
+    {
+      "item_id": "nextword-2000-003",
+      "prompt": "Birds of a",
+      "expected": "feather",
+      "generated": " Feather\"\n\n\"The Last of the Mohicans\"\n\n\"The",
+      "parsed": "Birds",
+      "correct": false
+    },
+    {
+      "item_id": "nextword-2000-004",
+      "prompt": "To be or",
+      "expected": "not",
+      "generated": " not to be?\n\nThe question of whether or not to be or not",
+      "parsed": "To",
+      "correct": false
+    },
+    {
+      "item_id": "nextword-2000-005",
+      "prompt": "The cat sat on",
+      "expected": "the",
+      "generated": " the floor, staring at the ceiling.\n\n\"I'm sorry, I",
+      "parsed": "The",
+      "correct": true
+    }
+  ],
+  "train_result": {
+    "host_mutated": false,
+    "host_grads_all_none": false,
+    "socket_grad_nonzero": true,
+    "steps_completed": 10,
+    "final_loss": 0.0003853658234315086,
+    "host_fingerprint_before": "a13e9a4e02da4bc7291be269baab4fa89252c844156b1cda21366f6d0c0dff36",
+    "host_fingerprint_after": "a13e9a4e02da4bc7291be269baab4fa89252c844156b1cda21366f6d0c0dff36",
+    "fingerprint_match": true
+  }
+}

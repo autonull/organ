@@ -1,0 +1,151 @@
+{
+  "model_id": "smollm2-135m",
+  "skill_id": "hf_repeat",
+  "base_accuracy": 0.375,
+  "organ_accuracy": 0.375,
+  "lift": 0.0,
+  "train_steps": 10,
+  "train_time": 5.455516815185547,
+  "base_results": [
+    {
+      "item_id": "repeat-2000-000",
+      "prompt": "o o o o -> ",
+      "expected": "o",
+      "generated": "10000000000000000000000000000000",
+      "parsed": "",
+      "correct": false
+    },
+    {
+      "item_id": "repeat-2000-001",
+      "prompt": "b b b b -> ",
+      "expected": "b",
+      "generated": "1\n\nThe first two lines are the same as the first two lines of the previous example. The third line i",
+      "parsed": "",
+      "correct": false
+    },
+    {
+      "item_id": "repeat-2000-002",
+      "prompt": "y y y y -> ",
+      "expected": "y",
+      "generated": "1 y y y y y y y y y y y y y y y y y y y y y y y y y y y y y y y",
+      "parsed": "y",
+      "correct": true
+    },
+    {
+      "item_id": "repeat-2000-003",
+      "prompt": "p p p p -> ",
+      "expected": "p",
+      "generated": "1\n\nThe first two lines are the same as the first two lines of the previous example. The third line i",
+      "parsed": "",
+      "correct": false
+    },
+    {
+      "item_id": "repeat-2000-004",
+      "prompt": "y y y y -> ",
+      "expected": "y",
+      "generated": "1 y y y y y y y y y y y y y y y y y y y y y y y y y y y y y y y",
+      "parsed": "y",
+      "correct": true
+    },
+    {
+      "item_id": "repeat-2000-005",
+      "prompt": "z z z z -> ",
+      "expected": "z",
+      "generated": "1\n\nThe function zz is defined as the sum of the two numbers z and z + 1.\n\nThe function zz is defined",
+      "parsed": "",
+      "correct": false
+    },
+    {
+      "item_id": "repeat-2000-006",
+      "prompt": "y y y y -> ",
+      "expected": "y",
+      "generated": "1 y y y y y y y y y y y y y y y y y y y y y y y y y y y y y y y",
+      "parsed": "y",
+      "correct": true
+    },
+    {
+      "item_id": "repeat-2000-007",
+      "prompt": "i i i i -> ",
+      "expected": "i",
+      "generated": "1\n\nThe first two lines are the same as the first two lines of the previous program. The third line i",
+      "parsed": "",
+      "correct": false
+    }
+  ],
+  "organ_results": [
+    {
+      "item_id": "repeat-2000-000",
+      "prompt": "o o o o -> ",
+      "expected": "o",
+      "generated": "10000000000000000000000000000000",
+      "parsed": "",
+      "correct": false
+    },
+    {
+      "item_id": "repeat-2000-001",
+      "prompt": "b b b b -> ",
+      "expected": "b",
+      "generated": "1\n\nThe first two lines are the same as the first two lines of the previous example. The third line i",
+      "parsed": "",
+      "correct": false
+    },
+    {
+      "item_id": "repeat-2000-002",
+      "prompt": "y y y y -> ",
+      "expected": "y",
+      "generated": "1 y y y y y y y y y y y y y y y y y y y y y y y y y y y y y y y",
+      "parsed": "y",
+      "correct": true
+    },
+    {
+      "item_id": "repeat-2000-003",
+      "prompt": "p p p p -> ",
+      "expected": "p",
+      "generated": "1\n\nThe first two lines are the same as the first two lines of the previous example. The third line i",
+      "parsed": "",
+      "correct": false
+    },
+    {
+      "item_id": "repeat-2000-004",
+      "prompt": "y y y y -> ",
+      "expected": "y",
+      "generated": "1 y y y y y y y y y y y y y y y y y y y y y y y y y y y y y y y",
+      "parsed": "y",
+      "correct": true
+    },
+    {
+      "item_id": "repeat-2000-005",
+      "prompt": "z z z z -> ",
+      "expected": "z",
+      "generated": "1\n\nThe function zz is defined as the sum of the two numbers z and z + 1.\n\nThe function zz is defined",
+      "parsed": "",
+      "correct": false
+    },
+    {
+      "item_id": "repeat-2000-006",
+      "prompt": "y y y y -> ",
+      "expected": "y",
+      "generated": "1 y y y y y y y y y y y y y y y y y y y y y y y y y y y y y y y",
+      "parsed": "y",
+      "correct": true
+    },
+    {
+      "item_id": "repeat-2000-007",
+      "prompt": "i i i i -> ",
+      "expected": "i",
+      "generated": "1\n\nThe first two lines are the same as the first two lines of the previous program. The third line i",
+      "parsed": "",
+      "correct": false
+    }
+  ],
+  "train_result": {
+    "host_mutated": false,
+    "host_grads_all_none": false,
+    "socket_grad_nonzero": true,
+    "steps_completed": 10,
+    "final_loss": 0.0002206521925927518,
+    "host_fingerprint_before": "f1f553b7292463c75b0b5047d3a436bcb46f519de0e0e02703449682849012c1",
+    "host_fingerprint_after": "f1f553b7292463c75b0b5047d3a436bcb46f519de0e0e02703449682849012c1",
+    "fingerprint_match": true
+  }
+}
