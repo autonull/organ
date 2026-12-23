@@ -1,0 +1,101 @@
+{
+  "config": {
+    "bus_layer": 28,
+    "conditions": [
+      "base",
+      "organ"
+    ],
+    "effect_floor": 0.0,
+    "eval_split": "heldout",
+    "inference_delta_scale": 100.0,
+    "injection_rule": "prefill_only",
+    "lr": 0.01,
+    "max_eval_items": 8,
+    "max_new": 8,
+    "max_train_items": 16,
+    "model_id": "SmolLM2-135M-Instruct",
+    "model_path": "/home/me/.cache/huggingface/hub/models--HuggingFaceTB--SmolLM2-135M-Instruct/snapshots/12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "purpose": "exploratory",
+    "rank": 8,
+    "seeds": {
+      "dataset_order_seed": 0,
+      "generation_seed": 0,
+      "model_init_seed": 0,
+      "sham_seed": 1,
+      "socket_init_seed": 0
+    },
+    "skill_id": "hf_arithmetic_mcq_instruct",
+    "target_mode": "prefill",
+    "train_delta_scale": 2.0,
+    "train_steps": 20,
+    "use_chat_template": true
+  },
+  "eval_split": "heldout",
+  "format": "organforge-experiment-v1",
+  "injection_rule": "prefill_only",
+  "items": [
+    {
+      "hash": "b6444555a2b4298dc1504203dd704de0c79dc8fea4f20ccb69fef0ed431cca07",
+      "id": "arith-mcq-2000-004"
+    },
+    {
+      "hash": "c9f28529350e89419385f93c8e27830350ac4ce887fcc339832c8c695f6df935",
+      "id": "arith-mcq-2000-001"
+    },
+    {
+      "hash": "d68bf1ee92e3babe36c325658c1788440d806eb7ed1292bf7c6f29de5427302f",
+      "id": "arith-mcq-2000-005"
+    },
+    {
+      "hash": "13f0694fcfd1981100adcfd3a077822d1bf6af9787add812e67f0f4ae8af3696",
+      "id": "arith-mcq-2000-002"
+    },
+    {
+      "hash": "c4b6469dcfa9c9cd279c852f855363137d1d98d881cbd752d9e55621df8c6883",
+      "id": "arith-mcq-2000-000"
+    },
+    {
+      "hash": "62fe6736252bf859f0ac70fc75104270e9db6b7a1c28ec8ca53c4fc738a38e60",
+      "id": "arith-mcq-2000-003"
+    },
+    {
+      "hash": "69a65ef8b0003fbe0418b2f29187e1a0b44cd4bad3155b7e31c672a738122f5e",
+      "id": "arith-mcq-2000-007"
+    },
+    {
+      "hash": "01a0f7c849682923a0bc3554272e87c2455930f9bf0148fd2f6d0ddb97d999a3",
+      "id": "arith-mcq-2000-006"
+    }
+  ],
+  "model_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "model_id": "SmolLM2-135M-Instruct",
+  "model_path": "/home/me/.cache/huggingface/hub/models--HuggingFaceTB--SmolLM2-135M-Instruct/snapshots/12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "purpose": "exploratory",
+  "seed_roles": {
+    "dataset_order_seed": 0,
+    "generation_seed": 0,
+    "model_init_seed": 0,
+    "sham_seed": 1,
+    "socket_init_seed": 0
+  },
+  "skill_id": "hf_arithmetic_mcq_instruct",
+  "target_mode": "prefill",
+  "train_item_ids": [
+    "arith-mcq-1000-010",
+    "arith-mcq-1000-014",
+    "arith-mcq-1000-005",
+    "arith-mcq-1000-001",
+    "arith-mcq-1000-009",
+    "arith-mcq-1000-002",
+    "arith-mcq-1000-003",
+    "arith-mcq-1000-011",
+    "arith-mcq-1000-013",
+    "arith-mcq-1000-007",
+    "arith-mcq-1000-008",
+    "arith-mcq-1000-004",
+    "arith-mcq-1000-000",
+    "arith-mcq-1000-006",
+    "arith-mcq-1000-015",
+    "arith-mcq-1000-012"
+  ]
+}

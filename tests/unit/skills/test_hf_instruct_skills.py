@@ -1,0 +1,22 @@
+"""Tests for HF instruction-tuned skill registry additions (TODO4 F5)."""
+
+from organforge.skills.hf_instruct import (
+    _arith_mcq_parser,
+    get_hf_instruct_skill,
+    list_hf_instruct_skills,
+)
+
+
+def test_arithmetic_mcq_skill_registered_and_panel_passes():
+    skill = get_hf_instruct_skill("hf_arithmetic_mcq_instruct")
+    assert skill is not None
+    assert skill.panel().passes_nn is True
+    assert skill.leakage_audit["leakage_free"] is True
+    ids = {s["id"] for s in list_hf_instruct_skills()}
+    assert "hf_arithmetic_mcq_instruct" in ids
+
+
+def test_mcq_parser_handles_lowercase_and_uppercase_letters():
+    assert _arith_mcq_parser("(a) 8").fields["answer"] == "A"
+    assert _arith_mcq_parser("The correct answer is C.").fields["answer"] == "C"
+    assert _arith_mcq_parser("4 - 7") is None

@@ -201,3 +201,17 @@ signal should a pre-registered F6 confirmation be attempted.
   `hf_next_word`, base model completion) showed no positive lift.
 - Remaining work: multi-position/decode-state target training to address errors
   after the first generated token; do not promote the prefill-only candidate.
+
+
+### Continuation log — multi-position targets and MCQ variation
+- Implemented `target_mode=multi_position` (teacher-forced per-answer-token CE
+  targets), `parse_completion_only`, and new skill `hf_arithmetic_mcq_instruct`.
+- Multi-position + `per_step` smoke on arithmetic: scale 100/300/1000 all
+  +12.5 pp on held-out (same single item fixed); no improvement for the
+  single-token-answer failure because teacher forcing collapses to the prompt
+  position and the model's own generated trajectory still diverges.
+- MCQ scale sweep: base 25%; scale 100/300 0 lift; scale 1000 37.5% (+12.5 pp)
+  but outputs are near-chance/biased; not promoted.
+- Report: `artifacts/todo4/f5_multi_position_mcq_report.md`.
+- Next technical step: training targets over model-generated decode trajectories
+  (not teacher-forced answer tokens), then re-smoke before any confirmation.

@@ -68,6 +68,8 @@ class ExperimentConfig:
     purpose: str = "exploratory"
     effect_floor: float = 0.0
     eval_split: str = "heldout"
+    target_mode: str = "prefill"
+    parse_completion_only: bool = False
 
     def to_dict(self) -> dict[str, Any]:
         d = asdict(self)
@@ -167,6 +169,42 @@ def compute_cross_entropy_target_delta(
     return (-grad[0, len(prompt_ids) - 1, :]).detach().clone()
 
 
+def compute_multi_position_target_deltas(
+    wrapper: Any,
+    adapter: HFAdapter,
+    prompt: str,
+    answer: str,
+    bus_layer: int,
+    use_chat_template: bool = False,
+) -> tuple[torch.Tensor, torch.Tensor]:
+    """Teacher-forced answer-position targets: (core_states, target_deltas)."""
+    prompt_ids = adapter._encode_ids(prompt, use_chat_template=use_chat_template)
+    answer_ids = adapter._encode_ids(answer, use_chat_template=False)
+    if not answer_ids:
+        raise ValueError(f"Empty answer: {answer!r}")
+    input_ids = prompt_ids + answer_ids
+    n_prompt = len(prompt_ids)
+    positions = list(range(n_prompt - 1, n_prompt + len(answer_ids) - 1))
+
+    wrapper.eval()
+    with torch.no_grad():
+        hidden = wrapper.forward(
+            torch.tensor([input_ids], dtype=torch.long), layer_override=bus_layer
+        )
+    core_states = hidden[0, positions, :].detach().to(torch.float32).clone()
+    hidden = hidden.detach().requires_grad_(True)
+    final_hidden = wrapper.continue_from_layer(hidden, start_layer=bus_layer)
+    logits = wrapper.get_logits_from_hidden(final_hidden)[0]
+    pos_tensor = torch.tensor(positions, dtype=torch.long)
+    target_ids = torch.tensor(
+        [input_ids[p + 1] for p in positions], dtype=torch.long
+    )
+    loss = F.cross_entropy(logits[pos_tensor], target_ids)
+    grad = torch.autograd.grad(loss, hidden)[0]
+    target_deltas = (-grad[0, positions, :]).detach().to(torch.float32).clone()
+    return core_states, target_deltas
+
+
 def build_training_dataset(
     wrapper: Any,
     adapter: HFAdapter,
@@ -176,7 +214,10 @@ def build_training_dataset(
     delta_scale: float,
     order_seed: int,
     max_items: int | None = None,
+    target_mode: str = "prefill",
 ) -> tuple[list[tuple[torch.Tensor, torch.Tensor]], list[str]]:
+    if target_mode not in ("prefill", "multi_position"):
+        raise ValueError(f"Unknown target_mode: {target_mode!r}")
     items = ordered_items(list(skill.train_items), order_seed)
     if max_items is not None:
         items = items[:max_items]
@@ -189,10 +230,17 @@ def build_training_dataset(
             ids_in = adapter._encode_ids(prompt, use_chat_template=use_chat_template)
             hidden = wrapper.forward(torch.tensor([ids_in], dtype=torch.long), layer_override=bus_layer)
             core_state = hidden[0, len(ids_in) - 1, :].to(torch.float32)
-        target = compute_cross_entropy_target_delta(
-            wrapper, adapter, prompt, answer, bus_layer, use_chat_template
-        ) * delta_scale
-        dataset.append((core_state, target))
+        if target_mode == "prefill":
+            target = compute_cross_entropy_target_delta(
+                wrapper, adapter, prompt, answer, bus_layer, use_chat_template
+            ) * delta_scale
+            dataset.append((core_state, target))
+        else:
+            cores, targets = compute_multi_position_target_deltas(
+                wrapper, adapter, prompt, answer, bus_layer, use_chat_template
+            )
+            for core, target in zip(cores, targets):
+                dataset.append((core, target * delta_scale))
         ids.append(str(item["id"]))
     return dataset, ids
 
@@ -266,7 +314,8 @@ def evaluate_condition(
             )
             latency = time.perf_counter() - start
             raw_completion = "".join(tokens)
-            parsed = skill.grounding.parse(prompt + raw_completion)
+            parse_text = raw_completion if config.parse_completion_only else prompt + raw_completion
+            parsed = skill.grounding.parse(parse_text)
             parsed_answer = parsed.fields.get("answer", "") if parsed else ""
             expected = str(item["answer"])
             ok = parsed_answer.strip().lower() == expected.strip().lower()
@@ -365,6 +414,7 @@ def run_experiment(
         config.train_delta_scale,
         config.seeds.dataset_order_seed,
         config.max_train_items,
+        target_mode=config.target_mode,
     )
     if not dataset:
         raise RuntimeError("Empty training dataset")
@@ -408,6 +458,7 @@ def run_experiment(
         "skill_id": skill.id,
         "eval_split": config.eval_split,
         "config": config.to_dict(),
+        "target_mode": config.target_mode,
         "seed_roles": config.seeds.to_dict(),
         "injection_rule": config.injection_rule,
         "items": [

@@ -39,6 +39,8 @@ def main(argv=None) -> int:
     p.add_argument("--effect-floor", type=float, default=0.0)
     p.add_argument("--use-chat-template", action="store_true")
     p.add_argument("--eval-split", choices=["heldout", "ood"], default="heldout")
+    p.add_argument("--target-mode", choices=["prefill", "multi_position"], default="prefill")
+    p.add_argument("--parse-completion-only", action="store_true")
     p.add_argument("--output", required=True)
     args = p.parse_args(argv)
     model_path = args.model_path or resolve_hf_model_path(args.model_id)
@@ -60,6 +62,8 @@ def main(argv=None) -> int:
         max_new=args.max_new,
         use_chat_template=args.use_chat_template,
         eval_split=args.eval_split,
+        target_mode=args.target_mode,
+        parse_completion_only=args.parse_completion_only,
         injection_rule=args.injection_rule,
         inference_delta_scale=args.inference_delta_scale,
         train_delta_scale=args.train_delta_scale,

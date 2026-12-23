@@ -384,6 +384,102 @@ def _leakage_audit(skill_id: str, train: list, heldout: list, ood: list) -> dict
     }
 
 
+
+
+# --------------------------------------------------------------------------- #
+# HF-compatible skill for multiple-choice arithmetic (instruction-tuned)
+# --------------------------------------------------------------------------- #
+
+_MCQ_TRAIN_SEED = 1000
+_MCQ_HELDOUT_SEED = 2000
+_MCQ_OOD_SEED = 3000
+_MCQ_LETTERS = ("A", "B", "C", "D")
+
+
+def _generate_arithmetic_mcq_items(seed: int, n: int, max_val: int = 10) -> list[dict[str, Any]]:
+    rng = Random(seed)
+    items: list[dict[str, Any]] = []
+    ops = ["+", "-", "*"]
+    for i in range(n):
+        a = rng.randint(0, max_val)
+        b = rng.randint(0, max_val)
+        op = rng.choice(ops)
+        correct = a + b if op == "+" else (a - b if op == "-" else a * b)
+        candidates = []
+        for v in (correct + 1, correct - 1, correct + 2, correct - 2, a + b, a - b, a * b, a + b + 1):
+            if v != correct and v not in candidates:
+                candidates.append(v)
+        distractors = rng.sample(candidates, 3)
+        values = distractors + [correct]
+        rng.shuffle(values)
+        answer_idx = values.index(correct)
+        answer = _MCQ_LETTERS[answer_idx]
+        options_text = " ".join(
+            f"({_MCQ_LETTERS[j].lower()}) {values[j]}" for j in range(len(values))
+        )
+        prompt = (
+            f"What is {a} {op} {b}? {options_text} "
+            "Respond with the uppercase letter of the correct option."
+        )
+        items.append({
+            "id": f"arith-mcq-{seed}-{i:03d}",
+            "level": 1,
+            "a": a,
+            "b": b,
+            "op": op,
+            "options": values,
+            "correct_value": correct,
+            "prompt": prompt,
+            "answer": answer,
+        })
+    return items
+
+
+_ARITHMETIC_MCQ_TRAIN = _generate_arithmetic_mcq_items(_MCQ_TRAIN_SEED, 16)
+_ARITHMETIC_MCQ_HELDOUT = _generate_arithmetic_mcq_items(_MCQ_HELDOUT_SEED, 8)
+_ARITHMETIC_MCQ_OOD = _generate_arithmetic_mcq_items(_MCQ_OOD_SEED, 8, max_val=20)
+
+
+def _arith_mcq_parser(text: str) -> Optional[CoreInput]:
+    matches = re.findall(r"(?<![A-Za-z])([A-Da-d])(?![A-Za-z])", text)
+    for match in reversed(matches):
+        letter = match.upper()
+        if letter in _MCQ_LETTERS:
+            return CoreInput(fields={"answer": letter})
+    return None
+
+
+def _arith_mcq_oracle(item: dict[str, Any]) -> str:
+    return item["answer"]
+
+
+def _arith_mcq_verify_derivation(derivation: str, item: dict[str, Any], answer: str) -> bool:
+    return answer in derivation and str(item["correct_value"]) in derivation
+
+
+def _arith_mcq_derive(item: dict[str, Any]) -> str:
+    a, b, op = item["a"], item["b"], item["op"]
+    result = item["correct_value"]
+    return f"Compute {a} {op} {b} = {result}. Option {item['answer']}."
+
+
+def _make_arith_mcq_grounding() -> ExactParserGrounding:
+    fixtures = [
+        ("What is 2 + 3? (a) 4 (b) 5 (c) 6 (d) 7 Respond with the uppercase letter. B",
+         CoreInput(fields={"answer": "B"})),
+        ("What is 4 * 2? (a) 6 (b) 7 (c) 8 (d) 9 The correct answer is C.",
+         CoreInput(fields={"answer": "C"})),
+        ("What is 9 - 4? (a) 5 (b) 4 (c) 6 (d) 3 Answer: A",
+         CoreInput(fields={"answer": "A"})),
+    ]
+    return ExactParserGrounding(
+        mode="exact_parser",
+        parser_ref=_arith_mcq_parser,
+        fixtures=fixtures,
+        floor=0.90,
+    )
+
+
 # --------------------------------------------------------------------------- #
 # Instruction-tuned skills
 # --------------------------------------------------------------------------- #
@@ -455,6 +551,29 @@ repeat_instruct_skill = Skill(
 )
 
 
+arithmetic_mcq_instruct_skill = Skill(
+    id="hf_arithmetic_mcq_instruct",
+    domain="arithmetic_mcq",
+    spec=_make_spec(
+        "hf_arithmetic_mcq_instruct",
+        "arithmetic_mcq",
+        [{"level": 1, "fields": "multiple-choice arithmetic", "compute": "a op b letter"}],
+        len(_ARITHMETIC_MCQ_TRAIN),
+        len(_ARITHMETIC_MCQ_HELDOUT),
+        len(_ARITHMETIC_MCQ_OOD),
+    ),
+    grounding=_make_arith_mcq_grounding(),
+    oracle=_arith_mcq_oracle,
+    verify_derivation=_arith_mcq_verify_derivation,
+    derive=_arith_mcq_derive,
+    curriculum=[{"level": 1, "fields": "multiple-choice arithmetic", "compute": "a op b letter"}],
+    train_items=_ARITHMETIC_MCQ_TRAIN,
+    heldout_items=_ARITHMETIC_MCQ_HELDOUT,
+    ood_items=_ARITHMETIC_MCQ_OOD,
+    leakage_audit=_leakage_audit("hf_arithmetic_mcq_instruct", _ARITHMETIC_MCQ_TRAIN, _ARITHMETIC_MCQ_HELDOUT, _ARITHMETIC_MCQ_OOD),
+)
+
+
 # --------------------------------------------------------------------------- #
 # Registry
 # --------------------------------------------------------------------------- #
@@ -463,6 +582,7 @@ HF_INSTRUCT_SKILLS: dict[str, Skill] = {
     "hf_arithmetic_instruct": arithmetic_instruct_skill,
     "hf_completion_instruct": completion_instruct_skill,
     "hf_repeat_instruct": repeat_instruct_skill,
+    "hf_arithmetic_mcq_instruct": arithmetic_mcq_instruct_skill,
 }
 
 
@@ -495,4 +615,5 @@ __all__ = [
     "arithmetic_instruct_skill",
     "completion_instruct_skill",
     "repeat_instruct_skill",
+    "arithmetic_mcq_instruct_skill",
 ]

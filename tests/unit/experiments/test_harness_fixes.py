@@ -120,3 +120,41 @@ def test_per_step_rule_injects_each_forward_but_still_resets_per_item():
     assert hook.stats.requests == 2
     assert hook.stats.injections == 6
     assert hook.stats.skipped_calls == 0
+
+
+def test_multi_position_training_dataset_has_one_example_per_answer_token():
+    import torch.nn as nn
+    from types import SimpleNamespace
+    from organforge.experiments.runner import build_training_dataset
+
+    class ToyWrapper(nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.emb = nn.Embedding(32, 4)
+            self.head = nn.Linear(4, 32)
+
+        def forward(self, input_ids, layer_override=None):
+            return self.emb(input_ids)
+
+        def continue_from_layer(self, hidden_states, start_layer):
+            return hidden_states
+
+        def get_logits_from_hidden(self, hidden_states):
+            return self.head(hidden_states)
+
+    wrapper = ToyWrapper()
+    adapter = SimpleNamespace(
+        _encode_ids=lambda text, use_chat_template=False: [ord(c) % 32 for c in text]
+    )
+    skill = SimpleNamespace(
+        train_items=[{"id": "t0", "prompt": "abc", "answer": "de"}]
+    )
+    prefill_ds, _ = build_training_dataset(
+        wrapper, adapter, skill, 0, False, 1.0, 0, target_mode="prefill"
+    )
+    multi_ds, ids = build_training_dataset(
+        wrapper, adapter, skill, 0, False, 1.0, 0, target_mode="multi_position"
+    )
+    assert len(prefill_ds) == 1
+    assert len(multi_ds) == 2 and ids == ["t0"]
+    assert all(c.shape == (4,) and t.shape == (4,) for c, t in multi_ds)
