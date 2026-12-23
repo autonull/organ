@@ -95,6 +95,7 @@ def train_socket(
     steps: int = 10,
     lr: float = 0.01,
     seed: int = 0,
+    mode: str = "batched",
 ) -> TrainResult:
     """Train socket on frozen host.
 
@@ -117,21 +118,36 @@ def train_socket(
         p.requires_grad = False
         p.grad = None
 
-    # Vectorize socket training over the dataset (one MSE step per epoch).
-    cores = torch.stack([
-        c.detach().to(torch.bfloat16).to(torch.float32) for c, _ in dataset
-    ])
-    targets = torch.stack([t.detach().to(torch.float32) for _, t in dataset])
+    if mode not in ("batched", "item"):
+        raise ValueError(f"Unknown socket trainer mode: {mode!r}")
     socket.to(torch.float32).train()
     opt = torch.optim.SGD(socket.parameters(), lr=lr)
     total_loss = 0.0
-    for _ in range(steps):
-        opt.zero_grad()
-        delta = socket(cores)
-        loss = ((delta - targets) ** 2).mean()
-        loss.backward()
-        opt.step()
-        total_loss += float(loss.item())
+    if mode == "batched":
+        cores = torch.stack([
+            c.detach().to(torch.bfloat16).to(torch.float32) for c, _ in dataset
+        ])
+        targets = torch.stack([t.detach().to(torch.float32) for _, t in dataset])
+        for _ in range(steps):
+            opt.zero_grad()
+            delta = socket(cores)
+            loss = ((delta - targets) ** 2).mean()
+            loss.backward()
+            opt.step()
+            total_loss += float(loss.item())
+        loss_value = total_loss / max(1, steps)
+    else:
+        for _ in range(steps):
+            for core, target in dataset:
+                opt.zero_grad()
+                hidden = core.detach().to(torch.bfloat16).to(torch.float32)
+                tgt = target.detach().to(torch.float32)
+                delta = socket(hidden)
+                loss = ((delta - tgt) ** 2).mean()
+                loss.backward()
+                opt.step()
+                total_loss += float(loss.item())
+        loss_value = total_loss / max(1, steps * len(dataset))
 
     host_fp_after = host_fingerprint(host)
 
@@ -152,7 +168,7 @@ def train_socket(
         host_grads_all_none=host_grads_all_none,
         socket_grad_nonzero=socket_grad_nonzero,
         steps=steps,
-        loss=total_loss / max(1, steps),
+        loss=loss_value,
     )
 
 

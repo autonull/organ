@@ -89,3 +89,13 @@ def test_train_result_fields():
     assert isinstance(result.socket_grad_nonzero, bool)
     assert result.steps == 2
     assert isinstance(result.loss, float)
+
+
+def test_item_mode_matches_interface():
+    host = _host()
+    socket = TorchSocket(d_model=4)
+    ds = _dataset()
+    result = train_socket(host, socket, ds, steps=2, seed=5, mode="item")
+    assert result.host_mutated is False
+    assert result.socket_grad_nonzero is True
+    assert result.steps == 2

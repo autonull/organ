@@ -111,3 +111,13 @@ Report: `artifacts/todo5_cross_model_screen.md`.
 - End-to-end modular smoke: 164.3 s -> 118.1 s (1.39x), invariants unchanged.
 - Updated library verdict to mean lift >=25 pp with no task degradation.
 - Report: `artifacts/todo5_training_optimization.md`.
+
+
+### Preparation for next campaign (2026-12-23)
+- Trainer mode now explicit in config/manifest (`batched` default, `item`
+  retained for older trajectory reproducibility).
+- Added `tools/verify_artifacts.py`: all 39 sealed artifact bundles verified
+  offline (`artifacts/verification_report.json`, 0 failed).
+- Next campaign budgeted and pre-registration checklist created in `TODO6.md`
+  (preserve-capability gate, non-semantic task, optimized library rerun,
+  service-level composition demo).

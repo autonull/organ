@@ -72,6 +72,7 @@ class ExperimentConfig:
     target_mode: str = "prefill"
     parse_completion_only: bool = False
     mcnemar_alpha: float | None = None
+    trainer: str = "batched"
 
     def to_dict(self) -> dict[str, Any]:
         d = asdict(self)
@@ -456,6 +457,7 @@ def run_experiment(
         steps=config.train_steps,
         lr=config.lr,
         seed=config.seeds.socket_init_seed,
+        mode=config.trainer,
     )
     host_mutated = host_fingerprint(wrapper) != train_result.host_fingerprint_before
     invariants = {
@@ -475,6 +477,7 @@ def run_experiment(
     manifest = {
         "format": "organforge-experiment-v1",
         "purpose": config.purpose,
+        "trainer": config.trainer,
         "model_id": config.model_id,
         "model_path": model_path,
         "model_fingerprint": model_fp,
@@ -552,6 +555,7 @@ def run_experiment(
     summary = {
         "manifest_hash": m_hash,
         "purpose": config.purpose,
+        "trainer": config.trainer,
         "model_id": config.model_id,
         "skill_id": skill.id,
         "conditions": list(config.conditions),

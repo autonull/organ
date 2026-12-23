@@ -1,0 +1,162 @@
+{
+  "checked": 39,
+  "failed": 0,
+  "results": [
+    {
+      "path": "artifacts/todo4/f4_p2_regression/run.db",
+      "ok": true
+    },
+    {
+      "path": "artifacts/todo4/f5/t10_mcq_scale100/run.db",
+      "ok": true
+    },
+    {
+      "path": "artifacts/todo4/f5/t11_mcq_scale100/run.db",
+      "ok": true
+    },
+    {
+      "path": "artifacts/todo4/f5/t12_mcq_parse_scale100/run.db",
+      "ok": true
+    },
+    {
+      "path": "artifacts/todo4/f5/t12_mcq_parse_scale1000/run.db",
+      "ok": true
+    },
+    {
+      "path": "artifacts/todo4/f5/t12_mcq_parse_scale300/run.db",
+      "ok": true
+    },
+    {
+      "path": "artifacts/todo4/f5/t13_semlabel_scale1000/run.db",
+      "ok": true
+    },
+    {
+      "path": "artifacts/todo4/f5/t1_repeat_instruct/run.db",
+      "ok": true
+    },
+    {
+      "path": "artifacts/todo4/f5/t2_arith_layer14/run.db",
+      "ok": true
+    },
+    {
+      "path": "artifacts/todo4/f5/t3_per_step_arith/run.db",
+      "ok": true
+    },
+    {
+      "path": "artifacts/todo4/f5/t4_per_step_arith/run.db",
+      "ok": true
+    },
+    {
+      "path": "artifacts/todo4/f5/t5_scale1000_prefill/run.db",
+      "ok": true
+    },
+    {
+      "path": "artifacts/todo4/f5/t6_scale1000_seed0/run.db",
+      "ok": true
+    },
+    {
+      "path": "artifacts/todo4/f5/t6_scale1000_seed1/run.db",
+      "ok": true
+    },
+    {
+      "path": "artifacts/todo4/f5/t6_scale1000_seed2/run.db",
+      "ok": true
+    },
+    {
+      "path": "artifacts/todo4/f5/t7_scale100_seed0/run.db",
+      "ok": true
+    },
+    {
+      "path": "artifacts/todo4/f5/t7_scale100_seed1/run.db",
+      "ok": true
+    },
+    {
+      "path": "artifacts/todo4/f5/t7_scale100_seed2/run.db",
+      "ok": true
+    },
+    {
+      "path": "artifacts/todo4/f5/t7_scale300_seed0/run.db",
+      "ok": true
+    },
+    {
+      "path": "artifacts/todo4/f5/t8_nextword_scale100/run.db",
+      "ok": true
+    },
+    {
+      "path": "artifacts/todo4/f5/t8_nextword_scale1000/run.db",
+      "ok": true
+    },
+    {
+      "path": "artifacts/todo4/f5/t8_nextword_scale3000/run.db",
+      "ok": true
+    },
+    {
+      "path": "artifacts/todo4/f5/t9_multi_perstep_scale100/run.db",
+      "ok": true
+    },
+    {
+      "path": "artifacts/todo4/f5/t9_multi_perstep_scale1000/run.db",
+      "ok": true
+    },
+    {
+      "path": "artifacts/todo4/f5/t9_multi_perstep_scale300/run.db",
+      "ok": true
+    },
+    {
+      "path": "artifacts/todo4/f6_ood_seed0/run.db",
+      "ok": true
+    },
+    {
+      "path": "artifacts/todo4/f6_ood_seed1/run.db",
+      "ok": true
+    },
+    {
+      "path": "artifacts/todo4/f6_ood_seed2/run.db",
+      "ok": true
+    },
+    {
+      "path": "artifacts/todo4/f6_semantic_ood_seed0/run.db",
+      "ok": true
+    },
+    {
+      "path": "artifacts/todo4/f6_semantic_ood_seed1/run.db",
+      "ok": true
+    },
+    {
+      "path": "artifacts/todo4/f6_semantic_ood_seed2/run.db",
+      "ok": true
+    },
+    {
+      "path": "artifacts/todo5/modular_demo/run.db",
+      "ok": true
+    },
+    {
+      "path": "artifacts/todo5/modular_smoke/run.db",
+      "ok": true
+    },
+    {
+      "path": "artifacts/todo5/modular_smoke_optimized/run.db",
+      "ok": true
+    },
+    {
+      "path": "artifacts/todo5/skill_library_8/run.db",
+      "ok": true
+    },
+    {
+      "path": "artifacts/todo5_distilgpt2_semlabel/run.db",
+      "ok": true
+    },
+    {
+      "path": "artifacts/todo5_distilgpt2_semlabel_s300/run.db",
+      "ok": true
+    },
+    {
+      "path": "artifacts/todo5_distilgpt2_semlabel_s3000/run.db",
+      "ok": true
+    },
+    {
+      "path": "artifacts/todo5_qwen_semlabel_heldout/run.db",
+      "ok": true
+    }
+  ]
+}

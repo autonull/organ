@@ -107,7 +107,7 @@ def main(argv=None):
     cfg = ExperimentConfig(model_id=args.model_id, model_path=args.model_id, skill_id="skill_library",
         bus_layer=args.bus_layer, train_steps=args.train_steps, lr=0.01, rank=args.rank,
         max_new=args.max_new, use_chat_template=True, parse_completion_only=True,
-        inference_delta_scale=args.scale, seeds=SeedConfig(
+        inference_delta_scale=args.scale, trainer="batched", seeds=SeedConfig(
             model_init_seed=args.seed, socket_init_seed=args.seed,
             dataset_order_seed=args.seed, generation_seed=args.seed, sham_seed=args.seed+1),
         conditions=("base", "organ"))

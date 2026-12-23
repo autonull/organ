@@ -38,6 +38,7 @@ def main(argv=None) -> int:
     p.add_argument("--purpose", default="exploratory")
     p.add_argument("--effect-floor", type=float, default=0.0)
     p.add_argument("--mcnemar-alpha", type=float)
+    p.add_argument("--trainer", choices=["batched", "item"], default="batched")
     p.add_argument("--use-chat-template", action="store_true")
     p.add_argument("--eval-split", choices=["heldout", "ood"], default="heldout")
     p.add_argument("--target-mode", choices=["prefill", "multi_position"], default="prefill")
@@ -74,6 +75,7 @@ def main(argv=None) -> int:
         purpose=args.purpose,
         effect_floor=args.effect_floor,
         mcnemar_alpha=args.mcnemar_alpha,
+        trainer=args.trainer,
     )
     result = run_experiment(cfg, args.output)
     print(json.dumps(result["summary"], indent=2, sort_keys=True))
