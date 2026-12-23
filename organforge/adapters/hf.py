@@ -418,8 +418,12 @@ class HFAdapter:
             ids = [i % vocab for i in ids]
         return ids
 
-    def hidden_states(self, prompt: str, use_chat_template: bool = False) -> object:
+    def hidden_states(self, prompt: str, use_chat_template: bool | None = None) -> object:
         """Return hidden states at the bus layer (Tier B full states)."""
+        if use_chat_template is None:
+            use_chat_template = bool(
+                getattr(self._tokenizer, "use_chat_template", False)
+            )
         input_ids = torch.tensor(
             [self._encode_ids(prompt, use_chat_template=use_chat_template)], dtype=torch.long
         )

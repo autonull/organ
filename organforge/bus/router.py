@@ -26,6 +26,24 @@ from organforge.bus.protocols import ModelAdapter, Token
 from organforge.bus.socket import Organ, Socket
 
 
+def last_hidden_vector(states: object) -> tuple[float, ...]:
+    """Extract the last-token hidden vector from adapter hidden states.
+
+    Accepts a flat vector, ``(seq, d)``, or ``(1, seq, d)`` nested lists
+    (also torch/numpy arrays exposing ``tolist``).
+    """
+    if hasattr(states, "tolist"):
+        states = states.tolist()
+    if not isinstance(states, (list, tuple)):
+        return ()
+    while states and isinstance(states[0], (list, tuple)):
+        if states[0] and isinstance(states[0][0], (list, tuple)):
+            states = states[0]  # batch dimension: take first batch row
+        else:
+            states = states[-1]  # sequence dimension: take last token
+    return tuple(float(v) for v in states)
+
+
 class Router:
     """Organ bus router over a frozen host adapter.
 
@@ -145,11 +163,13 @@ class Router:
         prompt_hash.
         """
         gate = gate or self.gate
-        h_all = self.host.hidden_states(prompt)
-        if isinstance(h_all, list) and h_all:
-            h_last = tuple(h_all[-1]) if isinstance(h_all[-1], list) else tuple(h_all[-1])
-        else:
-            h_last = tuple(h_all) if h_all else ()
+        prev_active = self.active_slot
+        self.active_slot = 0
+        try:
+            h_all = self.host.hidden_states(prompt)
+        finally:
+            self.active_slot = prev_active
+        h_last = last_hidden_vector(h_all)
 
         # Score each mounted organ by cosine(h_last, prototype).
         slot_scores: dict[int, float] = {}
@@ -207,4 +227,4 @@ class Router:
         return self.host.fingerprint()
 
 
-__all__ = ["Router"]
+__all__ = ["Router", "last_hidden_vector"]

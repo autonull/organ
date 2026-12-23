@@ -1,0 +1,83 @@
+{
+  "base_accuracy": 0.25,
+  "cli_verify": "organforge verify: OK \u2014 sealed bundle at 'artifacts/todo6/service_demo/workspace/db.sqlite'",
+  "invariants": {
+    "all_reverts_ok": true,
+    "at_most_one_fires_per_request": true,
+    "base_mut_zero": true,
+    "bit_identical_revert": true,
+    "gradient_isolation": true,
+    "zero_init_noop": true
+  },
+  "manifest_hash": "76682443d3a82f13",
+  "n_requests": 8,
+  "per_task": {
+    "Task ALPHA.": {
+      "base": 0.0,
+      "paired": {
+        "accuracy_diff": 0.5,
+        "alpha": 0.05,
+        "base_accuracy": 0.0,
+        "discordant_base_right_treatment_wrong": 0,
+        "discordant_base_wrong_treatment_right": 2,
+        "mcnemar_exact_p": 0.5,
+        "n": 4,
+        "net_corrected_items": 2,
+        "significant": false,
+        "treatment_accuracy": 0.5
+      },
+      "routed": 0.5
+    },
+    "Task BETA.": {
+      "base": 0.5,
+      "paired": {
+        "accuracy_diff": 0.0,
+        "alpha": 0.05,
+        "base_accuracy": 0.5,
+        "discordant_base_right_treatment_wrong": 0,
+        "discordant_base_wrong_treatment_right": 0,
+        "mcnemar_exact_p": 1.0,
+        "n": 4,
+        "net_corrected_items": 0,
+        "significant": false,
+        "treatment_accuracy": 0.5
+      },
+      "routed": 0.5
+    }
+  },
+  "receipt_verified": true,
+  "revert_bit_identical": true,
+  "routed_accuracy": 0.5,
+  "routed_correct_task": 8,
+  "train": {
+    "Task ALPHA.": {
+      "canonical": true,
+      "host_grads_all_none": true,
+      "host_mutated": false,
+      "loss": 6.707696666126139e-05,
+      "organ_id": "Task ALPHA.",
+      "prototype_width": 576,
+      "skill_id": "Task ALPHA.",
+      "socket_grad_nonzero": true,
+      "status": "done",
+      "steps": 10,
+      "zero_init_noop": true
+    },
+    "Task BETA.": {
+      "canonical": true,
+      "host_grads_all_none": true,
+      "host_mutated": false,
+      "loss": 4.2957713230862285e-05,
+      "organ_id": "Task BETA.",
+      "prototype_width": 576,
+      "skill_id": "Task BETA.",
+      "socket_grad_nonzero": true,
+      "status": "done",
+      "steps": 10,
+      "zero_init_noop": true
+    }
+  },
+  "verdict": "PASS",
+  "wall_time_s": 68.48275971412659,
+  "workspace_db": "artifacts/todo6/service_demo/workspace/db.sqlite"
+}

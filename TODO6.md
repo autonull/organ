@@ -1,9 +1,25 @@
 # TODO6.md — Prepared Next Campaign (Economical, High-Signal)
 
-**Status:** infrastructure prepared 2026-12-23. No expensive run launched yet.
+**Status:** Candidate D implemented and smoke-verified 2026-12-23. Candidates
+A/B/C not launched yet.
 **Foundation:** verified semantic skill (`21.9% -> 68.8%` OOD, p<0.01, 3 seeds),
 8-skill modular library (`12.5% -> 54.7%`, 0.055% host params), bit-identical
 revert, 39/39 sealed bundles offline-verified.
+
+## Progress — 2026-12-23
+- [x] **Candidate D — Service-level mount/router/revert demonstration.**
+  Canonical training, prototypes, Law-18 routing, canonical prefill-only hook,
+  and HF Tier-B inference now run through `WorkbenchService`.
+  `tools/run_service_demo.py` smoke on SmolLM2-135M-Instruct: base 25.0% ->
+  routed 50.0%, 8/8 correct-task routes, exactly one firing/request, bit-identical
+  revert, all invariants pass, sealed bundle verified by `organforge verify`
+  (68.5 s CPU). Report: `artifacts/todo6_service_demo_result.md`; artifacts:
+  `artifacts/todo6/service_demo/`; regression test:
+  `tests/integration/bus/test_service_composition.py`.
+- [ ] Candidate A — preserve-capability gate (next highest product value).
+- [ ] Candidate B — non-semantic task family.
+- [ ] Candidate C — optimized 8-skill library rerun with PASS criterion.
+- [ ] Pre-registration checklist below (only required before confirmation/OOD).
 
 ## Immediate resource facts
 - CPU-only; SmolLM2-135M-Instruct 64-item CE dataset + 32-item eval ~2-3 min.
@@ -38,7 +54,7 @@ split or explicitly versioned config. Expected wall time ~6-7 min for 8 skills;
 only run after preserving old artifact provenance.
 **Success:** mean lift >=25 pp, no task degraded, sealed verdict PASS.
 
-## Candidate D — Service-level mount/router/revert demonstration
+## Candidate D — Service-level mount/router/revert demonstration [DONE]
 Wire the canonical socket + router loop into `WorkbenchService` mount path
 (or a thin operator wrapper) so demo runs through the product surface:
 - mount two trained organs through service API,

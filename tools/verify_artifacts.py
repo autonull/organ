@@ -11,7 +11,8 @@ def main(argv=None) -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--root", default="artifacts")
     args = p.parse_args(argv)
-    paths = sorted(Path(args.root).glob("**/run.db"))
+    paths = sorted(set(Path(args.root).glob("**/run.db"))
+                   | set(Path(args.root).glob("**/db.sqlite")))
     results = []
     failed = 0
     for path in paths:

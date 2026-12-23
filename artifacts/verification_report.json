@@ -1,5 +1,5 @@
 {
-  "checked": 39,
+  "checked": 40,
   "failed": 0,
   "results": [
     {
@@ -156,6 +156,10 @@
     },
     {
       "path": "artifacts/todo5_qwen_semlabel_heldout/run.db",
+      "ok": true
+    },
+    {
+      "path": "artifacts/todo6/service_demo/workspace/db.sqlite",
       "ok": true
     }
   ]

@@ -22,7 +22,7 @@ from typing import Any, Callable
 
 import torch  # type: ignore[import-not-found]
 
-from organforge.bus.router import Router
+from organforge.bus.router import Router, last_hidden_vector
 from organforge.bus.gate import Law18Gate
 from organforge.bus.schemas import Receipt, canonical
 from organforge.evidence.event_log import EventLog
@@ -171,6 +171,7 @@ class WorkbenchService:
         # Organ state (real organ: socket + core mounted to router slot).
         self._organ: dict[str, Any] | None = None
         self._trained_socket: Any = None  # trained TorchSocket (if any)
+        self._trained_organs: dict[str, dict[str, Any]] = {}
         self._hook_handles: dict[int, Any] = {}  # slot_id → hook handle (P2-3)
         self._organs: dict[str, dict[str, Any]] = {}
         # Prefill-length tracking for the bus hook (I5: prefill-only, decode
@@ -213,10 +214,6 @@ class WorkbenchService:
         tier: str = "A",
         **kwargs: Any,
     ) -> dict[str, Any]:
-        import sys
-        print(f"DEBUG LOAD_MODEL ENTRY: family={family}, model_id={model_id}, kwargs keys={list(kwargs.keys())}", file=sys.stderr, flush=True)
-        with open('/tmp/load_model_debug.txt', 'a') as f:
-            f.write(f"DEBUG LOAD_MODEL ENTRY: family={family}, model_id={model_id}, kwargs keys={list(kwargs.keys())}\n")
         if model_id is None:
             model_id = f"model-{len(self._models) + 1}"
         gguf_path = kwargs.get("gguf_path")
@@ -278,15 +275,8 @@ class WorkbenchService:
         elif family == "hf" and _HF_AVAILABLE:
             # HFAdapter uses the same torch backend for hooks/training
             model_path = kwargs.get("model_path")
-            import sys
-            print(f"DEBUG HF LOAD: family={family}, model_path={model_path}, _HF_AVAILABLE={_HF_AVAILABLE}", file=sys.stderr, flush=True)
-            with open('/tmp/hf_load_debug.txt', 'a') as f:
-                f.write(f"DEBUG HF LOAD: family={family}, model_path={model_path}, _HF_AVAILABLE={_HF_AVAILABLE}\n")
             if not model_path:
                 raise ValueError("hf family requires model_path")
-            print(f"DEBUG: About to call HFAdapter.from_pretrained with model_path={model_path}", file=sys.stderr, flush=True)
-            with open('/tmp/hf_load_debug.txt', 'a') as f:
-                f.write(f"DEBUG: About to call HFAdapter.from_pretrained with model_path={model_path}\n")
             try:
                 adapter = HFAdapter.from_pretrained(
                     id=model_id,
@@ -294,6 +284,8 @@ class WorkbenchService:
                     bus_layer=int(kwargs.get("bus_layer", 2)),
                     seed=int(kwargs.get("seed", 0)),
                 )
+                if kwargs.get("use_chat_template"):
+                    adapter.set_chat_template(True)
                 self._adapters[model_id] = adapter
                 router = Router(host=adapter, bus_layer=adapter.bus_layer)
                 _router_ref = router
@@ -369,6 +361,7 @@ class WorkbenchService:
         self._router = info.get("_router")
         self._host_adapter = info.get("_host_adapter")
         self._trained_socket = info.get("_trained_socket")
+        self._trained_organs = info.get("_trained_organs", {})
         self._hook_handles = info.get("_hook_handles", {})
         self.log.append("model.switch", {"model_id": model_id})
         return dict(info)
@@ -470,25 +463,113 @@ class WorkbenchService:
         d_model = self._host_adapter.d_model or 32
         rank = int(kwargs.get("rank", 4))
         n_samples = int(kwargs.get("n_samples", 8))
-        # Get the underlying host model for training (TorchHostAdapter uses _host, HFAdapter uses _model)
-        host = getattr(self._host_adapter, "_host", getattr(self._host_adapter, "_model", None))
+        # Get the underlying host model for training (TorchHostAdapter uses _host,
+        # HFAdapter uses .model wrapper for canonical target construction).
+        host = getattr(self._host_adapter, "_host", None)
+        if host is None:
+            host = getattr(self._host_adapter, "model", None)
+        if host is None:
+            host = getattr(self._host_adapter, "_model", None)
         if host is None:
             raise RuntimeError("Host adapter does not expose a trainable host model")
+
+        skill = kwargs.get("skill")
+        if skill is None and skill_id:
+            from organforge.experiments.runner import get_skill
+            try:
+                skill = get_skill(skill_id)
+            except ValueError:
+                skill = None
+        canonical = (
+            skill is not None
+            and hasattr(skill, "train_items")
+            and hasattr(self._host_adapter, "model")
+            and hasattr(self._host_adapter, "_encode_ids")
+        )
+
         socket = TorchSocket(d_model=d_model, rank=rank)
         torch.manual_seed(seed)
-        dataset = []
-        for _ in range(n_samples):
-            core_state = torch.randn(d_model)
-            target = torch.randn(d_model) * 0.1
-            dataset.append((core_state, target))
-        result = train_socket(
-            host, socket, dataset, steps=steps, lr=lr, seed=seed,
+        if canonical:
+            from organforge.experiments.runner import build_training_dataset
+            from organforge.train.socket_train import zero_init_socket_is_noop
+
+            bus_layer = int(kwargs.get(
+                "bus_layer", getattr(self._host_adapter, "bus_layer", 2)
+            ))
+            use_chat_template = bool(kwargs.get("use_chat_template", False))
+            target_mode = str(kwargs.get("target_mode", "prefill"))
+            delta_scale = float(kwargs.get("train_delta_scale", 2.0))
+            max_items = kwargs.get("max_train_items", kwargs.get("max_items"))
+            dataset, _ = build_training_dataset(
+                host, self._host_adapter, skill, bus_layer,
+                use_chat_template, delta_scale, seed, max_items, target_mode,
+            )
+            zero_ok = (
+                zero_init_socket_is_noop(socket, dataset[0][0])
+                if dataset else False
+            )
+            result = train_socket(
+                host, socket, dataset, steps=steps, lr=lr, seed=seed,
+                mode=str(kwargs.get("trainer", "batched")),
+            )
+        else:
+            zero_ok = True
+            dataset = []
+            for _ in range(n_samples):
+                core_state = torch.randn(d_model)
+                target = torch.randn(d_model) * 0.1
+                dataset.append((core_state, target))
+            result = train_socket(
+                host, socket, dataset, steps=steps, lr=lr, seed=seed,
+                mode=str(kwargs.get("trainer", "batched")),
+            )
+
+        prototype: tuple[float, ...] = ()
+        if canonical:
+            from organforge.experiments.runner import ordered_items
+            prompts = [
+                it["prompt"]
+                for it in ordered_items(list(skill.train_items), seed)
+            ]
+            if prompts:
+                bus_layer = int(kwargs.get(
+                    "bus_layer", getattr(self._host_adapter, "bus_layer", 2)
+                ))
+                use_chat_template = bool(kwargs.get("use_chat_template", False))
+                vecs = []
+                for prompt in prompts:
+                    try:
+                        states = self._host_adapter.hidden_states(
+                            prompt, use_chat_template=use_chat_template
+                        )
+                    except TypeError:
+                        states = self._host_adapter.hidden_states(prompt)
+                    vec = last_hidden_vector(states)
+                    if vec:
+                        vecs.append(vec)
+                if vecs:
+                    width = min(len(v) for v in vecs)
+                    prototype = tuple(
+                        sum(v[i] for v in vecs) / len(vecs)
+                        for i in range(width)
+                    )
+
+        organ_key = (
+            kwargs.get("organ_id") or skill_id
+            or f"skill-{len(self._trained_organs) + 1}"
         )
         self._trained_socket = socket
+        self._trained_organs[organ_key] = {
+            "socket": socket,
+            "prototype": prototype,
+            "skill_id": skill_id,
+            "canonical": canonical,
+        }
         # P2-4: store trained socket per-model session.
-        if self._models:
-            mid = model_id or list(self._models.keys())[-1]
+        mid = model_id or (list(self._models.keys())[-1] if self._models else None)
+        if mid is not None and mid in self._models:
             self._models[mid]["_trained_socket"] = socket
+            self._models[mid]["_trained_organs"] = dict(self._trained_organs)
         host.to(torch.float32)
 
         # C1: Check gradient isolation (I3) DET invariant
@@ -504,17 +585,25 @@ class WorkbenchService:
 
         self.log.append("train.done", {
             "skill_id": skill_id,
+            "organ_id": organ_key,
+            "canonical": canonical,
             "host_mutated": result.host_mutated,
             "socket_grad_nonzero": result.socket_grad_nonzero,
             "steps": result.steps,
+            "prototype_width": len(prototype),
         })
         return {
             "skill_id": skill_id,
+            "organ_id": organ_key,
             "status": "done",
+            "canonical": canonical,
             "host_mutated": result.host_mutated,
+            "host_grads_all_none": result.host_grads_all_none,
             "socket_grad_nonzero": result.socket_grad_nonzero,
+            "zero_init_noop": zero_ok,
             "steps": result.steps,
             "loss": result.loss,
+            "prototype_width": len(prototype),
         }
 
     # ------------------------------------------------------------------ #
@@ -544,7 +633,10 @@ class WorkbenchService:
         (P0-4).
         """
         adapter, model_id = self._resolve_adapter(model_id)
-        if adapter is None or not isinstance(adapter, TorchHostAdapter):
+        host_types = tuple(
+            t for t in (TorchHostAdapter, HFAdapter) if t is not None
+        )
+        if adapter is None or not isinstance(adapter, host_types):
             raise RuntimeError(
                 "no model loaded: load a model via POST /api/models/load before "
                 "calling /api/infer"
@@ -565,6 +657,9 @@ class WorkbenchService:
             "max_new": int(max_new),
             "temperature": float(temperature),
             "seed": int(seed if seed else adapter.seed),
+            "use_chat_template": bool(getattr(
+                getattr(adapter, "_tokenizer", None), "use_chat_template", False
+            )),
         }
 
         # P2-2: Law-18 routing decides which slot fires (or QUIET_HOST).
@@ -629,7 +724,11 @@ class WorkbenchService:
             )
 
         # C1: Check zero-init no-op (I4) DET invariant
-        socket_is_zero = self._trained_socket.is_zero if self._trained_socket else True
+        active_organ = self._router.active_organ() if self._router else None
+        active_socket = (
+            active_organ.socket if active_organ is not None else self._trained_socket
+        )
+        socket_is_zero = active_socket.is_zero if active_socket else True
         violation = self._det_governance.check_zero_init(organ_firing, socket_is_zero, model_id)
         if violation:
             enforcement = self._det_governance.enforce_violation(violation, job_id=None)
@@ -920,45 +1019,47 @@ class WorkbenchService:
         - I2: active_slot == 0 (QUIET_HOST) => input unchanged.
         - I4: untrained/zero socket => input unchanged.
         - I5: decode positions (seq != prefill length) => input unchanged.
-        - I5: last prefill position masked (delta applied to all but last).
+        - I5: first prefill injects at the last prompt position only.
         - alpha == 0 => input unchanged (base).
         """
         if self._host_adapter is None or self._router is None:
             return None
         bus_layer = self._router.bus_layer
 
-        def _delta_fn(hidden: torch.Tensor) -> torch.Tensor:
+        def _delta_fn(raw_output: Any) -> Any:
+            is_tuple = isinstance(raw_output, tuple)
+            hidden = raw_output[0] if is_tuple else raw_output
             if self._router is None or self._router.active_slot != slot_id:
-                return hidden
+                return raw_output
             organ = self._router.active_organ()
             if organ is None or organ.slot_id != slot_id:
-                return hidden
+                return raw_output
             socket = organ.socket
             slot_alpha = self._router.alpha(slot_id)
             if socket is None or socket.is_zero:
-                return hidden  # zero-init no-op (I4)
+                return raw_output  # zero-init no-op (I4)
             if slot_alpha == 0.0:
-                return hidden  # alpha = 0 ⇒ base
+                return raw_output  # alpha = 0 ⇒ base
             # Prefill-only detection (I5): first hook call sets prefill length;
             # decode positions (growing seq) inject 0.
             if self._prefill_hook_len is None:
                 self._prefill_hook_len = hidden.shape[1]
             if hidden.shape[1] != self._prefill_hook_len:
-                return hidden  # decode: inject 0 (I5)
+                return raw_output  # decode: inject 0 (I5)
             batch, seq, d_model = hidden.shape
             if seq <= 1:
-                return hidden
+                return raw_output
             modified = hidden.clone()
             with torch.no_grad():
-                # Apply delta at all prefill positions (P2-2: prefill injection;
-                # the last-position mask refines this once the generation loop
-                # carries modified hidden states forward in P3).
+                # Canonical prefill-only injection: last prompt position only.
+                # Decode steps (seq == 1 or grown seq) return unchanged above.
                 for b in range(batch):
-                    for s in range(seq):
-                        hs = hidden[b, s, :].to(torch.float32)
-                        delta = socket(hs)
-                        modified[b, s, :] = hidden[b, s, :] + (
-                            slot_alpha * delta).to(hidden.dtype)
+                    hs = hidden[b, seq - 1, :].to(torch.float32)
+                    delta = socket(hs)
+                    modified[b, seq - 1, :] = hidden[b, seq - 1, :] + (
+                        slot_alpha * delta).to(hidden.dtype)
+            if is_tuple:
+                return (modified,) + raw_output[1:]
             return modified
 
         handle = self._host_adapter.register_hook(bus_layer, _delta_fn)
@@ -973,6 +1074,10 @@ class WorkbenchService:
         interference: dict[str, Any] | None = None,
         organ_ood: float | None = None,
         host_ood: float | None = None,
+        socket: Any | None = None,
+        prototype: Any | None = None,
+        tau: float | None = None,
+        p_min: float | None = None,
     ) -> dict[str, Any]:
         """Mount an organ with interference-gated admission (P2-3).
 
@@ -993,10 +1098,19 @@ class WorkbenchService:
             organ_id = f"organ-{len(self._organs) + 1}"
         alpha = float(alpha)
         if self._router is not None and self._host_adapter is not None:
-            if self._trained_socket is None:
+            trained = self._trained_organs.get(organ_id, {})
+            if socket is None:
+                socket = trained.get("socket") or self._trained_socket
+            if socket is None:
                 raise RuntimeError(
                     "no trained socket; call train first"
                 )
+            proto = prototype if prototype is not None else trained.get("prototype")
+            legacy_prototype = proto is None
+            if legacy_prototype:
+                proto = tuple(0.0 for _ in range(self._host_adapter.d_model))
+            else:
+                proto = tuple(float(v) for v in proto)
 
             # --- P2-3: interference-gated mount -----------------------
             # Run the panel when there are existing organs and the caller
@@ -1067,17 +1181,21 @@ class WorkbenchService:
 
             organ = Organ(
                 slot_id=slot_id,
-                socket=self._trained_socket,
+                socket=socket,
                 core_id=organ_id,
-                prototype=tuple(0.0 for _ in range(self._host_adapter.d_model)),
+                prototype=proto,
             )
             self._router.mount(organ)
-            # Configure Law-18 gate so this slot's organ fires: any score
-            # passes p_min, and cosine-vs-prototype threshold is 0.0 (always
-            # passes). This keeps the default gate conservative (never fires)
-            # while allowing explicitly mounted organs to fire.
-            self._router.gate.p_min = 0.0
-            self._router.gate.taus[slot_id] = 0.0
+            # Configure Law-18 gate: legacy mounts (no prototype/confidence)
+            # always fire; canonical mounts route by cosine vs prototype with
+            # caller-supplied thresholds.
+            if p_min is not None:
+                self._router.gate.p_min = float(p_min)
+            elif legacy_prototype:
+                self._router.gate.p_min = 0.0
+            self._router.gate.taus[slot_id] = (
+                float(tau) if tau is not None else 0.0
+            )
             self._router.gate.mus[slot_id] = organ.prototype
             # Do NOT force active_slot here — Law-18 decides per request
             # in route(). Alpha is stored on the slot.
@@ -1189,7 +1307,8 @@ class WorkbenchService:
                 "alpha": alpha,
                 "mounted": True,
                 "mounted_at": _now(),
-                "socket_trained": not self._trained_socket.is_zero,
+                "socket_trained": not socket.is_zero,
+                "prototype_width": len(proto),
             }
             self._organs[organ_id] = dict(self._organ)
             # P2-4: persist hook handles per-model session.
