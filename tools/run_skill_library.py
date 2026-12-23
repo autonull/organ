@@ -164,7 +164,9 @@ def main(argv=None):
         "bit_identical_revert": revert_identical,
     }
     inv_ok = all(invariants.values())
-    lifted = all(per_task[t.id]["routed"] > per_task[t.id]["base"] for t in tasks)
+    overall_lift = acc(routed_recs) - acc(base_recs)
+    no_degradation = all(per_task[t.id]["routed"] >= per_task[t.id]["base"] for t in tasks)
+    lifted = overall_lift >= 0.25 and no_degradation
     verdict = "PASS" if inv_ok and lifted else ("HOLD" if inv_ok else "FAIL")
     out = Path(args.output); out.mkdir(parents=True, exist_ok=True)
     manifest = {"format": "organforge-skill-library-v1", "model_id": args.model_id,

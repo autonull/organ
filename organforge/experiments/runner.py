@@ -145,6 +145,24 @@ def ordered_items(items: list[dict[str, Any]], seed: int) -> list[dict[str, Any]
     return ordered
 
 
+def _prefill_target_from_hidden(
+    wrapper: Any,
+    adapter: HFAdapter,
+    prompt_hidden: torch.Tensor,
+    answer: str,
+    bus_layer: int,
+) -> torch.Tensor:
+    answer_ids = adapter._encode_ids(answer, use_chat_template=False)
+    if not answer_ids:
+        raise ValueError(f"Empty answer: {answer!r}")
+    hidden = prompt_hidden.detach().requires_grad_(True)
+    final_hidden = wrapper.continue_from_layer(hidden, start_layer=bus_layer)
+    logits = wrapper.get_logits_from_hidden(final_hidden)[0, -1, :]
+    loss = F.cross_entropy(logits.unsqueeze(0), torch.tensor([answer_ids[0]]))
+    grad = torch.autograd.grad(loss, hidden)[0]
+    return (-grad[0, -1, :]).detach().clone()
+
+
 def compute_cross_entropy_target_delta(
     wrapper: Any,
     adapter: HFAdapter,
@@ -155,20 +173,12 @@ def compute_cross_entropy_target_delta(
 ) -> torch.Tensor:
     """Task-loss target: negative CE gradient at the bus layer."""
     prompt_ids = adapter._encode_ids(prompt, use_chat_template=use_chat_template)
-    answer_ids = adapter._encode_ids(answer, use_chat_template=False)
-    if not answer_ids:
-        raise ValueError(f"Empty answer: {answer!r}")
-    input_tensor = torch.tensor([prompt_ids + answer_ids], dtype=torch.long)
-
     wrapper.eval()
     with torch.no_grad():
-        hidden = wrapper.forward(input_tensor, layer_override=bus_layer)
-    hidden = hidden.detach().requires_grad_(True)
-    final_hidden = wrapper.continue_from_layer(hidden, start_layer=bus_layer)
-    logits = wrapper.get_logits_from_hidden(final_hidden)[0, len(prompt_ids) - 1, :]
-    loss = F.cross_entropy(logits.unsqueeze(0), torch.tensor([answer_ids[0]]))
-    grad = torch.autograd.grad(loss, hidden)[0]
-    return (-grad[0, len(prompt_ids) - 1, :]).detach().clone()
+        hidden = wrapper.forward(
+            torch.tensor([prompt_ids], dtype=torch.long), layer_override=bus_layer
+        )
+    return _prefill_target_from_hidden(wrapper, adapter, hidden, answer, bus_layer)
 
 
 def compute_multi_position_target_deltas(
@@ -228,13 +238,15 @@ def build_training_dataset(
     for item in items:
         prompt, answer = item["prompt"], item["answer"]
         wrapper.eval()
-        with torch.no_grad():
-            ids_in = adapter._encode_ids(prompt, use_chat_template=use_chat_template)
-            hidden = wrapper.forward(torch.tensor([ids_in], dtype=torch.long), layer_override=bus_layer)
-            core_state = hidden[0, len(ids_in) - 1, :].to(torch.float32)
         if target_mode == "prefill":
-            target = compute_cross_entropy_target_delta(
-                wrapper, adapter, prompt, answer, bus_layer, use_chat_template
+            ids_in = adapter._encode_ids(prompt, use_chat_template=use_chat_template)
+            with torch.no_grad():
+                hidden = wrapper.forward(
+                    torch.tensor([ids_in], dtype=torch.long), layer_override=bus_layer
+                )
+            core_state = hidden[0, len(ids_in) - 1, :].to(torch.float32)
+            target = _prefill_target_from_hidden(
+                wrapper, adapter, hidden, answer, bus_layer
             ) * delta_scale
             dataset.append((core_state, target))
         else:

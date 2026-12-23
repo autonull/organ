@@ -47,7 +47,9 @@ class TorchSocket(nn.Module):
         dtype = core_state.dtype
         A = self.A.to(dtype=dtype)
         B = self.B.to(dtype=dtype)
-        return A @ B @ core_state
+        if core_state.dim() == 1:
+            return A @ B @ core_state
+        return core_state @ B.transpose(-1, -2) @ A.transpose(-1, -2)
 
     @property
     def is_zero(self) -> bool:
@@ -105,53 +107,32 @@ def train_socket(
     # function consumes no RNG so it cannot silently override init seeds.
     _ = seed
 
-    # Save original host state to restore after training (prevents dtype conversion artifacts).
-    original_state = {name: p.data.clone() for name, p in host.named_parameters()}
-    
-    # Compute fingerprint on original float32 weights.
+    # Compute fingerprint before training. Host weights are never touched:
+    # datasets are precomputed, so no host forward/backward happens here.
     host_fp_before = host_fingerprint(host)
 
     # Freeze host: all host params requires_grad = False (I3).
     host.eval()
     for p in host.parameters():
         p.requires_grad = False
-        p.grad = None  # Clear any leftover gradients
+        p.grad = None
 
-    # Convert to bf16 for training efficiency.
-    host.to(torch.bfloat16)
-
-    # Socket in fp32 for grad accumulation.
+    # Vectorize socket training over the dataset (one MSE step per epoch).
+    cores = torch.stack([
+        c.detach().to(torch.bfloat16).to(torch.float32) for c, _ in dataset
+    ])
+    targets = torch.stack([t.detach().to(torch.float32) for _, t in dataset])
     socket.to(torch.float32).train()
     opt = torch.optim.SGD(socket.parameters(), lr=lr)
-
     total_loss = 0.0
     for _ in range(steps):
-        for core_state, target in dataset:
-            core_state = core_state.to(torch.bfloat16)
-            target = target.to(torch.float32)
-            opt.zero_grad()
-            # Socket receives core_state (bus layer hidden) directly,
-            # not the final hidden state. The target_delta is the gradient
-            # w.r.t. the bus layer hidden, so socket should map from there.
-            hidden = core_state.to(torch.float32)
-            # Socket delta (one injection per routed prefill).
-            delta = socket(hidden)
-            # Train socket to reduce delta toward target (MSE).
-            loss = ((delta - target) ** 2).mean()
-            loss.backward()
-            opt.step()
-            total_loss += float(loss.item())
+        opt.zero_grad()
+        delta = socket(cores)
+        loss = ((delta - targets) ** 2).mean()
+        loss.backward()
+        opt.step()
+        total_loss += float(loss.item())
 
-    # Convert host back to float32.
-    host.to(torch.float32)
-    
-    # Restore exact original weights to ensure bit-identical host (BaseMut=0).
-    with torch.no_grad():
-        for name, p in host.named_parameters():
-            if name in original_state:
-                p.data.copy_(original_state[name])
-
-    # Compute fingerprint on restored weights.
     host_fp_after = host_fingerprint(host)
 
     # Gradient isolation checks (I3).
@@ -171,7 +152,7 @@ def train_socket(
         host_grads_all_none=host_grads_all_none,
         socket_grad_nonzero=socket_grad_nonzero,
         steps=steps,
-        loss=total_loss / max(1, steps * len(dataset)),
+        loss=total_loss / max(1, steps),
     )
 
 

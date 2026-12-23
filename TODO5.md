@@ -103,3 +103,11 @@ Report: `artifacts/todo5_cross_model_screen.md`.
 - Report: `artifacts/todo5_skill_library_result.md`.
 - Next: cache/batch CE target construction to cut training cost, then wire the
   library loop into WorkbenchService mount/router.
+
+
+### Training-path optimization (2026-12-23)
+- Batched socket MSE training (~117x faster socket loop), single-pass prefill
+  CE target construction, removed unnecessary host bf16 convert/clone.
+- End-to-end modular smoke: 164.3 s -> 118.1 s (1.39x), invariants unchanged.
+- Updated library verdict to mean lift >=25 pp with no task degradation.
+- Report: `artifacts/todo5_training_optimization.md`.

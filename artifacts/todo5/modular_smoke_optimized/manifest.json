@@ -1,0 +1,134 @@
+{
+  "bus_layer": 28,
+  "config": {
+    "bus_layer": 28,
+    "conditions": [
+      "base",
+      "organ"
+    ],
+    "effect_floor": 0.0,
+    "eval_split": "heldout",
+    "inference_delta_scale": 1000.0,
+    "injection_rule": "prefill_only",
+    "lr": 0.01,
+    "max_eval_items": null,
+    "max_new": 4,
+    "max_train_items": null,
+    "mcnemar_alpha": null,
+    "model_id": "SmolLM2-135M-Instruct",
+    "model_path": "SmolLM2-135M-Instruct",
+    "parse_completion_only": true,
+    "purpose": "exploratory",
+    "rank": 8,
+    "seeds": {
+      "dataset_order_seed": 0,
+      "generation_seed": 0,
+      "model_init_seed": 0,
+      "sham_seed": 1,
+      "socket_init_seed": 0
+    },
+    "skill_id": "modular_demo",
+    "target_mode": "prefill",
+    "train_delta_scale": 2.0,
+    "train_steps": 50,
+    "use_chat_template": true
+  },
+  "format": "organforge-modular-demo-v1",
+  "injection": "prefill_only_at_most_one_active_hook_per_request",
+  "items": [
+    {
+      "hash": "bf2fcb51146a37dc6a391df2e8350cc57436cba15b117099d6526067dd05170e",
+      "id": "Task ALPHA.-held-11",
+      "task": "Task ALPHA."
+    },
+    {
+      "hash": "26f8b5b84f9bd194f25f7c34473f816240fd7ca094b325f3bd7fdb4f6171e54e",
+      "id": "Task ALPHA.-held-15",
+      "task": "Task ALPHA."
+    },
+    {
+      "hash": "f7d2947849c40e22b621be603a8027622258e4941d1ac65012e9ae8762bac7e2",
+      "id": "Task ALPHA.-held-7",
+      "task": "Task ALPHA."
+    },
+    {
+      "hash": "eada34c8285e190d6e4fa65cdb04b9f0ba6d65baf7ce9c6c631bc8d915e28d7c",
+      "id": "Task ALPHA.-held-27",
+      "task": "Task ALPHA."
+    },
+    {
+      "hash": "09d9bfabe12c31b24630924f251efa61b8664dba914010f6926d1454500c2bc1",
+      "id": "Task ALPHA.-held-26",
+      "task": "Task ALPHA."
+    },
+    {
+      "hash": "a94c7a7dc4f21d5f48087162e768f479d04a204ee3920c916c5120450a51791a",
+      "id": "Task ALPHA.-held-13",
+      "task": "Task ALPHA."
+    },
+    {
+      "hash": "4997ca04456dd1715bde08041997523398a5d31fac4c16acab547706d8daa5bd",
+      "id": "Task ALPHA.-held-0",
+      "task": "Task ALPHA."
+    },
+    {
+      "hash": "63e673382939e5fa6a988a617f9996a412bc0704d94507f5dde88ee6d4a8ff79",
+      "id": "Task ALPHA.-held-18",
+      "task": "Task ALPHA."
+    },
+    {
+      "hash": "a1bbcf9adbde5250913816c9c2ccd67a5a53a26d601ce91eb1a0b66d88d8393d",
+      "id": "Task BETA.-held-11",
+      "task": "Task BETA."
+    },
+    {
+      "hash": "83d97174292b88ee7f0cc6e52c82d6cd457edc0c146d8ebaf82c54452a95c88f",
+      "id": "Task BETA.-held-15",
+      "task": "Task BETA."
+    },
+    {
+      "hash": "96701553f83536b3b40951bd19ecb30de240bd27317b6b1e065076f1ea7a7a87",
+      "id": "Task BETA.-held-7",
+      "task": "Task BETA."
+    },
+    {
+      "hash": "00f2ed4c9842b42598bded876e3e6cabd622028dda459288bb6fbe75c30cf1eb",
+      "id": "Task BETA.-held-27",
+      "task": "Task BETA."
+    },
+    {
+      "hash": "6c6a6109be80acfe2c07bd66b33559a8ae3a8baf2e3aed44bcbffc5167853b07",
+      "id": "Task BETA.-held-26",
+      "task": "Task BETA."
+    },
+    {
+      "hash": "70f1ac09f60fd268b3499500c7b9018172d3f3dc934d17dbecc1a632f3f1608f",
+      "id": "Task BETA.-held-13",
+      "task": "Task BETA."
+    },
+    {
+      "hash": "6425ef0e04de9ca9c5d731e1f40d03c4b4d22aeb6f36774fcd5f543731d909cb",
+      "id": "Task BETA.-held-0",
+      "task": "Task BETA."
+    },
+    {
+      "hash": "4db7d5a5bf8f7bdf6e857323c8849925efb303b5252c7c1878c6f471d0da726e",
+      "id": "Task BETA.-held-18",
+      "task": "Task BETA."
+    }
+  ],
+  "model_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "model_id": "SmolLM2-135M-Instruct",
+  "seed": 0,
+  "seeds": {
+    "dataset_order_seed": 0,
+    "generation_seed": 0,
+    "model_init_seed": 0,
+    "sham_seed": 1,
+    "socket_init_seed": 0
+  },
+  "skills": [
+    "Task ALPHA.",
+    "Task BETA."
+  ]
+}

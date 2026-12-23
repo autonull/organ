@@ -1,0 +1,83 @@
+{
+  "base_accuracy": 0.0625,
+  "injection_stats": {
+    "Task ALPHA.": {
+      "forward_calls": 64,
+      "injections": 8,
+      "requests": 16,
+      "skipped_calls": 56
+    },
+    "Task BETA.": {
+      "forward_calls": 64,
+      "injections": 8,
+      "requests": 16,
+      "skipped_calls": 56
+    }
+  },
+  "invariants": {
+    "at_most_one_fires_per_request": true,
+    "base_mut_zero": true,
+    "bit_identical_revert": true,
+    "gradient_isolation": true,
+    "zero_init_noop": true
+  },
+  "manifest_hash": "3808eb10a93319fe85cc9d7fd3a66954a6707e5d32a6aa5925c9d2c9ecddc8be",
+  "per_task": {
+    "Task ALPHA.": {
+      "base": 0.0,
+      "paired": {
+        "accuracy_diff": 0.5,
+        "alpha": 0.05,
+        "base_accuracy": 0.0,
+        "discordant_base_right_treatment_wrong": 0,
+        "discordant_base_wrong_treatment_right": 4,
+        "mcnemar_exact_p": 0.125,
+        "n": 8,
+        "net_corrected_items": 4,
+        "significant": false,
+        "treatment_accuracy": 0.5
+      },
+      "routed": 0.5
+    },
+    "Task BETA.": {
+      "base": 0.125,
+      "paired": {
+        "accuracy_diff": 0.5,
+        "alpha": 0.05,
+        "base_accuracy": 0.125,
+        "discordant_base_right_treatment_wrong": 1,
+        "discordant_base_wrong_treatment_right": 5,
+        "mcnemar_exact_p": 0.21875,
+        "n": 8,
+        "net_corrected_items": 4,
+        "significant": false,
+        "treatment_accuracy": 0.625
+      },
+      "routed": 0.625
+    }
+  },
+  "receipt_sha256": "ecda99a55deb41ab34f6710ea8cb3cd89eaaed8d93506adc2c4f5b3efc66b194",
+  "receipt_verified": true,
+  "revert_bit_identical": true,
+  "routed_accuracy": 0.5625,
+  "train": {
+    "Task ALPHA.": {
+      "fingerprint_ok": true,
+      "host_grads_all_none": true,
+      "host_mutated": false,
+      "loss": 6.85375795001164e-05,
+      "socket_grad_nonzero": true,
+      "zero_init_noop": true
+    },
+    "Task BETA.": {
+      "fingerprint_ok": true,
+      "host_grads_all_none": true,
+      "host_mutated": false,
+      "loss": 4.0610444630146956e-05,
+      "socket_grad_nonzero": true,
+      "zero_init_noop": true
+    }
+  },
+  "verdict": "PASS",
+  "wall_time_s": 118.12963128089905
+}
