@@ -480,6 +480,109 @@ def _make_arith_mcq_grounding() -> ExactParserGrounding:
     )
 
 
+
+
+# --------------------------------------------------------------------------- #
+# HF-compatible skill: arbitrary semantic labels for animal/object words
+# --------------------------------------------------------------------------- #
+
+_SEMANTIC_TRAIN_SEED = 1000
+_SEMANTIC_HELDOUT_SEED = 2000
+_SEMANTIC_OOD_SEED = 3000
+
+_SEMANTIC_ANIMALS = [
+    "cat", "dog", "tiger", "horse", "eagle", "shark", "rabbit", "whale",
+    "frog", "bear", "lion", "monkey", "zebra", "panda", "wolf", "dolphin",
+    "kangaroo", "elephant", "penguin", "giraffe", "camel", "otter", "leopard",
+    "salmon", "robin", "fox", "deer", "mouse", "spider", "snake", "goat",
+    "sheep", "duck", "owl", "parrot", "swan", "seal", "octopus", "crab",
+    "lobster", "turtle", "gecko", "iguana", "cheetah", "hyena", "jaguar",
+    "koala", "sloth", "badger", "beaver", "squirrel", "hamster", "ferret",
+    "raccoon", "skunk", "moose", "bison", "buffalo", "antelope", "gazelle",
+    "rhino", "hippo", "gorilla", "chimpanzee", "orangutan", "lemur", "bat",
+    "hedgehog", "mole", "weasel", "coyote", "jackal", "lizard", "toad",
+    "falcon", "hawk", "heron", "stork", "crane", "pelican", "seagull",
+    "sparrow", "finch", "canary", "rooster", "chicken", "turkey", "pig", "cow",
+    "donkey", "mule", "pony", "llama", "alpaca", "reindeer", "caribou",
+]
+_SEMANTIC_OBJECTS = [
+    "chair", "table", "hammer", "bottle", "window", "pencil", "engine",
+    "carpet", "lamp", "bridge", "book", "phone", "knife", "spoon", "shovel",
+    "mirror", "pillow", "bucket", "ladder", "candle", "clock", "basket",
+    "blanket", "tractor", "anchor", "barrel", "camera", "kettle", "mattress",
+    "saddle", "scissors", "toaster", "desk", "sofa", "stool", "shelf",
+    "cabinet", "drawer", "door", "bench", "stove", "fridge", "oven", "plate",
+    "bowl", "glass", "mug", "fork", "pan", "pot", "ladle", "whisk", "grater",
+    "blender", "mixer", "router", "monitor", "keyboard", "printer", "scanner",
+    "speaker", "headphone", "charger", "cable", "adapter", "remote", "battery",
+    "flashlight", "lantern", "torch", "umbrella", "backpack", "suitcase",
+    "wallet", "purse", "belt", "hat", "scarf", "glove", "jacket", "sweater",
+    "boot", "shoe", "sandal", "sock", "towel", "curtain", "rug", "cushion",
+    "sheet", "quilt", "mat", "tip", "cap", "ring", "watch", "comb", "brush",
+]
+
+
+def _generate_semantic_label_items(seed: int, n_per_class: int) -> list[dict[str, Any]]:
+    rng = Random(seed)
+    offset = {_SEMANTIC_TRAIN_SEED: 0, _SEMANTIC_HELDOUT_SEED: n_per_class * 2, _SEMANTIC_OOD_SEED: n_per_class * 4}.get(seed, 0)
+    animals = _SEMANTIC_ANIMALS[offset:offset + n_per_class]
+    objects = _SEMANTIC_OBJECTS[offset:offset + n_per_class]
+    words = [(w, "A") for w in animals] + [(w, "B") for w in objects]
+    rng.shuffle(words)
+    return [
+        {
+            "id": f"semlabel-{seed}-{i:03d}",
+            "level": 1,
+            "word": w,
+            "category": "animal" if label == "A" else "object",
+            "prompt": (
+                f"Word: {w}. If it is an animal answer A; if it is an object "
+                "answer B. Answer with one letter."
+            ),
+            "answer": label,
+        }
+        for i, (w, label) in enumerate(words)
+    ]
+
+
+_SEMANTIC_TRAIN = _generate_semantic_label_items(_SEMANTIC_TRAIN_SEED, 32)
+_SEMANTIC_HELDOUT = _generate_semantic_label_items(_SEMANTIC_HELDOUT_SEED, 16)
+_SEMANTIC_OOD = _generate_semantic_label_items(_SEMANTIC_OOD_SEED, 16)
+
+
+def _semantic_label_parser(text: str) -> Optional[CoreInput]:
+    match = re.search(r"(?<![A-Za-z])([AB])(?![A-Za-z])", text)
+    if match:
+        return CoreInput(fields={"answer": match.group(1)})
+    return None
+
+
+def _semantic_label_oracle(item: dict[str, Any]) -> str:
+    return item["answer"]
+
+
+def _semantic_label_verify_derivation(derivation: str, item: dict[str, Any], answer: str) -> bool:
+    return answer in derivation and item["word"] in derivation
+
+
+def _semantic_label_derive(item: dict[str, Any]) -> str:
+    return f"{item['word']} is an {item['category']}: answer {item['answer']}."
+
+
+def _make_semantic_label_grounding() -> ExactParserGrounding:
+    fixtures = [
+        ("A", CoreInput(fields={"answer": "A"})),
+        ("The answer is B.", CoreInput(fields={"answer": "B"})),
+        ("A. cat", CoreInput(fields={"answer": "A"})),
+    ]
+    return ExactParserGrounding(
+        mode="exact_parser",
+        parser_ref=_semantic_label_parser,
+        fixtures=fixtures,
+        floor=0.90,
+    )
+
+
 # --------------------------------------------------------------------------- #
 # Instruction-tuned skills
 # --------------------------------------------------------------------------- #
@@ -574,6 +677,29 @@ arithmetic_mcq_instruct_skill = Skill(
 )
 
 
+semantic_label_instruct_skill = Skill(
+    id="hf_semantic_label_instruct",
+    domain="semantic_label",
+    spec=_make_spec(
+        "hf_semantic_label_instruct",
+        "semantic_label",
+        [{"level": 1, "fields": "animal/object word", "compute": "arbitrary A/B label"}],
+        len(_SEMANTIC_TRAIN),
+        len(_SEMANTIC_HELDOUT),
+        len(_SEMANTIC_OOD),
+    ),
+    grounding=_make_semantic_label_grounding(),
+    oracle=_semantic_label_oracle,
+    verify_derivation=_semantic_label_verify_derivation,
+    derive=_semantic_label_derive,
+    curriculum=[{"level": 1, "fields": "animal/object word", "compute": "arbitrary A/B label"}],
+    train_items=_SEMANTIC_TRAIN,
+    heldout_items=_SEMANTIC_HELDOUT,
+    ood_items=_SEMANTIC_OOD,
+    leakage_audit=_leakage_audit("hf_semantic_label_instruct", _SEMANTIC_TRAIN, _SEMANTIC_HELDOUT, _SEMANTIC_OOD),
+)
+
+
 # --------------------------------------------------------------------------- #
 # Registry
 # --------------------------------------------------------------------------- #
@@ -583,6 +709,7 @@ HF_INSTRUCT_SKILLS: dict[str, Skill] = {
     "hf_completion_instruct": completion_instruct_skill,
     "hf_repeat_instruct": repeat_instruct_skill,
     "hf_arithmetic_mcq_instruct": arithmetic_mcq_instruct_skill,
+    "hf_semantic_label_instruct": semantic_label_instruct_skill,
 }
 
 
@@ -616,4 +743,5 @@ __all__ = [
     "completion_instruct_skill",
     "repeat_instruct_skill",
     "arithmetic_mcq_instruct_skill",
+    "semantic_label_instruct_skill",
 ]

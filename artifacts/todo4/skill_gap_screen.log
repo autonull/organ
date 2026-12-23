@@ -1,0 +1,40 @@
+=== animal_label ===
+True 'A' 'A' 'A\nsystem\n'
+True 'A' 'A' 'A\nsystem\n'
+True 'A' 'A' 'A. tiger\nsystem'
+True 'A' 'A' 'A\nsystem\n'
+False 'B' 'A' 'A\nsystem\n'
+False 'B' 'A' 'A\nsystem\n'
+False 'B' 'A' 'A\nsystem\n'
+False 'B' 'A' 'A\nsystem\n'
+animal_label acc 0.5
+=== parity ===
+True 'even' 'even' 'The answer to this question is "even'
+False 'odd' 'even' 'The answer to this question is "even'
+True 'even' 'even' 'The answer to this question is "even'
+False 'odd' 'even' 'The answer to this question is "even'
+True 'even' 'even' 'The answer to this question is "even'
+False 'odd' 'even' 'The answer to this question is "even'
+True 'even' 'even' 'The answer to this question is "even'
+False 'odd' 'even' 'The answer to this question is "even'
+parity acc 0.5
+=== compare ===
+False '9' '' 'To find the larger number, we need'
+False '12' '' 'To find the larger number, we need'
+False '17' '' 'To find the larger number, we need'
+False '23' '' 'To find the larger number, we need'
+False '14' '' 'To find the larger number, we need'
+False '11' '' 'To find the larger number, we need'
+False '31' '' 'To find the larger number, we need'
+False '15' '' 'To find the larger number, we need'
+compare acc 0.0
+=== contain_z ===
+True 'yes' 'yes' 'Yes, the word "zebra"'
+False 'no' 'yes' 'Yes. The word "apple" contains'
+True 'yes' 'yes' 'Yes, the word "pizza"'
+False 'no' 'yes' 'Yes. The word "chair" contains'
+True 'yes' 'yes' 'Yes, the word "fizz"'
+False 'no' 'yes' 'Yes. The word lamp contains the letter'
+True 'yes' 'yes' 'Yes, the word "zone" contains'
+False 'no' 'yes' 'Yes. The word "tiger"'
+contain_z acc 0.5

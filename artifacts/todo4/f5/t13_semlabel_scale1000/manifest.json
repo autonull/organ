@@ -1,0 +1,247 @@
+{
+  "config": {
+    "bus_layer": 28,
+    "conditions": [
+      "base",
+      "organ"
+    ],
+    "effect_floor": 0.0,
+    "eval_split": "heldout",
+    "inference_delta_scale": 1000.0,
+    "injection_rule": "prefill_only",
+    "lr": 0.01,
+    "max_eval_items": null,
+    "max_new": 4,
+    "max_train_items": null,
+    "mcnemar_alpha": null,
+    "model_id": "SmolLM2-135M-Instruct",
+    "model_path": "/home/me/.cache/huggingface/hub/models--HuggingFaceTB--SmolLM2-135M-Instruct/snapshots/12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "parse_completion_only": true,
+    "purpose": "exploratory",
+    "rank": 8,
+    "seeds": {
+      "dataset_order_seed": 0,
+      "generation_seed": 0,
+      "model_init_seed": 0,
+      "sham_seed": 1,
+      "socket_init_seed": 0
+    },
+    "skill_id": "hf_semantic_label_instruct",
+    "target_mode": "prefill",
+    "train_delta_scale": 2.0,
+    "train_steps": 50,
+    "use_chat_template": true
+  },
+  "eval_split": "heldout",
+  "format": "organforge-experiment-v1",
+  "injection_rule": "prefill_only",
+  "items": [
+    {
+      "hash": "0a56532df416ee7723f8b6487e8574eec9f833429040bcab73dd597abfe3c4ed",
+      "id": "semlabel-2000-003"
+    },
+    {
+      "hash": "4e79c8fa2b2e1a6e85e2e2f96a637e1d383aead21062e5ffc36ccae8f2a39bd0",
+      "id": "semlabel-2000-007"
+    },
+    {
+      "hash": "fd874fd7bb4a343b50362a4b6f8a3fd1b0cd374dcc1777973a77e185118d3d17",
+      "id": "semlabel-2000-029"
+    },
+    {
+      "hash": "215852dddc6f5d249a5dd0a240f5f9b067bf991120c7fe585bc3c46b2429fa8d",
+      "id": "semlabel-2000-020"
+    },
+    {
+      "hash": "b0349aa3000381c4791719666106e186bb555afe48d35efae135d164cd004c7f",
+      "id": "semlabel-2000-019"
+    },
+    {
+      "hash": "fb58c143cc3ad88f38feb1ee0171b2417053c7329a5580c456710043ca3080f7",
+      "id": "semlabel-2000-005"
+    },
+    {
+      "hash": "bf1973414103a748e57ccbcd46b510badd3acd788664502ff9abe86323dc7716",
+      "id": "semlabel-2000-000"
+    },
+    {
+      "hash": "b7136274fcadc3850a99e7425384cb9472cd1aefffd6404ba0dec701c34bf294",
+      "id": "semlabel-2000-010"
+    },
+    {
+      "hash": "624b1633e6badbc52be35331b8ad296ec0e98a37770234e8cfde1a6133735d60",
+      "id": "semlabel-2000-014"
+    },
+    {
+      "hash": "2f88e09049bcb5102557f7a9822910eafa909f3f7d98680b0cb03b9ab3f36329",
+      "id": "semlabel-2000-026"
+    },
+    {
+      "hash": "6a02a94cc530ea67c2780359a29e00b773c391527c721701c9957eeaf035922c",
+      "id": "semlabel-2000-017"
+    },
+    {
+      "hash": "c329e0b58082fdde13943feb5a4fff299b4df9f652d21a506eebeb0527843df7",
+      "id": "semlabel-2000-021"
+    },
+    {
+      "hash": "5d3b4474d0c7d64bf66e1a15e5ba70ac27f74ee8f8f40d0a6c9eeaea7d68d351",
+      "id": "semlabel-2000-027"
+    },
+    {
+      "hash": "f2936adb46012031adde439589cb10ff4e052d05e2ea3517a8b8f0e2e45e1344",
+      "id": "semlabel-2000-023"
+    },
+    {
+      "hash": "5e1ff3e1a9f341794a7435b3563c922f756fecf770d9be83487e1babb7ce490f",
+      "id": "semlabel-2000-002"
+    },
+    {
+      "hash": "dc3c349026df19eb94b1ddfff0c5b0892bf8f99cef5f8b390bd12e3b5b7b459c",
+      "id": "semlabel-2000-022"
+    },
+    {
+      "hash": "d011ada0a2ff7f9c7df9698fe8746cd120d83a6bab21f6f35a751980b8502e5e",
+      "id": "semlabel-2000-004"
+    },
+    {
+      "hash": "38514726ac4572f55a0daa523a1d80c02d511c540a27ccf50291313f1e2f90f0",
+      "id": "semlabel-2000-025"
+    },
+    {
+      "hash": "72d66416fca73a28057590720acbe6aceb22aa937b7992ee6d00e651e4e9589a",
+      "id": "semlabel-2000-006"
+    },
+    {
+      "hash": "45985c86fad9c3c94f6c0cfe9e15d7e7b2d06478e2ec8fce1b1c2369157bfe9b",
+      "id": "semlabel-2000-018"
+    },
+    {
+      "hash": "41539f287a536cfb2d22f423e4c382cf008964f63f488da40d27a8751231ad59",
+      "id": "semlabel-2000-011"
+    },
+    {
+      "hash": "37c056b162c43c091bec7fa557bbd3318f4af5167eac3128d7b69b3420acd69b",
+      "id": "semlabel-2000-030"
+    },
+    {
+      "hash": "572af5dd4d9c2ffcc5ad2c2e4bfdf93a3da21374d3e1088ae2868424ed2934c1",
+      "id": "semlabel-2000-009"
+    },
+    {
+      "hash": "535cf695f6d969f25df3f57c27c53fd9df660c6d998e451e8969a6c7cf44adfb",
+      "id": "semlabel-2000-012"
+    },
+    {
+      "hash": "ce63cbce28c325109dba0c359077c2ec36619a9085f9955b9b56cd5a00c171f5",
+      "id": "semlabel-2000-015"
+    },
+    {
+      "hash": "4026596dbe2c3b725232069fa0de5bd198a57990479a203e5e86c384a6341ba7",
+      "id": "semlabel-2000-016"
+    },
+    {
+      "hash": "118c08032540988e34de96a449386aa46664deeccb2f369f6fb981cc6e99f9b8",
+      "id": "semlabel-2000-008"
+    },
+    {
+      "hash": "8c01e80818acc27ef9c179f6ba19fdb5e0187530369906344bd0eaf65bc3661e",
+      "id": "semlabel-2000-001"
+    },
+    {
+      "hash": "4d5c56a193473bde3aaccd85c17316d3b99dbb6ee3972702c91c456b8dbe381a",
+      "id": "semlabel-2000-013"
+    },
+    {
+      "hash": "65eb2ee5fa20293ecaa4c2fe23466c2104e9f60890008562b4d170952e24f441",
+      "id": "semlabel-2000-028"
+    },
+    {
+      "hash": "0087b0885071b5fe8e0f4f170cffe7c5c89ac079ba4a06ec433dd60bff5085e3",
+      "id": "semlabel-2000-031"
+    },
+    {
+      "hash": "47a3264470a74b37ecaf56623112fb2c0cb1f384b9229584a7059ddf3ad771ce",
+      "id": "semlabel-2000-024"
+    }
+  ],
+  "model_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "model_id": "SmolLM2-135M-Instruct",
+  "model_path": "/home/me/.cache/huggingface/hub/models--HuggingFaceTB--SmolLM2-135M-Instruct/snapshots/12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "purpose": "exploratory",
+  "seed_roles": {
+    "dataset_order_seed": 0,
+    "generation_seed": 0,
+    "model_init_seed": 0,
+    "sham_seed": 1,
+    "socket_init_seed": 0
+  },
+  "skill_id": "hf_semantic_label_instruct",
+  "target_mode": "prefill",
+  "train_item_ids": [
+    "semlabel-1000-029",
+    "semlabel-1000-028",
+    "semlabel-1000-024",
+    "semlabel-1000-033",
+    "semlabel-1000-035",
+    "semlabel-1000-060",
+    "semlabel-1000-023",
+    "semlabel-1000-040",
+    "semlabel-1000-011",
+    "semlabel-1000-027",
+    "semlabel-1000-061",
+    "semlabel-1000-003",
+    "semlabel-1000-005",
+    "semlabel-1000-007",
+    "semlabel-1000-042",
+    "semlabel-1000-045",
+    "semlabel-1000-012",
+    "semlabel-1000-059",
+    "semlabel-1000-000",
+    "semlabel-1000-055",
+    "semlabel-1000-001",
+    "semlabel-1000-044",
+    "semlabel-1000-041",
+    "semlabel-1000-014",
+    "semlabel-1000-015",
+    "semlabel-1000-017",
+    "semlabel-1000-047",
+    "semlabel-1000-020",
+    "semlabel-1000-063",
+    "semlabel-1000-010",
+    "semlabel-1000-062",
+    "semlabel-1000-054",
+    "semlabel-1000-036",
+    "semlabel-1000-051",
+    "semlabel-1000-021",
+    "semlabel-1000-004",
+    "semlabel-1000-043",
+    "semlabel-1000-052",
+    "semlabel-1000-009",
+    "semlabel-1000-038",
+    "semlabel-1000-034",
+    "semlabel-1000-058",
+    "semlabel-1000-039",
+    "semlabel-1000-006",
+    "semlabel-1000-046",
+    "semlabel-1000-018",
+    "semlabel-1000-008",
+    "semlabel-1000-057",
+    "semlabel-1000-013",
+    "semlabel-1000-037",
+    "semlabel-1000-022",
+    "semlabel-1000-030",
+    "semlabel-1000-019",
+    "semlabel-1000-053",
+    "semlabel-1000-050",
+    "semlabel-1000-025",
+    "semlabel-1000-031",
+    "semlabel-1000-032",
+    "semlabel-1000-016",
+    "semlabel-1000-002",
+    "semlabel-1000-026",
+    "semlabel-1000-056",
+    "semlabel-1000-048",
+    "semlabel-1000-049"
+  ]
+}

@@ -1,0 +1,25 @@
+train loss 3.5089879953602574e-05 mut False grads True True
+scale 10 held base 0.375 organ 0.375 stats 16 16
+scale 10 ood   organ 0.3125 stats 16 16
+scale 100 held base 0.375 organ 0.4375 stats 16 16
+  sem-2000-010 False 'A. ladder\nsystem'
+  sem-2000-014 False 'A\nsystem\n'
+  sem-2000-005 True 'A. otter\n'
+  sem-2000-001 True 'A. elephant\nsystem'
+  sem-2000-009 False 'A. bucket\nsystem'
+  sem-2000-002 False 'Penguin\nsystem\n'
+  sem-2000-003 True 'A. giraffe\nsystem'
+  sem-2000-011 False 'A\nsystem\n'
+  sem-2000-013 False 'A. basket\nsystem'
+  sem-2000-007 True 'A. salmon\nsystem'
+  sem-2000-008 False 'A\nsystem\n'
+  sem-2000-004 True 'A. camel\nsystem'
+  sem-2000-000 True 'A. kangaroo\nsystem'
+  sem-2000-006 True 'A. leopard\nsystem'
+  sem-2000-015 False 'A. tractor\n\nWord: tr'
+  sem-2000-012 False 'A. clock\nsystem'
+scale 100 ood   organ 0.375 stats 16 16
+scale 300 held base 0.375 organ 0.4375 stats 16 16
+scale 300 ood   organ 0.375 stats 16 16
+scale 1000 held base 0.375 organ 0.6875 stats 16 16
+scale 1000 ood   organ 0.625 stats 16 16

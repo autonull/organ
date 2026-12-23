@@ -46,3 +46,24 @@ skeptical reader. Current F5/F6 exploratory numbers are noise (p = 1.0, n=8).
 One real benchmark task shows a statistically significant, replicated
 capability lift over base and honest baselines at tiny parameter/compute cost,
 or the direction is documented as a negative result with the same rigor.
+
+
+---
+
+## Progress — 2026-12-23
+
+**Verified skill-growth milestone achieved on checkable synthetic task.**
+- Added skill `hf_semantic_label_instruct` (animal->A / object->B arbitrary
+  labeling, 64 train words, 32 held-out, 32 OOD, disjoint words, leakage-free).
+- Pre-registered OOD confirmation (`artifacts/todo4/f6_semantic_preregistration.md`)
+  passed on all 3 seeds: base 21.9%, organ 62.5/75.0/68.8% (mean 68.75%,
+  +46.9 pp), sham 15.6/18.8/37.5%, null 21.9%; exact McNemar p = 0.00235 / 1.5e-5
+  / 6.1e-5; all invariants and offline receipt verification pass.
+- Report: `artifacts/todo5_semantic_skill_result.md`.
+
+**Remaining for broader impact:**
+- [ ] Replicate on a second model family (e.g. Qwen2.5-0.5B-Instruct).
+- [ ] Repeat on a real public benchmark slice (e.g. CRUXEval/GSM8K) with the same
+      paired/controls/receipt standard.
+- [ ] Demonstrate multi-organ mount/composition + bit-identical revert through
+      the service path.

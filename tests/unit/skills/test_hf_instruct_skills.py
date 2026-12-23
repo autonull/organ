@@ -20,3 +20,19 @@ def test_mcq_parser_handles_lowercase_and_uppercase_letters():
     assert _arith_mcq_parser("(a) 8").fields["answer"] == "A"
     assert _arith_mcq_parser("The correct answer is C.").fields["answer"] == "C"
     assert _arith_mcq_parser("4 - 7") is None
+
+
+def test_semantic_label_skill_is_clean_and_parses_letters():
+    from organforge.skills.hf_instruct import _semantic_label_parser
+    skill = get_hf_instruct_skill("hf_semantic_label_instruct")
+    assert skill is not None
+    assert skill.panel().passes_nn is True
+    assert skill.leakage_audit["leakage_free"] is True
+    assert _semantic_label_parser("A").fields["answer"] == "A"
+    assert _semantic_label_parser("The answer is B.").fields["answer"] == "B"
+    words = (
+        {it["word"] for it in skill.train_items}
+        | {it["word"] for it in skill.heldout_items}
+        | {it["word"] for it in skill.ood_items}
+    )
+    assert len(words) == 128
