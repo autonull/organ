@@ -1,0 +1,63 @@
+{
+  "accuracy": {
+    "base": 0.75,
+    "organ": 0.875
+  },
+  "conditions": [
+    "base",
+    "organ"
+  ],
+  "injection": {
+    "base": {
+      "expected_injections": 0,
+      "forward_calls": 0,
+      "injections": 0,
+      "ok": true,
+      "requests": 0,
+      "skipped_calls": 0
+    },
+    "organ": {
+      "expected_injections": 8,
+      "forward_calls": 256,
+      "injections": 8,
+      "ok": true,
+      "requests": 8,
+      "skipped_calls": 248
+    }
+  },
+  "invariants": {
+    "base_mut_zero": true,
+    "gradient_isolation": true,
+    "injection_count": true,
+    "zero_init_noop": true
+  },
+  "invariants_ok": true,
+  "lift": {
+    "organ": 0.125
+  },
+  "manifest_hash": "4f34e0e94384fee75db14dbba5f418d774fc4ba1ee8231c55c8e1118ab09021d",
+  "model_id": "SmolLM2-135M-Instruct",
+  "n_eval_items": 8,
+  "n_train_items": 8,
+  "purpose": "exploratory",
+  "receipt_event_id": "experiment-1",
+  "receipt_sha256": "a612d9276acdc188bedc72ed13b7e9f9220dd56908af9829809e34656e28c0f7",
+  "receipt_verified": true,
+  "seeds": {
+    "dataset_order_seed": 0,
+    "generation_seed": 0,
+    "model_init_seed": 0,
+    "sham_seed": 1,
+    "socket_init_seed": 0
+  },
+  "skill_id": "hf_arithmetic_instruct",
+  "train_result": {
+    "host_grads_all_none": true,
+    "host_mutated": false,
+    "loss": 3.2963866431146016e-05,
+    "socket_grad_nonzero": true,
+    "steps": 20
+  },
+  "verdict": "HOLD",
+  "wall_time_s": 140.46576518500024
+}

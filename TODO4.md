@@ -184,3 +184,20 @@ Status: **COMPLETE (F0–F4 fixed, F5 tried, F6 documented HOLD).**
 Remaining optional follow-up (not required to close TODO4): broader F5 search
 on other skills/models with the canonical runner; only after a positive smoke
 signal should a pre-registered F6 confirmation be attempted.
+
+
+### Continuation log (expanded exploration)
+- Added `per_step` injection rule and fixed per-step injection-count invariant.
+- Found inference delta scale was far too small (hidden norm ~667 vs delta ~0.033
+  at scale 10). Scale sweep identified `prefill_only` scale 100 as candidate.
+- Candidate: `hf_arithmetic_instruct` / SmolLM2-135M-Instruct, 16 train items,
+  50 steps; held-out seeds 0/1/2 each gave 75% -> 87.5% (+12.5 pp), all
+  invariants/receipts verified (`artifacts/todo4/f5_expanded_report.md`).
+- Pre-registered F6 confirmation on untouched OOD split (seeds 0/1/2,
+  base/organ/sham/null, effect floor +0.10): all conditions 87.5%, lift 0.0,
+  verdict **HOLD** (`artifacts/todo4/f6_preregistration.md`,
+  `artifacts/todo4/f6_ood_seed*`).
+- Screening other skills/models (`hf_repeat_instruct`, `hf_completion_instruct`,
+  `hf_next_word`, base model completion) showed no positive lift.
+- Remaining work: multi-position/decode-state target training to address errors
+  after the first generated token; do not promote the prefill-only candidate.

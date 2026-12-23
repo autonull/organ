@@ -31,10 +31,14 @@ def main(argv=None) -> int:
     p.add_argument("--max-train-items", type=int)
     p.add_argument("--max-eval-items", type=int)
     p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--injection-rule", choices=["prefill_only", "per_step"], default="prefill_only")
+    p.add_argument("--inference-delta-scale", type=float, default=10.0)
+    p.add_argument("--train-delta-scale", type=float, default=2.0)
     p.add_argument("--conditions", nargs="+", default=["base", "organ"])
     p.add_argument("--purpose", default="exploratory")
     p.add_argument("--effect-floor", type=float, default=0.0)
     p.add_argument("--use-chat-template", action="store_true")
+    p.add_argument("--eval-split", choices=["heldout", "ood"], default="heldout")
     p.add_argument("--output", required=True)
     args = p.parse_args(argv)
     model_path = args.model_path or resolve_hf_model_path(args.model_id)
@@ -55,6 +59,10 @@ def main(argv=None) -> int:
         ),
         max_new=args.max_new,
         use_chat_template=args.use_chat_template,
+        eval_split=args.eval_split,
+        injection_rule=args.injection_rule,
+        inference_delta_scale=args.inference_delta_scale,
+        train_delta_scale=args.train_delta_scale,
         max_train_items=args.max_train_items,
         max_eval_items=args.max_eval_items,
         conditions=tuple(args.conditions),

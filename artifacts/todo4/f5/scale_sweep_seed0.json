@@ -1,0 +1,543 @@
+{
+  "exploratory": true,
+  "manifest": {
+    "model_id": "SmolLM2-135M-Instruct",
+    "skill_id": "hf_arithmetic_instruct",
+    "seeds": {
+      "model_init_seed": 0,
+      "socket_init_seed": 0,
+      "dataset_order_seed": 0,
+      "generation_seed": 0,
+      "sham_seed": 1
+    },
+    "train_steps": 50,
+    "max_train_items": 16,
+    "max_new": 16,
+    "item_ids": [
+      "arith-instruct-2000-004",
+      "arith-instruct-2000-001",
+      "arith-instruct-2000-002",
+      "arith-instruct-2000-007"
+    ],
+    "injection_rule": "swept",
+    "train_result": {
+      "host_mutated": false,
+      "host_grads_all_none": true,
+      "socket_grad_nonzero": true,
+      "loss": 3.838084404605979e-05
+    }
+  },
+  "trials": [
+    {
+      "rule": "prefill_only",
+      "scale": 100.0,
+      "accuracy": 0.75,
+      "lift": 0.25,
+      "injections": 4,
+      "items": [
+        {
+          "item_id": "arith-instruct-2000-004",
+          "base_correct": false,
+          "organ_correct": true,
+          "changed": true,
+          "raw": "8 * 10 = 80.\nsystem\n",
+          "parsed": "80"
+        },
+        {
+          "item_id": "arith-instruct-2000-001",
+          "base_correct": true,
+          "organ_correct": true,
+          "changed": false,
+          "raw": "4 * 2 = 8\nsystem\n\n",
+          "parsed": "8"
+        },
+        {
+          "item_id": "arith-instruct-2000-002",
+          "base_correct": true,
+          "organ_correct": true,
+          "changed": false,
+          "raw": "10 - 2 = 8\nsystem\n\n",
+          "parsed": "8"
+        },
+        {
+          "item_id": "arith-instruct-2000-007",
+          "base_correct": false,
+          "organ_correct": false,
+          "changed": false,
+          "raw": "0 * 9 = 9\nsystem\n\n",
+          "parsed": "9"
+        }
+      ]
+    },
+    {
+      "rule": "prefill_only",
+      "scale": 300.0,
+      "accuracy": 0.75,
+      "lift": 0.25,
+      "injections": 4,
+      "items": [
+        {
+          "item_id": "arith-instruct-2000-004",
+          "base_correct": false,
+          "organ_correct": true,
+          "changed": true,
+          "raw": "8 * 10 = 80.\nsystem\n",
+          "parsed": "80"
+        },
+        {
+          "item_id": "arith-instruct-2000-001",
+          "base_correct": true,
+          "organ_correct": true,
+          "changed": false,
+          "raw": "4 * 2 = 8\nsystem\n\n",
+          "parsed": "8"
+        },
+        {
+          "item_id": "arith-instruct-2000-002",
+          "base_correct": true,
+          "organ_correct": true,
+          "changed": false,
+          "raw": "10 - 2 = 8\nsystem\n\n",
+          "parsed": "8"
+        },
+        {
+          "item_id": "arith-instruct-2000-007",
+          "base_correct": false,
+          "organ_correct": false,
+          "changed": false,
+          "raw": "0 * 9 = 9\nsystem\n\n",
+          "parsed": "9"
+        }
+      ]
+    },
+    {
+      "rule": "prefill_only",
+      "scale": 1000.0,
+      "accuracy": 0.5,
+      "lift": 0.0,
+      "injections": 4,
+      "items": [
+        {
+          "item_id": "arith-instruct-2000-004",
+          "base_correct": false,
+          "organ_correct": false,
+          "changed": true,
+          "raw": "10.\nsystem\n\nuser\nI am",
+          "parsed": ""
+        },
+        {
+          "item_id": "arith-instruct-2000-001",
+          "base_correct": true,
+          "organ_correct": true,
+          "changed": false,
+          "raw": "4 * 2 = 8\nsystem\n\n",
+          "parsed": "8"
+        },
+        {
+          "item_id": "arith-instruct-2000-002",
+          "base_correct": true,
+          "organ_correct": true,
+          "changed": false,
+          "raw": "10 - 2 = 8\nsystem\n\n",
+          "parsed": "8"
+        },
+        {
+          "item_id": "arith-instruct-2000-007",
+          "base_correct": false,
+          "organ_correct": false,
+          "changed": false,
+          "raw": "0 * 9 = 9\nsystem\n\n",
+          "parsed": "9"
+        }
+      ]
+    },
+    {
+      "rule": "prefill_only",
+      "scale": 3000.0,
+      "accuracy": 0.75,
+      "lift": 0.25,
+      "injections": 4,
+      "items": [
+        {
+          "item_id": "arith-instruct-2000-004",
+          "base_correct": false,
+          "organ_correct": true,
+          "changed": true,
+          "raw": " 8 * 10 = 80\nsystem\n",
+          "parsed": "80"
+        },
+        {
+          "item_id": "arith-instruct-2000-001",
+          "base_correct": true,
+          "organ_correct": true,
+          "changed": true,
+          "raw": " 4 * 2 = 8\nsystem\n\n",
+          "parsed": "8"
+        },
+        {
+          "item_id": "arith-instruct-2000-002",
+          "base_correct": true,
+          "organ_correct": true,
+          "changed": true,
+          "raw": " 10 - 2 = 8\nsystem\n",
+          "parsed": "8"
+        },
+        {
+          "item_id": "arith-instruct-2000-007",
+          "base_correct": false,
+          "organ_correct": false,
+          "changed": true,
+          "raw": " 0 * 9 = 9\nsystem\n\n",
+          "parsed": "9"
+        }
+      ]
+    },
+    {
+      "rule": "prefill_only",
+      "scale": 10000.0,
+      "accuracy": 0.75,
+      "lift": 0.25,
+      "injections": 4,
+      "items": [
+        {
+          "item_id": "arith-instruct-2000-004",
+          "base_correct": false,
+          "organ_correct": true,
+          "changed": true,
+          "raw": " 8 * 10 = 80\nsystem\n",
+          "parsed": "80"
+        },
+        {
+          "item_id": "arith-instruct-2000-001",
+          "base_correct": true,
+          "organ_correct": true,
+          "changed": true,
+          "raw": " 4 * 2 = 8\nsystem\n\n",
+          "parsed": "8"
+        },
+        {
+          "item_id": "arith-instruct-2000-002",
+          "base_correct": true,
+          "organ_correct": true,
+          "changed": true,
+          "raw": " 10 - 2 = 8\nsystem\n",
+          "parsed": "8"
+        },
+        {
+          "item_id": "arith-instruct-2000-007",
+          "base_correct": false,
+          "organ_correct": false,
+          "changed": true,
+          "raw": " 0 * 9 = 9\nsystem\n\n",
+          "parsed": "9"
+        }
+      ]
+    },
+    {
+      "rule": "per_step",
+      "scale": 100.0,
+      "accuracy": 0.75,
+      "lift": 0.25,
+      "injections": 64,
+      "items": [
+        {
+          "item_id": "arith-instruct-2000-004",
+          "base_correct": false,
+          "organ_correct": true,
+          "changed": true,
+          "raw": "8 * 10 = 80.\nsystem\n",
+          "parsed": "80"
+        },
+        {
+          "item_id": "arith-instruct-2000-001",
+          "base_correct": true,
+          "organ_correct": true,
+          "changed": false,
+          "raw": "4 * 2 = 8\nsystem\n\n",
+          "parsed": "8"
+        },
+        {
+          "item_id": "arith-instruct-2000-002",
+          "base_correct": true,
+          "organ_correct": true,
+          "changed": false,
+          "raw": "10 - 2 = 8\nsystem\n\n",
+          "parsed": "8"
+        },
+        {
+          "item_id": "arith-instruct-2000-007",
+          "base_correct": false,
+          "organ_correct": false,
+          "changed": false,
+          "raw": "0 * 9 = 9\nsystem\n\n",
+          "parsed": "9"
+        }
+      ]
+    },
+    {
+      "rule": "per_step",
+      "scale": 300.0,
+      "accuracy": 0.75,
+      "lift": 0.25,
+      "injections": 64,
+      "items": [
+        {
+          "item_id": "arith-instruct-2000-004",
+          "base_correct": false,
+          "organ_correct": true,
+          "changed": true,
+          "raw": "8 * 10 = 80.\nsystem\n",
+          "parsed": "80"
+        },
+        {
+          "item_id": "arith-instruct-2000-001",
+          "base_correct": true,
+          "organ_correct": true,
+          "changed": false,
+          "raw": "4 * 2 = 8\nsystem\n\n",
+          "parsed": "8"
+        },
+        {
+          "item_id": "arith-instruct-2000-002",
+          "base_correct": true,
+          "organ_correct": true,
+          "changed": false,
+          "raw": "10 - 2 = 8\nsystem\n\n",
+          "parsed": "8"
+        },
+        {
+          "item_id": "arith-instruct-2000-007",
+          "base_correct": false,
+          "organ_correct": false,
+          "changed": false,
+          "raw": "0 * 9 = 9\nsystem\n\n",
+          "parsed": "9"
+        }
+      ]
+    },
+    {
+      "rule": "per_step",
+      "scale": 1000.0,
+      "accuracy": 0.5,
+      "lift": 0.0,
+      "injections": 64,
+      "items": [
+        {
+          "item_id": "arith-instruct-2000-004",
+          "base_correct": false,
+          "organ_correct": false,
+          "changed": true,
+          "raw": "1000000000000000",
+          "parsed": "1000000000000000"
+        },
+        {
+          "item_id": "arith-instruct-2000-001",
+          "base_correct": true,
+          "organ_correct": true,
+          "changed": true,
+          "raw": "4 * 2 = 8.00000000",
+          "parsed": "8"
+        },
+        {
+          "item_id": "arith-instruct-2000-002",
+          "base_correct": true,
+          "organ_correct": true,
+          "changed": true,
+          "raw": "10 - 2 = 8.0000000",
+          "parsed": "8"
+        },
+        {
+          "item_id": "arith-instruct-2000-007",
+          "base_correct": false,
+          "organ_correct": false,
+          "changed": true,
+          "raw": "0 * 9 = 9.00000000",
+          "parsed": "9"
+        }
+      ]
+    },
+    {
+      "rule": "per_step",
+      "scale": 3000.0,
+      "accuracy": 0.25,
+      "lift": -0.25,
+      "injections": 64,
+      "items": [
+        {
+          "item_id": "arith-instruct-2000-004",
+          "base_correct": false,
+          "organ_correct": false,
+          "changed": true,
+          "raw": " 1   15555555555",
+          "parsed": "15555555555"
+        },
+        {
+          "item_id": "arith-instruct-2000-001",
+          "base_correct": true,
+          "organ_correct": false,
+          "changed": true,
+          "raw": " 1   15555555555",
+          "parsed": "15555555555"
+        },
+        {
+          "item_id": "arith-instruct-2000-002",
+          "base_correct": true,
+          "organ_correct": false,
+          "changed": true,
+          "raw": " 0   1   5555555",
+          "parsed": "5555555"
+        },
+        {
+          "item_id": "arith-instruct-2000-007",
+          "base_correct": false,
+          "organ_correct": true,
+          "changed": true,
+          "raw": " 1   90   0     ",
+          "parsed": "0"
+        }
+      ]
+    },
+    {
+      "rule": "per_step",
+      "scale": 10000.0,
+      "accuracy": 0.0,
+      "lift": -0.5,
+      "injections": 64,
+      "items": [
+        {
+          "item_id": "arith-instruct-2000-004",
+          "base_correct": false,
+          "organ_correct": false,
+          "changed": true,
+          "raw": "               5",
+          "parsed": "5"
+        },
+        {
+          "item_id": "arith-instruct-2000-001",
+          "base_correct": true,
+          "organ_correct": false,
+          "changed": true,
+          "raw": "               5",
+          "parsed": "5"
+        },
+        {
+          "item_id": "arith-instruct-2000-002",
+          "base_correct": true,
+          "organ_correct": false,
+          "changed": true,
+          "raw": "              55",
+          "parsed": "55"
+        },
+        {
+          "item_id": "arith-instruct-2000-007",
+          "base_correct": false,
+          "organ_correct": false,
+          "changed": true,
+          "raw": "                ",
+          "parsed": ""
+        }
+      ]
+    }
+  ],
+  "manifest_hash": "137c1018d1f5f1463a1b3b1673608d8a3a690bc6893af2c2d0098b00e9949a8f",
+  "base_accuracy": 0.5,
+  "base_items": [
+    {
+      "item_id": "arith-instruct-2000-004",
+      "item_hash": "6fc2042fdbb4573a",
+      "family": "hf_arithmetic_instruct",
+      "category": "hf_arithmetic_instruct",
+      "seed": 0,
+      "condition": "base",
+      "model_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+      "prompt_hash": "5f6a23fdf8df0f7a",
+      "config_hash": "55f71c3141cc9961",
+      "raw_completion": "To calculate 8 * 10, we need to follow these steps:",
+      "parsed_answer": "",
+      "grader_result": false,
+      "grader_name": "exact_match",
+      "failure_category": "extraction_failed",
+      "token_counts": {
+        "input": 43,
+        "output": 16
+      },
+      "latency_s": 3.8419401430001017,
+      "cost": {
+        "latency_s": 3.8419401430001017
+      }
+    },
+    {
+      "item_id": "arith-instruct-2000-001",
+      "item_hash": "56697a7a682b5ca2",
+      "family": "hf_arithmetic_instruct",
+      "category": "hf_arithmetic_instruct",
+      "seed": 0,
+      "condition": "base",
+      "model_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+      "prompt_hash": "6e3f7b6442187456",
+      "config_hash": "55f71c3141cc9961",
+      "raw_completion": "4 * 2 = 8\nsystem\n\n",
+      "parsed_answer": "8",
+      "grader_result": true,
+      "grader_name": "exact_match",
+      "failure_category": "correct",
+      "token_counts": {
+        "input": 42,
+        "output": 11
+      },
+      "latency_s": 3.8261962050000875,
+      "cost": {
+        "latency_s": 3.8261962050000875
+      }
+    },
+    {
+      "item_id": "arith-instruct-2000-002",
+      "item_hash": "da5565d0b4834ee8",
+      "family": "hf_arithmetic_instruct",
+      "category": "hf_arithmetic_instruct",
+      "seed": 0,
+      "condition": "base",
+      "model_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+      "prompt_hash": "7c3ef45f3d959980",
+      "config_hash": "55f71c3141cc9961",
+      "raw_completion": "10 - 2 = 8\nsystem\n\n",
+      "parsed_answer": "8",
+      "grader_result": true,
+      "grader_name": "exact_match",
+      "failure_category": "correct",
+      "token_counts": {
+        "input": 43,
+        "output": 12
+      },
+      "latency_s": 3.8874782000002597,
+      "cost": {
+        "latency_s": 3.8874782000002597
+      }
+    },
+    {
+      "item_id": "arith-instruct-2000-007",
+      "item_hash": "bdbb13a53671999c",
+      "family": "hf_arithmetic_instruct",
+      "category": "hf_arithmetic_instruct",
+      "seed": 0,
+      "condition": "base",
+      "model_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+      "prompt_hash": "d57c96b2c75b0371",
+      "config_hash": "55f71c3141cc9961",
+      "raw_completion": "0 * 9 = 9\nsystem\n\n",
+      "parsed_answer": "9",
+      "grader_result": false,
+      "grader_name": "exact_match",
+      "failure_category": "wrong_answer",
+      "token_counts": {
+        "input": 42,
+        "output": 11
+      },
+      "latency_s": 3.844338097000218,
+      "cost": {
+        "latency_s": 3.844338097000218
+      }
+    }
+  ],
+  "wall_time_s": 186.48058236799898
+}

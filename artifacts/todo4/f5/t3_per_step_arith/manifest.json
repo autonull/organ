@@ -1,0 +1,97 @@
+{
+  "config": {
+    "bus_layer": 28,
+    "conditions": [
+      "base",
+      "organ"
+    ],
+    "effect_floor": 0.0,
+    "inference_delta_scale": 10.0,
+    "injection_rule": "prefill_only",
+    "lr": 0.01,
+    "max_eval_items": null,
+    "max_new": 32,
+    "max_train_items": null,
+    "model_id": "SmolLM2-135M-Instruct",
+    "model_path": "/home/me/.cache/huggingface/hub/models--HuggingFaceTB--SmolLM2-135M-Instruct/snapshots/12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "purpose": "exploratory",
+    "rank": 8,
+    "seeds": {
+      "dataset_order_seed": 0,
+      "generation_seed": 0,
+      "model_init_seed": 0,
+      "sham_seed": 1,
+      "socket_init_seed": 0
+    },
+    "skill_id": "hf_arithmetic_instruct",
+    "train_delta_scale": 2.0,
+    "train_steps": 50,
+    "use_chat_template": true
+  },
+  "format": "organforge-experiment-v1",
+  "injection_rule": "prefill_only",
+  "items": [
+    {
+      "hash": "6fc2042fdbb4573a19e2e1263178a8c9331da7db526c4544f56656c8e86549e4",
+      "id": "arith-instruct-2000-004"
+    },
+    {
+      "hash": "56697a7a682b5ca23d5c09a6605d1836a95843285f07816b0c920863e85c6f46",
+      "id": "arith-instruct-2000-001"
+    },
+    {
+      "hash": "bfcbdc873d9389e876fc02067bdee1f843338e987da1a27686162f5b3fa0923a",
+      "id": "arith-instruct-2000-005"
+    },
+    {
+      "hash": "da5565d0b4834ee8139730830a4a747a0d329a6faa2295fa725b1fe106e05876",
+      "id": "arith-instruct-2000-002"
+    },
+    {
+      "hash": "f6563670ff1f2ac7b2088f49a5fff1e43e29317f6bc8361417485a5ac9ecab45",
+      "id": "arith-instruct-2000-000"
+    },
+    {
+      "hash": "34ca4a9356dbcac0904a1a1c14ad92c6352a0de7519dac4b5d8ba2f80ea8b22a",
+      "id": "arith-instruct-2000-003"
+    },
+    {
+      "hash": "bdbb13a53671999c076d0d3f1c23c4798ecd80513dbd85b66b41601f48d363b1",
+      "id": "arith-instruct-2000-007"
+    },
+    {
+      "hash": "31856de97c9e9fcc33135a69fea39540c0b027de5f3230b27a932dd3a8eb0a5e",
+      "id": "arith-instruct-2000-006"
+    }
+  ],
+  "model_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "model_id": "SmolLM2-135M-Instruct",
+  "model_path": "/home/me/.cache/huggingface/hub/models--HuggingFaceTB--SmolLM2-135M-Instruct/snapshots/12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "purpose": "exploratory",
+  "seed_roles": {
+    "dataset_order_seed": 0,
+    "generation_seed": 0,
+    "model_init_seed": 0,
+    "sham_seed": 1,
+    "socket_init_seed": 0
+  },
+  "skill_id": "hf_arithmetic_instruct",
+  "train_item_ids": [
+    "arith-instruct-1000-010",
+    "arith-instruct-1000-014",
+    "arith-instruct-1000-005",
+    "arith-instruct-1000-001",
+    "arith-instruct-1000-009",
+    "arith-instruct-1000-002",
+    "arith-instruct-1000-003",
+    "arith-instruct-1000-011",
+    "arith-instruct-1000-013",
+    "arith-instruct-1000-007",
+    "arith-instruct-1000-008",
+    "arith-instruct-1000-004",
+    "arith-instruct-1000-000",
+    "arith-instruct-1000-006",
+    "arith-instruct-1000-015",
+    "arith-instruct-1000-012"
+  ]
+}

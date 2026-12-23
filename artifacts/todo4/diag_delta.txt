@@ -1,0 +1,9 @@
+<stdin>:16: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /build/python-pytorch/src/pytorch-opt-cuda/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+core norm 666.9237060546875 target norm 0.17931990325450897
+loss 3.595591977045842e-05 A norm 0.0020209341309964657 B norm 0.6733030676841736
+delta norm 0.033390264958143234 scale10 0.33390265703201294 core norm 666.9237060546875
+delta norm 0.03270117565989494 scale10 0.32701176404953003 core norm 662.63916015625
+logit maxabs diff 0.023952484130859375 base max 33.430389404296875
+argmax same True
+tokenizer decode argmax base/org 7 7

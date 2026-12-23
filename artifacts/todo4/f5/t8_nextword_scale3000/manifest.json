@@ -1,0 +1,87 @@
+{
+  "config": {
+    "bus_layer": 28,
+    "conditions": [
+      "base",
+      "organ"
+    ],
+    "effect_floor": 0.0,
+    "eval_split": "heldout",
+    "inference_delta_scale": 3000.0,
+    "injection_rule": "prefill_only",
+    "lr": 0.01,
+    "max_eval_items": null,
+    "max_new": 16,
+    "max_train_items": null,
+    "model_id": "SmolLM2-135M",
+    "model_path": "/home/me/.cache/huggingface/hub/models--HuggingFaceTB--SmolLM2-135M/snapshots/93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+    "purpose": "exploratory",
+    "rank": 8,
+    "seeds": {
+      "dataset_order_seed": 0,
+      "generation_seed": 0,
+      "model_init_seed": 0,
+      "sham_seed": 1,
+      "socket_init_seed": 0
+    },
+    "skill_id": "hf_next_word",
+    "train_delta_scale": 2.0,
+    "train_steps": 50,
+    "use_chat_template": false
+  },
+  "eval_split": "heldout",
+  "format": "organforge-experiment-v1",
+  "injection_rule": "prefill_only",
+  "items": [
+    {
+      "hash": "dccfcbb1ceafe63c05ae501c563abdc91604af9d2e08070dd0a4b618b0a6c416",
+      "id": "nextword-2000-004"
+    },
+    {
+      "hash": "a755e5289de154ea4c79a3a62db1c005c3c345817cde5219bb61f3b3ff23955b",
+      "id": "nextword-2000-002"
+    },
+    {
+      "hash": "1956f0644f4462a29cc2d555fe3d12620c996ae537112315f95d76b1800a3357",
+      "id": "nextword-2000-001"
+    },
+    {
+      "hash": "339f9f875b796089e48eefe460f9a9dc95e0b9a9f21c0ec81ded82fabded3035",
+      "id": "nextword-2000-000"
+    },
+    {
+      "hash": "b8d7ed0e2c747f6bfd3cbbfec1a29868c5bce0b552a8467e622d08278bb3e78d",
+      "id": "nextword-2000-005"
+    },
+    {
+      "hash": "c1fe2d03e33e8ef82bdaec7c1019713e6ea7a390b51d90367e4b699c081ef816",
+      "id": "nextword-2000-003"
+    }
+  ],
+  "model_fingerprint": "97be8ae523e237dd97b57d2d6931feae36cc9f7a9b54abdb59ca2a5ab7fbcb03",
+  "model_id": "SmolLM2-135M",
+  "model_path": "/home/me/.cache/huggingface/hub/models--HuggingFaceTB--SmolLM2-135M/snapshots/93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+  "purpose": "exploratory",
+  "seed_roles": {
+    "dataset_order_seed": 0,
+    "generation_seed": 0,
+    "model_init_seed": 0,
+    "sham_seed": 1,
+    "socket_init_seed": 0
+  },
+  "skill_id": "hf_next_word",
+  "train_item_ids": [
+    "nextword-1000-001",
+    "nextword-1000-009",
+    "nextword-1000-008",
+    "nextword-1000-005",
+    "nextword-1000-010",
+    "nextword-1000-002",
+    "nextword-1000-003",
+    "nextword-1000-007",
+    "nextword-1000-004",
+    "nextword-1000-000",
+    "nextword-1000-011",
+    "nextword-1000-006"
+  ]
+}

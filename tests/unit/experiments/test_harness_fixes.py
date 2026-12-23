@@ -99,3 +99,24 @@ def test_ordered_items_explicit_and_seed_dependent():
     assert sorted(x["id"] for x in first) == ["0", "1", "2", "3"]
     orders = {tuple(x["id"] for x in ordered_items(items, s)) for s in range(6)}
     assert len(orders) > 1
+
+
+def test_per_step_rule_injects_each_forward_but_still_resets_per_item():
+    from organforge.experiments.hook import OrganHook
+
+    net, sock = _fixture()
+    hook = OrganHook(sock, scale=1.0, rule="per_step")
+    handle = net.blocks[1].register_forward_hook(hook)
+    x = torch.tensor([[1, 2, 3]])
+    try:
+        with torch.no_grad():
+            for _ in range(2):
+                hook.reset()
+                net(x)
+                net(x)
+                net(x)
+    finally:
+        handle.remove()
+    assert hook.stats.requests == 2
+    assert hook.stats.injections == 6
+    assert hook.stats.skipped_calls == 0

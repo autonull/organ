@@ -1,0 +1,6 @@
+SmolLM2-135M-Instruct hf_completion_instruct acc 0.0 [(False, 'To be or not to be, that is the que'), (False, 'Honesty is the best policy.\nsystem'), (False, 'Hello world, this is Hugging Face.\n'), (False, 'Fortune favors the brave, who faces')]
+SmolLM2-135M-Instruct hf_arithmetic_instruct acc 0.75 [(False, 'To calculate 8 * 10, we need to'), (True, '4 * 2 = 8\nsystem'), (True, '5 * 5 = 25.\n'), (True, '10 - 2 = 8\n')]
+SmolLM2-135M hf_completion acc 0.0 [(False, ' or not to\n\nThe first two are the s'), (False, '\n\nThe best policy is the one that i'), (False, '\n\nThe first line of the message is '), (False, ', the -> bold, the -> bold, the -> ')]
+SmolLM2-135M hf_next_word acc 0.5 [(True, ' not to be?\n\nThe question of whethe'), (False, ' the key to success.\n\nThe key to su'), (False, "!\n\nI'm not sure if I'm going to"), (True, ' the good, and fortune favors the g')]
+distilgpt2 hf_completion acc 0.0 [(False, '.\n\n\n\n\n\n\n\n\n\n\n'), (False, ', and it is the best policy.\n\n\n\n'), (False, '.\n\n\n\n\n\n\n\n\n\n\n'), (False, ', and the -> bold, and the -> bold,')]
+distilgpt2 hf_next_word acc 0.25 [(False, ' not, the only thing that matters i'), (False, ' a good thing.\n\n\n\n\n\n\n\n'), (False, '.\n\n\n\n\n\n\n\n\n\n\n'), (True, ' the use of the term "the most powe')]

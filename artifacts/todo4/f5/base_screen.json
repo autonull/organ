@@ -1,0 +1,158 @@
+{
+  "SmolLM2-135M-Instruct|hf_completion_instruct|chat=True": {
+    "acc": 0.0,
+    "n": 4,
+    "sample": [
+      [
+        "comp-instruct-2000-004",
+        false,
+        "To be or not to be, that is the question."
+      ],
+      [
+        "comp-instruct-2000-002",
+        false,
+        "Honesty is the best policy.\nsystem"
+      ],
+      [
+        "comp-instruct-2000-001",
+        false,
+        "Hello world, this is Hugging Face.\n"
+      ],
+      [
+        "comp-instruct-2000-000",
+        false,
+        "Fortune favors the brave, who faces challenges hea"
+      ]
+    ]
+  },
+  "SmolLM2-135M-Instruct|hf_arithmetic_instruct|chat=True": {
+    "acc": 0.75,
+    "n": 4,
+    "sample": [
+      [
+        "arith-instruct-2000-004",
+        false,
+        "To calculate 8 * 10, we need to"
+      ],
+      [
+        "arith-instruct-2000-001",
+        true,
+        "4 * 2 = 8\nsystem"
+      ],
+      [
+        "arith-instruct-2000-005",
+        true,
+        "5 * 5 = 25.\n"
+      ],
+      [
+        "arith-instruct-2000-002",
+        true,
+        "10 - 2 = 8\n"
+      ]
+    ]
+  },
+  "SmolLM2-135M|hf_completion|chat=False": {
+    "acc": 0.0,
+    "n": 4,
+    "sample": [
+      [
+        "comp-2000-004",
+        false,
+        " or not to\n\nThe first two are the same as"
+      ],
+      [
+        "comp-2000-002",
+        false,
+        "\n\nThe best policy is the one that is the most"
+      ],
+      [
+        "comp-2000-001",
+        false,
+        "\n\nThe first line of the message is the message its"
+      ],
+      [
+        "comp-2000-000",
+        false,
+        ", the -> bold, the -> bold, the -> bold"
+      ]
+    ]
+  },
+  "SmolLM2-135M|hf_next_word|chat=False": {
+    "acc": 0.5,
+    "n": 4,
+    "sample": [
+      [
+        "nextword-2000-004",
+        true,
+        " not to be?\n\nThe question of whether or not"
+      ],
+      [
+        "nextword-2000-002",
+        false,
+        " the key to success.\n\nThe key to success is"
+      ],
+      [
+        "nextword-2000-001",
+        false,
+        "!\n\nI'm not sure if I'm going to"
+      ],
+      [
+        "nextword-2000-000",
+        true,
+        " the good, and fortune favors the good.\n\nThe"
+      ]
+    ]
+  },
+  "distilgpt2|hf_completion|chat=False": {
+    "acc": 0.0,
+    "n": 4,
+    "sample": [
+      [
+        "comp-2000-004",
+        false,
+        ".\n\n\n\n\n\n\n\n\n\n\n"
+      ],
+      [
+        "comp-2000-002",
+        false,
+        ", and it is the best policy.\n\n\n\n"
+      ],
+      [
+        "comp-2000-001",
+        false,
+        ".\n\n\n\n\n\n\n\n\n\n\n"
+      ],
+      [
+        "comp-2000-000",
+        false,
+        ", and the -> bold, and the -> bold, and"
+      ]
+    ]
+  },
+  "distilgpt2|hf_next_word|chat=False": {
+    "acc": 0.25,
+    "n": 4,
+    "sample": [
+      [
+        "nextword-2000-004",
+        false,
+        " not, the only thing that matters is that the peop"
+      ],
+      [
+        "nextword-2000-002",
+        false,
+        " a good thing.\n\n\n\n\n\n\n\n"
+      ],
+      [
+        "nextword-2000-001",
+        false,
+        ".\n\n\n\n\n\n\n\n\n\n\n"
+      ],
+      [
+        "nextword-2000-000",
+        true,
+        " the use of the term \"the most powerful\" in the"
+      ]
+    ]
+  }
+}

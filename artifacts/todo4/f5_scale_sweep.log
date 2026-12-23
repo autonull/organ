@@ -1,0 +1,10 @@
+prefill_only 100.0 0.75 0.25 1
+prefill_only 300.0 0.75 0.25 1
+prefill_only 1000.0 0.5 0.0 1
+prefill_only 3000.0 0.75 0.25 4
+prefill_only 10000.0 0.75 0.25 4
+per_step 100.0 0.75 0.25 1
+per_step 300.0 0.75 0.25 1
+per_step 1000.0 0.5 0.0 4
+per_step 3000.0 0.25 -0.25 4
+per_step 10000.0 0.0 -0.5 4

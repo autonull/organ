@@ -61,11 +61,13 @@ class ExperimentConfig:
     use_chat_template: bool = False
     train_delta_scale: float = 2.0
     inference_delta_scale: float = 10.0
+    injection_rule: str = "prefill_only"
     max_train_items: int | None = None
     max_eval_items: int | None = None
     conditions: tuple[str, ...] = ("base", "organ")
     purpose: str = "exploratory"
     effect_floor: float = 0.0
+    eval_split: str = "heldout"
 
     def to_dict(self) -> dict[str, Any]:
         d = asdict(self)
@@ -239,7 +241,9 @@ def evaluate_condition(
     hook = None
     handle = None
     if socket is not None:
-        hook = OrganHook(socket, scale=config.inference_delta_scale)
+        hook = OrganHook(
+            socket, scale=config.inference_delta_scale, rule=config.injection_rule
+        )
         handle = register_organ_hook(adapter, config.bus_layer, hook)
     records: list[PerItemDiagnostic] = []
     correct = 0
@@ -342,7 +346,13 @@ def run_experiment(
     model_fp = adapter.fingerprint()
 
     skill = get_skill(config.skill_id)
-    eval_items = ordered_items(list(skill.heldout_items), config.seeds.dataset_order_seed)
+    if config.eval_split == "heldout":
+        split_items = list(skill.heldout_items)
+    elif config.eval_split == "ood":
+        split_items = list(getattr(skill, "ood_items", []))
+    else:
+        raise ValueError(f"Unknown eval_split: {config.eval_split!r}")
+    eval_items = ordered_items(split_items, config.seeds.dataset_order_seed)
     if config.max_eval_items is not None:
         eval_items = eval_items[: config.max_eval_items]
 
@@ -396,9 +406,10 @@ def run_experiment(
         "model_path": model_path,
         "model_fingerprint": model_fp,
         "skill_id": skill.id,
+        "eval_split": config.eval_split,
         "config": config.to_dict(),
         "seed_roles": config.seeds.to_dict(),
-        "injection_rule": "prefill_only_once_per_request",
+        "injection_rule": config.injection_rule,
         "items": [
             {"id": str(it["id"]), "hash": _item_hash(skill.id, it)}
             for it in eval_items
@@ -417,11 +428,28 @@ def run_experiment(
         )
         records.extend(r.to_dict() for r in cond_records)
         accuracy[condition] = cond_acc
-        expected = len(eval_items) if cond_socket is not None else 0
+        if cond_socket is None:
+            expected = 0
+        elif config.injection_rule == "per_step":
+            expected = stats["forward_calls"]
+        else:
+            expected = len(eval_items)
+        if cond_socket is None:
+            ok = stats["injections"] == 0 and stats["requests"] == 0
+        elif config.injection_rule == "per_step":
+            ok = (
+                stats["injections"] == expected
+                and stats["requests"] == len(eval_items)
+            )
+        else:
+            ok = (
+                stats["injections"] == expected
+                and stats["requests"] == expected
+            )
         injection[condition] = {
             **stats,
             "expected_injections": expected,
-            "ok": stats["injections"] == expected and stats["requests"] == expected,
+            "ok": ok,
         }
 
     invariants["injection_count"] = all(v["ok"] for v in injection.values())
@@ -443,6 +471,7 @@ def run_experiment(
             for c in config.conditions
             if c != "base"
         },
+        "eval_split": config.eval_split,
         "n_eval_items": len(eval_items),
         "n_train_items": len(dataset),
         "train_result": {
