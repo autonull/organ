@@ -173,3 +173,21 @@ def test_paired_binary_stats_exact_mcnemar_and_net_corrections():
     # One discordant pair cannot be significant two-sided.
     assert stats["mcnemar_exact_p"] == 1.0
     assert stats["significant"] is False
+
+
+def test_inactive_hook_does_not_inject_and_router_at_most_one_fires():
+    from organforge.experiments.hook import OrganHook
+    net, sock = _fixture()
+    h1 = OrganHook(sock, scale=1.0, active=False)
+    h2 = OrganHook(sock, scale=1.0, active=True)
+    handle = net.blocks[1].register_forward_hook(h1)
+    handle2 = net.blocks[1].register_forward_hook(h2)
+    x = torch.tensor([[1, 2, 3]])
+    try:
+        with torch.no_grad():
+            h1.reset(); h2.reset()
+            net(x)
+    finally:
+        handle.remove(); handle2.remove()
+    assert h1.stats.injections == 0
+    assert h2.stats.injections == 1

@@ -1,0 +1,6 @@
+trained Task ALPHA. loss 3.525517035058101e-05 mut False
+Task ALPHA. base acc 0.0625 time 37.7
+Task ALPHA. organ acc 0.5625 time 37.9
+trained Task BETA. loss 2.2811931246167204e-05 mut False
+Task BETA. base acc 0.25 time 37.2
+Task BETA. organ acc 0.5 time 37.4

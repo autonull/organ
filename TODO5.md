@@ -79,3 +79,15 @@ or the direction is documented as a negative result with the same rigor.
   gating, (b) a fresh task with a real gap on a second instruction-tuned family,
   (c) service-level mount/composition + revert proof.
 Report: `artifacts/todo5_cross_model_screen.md`.
+
+
+### Modular composition demo (2026-12-23)
+- `tools/run_modular_demo.py`: one frozen host, two sockets (ALPHA animal->A,
+  BETA animal->B on same words), both mounted, routed at most one per request.
+- Mixed 32-item eval: base 12.5% -> routed 56.25%; ALPHA +50 pp (p=0.0078),
+  BETA +37.5 pp (p=0.146); all invariants pass (BaseMut=0, gradient isolation,
+  zero-init no-op, one injection/request) and revert is bit-identical to base.
+- Sealed receipt verified offline.
+- Report: `artifacts/todo5_modular_result.md`.
+- [x] Demonstrate multi-organ mount/composition + bit-identical revert (runner-level demo;
+      still to wire through WorkbenchService for operator path).

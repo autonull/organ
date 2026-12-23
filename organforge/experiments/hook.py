@@ -29,15 +29,23 @@ class OrganHook:
     """Prefill-only socket hook with explicit per-request reset."""
 
     def __init__(
-        self, socket: Any, scale: float = 10.0, rule: str = "prefill_only"
+        self,
+        socket: Any,
+        scale: float = 10.0,
+        rule: str = "prefill_only",
+        active: bool = True,
     ) -> None:
         if rule not in ("prefill_only", "per_step"):
             raise ValueError(f"Unknown injection rule: {rule!r}")
         self.socket = socket
         self.scale = float(scale)
         self.rule = rule
+        self.active = bool(active)
         self.stats = InjectionStats()
         self._injected_this_request = False
+
+    def set_active(self, active: bool) -> None:
+        self.active = bool(active)
 
     def reset(self) -> None:
         """Start a new routed request (call once per item)."""
@@ -46,6 +54,9 @@ class OrganHook:
 
     def __call__(self, module: Any, inputs: Any, output: Any) -> Any:
         self.stats.forward_calls += 1
+        if not self.active:
+            self.stats.skipped_calls += 1
+            return output
         if self.rule == "prefill_only" and self._injected_this_request:
             self.stats.skipped_calls += 1
             return output

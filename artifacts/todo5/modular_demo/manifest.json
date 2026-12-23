@@ -1,0 +1,214 @@
+{
+  "bus_layer": 28,
+  "config": {
+    "bus_layer": 28,
+    "conditions": [
+      "base",
+      "organ"
+    ],
+    "effect_floor": 0.0,
+    "eval_split": "heldout",
+    "inference_delta_scale": 1000.0,
+    "injection_rule": "prefill_only",
+    "lr": 0.01,
+    "max_eval_items": null,
+    "max_new": 4,
+    "max_train_items": null,
+    "mcnemar_alpha": null,
+    "model_id": "SmolLM2-135M-Instruct",
+    "model_path": "SmolLM2-135M-Instruct",
+    "parse_completion_only": true,
+    "purpose": "exploratory",
+    "rank": 8,
+    "seeds": {
+      "dataset_order_seed": 0,
+      "generation_seed": 0,
+      "model_init_seed": 0,
+      "sham_seed": 1,
+      "socket_init_seed": 0
+    },
+    "skill_id": "modular_demo",
+    "target_mode": "prefill",
+    "train_delta_scale": 2.0,
+    "train_steps": 50,
+    "use_chat_template": true
+  },
+  "format": "organforge-modular-demo-v1",
+  "injection": "prefill_only_at_most_one_active_hook_per_request",
+  "items": [
+    {
+      "hash": "bf2fcb51146a37dc6a391df2e8350cc57436cba15b117099d6526067dd05170e",
+      "id": "Task ALPHA.-held-11",
+      "task": "Task ALPHA."
+    },
+    {
+      "hash": "26f8b5b84f9bd194f25f7c34473f816240fd7ca094b325f3bd7fdb4f6171e54e",
+      "id": "Task ALPHA.-held-15",
+      "task": "Task ALPHA."
+    },
+    {
+      "hash": "f7d2947849c40e22b621be603a8027622258e4941d1ac65012e9ae8762bac7e2",
+      "id": "Task ALPHA.-held-7",
+      "task": "Task ALPHA."
+    },
+    {
+      "hash": "eada34c8285e190d6e4fa65cdb04b9f0ba6d65baf7ce9c6c631bc8d915e28d7c",
+      "id": "Task ALPHA.-held-27",
+      "task": "Task ALPHA."
+    },
+    {
+      "hash": "09d9bfabe12c31b24630924f251efa61b8664dba914010f6926d1454500c2bc1",
+      "id": "Task ALPHA.-held-26",
+      "task": "Task ALPHA."
+    },
+    {
+      "hash": "a94c7a7dc4f21d5f48087162e768f479d04a204ee3920c916c5120450a51791a",
+      "id": "Task ALPHA.-held-13",
+      "task": "Task ALPHA."
+    },
+    {
+      "hash": "4997ca04456dd1715bde08041997523398a5d31fac4c16acab547706d8daa5bd",
+      "id": "Task ALPHA.-held-0",
+      "task": "Task ALPHA."
+    },
+    {
+      "hash": "63e673382939e5fa6a988a617f9996a412bc0704d94507f5dde88ee6d4a8ff79",
+      "id": "Task ALPHA.-held-18",
+      "task": "Task ALPHA."
+    },
+    {
+      "hash": "393102d95b5b112c3cb306fbf267759aa9ace8a16ca6bd240ce41459ca958285",
+      "id": "Task ALPHA.-held-21",
+      "task": "Task ALPHA."
+    },
+    {
+      "hash": "cc13fc2ac769c51c0fdbf0e1893df984c258d55eab534a2c6c20a65350196a52",
+      "id": "Task ALPHA.-held-4",
+      "task": "Task ALPHA."
+    },
+    {
+      "hash": "05547920109327f36fe5378be1ab97e28ec4a094da127fad34d7f9ca37a793cc",
+      "id": "Task ALPHA.-held-24",
+      "task": "Task ALPHA."
+    },
+    {
+      "hash": "3e6e4b478590d6c89607688c20fcb454445feecc243096c1189ddc30eed16f6d",
+      "id": "Task ALPHA.-held-28",
+      "task": "Task ALPHA."
+    },
+    {
+      "hash": "2c220884748676c7a8ff5535055a36f61336d2218f20e07ece0ea47606f4053b",
+      "id": "Task ALPHA.-held-5",
+      "task": "Task ALPHA."
+    },
+    {
+      "hash": "c901431ff92a263cffc5e40a5fbdd7008a6c2e9c20dd21f85315629b8780857e",
+      "id": "Task ALPHA.-held-3",
+      "task": "Task ALPHA."
+    },
+    {
+      "hash": "f63d9963fe51ce2a44974c1dc3e8110b0f672a522bcd8607fa6736d6ce3bc2a9",
+      "id": "Task ALPHA.-held-10",
+      "task": "Task ALPHA."
+    },
+    {
+      "hash": "2ede35fafef2e3aec8c642ca1ed8c8dced969050462d3a06d89876f5758fcbba",
+      "id": "Task ALPHA.-held-29",
+      "task": "Task ALPHA."
+    },
+    {
+      "hash": "a1bbcf9adbde5250913816c9c2ccd67a5a53a26d601ce91eb1a0b66d88d8393d",
+      "id": "Task BETA.-held-11",
+      "task": "Task BETA."
+    },
+    {
+      "hash": "83d97174292b88ee7f0cc6e52c82d6cd457edc0c146d8ebaf82c54452a95c88f",
+      "id": "Task BETA.-held-15",
+      "task": "Task BETA."
+    },
+    {
+      "hash": "96701553f83536b3b40951bd19ecb30de240bd27317b6b1e065076f1ea7a7a87",
+      "id": "Task BETA.-held-7",
+      "task": "Task BETA."
+    },
+    {
+      "hash": "00f2ed4c9842b42598bded876e3e6cabd622028dda459288bb6fbe75c30cf1eb",
+      "id": "Task BETA.-held-27",
+      "task": "Task BETA."
+    },
+    {
+      "hash": "6c6a6109be80acfe2c07bd66b33559a8ae3a8baf2e3aed44bcbffc5167853b07",
+      "id": "Task BETA.-held-26",
+      "task": "Task BETA."
+    },
+    {
+      "hash": "70f1ac09f60fd268b3499500c7b9018172d3f3dc934d17dbecc1a632f3f1608f",
+      "id": "Task BETA.-held-13",
+      "task": "Task BETA."
+    },
+    {
+      "hash": "6425ef0e04de9ca9c5d731e1f40d03c4b4d22aeb6f36774fcd5f543731d909cb",
+      "id": "Task BETA.-held-0",
+      "task": "Task BETA."
+    },
+    {
+      "hash": "4db7d5a5bf8f7bdf6e857323c8849925efb303b5252c7c1878c6f471d0da726e",
+      "id": "Task BETA.-held-18",
+      "task": "Task BETA."
+    },
+    {
+      "hash": "056915379538d3d8ac472eed957e6efe60d744312e5abd65e632b69e4604d6a3",
+      "id": "Task BETA.-held-21",
+      "task": "Task BETA."
+    },
+    {
+      "hash": "f1de9dae27ac873fe4156c0efdd417ddc3c6dd83e2f9ddd1076f40ee7977bbc3",
+      "id": "Task BETA.-held-4",
+      "task": "Task BETA."
+    },
+    {
+      "hash": "455ddf87a5c2cebe6a2bc055eeb304584f265c3bb5509ca5163109c3897877db",
+      "id": "Task BETA.-held-24",
+      "task": "Task BETA."
+    },
+    {
+      "hash": "873d229b6ea5e561f6e02997c477452560458961567c48085bc8d7d1dae69497",
+      "id": "Task BETA.-held-28",
+      "task": "Task BETA."
+    },
+    {
+      "hash": "882809d0d0731171fc0ced389e5103c3bf86ca991a08fb56c7cb307eff8c280a",
+      "id": "Task BETA.-held-5",
+      "task": "Task BETA."
+    },
+    {
+      "hash": "aa816ec55a8902d1f9c10ad69c19326cc33ff2902a6f61dcc72dea0c17cc7ad6",
+      "id": "Task BETA.-held-3",
+      "task": "Task BETA."
+    },
+    {
+      "hash": "34a96a50a1cc139a0e7284b4dc88d9c442c887c7f5d3ee5f670951d5d773b42d",
+      "id": "Task BETA.-held-10",
+      "task": "Task BETA."
+    },
+    {
+      "hash": "bd20aee01b78be52ae94964249982bd3120630b8ed5c053bd0601eb59a30026f",
+      "id": "Task BETA.-held-29",
+      "task": "Task BETA."
+    }
+  ],
+  "model_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "model_id": "SmolLM2-135M-Instruct",
+  "seed": 0,
+  "seeds": {
+    "dataset_order_seed": 0,
+    "generation_seed": 0,
+    "model_init_seed": 0,
+    "sham_seed": 1,
+    "socket_init_seed": 0
+  },
+  "skills": [
+    "Task ALPHA.",
+    "Task BETA."
+  ]
+}
