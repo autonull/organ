@@ -522,9 +522,16 @@ _SEMANTIC_OBJECTS = [
 ]
 
 
-def _generate_semantic_label_items(seed: int, n_per_class: int) -> list[dict[str, Any]]:
+def _generate_semantic_label_items(
+    seed: int, n_per_class: int, offset: int | None = None
+) -> list[dict[str, Any]]:
     rng = Random(seed)
-    offset = {_SEMANTIC_TRAIN_SEED: 0, _SEMANTIC_HELDOUT_SEED: n_per_class * 2, _SEMANTIC_OOD_SEED: n_per_class * 4}.get(seed, 0)
+    if offset is None:
+        offset = {
+            _SEMANTIC_TRAIN_SEED: 0,
+            _SEMANTIC_HELDOUT_SEED: n_per_class * 2,
+            _SEMANTIC_OOD_SEED: n_per_class * 4,
+        }.get(seed, 0)
     animals = _SEMANTIC_ANIMALS[offset:offset + n_per_class]
     objects = _SEMANTIC_OBJECTS[offset:offset + n_per_class]
     words = [(w, "A") for w in animals] + [(w, "B") for w in objects]
@@ -548,6 +555,11 @@ def _generate_semantic_label_items(seed: int, n_per_class: int) -> list[dict[str
 _SEMANTIC_TRAIN = _generate_semantic_label_items(_SEMANTIC_TRAIN_SEED, 32)
 _SEMANTIC_HELDOUT = _generate_semantic_label_items(_SEMANTIC_HELDOUT_SEED, 16)
 _SEMANTIC_OOD = _generate_semantic_label_items(_SEMANTIC_OOD_SEED, 16)
+# Fresh semantic OOD panel from previously unused words (offset 48:64 per class).
+_SEMANTIC_FRESH_OOD_SEED = 7000
+_SEMANTIC_FRESH_OOD = _generate_semantic_label_items(
+    _SEMANTIC_FRESH_OOD_SEED, 16, offset=48
+)
 
 
 # --------------------------------------------------------------------------- #
@@ -807,6 +819,32 @@ semantic_label_instruct_skill = Skill(
 )
 
 
+semantic_label_fresh_instruct_skill = Skill(
+    id="hf_semantic_label_fresh_instruct",
+    domain="semantic_label",
+    spec=_make_spec(
+        "hf_semantic_label_fresh_instruct",
+        "semantic_label",
+        [{"level": 1, "fields": "animal/object word", "compute": "arbitrary A/B label"}],
+        len(_SEMANTIC_TRAIN),
+        len(_SEMANTIC_HELDOUT),
+        len(_SEMANTIC_FRESH_OOD),
+    ),
+    grounding=_make_semantic_label_grounding(),
+    oracle=_semantic_label_oracle,
+    verify_derivation=_semantic_label_verify_derivation,
+    derive=_semantic_label_derive,
+    curriculum=[{"level": 1, "fields": "animal/object word", "compute": "arbitrary A/B label"}],
+    train_items=_SEMANTIC_TRAIN,
+    heldout_items=_SEMANTIC_HELDOUT,
+    ood_items=_SEMANTIC_FRESH_OOD,
+    leakage_audit=_leakage_audit(
+        "hf_semantic_label_fresh_instruct",
+        _SEMANTIC_TRAIN, _SEMANTIC_HELDOUT, _SEMANTIC_FRESH_OOD,
+    ),
+)
+
+
 word_length_parity_instruct_skill = Skill(
     id="hf_word_length_parity_instruct",
     domain="word_length_parity",
@@ -842,6 +880,7 @@ HF_INSTRUCT_SKILLS: dict[str, Skill] = {
     "hf_repeat_instruct": repeat_instruct_skill,
     "hf_arithmetic_mcq_instruct": arithmetic_mcq_instruct_skill,
     "hf_semantic_label_instruct": semantic_label_instruct_skill,
+    "hf_semantic_label_fresh_instruct": semantic_label_fresh_instruct_skill,
     "hf_word_length_parity_instruct": word_length_parity_instruct_skill,
 }
 
@@ -877,5 +916,6 @@ __all__ = [
     "repeat_instruct_skill",
     "arithmetic_mcq_instruct_skill",
     "semantic_label_instruct_skill",
+    "semantic_label_fresh_instruct_skill",
     "word_length_parity_instruct_skill",
 ]

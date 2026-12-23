@@ -38,6 +38,22 @@ def test_semantic_label_skill_is_clean_and_parses_letters():
     assert len(words) == 128
 
 
+def test_fresh_semantic_ood_skill_uses_unused_words():
+    fresh = get_hf_instruct_skill("hf_semantic_label_fresh_instruct")
+    original = get_hf_instruct_skill("hf_semantic_label_instruct")
+    assert fresh is not None and original is not None
+    assert fresh.leakage_audit["leakage_free"] is True
+    used = {
+        it["word"]
+        for split in (original.train_items, original.heldout_items,
+                      original.ood_items)
+        for it in split
+    }
+    fresh_ood = {it["word"] for it in fresh.ood_items}
+    assert len(fresh_ood) == 32
+    assert fresh_ood.isdisjoint(used)
+
+
 def test_word_length_parity_skill_is_balanced_and_leakage_free():
     from collections import Counter
     skill = get_hf_instruct_skill("hf_word_length_parity_instruct")

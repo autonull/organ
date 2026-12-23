@@ -42,9 +42,22 @@ revert, 39/39 sealed bundles offline-verified.
   `artifacts/todo6_candidate_b_preregistration.md` (A: OOD HOLD; B: OOD 2/3
   strict PASS, mean +33.3 pp).
 
+## Follow-up — Candidate A v2 (fresh OOD panel, 2026-12-23)
+- Dev-only method: residual on all 64 train candidates (18 base-wrong) + gate
+  margin 0.7500457763671875; dev 78.13% -> 96.88%, base-right 100%, base-wrong
+  85.7% (sealed dev receipt/invariants pass).
+- Pre-registered fresh 32-word OOD panel
+  (`hf_semantic_label_fresh_instruct`,
+  `artifacts/todo6/candidate_a_v2_preregistration.md`).
+- Fresh OOD 3 seeds identical: base 56.25% -> organ 84.38% (+28.13 pp, net +9,
+  p=0.02246), base-wrong 78.6% (11/14), base-right 88.9% (2/18 degraded), all
+  invariants/receipts pass. Strict verdict HOLD (p >= 0.01 on n=32), effect
+  above floor.
+- Report updated: `artifacts/todo6_candidate_a_result.md`.
+
 ## Remaining next steps
-- Candidate A: improve OOD generalization of residual+gate (current OOD lift
-  +3.1 pp on base-wrong 1/12); do not tune on OOD.
+- Candidate A: run a pre-registered larger fresh OOD panel and/or more
+  conservative abstention to preserve 100% base-right while keeping lift.
 - Candidate B: resolve seed-2 significance (larger OOD panel or lower-variance
   training) under a new pre-registration.
 - Candidate C: optional larger-n eval or fresh split for per-task p-values.

@@ -41,3 +41,28 @@ promoted skill. Remaining work: improve OOD generalization of residual target
 construction or calibrate a more robust abstention signal without tuning on OOD.
 
 Artifacts: `artifacts/todo6/candidate_a_*`.
+
+## Follow-up v2 — residual on all 64 train candidates + fresh OOD panel
+Dev-only sweep (`--max-train-items 64 --max-eval-items 32`) used 18 residual
+base-wrong train items and selected gate margin 0.7500457763671875:
+base 78.13% -> routed 96.88% (+18.75 pp), base-right 100%, base-wrong 85.7%
+(6/7 fixed), sealed dev receipt/invariants pass
+(`artifacts/todo6/candidate_a_v2_dev/`).
+
+Pre-registered on a **fresh OOD panel** of 32 words unused by v1
+train/dev/OOD (`hf_semantic_label_fresh_instruct`;
+`artifacts/todo6/candidate_a_v2_preregistration.md`). Fresh OOD result across
+seeds 0/1/2 (identical outcomes):
+- Base 56.25% -> organ 84.38% (**+28.13 pp**, net +9, exact McNemar p = 0.02246)
+- Base-wrong subset 0% -> 78.6% (11/14 fixed)
+- Base-right subset 88.9% (2/18 degraded)
+- All invariants and sealed receipts verify offline
+- Strict pre-registered verdict: **HOLD** on all 3 seeds (p >= alpha 0.01;
+  effect exceeds floor).
+
+The stronger residual method transfers a large OOD lift to a fresh panel, but
+still misses strict alpha 0.01 on n=32 and slightly degrades 2 base-right
+items. Next: a pre-registered larger fresh panel and/or a more conservative
+abstention rule to protect base-right while preserving the lift.
+
+Artifacts: `artifacts/todo6/candidate_a_v2_*`.
