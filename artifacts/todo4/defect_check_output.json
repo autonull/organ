@@ -1,0 +1,12 @@
+{
+  "checks": {
+    "fixture_hook_per_item": true,
+    "fixture_socket_seed": true,
+    "deterministic_repeat": true,
+    "invariants": true,
+    "repeated_invariants": true,
+    "receipt_created_and_verified": true
+  },
+  "passed": true
+}
+DEFECT CHECK PASSED

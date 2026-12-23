@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+"""Canonical real-model experiment runner CLI (TODO4 F3)."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from organforge.experiments.runner import (
+    ExperimentConfig,
+    SeedConfig,
+    resolve_hf_model_path,
+    run_experiment,
+)
+
+
+def main(argv=None) -> int:
+    p = argparse.ArgumentParser(description="Canonical OrganForge experiment runner")
+    p.add_argument("--model-id", required=True)
+    p.add_argument("--model-path", default="")
+    p.add_argument("--skill-id", required=True)
+    p.add_argument("--bus-layer", type=int, default=28)
+    p.add_argument("--train-steps", type=int, default=10)
+    p.add_argument("--lr", type=float, default=0.01)
+    p.add_argument("--rank", type=int, default=8)
+    p.add_argument("--max-new", type=int, default=32)
+    p.add_argument("--max-train-items", type=int)
+    p.add_argument("--max-eval-items", type=int)
+    p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--conditions", nargs="+", default=["base", "organ"])
+    p.add_argument("--purpose", default="exploratory")
+    p.add_argument("--effect-floor", type=float, default=0.0)
+    p.add_argument("--use-chat-template", action="store_true")
+    p.add_argument("--output", required=True)
+    args = p.parse_args(argv)
+    model_path = args.model_path or resolve_hf_model_path(args.model_id)
+    cfg = ExperimentConfig(
+        model_id=args.model_id,
+        model_path=model_path,
+        skill_id=args.skill_id,
+        bus_layer=args.bus_layer,
+        train_steps=args.train_steps,
+        lr=args.lr,
+        rank=args.rank,
+        seeds=SeedConfig(
+            model_init_seed=args.seed,
+            socket_init_seed=args.seed,
+            dataset_order_seed=args.seed,
+            generation_seed=args.seed,
+            sham_seed=args.seed + 1,
+        ),
+        max_new=args.max_new,
+        use_chat_template=args.use_chat_template,
+        max_train_items=args.max_train_items,
+        max_eval_items=args.max_eval_items,
+        conditions=tuple(args.conditions),
+        purpose=args.purpose,
+        effect_floor=args.effect_floor,
+    )
+    result = run_experiment(cfg, args.output)
+    print(json.dumps(result["summary"], indent=2, sort_keys=True))
+    return 0 if result["summary"]["invariants_ok"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -13,7 +13,7 @@ stays backend-agnostic.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field
 from hashlib import sha256
 from typing import Any, Callable
 
@@ -165,6 +165,57 @@ class EvalPanel:
         )
 
 
+@dataclass(frozen=True)
+class PerItemDiagnostic:
+    """Diagnostic result for a single item (the canonical per-item record)."""
+
+    item_id: str
+    item_hash: str
+    family: str
+    category: str
+    seed: int
+    condition: str
+    model_fingerprint: str
+    prompt_hash: str
+    config_hash: str
+    raw_completion: str
+    parsed_answer: str
+    grader_result: bool
+    grader_name: str
+    failure_category: str
+    token_counts: dict[str, int]
+    latency_s: float
+    cost: dict[str, Any]
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+    def deterministic_dict(self) -> dict[str, Any]:
+        """Deterministic fields only (excludes wall-clock timing/cost)."""
+        d = self.to_dict()
+        d.pop("latency_s", None)
+        d.pop("cost", None)
+        return d
+
+
+def categorize_failure(
+    raw_completion: str,
+    parsed_answer: str,
+    grader_result: bool,
+    reference: str,
+) -> str:
+    """Classify a per-item outcome into a failure category."""
+    if not raw_completion or not raw_completion.strip():
+        return "empty_response"
+    if not parsed_answer or not parsed_answer.strip():
+        return "extraction_failed"
+    if grader_result:
+        return "correct"
+    if parsed_answer == reference:
+        return "grader_failed"
+    return "wrong_answer"
+
+
 def _grader_for(name: str) -> Callable[[str, str], bool]:
     if name == "exact_match":
         return exact_match_grader
@@ -175,4 +226,6 @@ __all__ = [
     "PanelSpec",
     "EvalPanelResult",
     "EvalPanel",
+    "PerItemDiagnostic",
+    "categorize_failure",
 ]

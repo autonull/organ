@@ -11,7 +11,13 @@ from typing import Any
 
 from organforge.eval.graders import exact_match_grader, normalize_answer
 from organforge.eval.loader import BenchmarkItem, LoaderRegistry
-from organforge.eval.panel import EvalPanel, PanelSpec, _grader_for
+from organforge.eval.panel import (
+    EvalPanel,
+    PanelSpec,
+    PerItemDiagnostic,
+    _grader_for,
+    categorize_failure,
+)
 from organforge.eval.crux_eval import CRUXEvalLoader
 from organforge.eval.bbh import BBHLoader
 from organforge.eval.gsm8k import GSM8KLoader
@@ -212,72 +218,6 @@ class DiagnosticLoader:
     def leakage_audit(self, training: list[BenchmarkItem]):
         from organforge.eval.loader import LeakageAudit
         return LeakageAudit.compute(self.load(), training)
-
-
-# ---------------------------------------------------------------------------
-# Per-item diagnostic result
-# ---------------------------------------------------------------------------
-
-@dataclass(frozen=True)
-class PerItemDiagnostic:
-    """Diagnostic result for a single item."""
-    item_id: str
-    item_hash: str
-    family: str
-    category: str
-    seed: int
-    condition: str  # e.g., "base", "organ", "sham", "null"
-    model_fingerprint: str
-    prompt_hash: str
-    config_hash: str
-    raw_completion: str
-    parsed_answer: str
-    grader_result: bool
-    grader_name: str
-    failure_category: str  # "correct", "wrong_answer", "extraction_failed", "grader_failed", "request_failed", "model_unavailable", "empty_response"
-    token_counts: dict[str, int]
-    latency_s: float
-    cost: dict[str, Any]
-
-    def to_dict(self) -> dict[str, Any]:
-        return {
-            "item_id": self.item_id,
-            "item_hash": self.item_hash,
-            "family": self.family,
-            "category": self.category,
-            "seed": self.seed,
-            "condition": self.condition,
-            "model_fingerprint": self.model_fingerprint,
-            "prompt_hash": self.prompt_hash,
-            "config_hash": self.config_hash,
-            "raw_completion": self.raw_completion,
-            "parsed_answer": self.parsed_answer,
-            "grader_result": self.grader_result,
-            "grader_name": self.grader_name,
-            "failure_category": self.failure_category,
-            "token_counts": self.token_counts,
-            "latency_s": self.latency_s,
-            "cost": self.cost,
-        }
-
-
-def categorize_failure(
-    raw_completion: str,
-    parsed_answer: str,
-    grader_result: bool,
-    reference: str,
-) -> str:
-    """Categorize the failure mode."""
-    if not raw_completion or not raw_completion.strip():
-        return "empty_response"
-    if not parsed_answer or not parsed_answer.strip():
-        return "extraction_failed"
-    if grader_result:
-        return "correct"
-    # Grader failed - check if it's extraction vs wrong answer
-    if parsed_answer == reference:
-        return "grader_failed"  # Should not happen with exact_match
-    return "wrong_answer"
 
 
 # ---------------------------------------------------------------------------

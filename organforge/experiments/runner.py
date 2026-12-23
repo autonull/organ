@@ -1,0 +1,519 @@
+"""Canonical real-model experiment runner (TODO4 F1-F3).
+
+One runner, one manifest, one receipt format. Implements the shared hook,
+explicit seed roles, deterministic dataset ordering, per-item diagnostic
+records, invariant checks, and sealed receipt export/verification.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import random
+import sqlite3
+import time
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
+from typing import Any
+
+import torch
+import torch.nn.functional as F
+
+from organforge.adapters.hf import HFAdapter
+from organforge.bus.schemas import Receipt, canonical
+from organforge.eval.panel import PerItemDiagnostic, categorize_failure
+from organforge.evidence.event_log import EventLog
+from organforge.evidence.receipts import store_receipt
+from organforge.evidence.verify import verify_bundle
+from organforge.experiments.hook import OrganHook, register_organ_hook
+from organforge.train.socket_train import (
+    TorchSocket,
+    host_fingerprint,
+    train_socket,
+    zero_init_socket_is_noop,
+)
+
+
+@dataclass(frozen=True)
+class SeedConfig:
+    model_init_seed: int = 0
+    socket_init_seed: int = 0
+    dataset_order_seed: int = 0
+    generation_seed: int = 0
+    sham_seed: int = 0
+
+    def to_dict(self) -> dict[str, int]:
+        return asdict(self)
+
+
+@dataclass(frozen=True)
+class ExperimentConfig:
+    model_id: str
+    model_path: str
+    skill_id: str
+    bus_layer: int = 28
+    train_steps: int = 10
+    lr: float = 0.01
+    rank: int = 8
+    seeds: SeedConfig = field(default_factory=SeedConfig)
+    max_new: int = 32
+    use_chat_template: bool = False
+    train_delta_scale: float = 2.0
+    inference_delta_scale: float = 10.0
+    max_train_items: int | None = None
+    max_eval_items: int | None = None
+    conditions: tuple[str, ...] = ("base", "organ")
+    purpose: str = "exploratory"
+    effect_floor: float = 0.0
+
+    def to_dict(self) -> dict[str, Any]:
+        d = asdict(self)
+        d["conditions"] = list(self.conditions)
+        return d
+
+
+def resolve_hf_model_path(model_id: str) -> str:
+    """Resolve a local HF cache snapshot without network access."""
+    if os.path.exists(model_id):
+        return model_id
+    hub = os.environ.get("HF_HOME")
+    cache = Path(hub) / "hub" if hub else Path.home() / ".cache" / "huggingface" / "hub"
+    key = model_id.replace("/", "--")
+    folder = cache / ("models--" + key)
+    if not folder.exists() and cache.exists():
+        suffix = "--" + key.split("--")[-1]
+        matches = [p for p in cache.glob("models--*") if p.name.endswith(suffix)]
+        if len(matches) == 1:
+            folder = matches[0]
+    ref = folder / "refs" / "main"
+    snapshots = folder / "snapshots"
+    if ref.exists():
+        candidate = snapshots / ref.read_text().strip()
+        if (candidate / "config.json").exists():
+            return str(candidate)
+    if snapshots.exists():
+        for candidate in sorted(snapshots.iterdir(), reverse=True):
+            if (candidate / "config.json").exists():
+                return str(candidate)
+    raise FileNotFoundError(f"HF model {model_id!r} not found in cache {cache}")
+
+
+def get_skill(skill_id: str):
+    from organforge.skills.hf_instruct import get_hf_instruct_skill
+    from organforge.skills.hf_completion import get_hf_skill as get_hf_completion_skill
+    from organforge.skills.hf_skills import get_hf_skill as get_hf_arithmetic_skill
+    from organforge.skills.hf_simple import get_hf_simple_skill
+    from organforge.skills.hf_natural_completion import get_hf_natural_skill
+    from organforge.skills.hf_next_word import get_hf_next_word_skill
+    from organforge.skills.hf_completion_chat import get_hf_completion_chat_skill
+    from organforge.skills.hf_next_word_chat import get_hf_next_word_chat_skill
+    from organforge.skills.hf_repeat_chat import get_hf_repeat_chat_skill
+
+    for getter in (
+        get_hf_instruct_skill,
+        get_hf_completion_skill,
+        get_hf_arithmetic_skill,
+        get_hf_simple_skill,
+        get_hf_natural_skill,
+        get_hf_next_word_skill,
+        get_hf_completion_chat_skill,
+        get_hf_next_word_chat_skill,
+        get_hf_repeat_chat_skill,
+    ):
+        skill = getter(skill_id)
+        if skill is not None:
+            return skill
+    raise ValueError(f"Skill not found: {skill_id}")
+
+
+def _item_hash(skill_id: str, item: dict[str, Any]) -> str:
+    material = f"{skill_id}|{item['id']}|{item['prompt']}"
+    return hashlib.sha256(material.encode("utf-8")).hexdigest()
+
+
+def ordered_items(items: list[dict[str, Any]], seed: int) -> list[dict[str, Any]]:
+    """Explicit deterministic dataset order: sort by id, then seeded shuffle."""
+    ordered = sorted(items, key=lambda it: str(it["id"]))
+    random.Random(seed).shuffle(ordered)
+    return ordered
+
+
+def compute_cross_entropy_target_delta(
+    wrapper: Any,
+    adapter: HFAdapter,
+    prompt: str,
+    answer: str,
+    bus_layer: int,
+    use_chat_template: bool = False,
+) -> torch.Tensor:
+    """Task-loss target: negative CE gradient at the bus layer."""
+    prompt_ids = adapter._encode_ids(prompt, use_chat_template=use_chat_template)
+    answer_ids = adapter._encode_ids(answer, use_chat_template=False)
+    if not answer_ids:
+        raise ValueError(f"Empty answer: {answer!r}")
+    input_tensor = torch.tensor([prompt_ids + answer_ids], dtype=torch.long)
+
+    wrapper.eval()
+    with torch.no_grad():
+        hidden = wrapper.forward(input_tensor, layer_override=bus_layer)
+    hidden = hidden.detach().requires_grad_(True)
+    final_hidden = wrapper.continue_from_layer(hidden, start_layer=bus_layer)
+    logits = wrapper.get_logits_from_hidden(final_hidden)[0, len(prompt_ids) - 1, :]
+    loss = F.cross_entropy(logits.unsqueeze(0), torch.tensor([answer_ids[0]]))
+    grad = torch.autograd.grad(loss, hidden)[0]
+    return (-grad[0, len(prompt_ids) - 1, :]).detach().clone()
+
+
+def build_training_dataset(
+    wrapper: Any,
+    adapter: HFAdapter,
+    skill: Any,
+    bus_layer: int,
+    use_chat_template: bool,
+    delta_scale: float,
+    order_seed: int,
+    max_items: int | None = None,
+) -> tuple[list[tuple[torch.Tensor, torch.Tensor]], list[str]]:
+    items = ordered_items(list(skill.train_items), order_seed)
+    if max_items is not None:
+        items = items[:max_items]
+    dataset = []
+    ids = []
+    for item in items:
+        prompt, answer = item["prompt"], item["answer"]
+        wrapper.eval()
+        with torch.no_grad():
+            ids_in = adapter._encode_ids(prompt, use_chat_template=use_chat_template)
+            hidden = wrapper.forward(torch.tensor([ids_in], dtype=torch.long), layer_override=bus_layer)
+            core_state = hidden[0, len(ids_in) - 1, :].to(torch.float32)
+        target = compute_cross_entropy_target_delta(
+            wrapper, adapter, prompt, answer, bus_layer, use_chat_template
+        ) * delta_scale
+        dataset.append((core_state, target))
+        ids.append(str(item["id"]))
+    return dataset, ids
+
+
+def make_sham_socket(trained: TorchSocket, seed: int) -> TorchSocket:
+    """Random non-zero socket matched to the trained delta magnitude."""
+    sham = TorchSocket(trained.d_model, trained.rank)
+    state = torch.random.get_rng_state()
+    try:
+        torch.manual_seed(seed)
+        with torch.no_grad():
+            sham.B.copy_(torch.randn_like(sham.B) * 0.01)
+            rms = float(trained.A.float().pow(2).mean().sqrt().item())
+            rom = torch.randn_like(sham.A)
+            actual = float(rom.pow(2).mean().sqrt().item())
+            sham.A.copy_(rom * (rms / actual if actual > 0 else 0.0))
+    finally:
+        torch.random.set_rng_state(state)
+    return sham
+
+
+def _condition_socket(
+    condition: str, trained: TorchSocket, config: ExperimentConfig, zero_socket: TorchSocket
+) -> TorchSocket | None:
+    if condition == "base":
+        return None
+    if condition == "organ":
+        return trained
+    if condition == "sham":
+        return make_sham_socket(trained, config.seeds.sham_seed)
+    if condition == "null":
+        return zero_socket
+    raise ValueError(f"Unknown condition: {condition}")
+
+
+def evaluate_condition(
+    adapter: HFAdapter,
+    skill: Any,
+    items: list[dict[str, Any]],
+    config: ExperimentConfig,
+    condition: str,
+    socket: TorchSocket | None,
+    model_fingerprint: str,
+    config_hash: str,
+) -> tuple[list[PerItemDiagnostic], float, dict[str, Any]]:
+    hook = None
+    handle = None
+    if socket is not None:
+        hook = OrganHook(socket, scale=config.inference_delta_scale)
+        handle = register_organ_hook(adapter, config.bus_layer, hook)
+    records: list[PerItemDiagnostic] = []
+    correct = 0
+    try:
+        for item in items:
+            if hook is not None:
+                hook.reset()
+            prompt = item["prompt"]
+            start = time.perf_counter()
+            tokens = list(
+                adapter.generate(
+                    prompt,
+                    {
+                        "max_new": config.max_new,
+                        "temperature": 0.0,
+                        "seed": config.seeds.generation_seed,
+                        "use_chat_template": config.use_chat_template,
+                    },
+                )
+            )
+            latency = time.perf_counter() - start
+            raw_completion = "".join(tokens)
+            parsed = skill.grounding.parse(prompt + raw_completion)
+            parsed_answer = parsed.fields.get("answer", "") if parsed else ""
+            expected = str(item["answer"])
+            ok = parsed_answer.strip().lower() == expected.strip().lower()
+            if ok:
+                correct += 1
+            tokens_in = len(adapter._encode_ids(prompt, use_chat_template=config.use_chat_template))
+            records.append(
+                PerItemDiagnostic(
+                    item_id=str(item["id"]),
+                    item_hash=_item_hash(skill.id, item)[:16],
+                    family=skill.id,
+                    category=item.get("category", skill.id),
+                    seed=config.seeds.generation_seed,
+                    condition=condition,
+                    model_fingerprint=model_fingerprint,
+                    prompt_hash=hashlib.sha256(prompt.encode("utf-8")).hexdigest()[:16],
+                    config_hash=config_hash,
+                    raw_completion=raw_completion,
+                    parsed_answer=parsed_answer,
+                    grader_result=ok,
+                    grader_name="exact_match",
+                    failure_category=categorize_failure(
+                        raw_completion, parsed_answer, ok, expected
+                    ),
+                    token_counts={"input": tokens_in, "output": len(tokens)},
+                    latency_s=latency,
+                    cost={"latency_s": latency},
+                )
+            )
+    finally:
+        if handle is not None:
+            handle.remove()
+    stats = asdict(hook.stats) if hook is not None else {"requests": 0, "forward_calls": 0, "injections": 0, "skipped_calls": 0}
+    accuracy = correct / len(items) if items else 0.0
+    return records, accuracy, stats
+
+
+def manifest_hash(manifest: dict[str, Any]) -> str:
+    return hashlib.sha256(canonical(manifest).encode("utf-8")).hexdigest()
+
+
+def _verdict(config: ExperimentConfig, summary: dict[str, Any], invariants_ok: bool) -> str:
+    if not invariants_ok:
+        return "FAIL"
+    if config.purpose == "defect_check":
+        return "PASS"
+    if config.purpose == "confirmation":
+        acc = summary.get("accuracy", {})
+        base = acc.get("base", 0.0)
+        organ = acc.get("organ", 0.0)
+        sham = acc.get("sham", base)
+        if organ - max(base, sham) >= config.effect_floor:
+            return "PASS"
+        return "HOLD"
+    return "HOLD"
+
+
+def run_experiment(
+    config: ExperimentConfig,
+    output_dir: str | Path | None = None,
+) -> dict[str, Any]:
+    """Run a canonical experiment and optionally write manifest/records/receipt."""
+    started = time.perf_counter()
+    model_path = resolve_hf_model_path(config.model_path)
+    # Role 1: model init seed, applied before model construction/load.
+    torch.manual_seed(config.seeds.model_init_seed)
+    adapter = HFAdapter.from_pretrained(
+        id=config.model_id,
+        model_path=model_path,
+        bus_layer=config.bus_layer,
+        seed=config.seeds.model_init_seed,
+    )
+    if config.use_chat_template:
+        adapter.set_chat_template(True)
+    adapter.freeze()
+    wrapper = adapter.model
+    model_fp = adapter.fingerprint()
+
+    skill = get_skill(config.skill_id)
+    eval_items = ordered_items(list(skill.heldout_items), config.seeds.dataset_order_seed)
+    if config.max_eval_items is not None:
+        eval_items = eval_items[: config.max_eval_items]
+
+    dataset, train_ids = build_training_dataset(
+        wrapper,
+        adapter,
+        skill,
+        config.bus_layer,
+        config.use_chat_template,
+        config.train_delta_scale,
+        config.seeds.dataset_order_seed,
+        config.max_train_items,
+    )
+    if not dataset:
+        raise RuntimeError("Empty training dataset")
+
+    sample_core = dataset[0][0]
+    # Role 2: socket init seed, applied before TorchSocket construction.
+    torch.manual_seed(config.seeds.socket_init_seed)
+    socket = TorchSocket(d_model=adapter.d_model, rank=config.rank)
+    zero_socket = TorchSocket(d_model=adapter.d_model, rank=config.rank)
+    zero_noop = zero_init_socket_is_noop(zero_socket, sample_core)
+
+    train_result = train_socket(
+        host=wrapper,
+        socket=socket,
+        dataset=dataset,
+        steps=config.train_steps,
+        lr=config.lr,
+        seed=config.seeds.socket_init_seed,
+    )
+    host_mutated = host_fingerprint(wrapper) != train_result.host_fingerprint_before
+    invariants = {
+        "base_mut_zero": bool(
+            train_result.host_fingerprint_before == train_result.host_fingerprint_after
+            and not train_result.host_mutated
+            and not host_mutated
+            and adapter.fingerprint() == model_fp
+        ),
+        "gradient_isolation": bool(
+            train_result.host_grads_all_none and train_result.socket_grad_nonzero
+        ),
+        "zero_init_noop": bool(zero_noop),
+    }
+
+    cfg_hash = hashlib.sha256(canonical(config.to_dict()).encode("utf-8")).hexdigest()[:16]
+    manifest = {
+        "format": "organforge-experiment-v1",
+        "purpose": config.purpose,
+        "model_id": config.model_id,
+        "model_path": model_path,
+        "model_fingerprint": model_fp,
+        "skill_id": skill.id,
+        "config": config.to_dict(),
+        "seed_roles": config.seeds.to_dict(),
+        "injection_rule": "prefill_only_once_per_request",
+        "items": [
+            {"id": str(it["id"]), "hash": _item_hash(skill.id, it)}
+            for it in eval_items
+        ],
+        "train_item_ids": train_ids,
+    }
+    m_hash = manifest_hash(manifest)
+
+    records: list[dict[str, Any]] = []
+    accuracy: dict[str, float] = {}
+    injection: dict[str, Any] = {}
+    for condition in config.conditions:
+        cond_socket = _condition_socket(condition, socket, config, zero_socket)
+        cond_records, cond_acc, stats = evaluate_condition(
+            adapter, skill, eval_items, config, condition, cond_socket, model_fp, cfg_hash
+        )
+        records.extend(r.to_dict() for r in cond_records)
+        accuracy[condition] = cond_acc
+        expected = len(eval_items) if cond_socket is not None else 0
+        injection[condition] = {
+            **stats,
+            "expected_injections": expected,
+            "ok": stats["injections"] == expected and stats["requests"] == expected,
+        }
+
+    invariants["injection_count"] = all(v["ok"] for v in injection.values())
+    invariants_ok = all(bool(v) for v in invariants.values())
+
+    determinism = {}
+    for seed_name, seed_value in config.seeds.to_dict().items():
+        determinism[seed_name] = seed_value
+
+    summary = {
+        "manifest_hash": m_hash,
+        "purpose": config.purpose,
+        "model_id": config.model_id,
+        "skill_id": skill.id,
+        "conditions": list(config.conditions),
+        "accuracy": accuracy,
+        "lift": {
+            c: accuracy[c] - accuracy.get("base", 0.0)
+            for c in config.conditions
+            if c != "base"
+        },
+        "n_eval_items": len(eval_items),
+        "n_train_items": len(dataset),
+        "train_result": {
+            "host_mutated": train_result.host_mutated,
+            "host_grads_all_none": train_result.host_grads_all_none,
+            "socket_grad_nonzero": train_result.socket_grad_nonzero,
+            "steps": train_result.steps,
+            "loss": train_result.loss,
+        },
+        "injection": injection,
+        "invariants": invariants,
+        "invariants_ok": invariants_ok,
+        "seeds": determinism,
+        "wall_time_s": time.perf_counter() - started,
+    }
+    verdict = _verdict(config, summary, invariants_ok)
+    summary["verdict"] = verdict
+
+    output_path = Path(output_dir) if output_dir is not None else None
+    receipt_dict = None
+    if output_path is not None:
+        output_path.mkdir(parents=True, exist_ok=True)
+        (output_path / "manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=True))
+        with (output_path / "per_item.jsonl").open("w") as fh:
+            for rec in records:
+                fh.write(json.dumps(rec, sort_keys=True) + "\n")
+        db_path = output_path / "run.db"
+        with EventLog.open(str(db_path), recover=True) as log:
+            event_seq = log.append(
+                "experiment",
+                {
+                    "manifest_hash": m_hash,
+                    "verdict": verdict,
+                    "accuracy": accuracy,
+                    "purpose": config.purpose,
+                },
+            )
+        event_id = f"experiment-{event_seq}"
+        receipt = Receipt(
+            manifest_hash=m_hash,
+            verdict=verdict,
+            holm_adjusted_p=None,
+            i0_report=invariants,
+            void=False,
+            metrics={
+                "accuracy": accuracy,
+                "lift": summary["lift"],
+                "n_eval_items": summary["n_eval_items"],
+                "n_train_items": summary["n_train_items"],
+            },
+            cost={
+                "wall_time_s": summary["wall_time_s"],
+                "train_steps": config.train_steps,
+            },
+            event_id=event_id,
+        ).seal()
+        conn = sqlite3.connect(str(db_path))
+        try:
+            store_receipt(conn, event_id, receipt)
+        finally:
+            conn.close()
+        verify_bundle(str(db_path))
+        summary["receipt_sha256"] = receipt.sha256
+        summary["receipt_event_id"] = event_id
+        summary["receipt_verified"] = True
+        receipt_dict = receipt.to_dict()
+        (output_path / "summary.json").write_text(json.dumps(summary, indent=2, sort_keys=True))
+    return {
+        "manifest": manifest,
+        "manifest_hash": m_hash,
+        "records": records,
+        "summary": summary,
+        "receipt": receipt_dict,
+    }

@@ -1,0 +1,7 @@
+P3_HOOK_INJECTION_COUNT_ACROSS_TWO_ITEMS= 1
+EXPECTED_PER_ITEM=2 (2 prefill injections), got 1
+Traceback (most recent call last):
+  File "<stdin>", line 30, in <module>
+AssertionError: old P3 hook injects 1 times for 2 items; expected 2
+SEED_CONTROLS_SOCKET_INIT: B_differs_when_global_state_differs= True
+SEED_APPLIED_BEFORE_SOCKET_INIT: FAIL (train_socket calls torch.manual_seed after socket construction)

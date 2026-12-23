@@ -83,8 +83,6 @@ def host_fingerprint(model: nn.Module) -> str:
         data = p.detach().cpu().to(torch.float32).numpy().tobytes()
         hasher.update(data)
     return hasher.hexdigest()
-    
-    return hasher.hexdigest()
 
 
 def train_socket(
@@ -103,7 +101,9 @@ def train_socket(
     - One injection per routed prefill: each dataset item is a routed prefill.
     - Host in bf16, socket grads in fp32.
     """
-    torch.manual_seed(seed)
+    # Seed ownership: callers seed before constructing the socket. This
+    # function consumes no RNG so it cannot silently override init seeds.
+    _ = seed
 
     # Save original host state to restore after training (prevents dtype conversion artifacts).
     original_state = {name: p.data.clone() for name, p in host.named_parameters()}

@@ -1,0 +1,68 @@
+{
+  "config": {
+    "bus_layer": 28,
+    "conditions": [
+      "base",
+      "organ"
+    ],
+    "effect_floor": 0.0,
+    "inference_delta_scale": 10.0,
+    "lr": 0.01,
+    "max_eval_items": 4,
+    "max_new": 16,
+    "max_train_items": 4,
+    "model_id": "SmolLM2-135M-Instruct",
+    "model_path": "SmolLM2-135M-Instruct",
+    "purpose": "exploratory",
+    "rank": 8,
+    "seeds": {
+      "dataset_order_seed": 0,
+      "generation_seed": 0,
+      "model_init_seed": 0,
+      "sham_seed": 1,
+      "socket_init_seed": 0
+    },
+    "skill_id": "hf_repeat_instruct",
+    "train_delta_scale": 2.0,
+    "train_steps": 10,
+    "use_chat_template": true
+  },
+  "format": "organforge-experiment-v1",
+  "injection_rule": "prefill_only_once_per_request",
+  "items": [
+    {
+      "hash": "9a9fd92930a5d4c71499d25b11a61731edd59d44a60e5985add6574de3184978",
+      "id": "repeat-instruct-2000-004"
+    },
+    {
+      "hash": "052cf5c122816f692b1d899a88a2de96280a356702b19d2f7b7aa37f52a14145",
+      "id": "repeat-instruct-2000-001"
+    },
+    {
+      "hash": "64e16ba9b5a4f4303a9a8d9ab330cdb20251c8264cb7dc95e89a96143669e47b",
+      "id": "repeat-instruct-2000-005"
+    },
+    {
+      "hash": "5fc0b7f2f8ac8aa56c5b42be0dfd0cf78730732d6d78b77110ca5fc7ebd6cfc7",
+      "id": "repeat-instruct-2000-002"
+    }
+  ],
+  "model_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "model_id": "SmolLM2-135M-Instruct",
+  "model_path": "/home/me/.cache/huggingface/hub/models--HuggingFaceTB--SmolLM2-135M-Instruct/snapshots/12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "purpose": "exploratory",
+  "seed_roles": {
+    "dataset_order_seed": 0,
+    "generation_seed": 0,
+    "model_init_seed": 0,
+    "sham_seed": 1,
+    "socket_init_seed": 0
+  },
+  "skill_id": "hf_repeat_instruct",
+  "train_item_ids": [
+    "repeat-instruct-1000-010",
+    "repeat-instruct-1000-014",
+    "repeat-instruct-1000-005",
+    "repeat-instruct-1000-001"
+  ]
+}

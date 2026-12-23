@@ -1,0 +1,64 @@
+{
+  "t1_repeat_instruct": {
+    "accuracy": {
+      "base": 0.0,
+      "organ": 0.0
+    },
+    "lift": {
+      "organ": 0.0
+    },
+    "invariants_ok": true,
+    "injection": {
+      "base": {
+        "requests": 0,
+        "forward_calls": 0,
+        "injections": 0,
+        "skipped_calls": 0,
+        "expected_injections": 0,
+        "ok": true
+      },
+      "organ": {
+        "requests": 4,
+        "forward_calls": 64,
+        "injections": 4,
+        "skipped_calls": 60,
+        "expected_injections": 4,
+        "ok": true
+      }
+    },
+    "wall_time_s": 35.48117500799981,
+    "manifest_hash": "620e0c9500565873fde422624ed7a35adc184fc000abea867e5790bd2faa937e",
+    "receipt_verified": true
+  },
+  "t2_arith_layer14": {
+    "accuracy": {
+      "base": 0.75,
+      "organ": 0.75
+    },
+    "lift": {
+      "organ": 0.0
+    },
+    "invariants_ok": true,
+    "injection": {
+      "base": {
+        "requests": 0,
+        "forward_calls": 0,
+        "injections": 0,
+        "skipped_calls": 0,
+        "expected_injections": 0,
+        "ok": true
+      },
+      "organ": {
+        "requests": 4,
+        "forward_calls": 64,
+        "injections": 4,
+        "skipped_calls": 60,
+        "expected_injections": 4,
+        "ok": true
+      }
+    },
+    "wall_time_s": 35.48602685199967,
+    "manifest_hash": "b228995c27bba37ec149ae0412293df0c6f6823ae64fa70aca449ee76382be25",
+    "receipt_verified": true
+  }
+}
