@@ -1,0 +1,4 @@
+first_vowel acc 0.1875 [('seal', 'B', 'A', 'A'), ('desk', 'B', 'A', 'A'), ('drawer', 'B', 'A', 'A'), ('owl', 'A', 'A', 'A')]
+len_even acc 0.5625 [('seal', 'A', 'A', 'A'), ('desk', 'A', 'A', 'A'), ('drawer', 'A', 'A', 'A'), ('owl', 'B', 'A', 'A')]
+has_e acc 0.375 [('seal', 'A', 'A', 'A'), ('desk', 'A', 'A', 'A'), ('drawer', 'A', 'A', 'A'), ('owl', 'B', 'A', 'A')]
+last_vowel acc 0.125 [('seal', 'B', 'A', 'A'), ('desk', 'B', 'A', 'A'), ('drawer', 'B', 'A', 'A'), ('owl', 'B', 'A', 'A')]

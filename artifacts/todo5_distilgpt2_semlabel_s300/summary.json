@@ -1,0 +1,78 @@
+{
+  "accuracy": {
+    "base": 0.0,
+    "organ": 0.5
+  },
+  "conditions": [
+    "base",
+    "organ"
+  ],
+  "eval_split": "heldout",
+  "injection": {
+    "base": {
+      "expected_injections": 0,
+      "forward_calls": 0,
+      "injections": 0,
+      "ok": true,
+      "requests": 0,
+      "skipped_calls": 0
+    },
+    "organ": {
+      "expected_injections": 32,
+      "forward_calls": 128,
+      "injections": 32,
+      "ok": true,
+      "requests": 32,
+      "skipped_calls": 96
+    }
+  },
+  "invariants": {
+    "base_mut_zero": true,
+    "gradient_isolation": true,
+    "injection_count": true,
+    "zero_init_noop": true
+  },
+  "invariants_ok": true,
+  "lift": {
+    "organ": 0.5
+  },
+  "manifest_hash": "f67afcb727a4fc54185f26ab94d087ae7d4ffb085c51f0af6b2d2813fc937b82",
+  "model_id": "distilgpt2",
+  "n_eval_items": 32,
+  "n_train_items": 64,
+  "paired_stats": {
+    "organ": {
+      "accuracy_diff": 0.5,
+      "alpha": 0.05,
+      "base_accuracy": 0.0,
+      "discordant_base_right_treatment_wrong": 0,
+      "discordant_base_wrong_treatment_right": 16,
+      "mcnemar_exact_p": 3.1e-05,
+      "n": 32,
+      "net_corrected_items": 16,
+      "significant": true,
+      "treatment_accuracy": 0.5
+    }
+  },
+  "purpose": "exploratory",
+  "receipt_event_id": "experiment-1",
+  "receipt_sha256": "3261b1f6d8d0e23755dbf1fb9f670377e6b6fcb499aad56134e3ae909eee7dbb",
+  "receipt_verified": true,
+  "seeds": {
+    "dataset_order_seed": 0,
+    "generation_seed": 0,
+    "model_init_seed": 0,
+    "sham_seed": 1,
+    "socket_init_seed": 0
+  },
+  "skill_id": "hf_semantic_label_instruct",
+  "train_result": {
+    "host_grads_all_none": true,
+    "host_mutated": false,
+    "loss": 0.00017289797832063415,
+    "socket_grad_nonzero": true,
+    "steps": 50
+  },
+  "verdict": "HOLD",
+  "wall_time_s": 66.41336825199869
+}

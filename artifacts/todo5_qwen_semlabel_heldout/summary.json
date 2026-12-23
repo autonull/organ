@@ -1,0 +1,78 @@
+{
+  "accuracy": {
+    "base": 0.78125,
+    "organ": 0.5
+  },
+  "conditions": [
+    "base",
+    "organ"
+  ],
+  "eval_split": "heldout",
+  "injection": {
+    "base": {
+      "expected_injections": 0,
+      "forward_calls": 0,
+      "injections": 0,
+      "ok": true,
+      "requests": 0,
+      "skipped_calls": 0
+    },
+    "organ": {
+      "expected_injections": 32,
+      "forward_calls": 64,
+      "injections": 32,
+      "ok": true,
+      "requests": 32,
+      "skipped_calls": 32
+    }
+  },
+  "invariants": {
+    "base_mut_zero": true,
+    "gradient_isolation": true,
+    "injection_count": true,
+    "zero_init_noop": true
+  },
+  "invariants_ok": true,
+  "lift": {
+    "organ": -0.28125
+  },
+  "manifest_hash": "481fcd83907f8d6aa7b842beca06143a70095053690d4f8e1aa99692002b409f",
+  "model_id": "Qwen2.5-0.5B-Instruct",
+  "n_eval_items": 32,
+  "n_train_items": 64,
+  "paired_stats": {
+    "organ": {
+      "accuracy_diff": -0.28125,
+      "alpha": 0.05,
+      "base_accuracy": 0.78125,
+      "discordant_base_right_treatment_wrong": 16,
+      "discordant_base_wrong_treatment_right": 7,
+      "mcnemar_exact_p": 0.09314,
+      "n": 32,
+      "net_corrected_items": -9,
+      "significant": false,
+      "treatment_accuracy": 0.5
+    }
+  },
+  "purpose": "exploratory",
+  "receipt_event_id": "experiment-1",
+  "receipt_sha256": "0a7f98c810d6f3eeacdf8524cf873b6d52612eb5f6e4742ed6872e94098d5374",
+  "receipt_verified": true,
+  "seeds": {
+    "dataset_order_seed": 0,
+    "generation_seed": 0,
+    "model_init_seed": 0,
+    "sham_seed": 1,
+    "socket_init_seed": 0
+  },
+  "skill_id": "hf_semantic_label_instruct",
+  "train_result": {
+    "host_grads_all_none": true,
+    "host_mutated": false,
+    "loss": 0.0010564547018202574,
+    "socket_grad_nonzero": true,
+    "steps": 50
+  },
+  "verdict": "HOLD",
+  "wall_time_s": 240.9488412669998
+}

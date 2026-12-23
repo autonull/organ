@@ -1,0 +1,2 @@
+SmolLM2-360M 32 960 s 14.1 acc 0.0 [('\n\nWord:', ''), ('\n\nQuestion ', ''), ('\n\nBat', ''), ('\n\nWord:', '')]
+SmolLM2-135M 30 576 s 7.2 acc 0.0 [('\n\nExample:', ''), ('\n\nExample:', ''), ('\n\nExample:', ''), ('\n\nExample:', '')]

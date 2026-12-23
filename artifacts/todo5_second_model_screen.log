@@ -1,0 +1,2 @@
+load Qwen2.5-0.5B-Instruct 24 896 5.557570934295654
+4 items max_new2 time 7.627291440963745 acc 0.75 [('semlabel-3000-003', 'B'), ('semlabel-3000-007', 'A'), ('semlabel-3000-029', 'B'), ('semlabel-3000-020', 'B')]

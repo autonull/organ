@@ -67,3 +67,15 @@ or the direction is documented as a negative result with the same rigor.
       paired/controls/receipt standard.
 - [ ] Demonstrate multi-organ mount/composition + bit-identical revert through
       the service path.
+
+
+### Cross-model boundary screen (2026-12-23)
+- Qwen2.5-0.5B-Instruct already follows the semantic mapping on dev (78.1%);
+  organ scale 1000 degraded it to 50% (no preserve-capability control yet).
+- distilgpt2/gpt2/base SmolLM lack usable latent semantics at the tested layer:
+  organ either collapses to constant `A` (chance) or base emits no answer.
+- Conclusion: the confirmed gain is conditional on latent semantic structure
+  and a capability gap; next work is (a) preserve-capability regularization or
+  gating, (b) a fresh task with a real gap on a second instruction-tuned family,
+  (c) service-level mount/composition + revert proof.
+Report: `artifacts/todo5_cross_model_screen.md`.
