@@ -215,3 +215,12 @@ signal should a pre-registered F6 confirmation be attempted.
 - Report: `artifacts/todo4/f5_multi_position_mcq_report.md`.
 - Next technical step: training targets over model-generated decode trajectories
   (not teacher-forced answer tokens), then re-smoke before any confirmation.
+
+
+### Impact assessment
+Current exploratory results do not rise to evidence: held-out +12.5 pp is one
+discordant item on 8 items (`exact McNemar p=1.0`), OOD confirmation is 0 lift,
+and MCQ +12.5 pp is 3 fixed / 2 broken (`p=1.0`). See
+`artifacts/todo4/impact_assessment.md`. Next milestone moved to `TODO5.md`
+(real benchmark gap, decode-trajectory mechanism, honest baselines, paired
+statistics with alpha <= 0.01).

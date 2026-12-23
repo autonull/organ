@@ -158,3 +158,18 @@ def test_multi_position_training_dataset_has_one_example_per_answer_token():
     assert len(prefill_ds) == 1
     assert len(multi_ds) == 2 and ids == ["t0"]
     assert all(c.shape == (4,) and t.shape == (4,) for c, t in multi_ds)
+
+
+def test_paired_binary_stats_exact_mcnemar_and_net_corrections():
+    from organforge.evidence.stats import paired_binary_stats
+
+    base = [True, True, False, False, False, False, False, False]
+    organ = [True, True, True, False, False, False, False, False]
+    stats = paired_binary_stats(base, organ)
+    assert stats["discordant_base_wrong_treatment_right"] == 1
+    assert stats["discordant_base_right_treatment_wrong"] == 0
+    assert stats["net_corrected_items"] == 1
+    assert stats["accuracy_diff"] == 0.125
+    # One discordant pair cannot be significant two-sided.
+    assert stats["mcnemar_exact_p"] == 1.0
+    assert stats["significant"] is False

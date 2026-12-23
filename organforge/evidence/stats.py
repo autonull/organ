@@ -183,6 +183,71 @@ def _binom_tail_two_sided(k: int, n: int) -> float:
     return min(p_tail, 1.0)
 
 
+
+def paired_binary_stats(
+    base: list[bool],
+    treatment: list[bool],
+    alpha: float = 0.05,
+) -> dict[str, Any]:
+    """Exact paired binary analysis (McNemar-style) for gated experiments.
+
+    Counts discordant pairs b = base wrong/treatment right and
+    c = base right/treatment wrong. Exact two-sided McNemar p-value is the
+    binomial two-sided tail over n = b + c discordant pairs at p=0.5.
+    """
+    n = min(len(base), len(treatment))
+    if n == 0:
+        return {
+            "n": 0,
+            "discordant_base_wrong_treatment_right": 0,
+            "discordant_base_right_treatment_wrong": 0,
+            "net_corrected_items": 0,
+            "base_accuracy": 0.0,
+            "treatment_accuracy": 0.0,
+            "accuracy_diff": 0.0,
+            "mcnemar_exact_p": 1.0,
+            "alpha": alpha,
+            "significant": False,
+        }
+    b = sum(1 for i in range(n) if not base[i] and treatment[i])
+    c = sum(1 for i in range(n) if base[i] and not treatment[i])
+    n_disc = b + c
+    bacc = sum(bool(x) for x in base[:n]) / n
+    tacc = sum(bool(x) for x in treatment[:n]) / n
+    p = _binom_tail_two_sided_binary(b, n_disc)
+    return {
+        "n": n,
+        "discordant_base_wrong_treatment_right": b,
+        "discordant_base_right_treatment_wrong": c,
+        "net_corrected_items": b - c,
+        "base_accuracy": round(bacc, 6),
+        "treatment_accuracy": round(tacc, 6),
+        "accuracy_diff": round(tacc - bacc, 6),
+        "mcnemar_exact_p": round(p, 6),
+        "alpha": alpha,
+        "significant": bool(p < alpha and b > c),
+    }
+
+
+def _binom_tail_two_sided_binary(k: int, n: int) -> float:
+    """Exact two-sided binomial p-value for k/n at p=0.5 (n=discordant pairs)."""
+    if n == 0:
+        return 1.0
+    dist = abs(k - n / 2)
+    total = 2 ** n
+    tail = 0
+    for x in range(n + 1):
+        if abs(x - n / 2) >= dist:
+            # integer binomial coefficient
+            kk = min(x, n - x)
+            num = 1
+            den = 1
+            for i in range(1, kk + 1):
+                num *= n - kk + i
+                den *= i
+            tail += num // den
+    return min(1.0, tail / total)
+
 def effect_floor_ok(effect: float | None, floor: float) -> bool:
     """True when effect meets or exceeds the floor (or floor is None)."""
     if floor is None:
@@ -197,5 +262,6 @@ __all__ = [
     "wilson_score",
     "cohens_d",
     "paired_stats",
+    "paired_binary_stats",
     "effect_floor_ok",
 ]

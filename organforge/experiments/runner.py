@@ -25,6 +25,7 @@ from organforge.bus.schemas import Receipt, canonical
 from organforge.eval.panel import PerItemDiagnostic, categorize_failure
 from organforge.evidence.event_log import EventLog
 from organforge.evidence.receipts import store_receipt
+from organforge.evidence.stats import paired_binary_stats
 from organforge.evidence.verify import verify_bundle
 from organforge.experiments.hook import OrganHook, register_organ_hook
 from organforge.train.socket_train import (
@@ -70,6 +71,7 @@ class ExperimentConfig:
     eval_split: str = "heldout"
     target_mode: str = "prefill"
     parse_completion_only: bool = False
+    mcnemar_alpha: float | None = None
 
     def to_dict(self) -> dict[str, Any]:
         d = asdict(self)
@@ -367,7 +369,16 @@ def _verdict(config: ExperimentConfig, summary: dict[str, Any], invariants_ok: b
         base = acc.get("base", 0.0)
         organ = acc.get("organ", 0.0)
         sham = acc.get("sham", base)
-        if organ - max(base, sham) >= config.effect_floor:
+        lift_ok = organ - max(base, sham) >= config.effect_floor
+        stats_ok = True
+        if config.mcnemar_alpha is not None:
+            organ_stats = summary.get("paired_stats", {}).get("organ")
+            stats_ok = bool(
+                organ_stats
+                and organ_stats.get("mcnemar_exact_p", 1.0) < config.mcnemar_alpha
+                and organ_stats.get("net_corrected_items", 0) > 0
+            )
+        if lift_ok and stats_ok:
             return "PASS"
         return "HOLD"
     return "HOLD"
@@ -470,6 +481,7 @@ def run_experiment(
     m_hash = manifest_hash(manifest)
 
     records: list[dict[str, Any]] = []
+    records_by_condition: dict[str, list[PerItemDiagnostic]] = {}
     accuracy: dict[str, float] = {}
     injection: dict[str, Any] = {}
     for condition in config.conditions:
@@ -478,6 +490,7 @@ def run_experiment(
             adapter, skill, eval_items, config, condition, cond_socket, model_fp, cfg_hash
         )
         records.extend(r.to_dict() for r in cond_records)
+        records_by_condition[condition] = cond_records
         accuracy[condition] = cond_acc
         if cond_socket is None:
             expected = 0
@@ -510,6 +523,20 @@ def run_experiment(
     for seed_name, seed_value in config.seeds.to_dict().items():
         determinism[seed_name] = seed_value
 
+    paired_stats: dict[str, Any] = {}
+    if "base" in records_by_condition:
+        base_map = {r.item_id: r.grader_result for r in records_by_condition["base"]}
+        for condition in config.conditions:
+            if condition == "base":
+                continue
+            cond_map = {r.item_id: r.grader_result for r in records_by_condition[condition]}
+            keys = [k for k in base_map if k in cond_map]
+            paired_stats[condition] = paired_binary_stats(
+                [base_map[k] for k in keys],
+                [cond_map[k] for k in keys],
+                alpha=config.mcnemar_alpha if config.mcnemar_alpha is not None else 0.05,
+            )
+
     summary = {
         "manifest_hash": m_hash,
         "purpose": config.purpose,
@@ -525,6 +552,7 @@ def run_experiment(
         "eval_split": config.eval_split,
         "n_eval_items": len(eval_items),
         "n_train_items": len(dataset),
+        "paired_stats": paired_stats,
         "train_result": {
             "host_mutated": train_result.host_mutated,
             "host_grads_all_none": train_result.host_grads_all_none,
