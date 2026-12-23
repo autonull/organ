@@ -91,3 +91,15 @@ Report: `artifacts/todo5_cross_model_screen.md`.
 - Report: `artifacts/todo5_modular_result.md`.
 - [x] Demonstrate multi-organ mount/composition + bit-identical revert (runner-level demo;
       still to wire through WorkbenchService for operator path).
+
+
+### Eight-skill library on modest CPU (2026-12-23)
+- `tools/run_skill_library.py`: one frozen SmolLM2-135M-Instruct, 8 rank-8
+  sockets (0.055% of host params), 8 different arbitrary label mappings.
+- Mixed 64-item eval: base 12.5% -> routed 54.69% (+42.19 pp), 540 s CPU;
+  no task degraded (Task 7 flat 50%->50%); all invariants and bit-identical
+  revert pass; sealed receipt verified.
+- Sealed verdict is HOLD under the strict "every task strictly improves" rule.
+- Report: `artifacts/todo5_skill_library_result.md`.
+- Next: cache/batch CE target construction to cut training cost, then wire the
+  library loop into WorkbenchService mount/router.

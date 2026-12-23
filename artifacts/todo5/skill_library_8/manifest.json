@@ -1,0 +1,414 @@
+{
+  "bus_layer": 28,
+  "config": {
+    "bus_layer": 28,
+    "conditions": [
+      "base",
+      "organ"
+    ],
+    "effect_floor": 0.0,
+    "eval_split": "heldout",
+    "inference_delta_scale": 1000.0,
+    "injection_rule": "prefill_only",
+    "lr": 0.01,
+    "max_eval_items": null,
+    "max_new": 2,
+    "max_train_items": null,
+    "mcnemar_alpha": null,
+    "model_id": "SmolLM2-135M-Instruct",
+    "model_path": "SmolLM2-135M-Instruct",
+    "parse_completion_only": true,
+    "purpose": "exploratory",
+    "rank": 8,
+    "seeds": {
+      "dataset_order_seed": 0,
+      "generation_seed": 0,
+      "model_init_seed": 0,
+      "sham_seed": 1,
+      "socket_init_seed": 0
+    },
+    "skill_id": "skill_library",
+    "target_mode": "prefill",
+    "train_delta_scale": 2.0,
+    "train_steps": 50,
+    "use_chat_template": true
+  },
+  "format": "organforge-skill-library-v1",
+  "injection": "prefill_only_at_most_one_active_hook_per_request",
+  "items": [
+    {
+      "hash": "a3890aa6a7769b91146cc54689614b14582c9fe987a77705524c440c06d4f13c",
+      "id": "task0-ev-4",
+      "task": "Task 1."
+    },
+    {
+      "hash": "08f8324d421eb085f5850ab821a125f99474acd48367bc62d8603e9427e3b518",
+      "id": "task0-ev-1",
+      "task": "Task 1."
+    },
+    {
+      "hash": "14b97bff2606e547f499cbfcb3d517f59feb27e577db7c0e89d43b7e05aa5555",
+      "id": "task0-ev-5",
+      "task": "Task 1."
+    },
+    {
+      "hash": "2d9a2a6da4bf23e2b27307393296acecbeb12081cc4dc8aa0a0acda5ca190ee2",
+      "id": "task0-ev-2",
+      "task": "Task 1."
+    },
+    {
+      "hash": "c30e7badf1357a4931874901057b0c19cdccd45ec35fe5d8528143c663497188",
+      "id": "task0-ev-0",
+      "task": "Task 1."
+    },
+    {
+      "hash": "9205870207d2ae09ebaea1bd9de3936e2a036d80841f556849df96341339a1ad",
+      "id": "task0-ev-3",
+      "task": "Task 1."
+    },
+    {
+      "hash": "494667ea83128cc54a88335754fec55fc3004a186a80a687f791dc58440a791f",
+      "id": "task0-ev-7",
+      "task": "Task 1."
+    },
+    {
+      "hash": "7bab0c7f6ca6f32161a75ea09770c5609ebb97085fef67f6c3cadc67305fb2f9",
+      "id": "task0-ev-6",
+      "task": "Task 1."
+    },
+    {
+      "hash": "8abd5bf88db331ba0bc89065ccda499edfd78808d6add7d8344c46d0a756e14f",
+      "id": "task1-ev-4",
+      "task": "Task 2."
+    },
+    {
+      "hash": "f3ae9832f709c5477916196663ad9a3f11a0db56a4a1bb1afb2931fa35bb1723",
+      "id": "task1-ev-1",
+      "task": "Task 2."
+    },
+    {
+      "hash": "c1d852caf63faa0cb120b02870376db6fdcb842c6ad86389d5f42312e97f2df3",
+      "id": "task1-ev-5",
+      "task": "Task 2."
+    },
+    {
+      "hash": "983c2ee383c07dcd5aa9a1060ca7d22b46e697eca049a252f6143002f5c15aaa",
+      "id": "task1-ev-2",
+      "task": "Task 2."
+    },
+    {
+      "hash": "41b947c5316172e02d486514ee0129d7af275935e07be71fb9b2a0faaf9d0f8b",
+      "id": "task1-ev-0",
+      "task": "Task 2."
+    },
+    {
+      "hash": "ad92b77a183909cbc0b3e3b7b734c7e84d50b2223af85056af380b1165e73a4f",
+      "id": "task1-ev-3",
+      "task": "Task 2."
+    },
+    {
+      "hash": "70f24c004b17473eaf0fca62a035dbff4da7ef049315a261dc03915c2da2ed28",
+      "id": "task1-ev-7",
+      "task": "Task 2."
+    },
+    {
+      "hash": "6072d9498708df3983c491d8f9ee665ba1b8c969df362c84fd1f5090bbd779e5",
+      "id": "task1-ev-6",
+      "task": "Task 2."
+    },
+    {
+      "hash": "3e0ae56260e092335024c8828448224914f089391607bbbd68850e565951a140",
+      "id": "task2-ev-4",
+      "task": "Task 3."
+    },
+    {
+      "hash": "62513a1227f92ee05e1432d1506cd89b0dbe5b17c8b3a292701c9dcdc955411a",
+      "id": "task2-ev-1",
+      "task": "Task 3."
+    },
+    {
+      "hash": "fcaa85d4f4ba5a0435742cbb08b506a24f0bff990629a581a99141af07d70ae6",
+      "id": "task2-ev-5",
+      "task": "Task 3."
+    },
+    {
+      "hash": "b2ddbdca069da374cc084d361e56cbbd18a990f848f9a9d166b70c323037edf8",
+      "id": "task2-ev-2",
+      "task": "Task 3."
+    },
+    {
+      "hash": "6dd710452e9470ed876d60323ab7248648cf5b677308b6fac461b7d4de6d2fe3",
+      "id": "task2-ev-0",
+      "task": "Task 3."
+    },
+    {
+      "hash": "f0e3edfd149ba0d517528518424a8e7f68e70bb1efcddca7ef48e1ad3144d8f8",
+      "id": "task2-ev-3",
+      "task": "Task 3."
+    },
+    {
+      "hash": "98e4b2a32f3d76345d10912e48ed737916fd31d627f4f7adfba53553c57a9733",
+      "id": "task2-ev-7",
+      "task": "Task 3."
+    },
+    {
+      "hash": "6716b45c766a186252415c801b1974213e791af1790c95a358cb7fc63460ad48",
+      "id": "task2-ev-6",
+      "task": "Task 3."
+    },
+    {
+      "hash": "651306ec16e607c371f1ebe984f036118f0df6a2e98a70823d011979c2487c81",
+      "id": "task3-ev-4",
+      "task": "Task 4."
+    },
+    {
+      "hash": "1bb7f1a4ce8779e6973f40df57ba5fe39aa5e47dcc9df4a3e686010ae07261c9",
+      "id": "task3-ev-1",
+      "task": "Task 4."
+    },
+    {
+      "hash": "3e1bbd75d4e6c36400f09c7120d31c6366deea05974d8b19c552bb456ecba317",
+      "id": "task3-ev-5",
+      "task": "Task 4."
+    },
+    {
+      "hash": "5b438a47a4ee04d256bbb72e26fbdeebca2b3b4221fe927275f6ac3288ace268",
+      "id": "task3-ev-2",
+      "task": "Task 4."
+    },
+    {
+      "hash": "b208a6c6d56a082e5d4c3eb62116cf5a4176e8d844beaa3273796c854a00b6cd",
+      "id": "task3-ev-0",
+      "task": "Task 4."
+    },
+    {
+      "hash": "0d80dd031bba410fb67fe0fc104924038fbc5d884f73799113382f2060c4ffc4",
+      "id": "task3-ev-3",
+      "task": "Task 4."
+    },
+    {
+      "hash": "96640e5cbe22e2efa3515023e5356f717115c86ef0f6249b14fd02abf2bf036c",
+      "id": "task3-ev-7",
+      "task": "Task 4."
+    },
+    {
+      "hash": "bae81b59b002b6c12745c834f0f5be04637eb84dfc5ae7bc2d2e48e19dabec93",
+      "id": "task3-ev-6",
+      "task": "Task 4."
+    },
+    {
+      "hash": "e9db8ba492a9ff71f54c9b1556ee9e37080760459d600a7fca92d60ffd418cc8",
+      "id": "task4-ev-4",
+      "task": "Task 5."
+    },
+    {
+      "hash": "7f0f68965642d112b5a8c132f0243085866bc8c0fffb3d3a0dc6d6bc0a557325",
+      "id": "task4-ev-1",
+      "task": "Task 5."
+    },
+    {
+      "hash": "e9a8a8700fc245ec73107b63959881b4272a0339ad21a677b6473f6818b30197",
+      "id": "task4-ev-5",
+      "task": "Task 5."
+    },
+    {
+      "hash": "1f5c43b8a4eef1bdd1d5f14d4dde5aa6fc13553928c9dda33f5374ee9143b8a9",
+      "id": "task4-ev-2",
+      "task": "Task 5."
+    },
+    {
+      "hash": "258e329e59d7d4258a738367773692cccf145dc50409b3de256a0f296d4db167",
+      "id": "task4-ev-0",
+      "task": "Task 5."
+    },
+    {
+      "hash": "40d95493e6c43d763e55cfb4b034b972ecef28498d34a24130e05ae66cdc2529",
+      "id": "task4-ev-3",
+      "task": "Task 5."
+    },
+    {
+      "hash": "48f9cfa9f6f55917208d8cbf21c6d79c5feb94113b3a69f81c3f97c2792c89bf",
+      "id": "task4-ev-7",
+      "task": "Task 5."
+    },
+    {
+      "hash": "503616dd9d65f9d12ec46e08df0d27c665ce2d770a2b014df0835b632927c8ac",
+      "id": "task4-ev-6",
+      "task": "Task 5."
+    },
+    {
+      "hash": "de1de48ac23570fc1913075e293623ee8ff1aa054927aabf985f007a557a2d4f",
+      "id": "task5-ev-4",
+      "task": "Task 6."
+    },
+    {
+      "hash": "a004e3ccc09c26cc5bdc526c99d49118c99543d96672649713a65836a2f31936",
+      "id": "task5-ev-1",
+      "task": "Task 6."
+    },
+    {
+      "hash": "d3d9a2e6e38f63e2d412094788d8c1c74c4ae3f74afce0781f551d6a6320f87d",
+      "id": "task5-ev-5",
+      "task": "Task 6."
+    },
+    {
+      "hash": "522439194ef582ed33a94294afafc677dbcd83ee03d340f4dab00319b2ebeb41",
+      "id": "task5-ev-2",
+      "task": "Task 6."
+    },
+    {
+      "hash": "cec31bba46b1a3945a9e30d9418ee869549f1e62188d12f4a5f043ffc994b7e2",
+      "id": "task5-ev-0",
+      "task": "Task 6."
+    },
+    {
+      "hash": "8d31772a6b1d52a317568cd27de15689fd25c81a0433141683000f7d9129f70a",
+      "id": "task5-ev-3",
+      "task": "Task 6."
+    },
+    {
+      "hash": "fbf5f2ceaf863b31cc383d5685c580864ac903fd645f14865d2b5a781881cdaa",
+      "id": "task5-ev-7",
+      "task": "Task 6."
+    },
+    {
+      "hash": "f534dce9666ef8191cff68717dd0522689213e130de3c91a0bae53690dba40a1",
+      "id": "task5-ev-6",
+      "task": "Task 6."
+    },
+    {
+      "hash": "3e663c4ff22d00755917a287e189b61879b1ba4e72dce45218a627b9b8c036d4",
+      "id": "task6-ev-4",
+      "task": "Task 7."
+    },
+    {
+      "hash": "76080d79ce93150bb28d3decc4831b8b6270bb16dbe8d0d1f53394ea75aba25b",
+      "id": "task6-ev-1",
+      "task": "Task 7."
+    },
+    {
+      "hash": "2605b7ce27aef1ed98d3b65135687ccf5984d43ffecedaa8e137fa08fdc40cf6",
+      "id": "task6-ev-5",
+      "task": "Task 7."
+    },
+    {
+      "hash": "cff02b30b4390c82dc3fdd8df83a2b67c11ff84b45d0d118ea63c5d0ba7caa2e",
+      "id": "task6-ev-2",
+      "task": "Task 7."
+    },
+    {
+      "hash": "3a100d77ed5cd3ecdef9bde27275a14dc737c44d3b1591ea343d2807fb7ba161",
+      "id": "task6-ev-0",
+      "task": "Task 7."
+    },
+    {
+      "hash": "e481ed2e8c0733d364964e71f6c09d35f10be0e6d37d8d5570777a10081027ec",
+      "id": "task6-ev-3",
+      "task": "Task 7."
+    },
+    {
+      "hash": "03e9cceab2f3766dede11bb159d116075c528e1a3709504c956121375aef1517",
+      "id": "task6-ev-7",
+      "task": "Task 7."
+    },
+    {
+      "hash": "de4ea80a1f9556bb8e55fc111624d6aa1c7a971d5c0eef0c1d4f139c7a4bbc67",
+      "id": "task6-ev-6",
+      "task": "Task 7."
+    },
+    {
+      "hash": "dd75076da0e2245abaf4ddd49d1b874a73338e17f3540f67e555896375a8e66d",
+      "id": "task7-ev-4",
+      "task": "Task 8."
+    },
+    {
+      "hash": "9eaf6c9941f3bcfe19fe3e13c9b4ccca92f4b06598ded117a825bbea794c9fa7",
+      "id": "task7-ev-1",
+      "task": "Task 8."
+    },
+    {
+      "hash": "a3a9cfca926fe21c5ab7c93c38a36693f8ac60781e77b971557ca20f1e996294",
+      "id": "task7-ev-5",
+      "task": "Task 8."
+    },
+    {
+      "hash": "e1a68148f4174c3ee4e93382b86097484092e4e634d3cf761afc56286dd460dd",
+      "id": "task7-ev-2",
+      "task": "Task 8."
+    },
+    {
+      "hash": "edf3927469920fac77bd51a7020a65d7fa18a0b1d9c38d914087b1c270c6f3af",
+      "id": "task7-ev-0",
+      "task": "Task 8."
+    },
+    {
+      "hash": "df788e34d37bb9ff0a4cae8fba8acb4f779510e04c7e752dfc7146cf1d5193e4",
+      "id": "task7-ev-3",
+      "task": "Task 8."
+    },
+    {
+      "hash": "f1981b2797d0792c76882bc4152ee18967a2ac0052e3cc5312f433ab07253028",
+      "id": "task7-ev-7",
+      "task": "Task 8."
+    },
+    {
+      "hash": "263d665d851cc2bcba83a558470ab76d3c683f2c6ec3a991dd9e0e5632ca53e6",
+      "id": "task7-ev-6",
+      "task": "Task 8."
+    }
+  ],
+  "labels": {
+    "Task 1.": [
+      "A",
+      "B"
+    ],
+    "Task 2.": [
+      "B",
+      "A"
+    ],
+    "Task 3.": [
+      "C",
+      "D"
+    ],
+    "Task 4.": [
+      "D",
+      "C"
+    ],
+    "Task 5.": [
+      "E",
+      "F"
+    ],
+    "Task 6.": [
+      "F",
+      "E"
+    ],
+    "Task 7.": [
+      "G",
+      "H"
+    ],
+    "Task 8.": [
+      "H",
+      "G"
+    ]
+  },
+  "model_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "model_id": "SmolLM2-135M-Instruct",
+  "seed": 0,
+  "seeds": {
+    "dataset_order_seed": 0,
+    "generation_seed": 0,
+    "model_init_seed": 0,
+    "sham_seed": 1,
+    "socket_init_seed": 0
+  },
+  "skills": [
+    "Task 1.",
+    "Task 2.",
+    "Task 3.",
+    "Task 4.",
+    "Task 5.",
+    "Task 6.",
+    "Task 7.",
+    "Task 8."
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "verdict": "HOLD",
+  "num_skills": 8,
+  "base_accuracy": 0.125,
+  "routed_accuracy": 0.546875,
+  "socket_param_fraction": 0.0005481,
+  "revert_bit_identical": true,
+  "invariants": {
+    "base_mut_zero": true,
+    "gradient_isolation": true,
+    "zero_init_noop": true,
+    "at_most_one_fires_per_request": true,
+    "bit_identical_revert": true
+  },
+  "wall_time_s": 540.0408952236176,
+  "receipt_verified": true
+}
+Task 1. 0.0 -> 0.5 p 0.125
+Task 2. 0.125 -> 0.5 p 0.375
+Task 3. 0.25 -> 0.625 p 0.375
+Task 4. 0.0 -> 0.5 p 0.125
+Task 5. 0.125 -> 0.625 p 0.125
+Task 6. 0.0 -> 0.375 p 0.25
+Task 7. 0.5 -> 0.5 p 1.0
+Task 8. 0.0 -> 0.75 p 0.03125
