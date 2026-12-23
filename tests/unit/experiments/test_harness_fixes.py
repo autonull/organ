@@ -175,6 +175,30 @@ def test_paired_binary_stats_exact_mcnemar_and_net_corrections():
     assert stats["significant"] is False
 
 
+def test_prompt_answer_margin_is_nonnegative_and_deterministic():
+    import torch.nn as nn
+    from organforge.adapters.hf import HFAdapter
+    from organforge.experiments.runner import prompt_answer_margin
+
+    class Tiny(nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.vocab_size = 16
+            self.d_model = 8
+            self.n_layers = 1
+            self.embed = nn.Embedding(self.vocab_size, self.d_model)
+            self.head = nn.Linear(self.d_model, self.vocab_size, bias=False)
+
+        def forward(self, input_ids):
+            return self.head(self.embed(input_ids))
+
+    adapter = HFAdapter(id="margin-fixture", model=Tiny(), seed=1)
+    m1 = prompt_answer_margin(adapter, "hello")
+    m2 = prompt_answer_margin(adapter, "hello")
+    assert m1 == m2
+    assert m1 >= 0.0
+
+
 def test_inactive_hook_does_not_inject_and_router_at_most_one_fires():
     from organforge.experiments.hook import OrganHook
     net, sock = _fixture()

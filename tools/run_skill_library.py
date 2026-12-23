@@ -102,6 +102,7 @@ def main(argv=None):
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--per-task-items", type=int, default=8)
     p.add_argument("--max-new", type=int, default=2)
+    p.add_argument("--config-version", default="v1")
     p.add_argument("--output", required=True)
     args = p.parse_args(argv)
     cfg = ExperimentConfig(model_id=args.model_id, model_path=args.model_id, skill_id="skill_library",
@@ -169,7 +170,8 @@ def main(argv=None):
     lifted = overall_lift >= 0.25 and no_degradation
     verdict = "PASS" if inv_ok and lifted else ("HOLD" if inv_ok else "FAIL")
     out = Path(args.output); out.mkdir(parents=True, exist_ok=True)
-    manifest = {"format": "organforge-skill-library-v1", "model_id": args.model_id,
+    manifest = {"format": "organforge-skill-library-v1",
+        "config_version": args.config_version, "model_id": args.model_id,
         "model_fingerprint": fp, "bus_layer": args.bus_layer, "seed": args.seed,
         "seeds": cfg.seeds.to_dict(), "config": cfg.to_dict(),
         "skills": [t.id for t in tasks],
@@ -177,7 +179,8 @@ def main(argv=None):
         "items": [{"id": it["id"], "task": task.id, "hash": _item_hash(task.id, it)} for it, task, _ in entries],
         "injection": "prefill_only_at_most_one_active_hook_per_request"}
     mhash = manifest_hash(manifest)
-    summary = {"manifest_hash": mhash, "verdict": verdict, "num_skills": len(tasks),
+    summary = {"manifest_hash": mhash, "config_version": args.config_version,
+        "verdict": verdict, "num_skills": len(tasks),
         "base_accuracy": acc(base_recs), "routed_accuracy": acc(routed_recs),
         "per_task": per_task, "injection_stats": inj, "invariants": invariants,
         "train": train, "params_per_socket": params_per, "total_socket_params": total_params,

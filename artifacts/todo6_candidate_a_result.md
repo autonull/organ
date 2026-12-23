@@ -1,0 +1,43 @@
+# Candidate A result — preserve-capability on Qwen2.5-0.5B-Instruct
+
+## Goal
+Keep a competent host's known skill while adding capability on base-wrong
+items. Qwen2.5-0.5B-Instruct already scores ~81% on semantic dev.
+
+## Dev exploration (held-out dev only; OOD untouched before pre-registration)
+Model: `Qwen2.5-0.5B-Instruct`, bus layer 22, rank 8, 50 steps, max_new 2,
+16 held-out dev items, seed 0.
+
+| Method | Base | Organ | Base-right subset | Base-wrong subset |
+|---|---:|---:|---:|---:|
+| Naive all-item organ | 81.25% | 75.00% | 92.3% | 0.0% |
+| Residual (base-wrong train) | 81.25% | 93.75% | 92.3% | 100.0% |
+| Residual + confidence gate (margin < 0.2468) | 81.25% | 93.75% | 100.0% | 66.7% |
+
+The confidence gate threshold was swept analytically from dev margins in
+`tools/explore_preserve_capability.py`
+(`artifacts/todo6/candidate_a_gate_explore/gate_sweep.json`). The residual+gate
+method preserves all base-right dev items while fixing 2/3 base-wrong items;
+all invariants and sealed receipt pass.
+
+## Pre-registered OOD confirmation
+`artifacts/todo6/candidate_a_preregistration.md` froze the skill split hashes,
+model fingerprint, residual training + gate threshold 0.24676895141601562,
+3 seeds, effect floor 0.10, and McNemar alpha 0.01 before touching OOD.
+
+OOD result (32 items, seeds 0/1/2; all seeds identical):
+- Base 62.50% -> organ 65.63% (+3.13 pp), exact McNemar p = 1.0, net +1 item
+- Base-right subset: 100% preserved (20/20)
+- Base-wrong subset: 8.3% (1/12 fixed)
+- Invariants and sealed receipts pass
+- Strict pre-registered verdict: **HOLD** for all 3 seeds (below effect floor
+  and alpha).
+
+## Interpretation
+Residual+gate preserves known capability but the dev gain does not transfer to
+OOD semantic items under this frozen threshold/training budget: the organ fixes
+only 1/12 OOD base-wrong items. Treat this as an honest boundary result, not a
+promoted skill. Remaining work: improve OOD generalization of residual target
+construction or calibrate a more robust abstention signal without tuning on OOD.
+
+Artifacts: `artifacts/todo6/candidate_a_*`.

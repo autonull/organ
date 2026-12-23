@@ -1,0 +1,269 @@
+{
+  "base_accuracy": 0.125,
+  "config_version": "todo6-v2",
+  "host_params": 134515008,
+  "injection_stats": {
+    "Task 1.": {
+      "forward_calls": 128,
+      "injections": 8,
+      "requests": 64,
+      "skipped_calls": 120
+    },
+    "Task 2.": {
+      "forward_calls": 128,
+      "injections": 8,
+      "requests": 64,
+      "skipped_calls": 120
+    },
+    "Task 3.": {
+      "forward_calls": 128,
+      "injections": 8,
+      "requests": 64,
+      "skipped_calls": 120
+    },
+    "Task 4.": {
+      "forward_calls": 128,
+      "injections": 8,
+      "requests": 64,
+      "skipped_calls": 120
+    },
+    "Task 5.": {
+      "forward_calls": 128,
+      "injections": 8,
+      "requests": 64,
+      "skipped_calls": 120
+    },
+    "Task 6.": {
+      "forward_calls": 128,
+      "injections": 8,
+      "requests": 64,
+      "skipped_calls": 120
+    },
+    "Task 7.": {
+      "forward_calls": 128,
+      "injections": 8,
+      "requests": 64,
+      "skipped_calls": 120
+    },
+    "Task 8.": {
+      "forward_calls": 128,
+      "injections": 8,
+      "requests": 64,
+      "skipped_calls": 120
+    }
+  },
+  "invariants": {
+    "at_most_one_fires_per_request": true,
+    "base_mut_zero": true,
+    "bit_identical_revert": true,
+    "gradient_isolation": true,
+    "zero_init_noop": true
+  },
+  "manifest_hash": "736cce33014048542be3248cf924c0217cf524773d3d06d9aa16e23eb2234161",
+  "num_skills": 8,
+  "params_per_socket": 9216,
+  "per_task": {
+    "Task 1.": {
+      "base": 0.0,
+      "paired": {
+        "accuracy_diff": 0.5,
+        "alpha": 0.05,
+        "base_accuracy": 0.0,
+        "discordant_base_right_treatment_wrong": 0,
+        "discordant_base_wrong_treatment_right": 4,
+        "mcnemar_exact_p": 0.125,
+        "n": 8,
+        "net_corrected_items": 4,
+        "significant": false,
+        "treatment_accuracy": 0.5
+      },
+      "routed": 0.5
+    },
+    "Task 2.": {
+      "base": 0.125,
+      "paired": {
+        "accuracy_diff": 0.375,
+        "alpha": 0.05,
+        "base_accuracy": 0.125,
+        "discordant_base_right_treatment_wrong": 0,
+        "discordant_base_wrong_treatment_right": 3,
+        "mcnemar_exact_p": 0.25,
+        "n": 8,
+        "net_corrected_items": 3,
+        "significant": false,
+        "treatment_accuracy": 0.5
+      },
+      "routed": 0.5
+    },
+    "Task 3.": {
+      "base": 0.25,
+      "paired": {
+        "accuracy_diff": 0.25,
+        "alpha": 0.05,
+        "base_accuracy": 0.25,
+        "discordant_base_right_treatment_wrong": 0,
+        "discordant_base_wrong_treatment_right": 2,
+        "mcnemar_exact_p": 0.5,
+        "n": 8,
+        "net_corrected_items": 2,
+        "significant": false,
+        "treatment_accuracy": 0.5
+      },
+      "routed": 0.5
+    },
+    "Task 4.": {
+      "base": 0.0,
+      "paired": {
+        "accuracy_diff": 0.5,
+        "alpha": 0.05,
+        "base_accuracy": 0.0,
+        "discordant_base_right_treatment_wrong": 0,
+        "discordant_base_wrong_treatment_right": 4,
+        "mcnemar_exact_p": 0.125,
+        "n": 8,
+        "net_corrected_items": 4,
+        "significant": false,
+        "treatment_accuracy": 0.5
+      },
+      "routed": 0.5
+    },
+    "Task 5.": {
+      "base": 0.125,
+      "paired": {
+        "accuracy_diff": 0.5,
+        "alpha": 0.05,
+        "base_accuracy": 0.125,
+        "discordant_base_right_treatment_wrong": 0,
+        "discordant_base_wrong_treatment_right": 4,
+        "mcnemar_exact_p": 0.125,
+        "n": 8,
+        "net_corrected_items": 4,
+        "significant": false,
+        "treatment_accuracy": 0.625
+      },
+      "routed": 0.625
+    },
+    "Task 6.": {
+      "base": 0.0,
+      "paired": {
+        "accuracy_diff": 0.375,
+        "alpha": 0.05,
+        "base_accuracy": 0.0,
+        "discordant_base_right_treatment_wrong": 0,
+        "discordant_base_wrong_treatment_right": 3,
+        "mcnemar_exact_p": 0.25,
+        "n": 8,
+        "net_corrected_items": 3,
+        "significant": false,
+        "treatment_accuracy": 0.375
+      },
+      "routed": 0.375
+    },
+    "Task 7.": {
+      "base": 0.5,
+      "paired": {
+        "accuracy_diff": 0.0,
+        "alpha": 0.05,
+        "base_accuracy": 0.5,
+        "discordant_base_right_treatment_wrong": 1,
+        "discordant_base_wrong_treatment_right": 1,
+        "mcnemar_exact_p": 1.0,
+        "n": 8,
+        "net_corrected_items": 0,
+        "significant": false,
+        "treatment_accuracy": 0.5
+      },
+      "routed": 0.5
+    },
+    "Task 8.": {
+      "base": 0.0,
+      "paired": {
+        "accuracy_diff": 0.5,
+        "alpha": 0.05,
+        "base_accuracy": 0.0,
+        "discordant_base_right_treatment_wrong": 0,
+        "discordant_base_wrong_treatment_right": 4,
+        "mcnemar_exact_p": 0.125,
+        "n": 8,
+        "net_corrected_items": 4,
+        "significant": false,
+        "treatment_accuracy": 0.5
+      },
+      "routed": 0.5
+    }
+  },
+  "receipt_sha256": "f437dc98c1428a8287639e5cb1ffdf7483bcc04b4da3cd2a3c16574d643ff2ab",
+  "receipt_verified": true,
+  "revert_bit_identical": true,
+  "routed_accuracy": 0.5,
+  "socket_param_fraction": 0.0005481,
+  "total_socket_params": 73728,
+  "train": {
+    "Task 1.": {
+      "fingerprint_ok": true,
+      "host_grads_all_none": true,
+      "host_mutated": false,
+      "loss": 9.483273184741847e-05,
+      "socket_grad_nonzero": true,
+      "zero_init_noop": true
+    },
+    "Task 2.": {
+      "fingerprint_ok": true,
+      "host_grads_all_none": true,
+      "host_mutated": false,
+      "loss": 6.12208648090018e-05,
+      "socket_grad_nonzero": true,
+      "zero_init_noop": true
+    },
+    "Task 3.": {
+      "fingerprint_ok": true,
+      "host_grads_all_none": true,
+      "host_mutated": false,
+      "loss": 7.04967499768827e-05,
+      "socket_grad_nonzero": true,
+      "zero_init_noop": true
+    },
+    "Task 4.": {
+      "fingerprint_ok": true,
+      "host_grads_all_none": true,
+      "host_mutated": false,
+      "loss": 7.091785271768459e-05,
+      "socket_grad_nonzero": true,
+      "zero_init_noop": true
+    },
+    "Task 5.": {
+      "fingerprint_ok": true,
+      "host_grads_all_none": true,
+      "host_mutated": false,
+      "loss": 5.6115712141036056e-05,
+      "socket_grad_nonzero": true,
+      "zero_init_noop": true
+    },
+    "Task 6.": {
+      "fingerprint_ok": true,
+      "host_grads_all_none": true,
+      "host_mutated": false,
+      "loss": 6.619038824283052e-05,
+      "socket_grad_nonzero": true,
+      "zero_init_noop": true
+    },
+    "Task 7.": {
+      "fingerprint_ok": true,
+      "host_grads_all_none": true,
+      "host_mutated": false,
+      "loss": 4.636318568373099e-05,
+      "socket_grad_nonzero": true,
+      "zero_init_noop": true
+    },
+    "Task 8.": {
+      "fingerprint_ok": true,
+      "host_grads_all_none": true,
+      "host_mutated": false,
+      "loss": 7.28124351007864e-05,
+      "socket_grad_nonzero": true,
+      "zero_init_noop": true
+    }
+  },
+  "verdict": "PASS",
+  "wall_time_s": 305.9765293598175
+}

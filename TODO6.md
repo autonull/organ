@@ -1,7 +1,7 @@
 # TODO6.md — Prepared Next Campaign (Economical, High-Signal)
 
-**Status:** Candidate D implemented and smoke-verified 2026-12-23. Candidates
-A/B/C not launched yet.
+**Status:** all four candidates attempted 2026-12-23. D PASS, C PASS,
+B dev PASS + OOD 2/3 strict PASS, A dev PASS + OOD HOLD.
 **Foundation:** verified semantic skill (`21.9% -> 68.8%` OOD, p<0.01, 3 seeds),
 8-skill modular library (`12.5% -> 54.7%`, 0.055% host params), bit-identical
 revert, 39/39 sealed bundles offline-verified.
@@ -16,10 +16,39 @@ revert, 39/39 sealed bundles offline-verified.
   (68.5 s CPU). Report: `artifacts/todo6_service_demo_result.md`; artifacts:
   `artifacts/todo6/service_demo/`; regression test:
   `tests/integration/bus/test_service_composition.py`.
-- [ ] Candidate A — preserve-capability gate (next highest product value).
-- [ ] Candidate B — non-semantic task family.
-- [ ] Candidate C — optimized 8-skill library rerun with PASS criterion.
-- [ ] Pre-registration checklist below (only required before confirmation/OOD).
+- [x] **Candidate A — preserve-capability gate (dev success, OOD HOLD).**
+  Added residual training (`--train-filter base_wrong`) and confidence
+  abstention gate (`--gate-margin`) plus dev margin sweep tool. On Qwen dev:
+  naive organ degraded base 81.25% -> 75.0%; residual+gate reached 93.75% with
+  base-right subset 100% preserved. Pre-registered 3-seed OOD confirmation
+  (32 items, alpha 0.01, effect floor 0.10): base 62.5% -> organ 65.6%
+  (+3.1 pp, p=1.0), base-right preserved, only 1/12 base-wrong fixed; strict
+  verdict HOLD. Report: `artifacts/todo6_candidate_a_result.md`.
+- [x] **Candidate B — non-semantic word-length parity (dev PASS, OOD 2/3 PASS).**
+  Added `hf_word_length_parity_instruct` (balanced non-semantic task).
+  Dev seed 0: base 31.25% -> organ 68.75% (+37.5 pp, p=0.031). Pre-registered
+  3-seed OOD confirmation: base 12.5% -> organ 50.0/46.9/40.6% (mean +33.3 pp);
+  seeds 0/1 PASS p<0.01, seed 2 HOLD p=0.035; strict 3/3 rule not met but all
+  invariants/receipts pass. Report: `artifacts/todo6_candidate_b_result.md`.
+- [x] **Candidate C — optimized 8-skill library rerun PASS.**
+  Preserved old provenance (`artifacts/todo5/skill_library_8`) and reran with
+  explicit `--config-version todo6-v2`. Mixed 64-item eval: base 12.5% ->
+  routed 50.0% (mean lift +37.5 pp >=25 pp), no task degraded (Task 7 flat),
+  all invariants and bit-identical revert pass, sealed verdict PASS, 306.0 s
+  CPU. Report: `artifacts/todo6_candidate_c_result.md`; artifacts:
+  `artifacts/todo6/skill_library_8_v2/`.
+- [x] Pre-registration checklist completed for Candidates A and B:
+  `artifacts/todo6_candidate_a_preregistration.md`,
+  `artifacts/todo6_candidate_b_preregistration.md` (A: OOD HOLD; B: OOD 2/3
+  strict PASS, mean +33.3 pp).
+
+## Remaining next steps
+- Candidate A: improve OOD generalization of residual+gate (current OOD lift
+  +3.1 pp on base-wrong 1/12); do not tune on OOD.
+- Candidate B: resolve seed-2 significance (larger OOD panel or lower-variance
+  training) under a new pre-registration.
+- Candidate C: optional larger-n eval or fresh split for per-task p-values.
+- Keep all new sealed bundles in `tools/verify_artifacts.py` audit.
 
 ## Immediate resource facts
 - CPU-only; SmolLM2-135M-Instruct 64-item CE dataset + 32-item eval ~2-3 min.
@@ -64,12 +93,12 @@ Wire the canonical socket + router loop into `WorkbenchService` mount path
 **Budget:** integration work first; smoke with mock/small fixture before model.
 
 ## Pre-registration checklist (required before any confirmation/OOD run)
-- [ ] Freeze skill split hashes and state dev split was already used.
-- [ ] Freeze model id/fingerprint, bus layer, rank, lr, steps, trainer, scales,
+- [x] Freeze skill split hashes and state dev split was already used.
+- [x] Freeze model id/fingerprint, bus layer, rank, lr, steps, trainer, scales,
       injection rule, max_new, seeds, conditions, effect floor, alpha.
-- [ ] Write `artifacts/...preregistration.md` BEFORE touching OOD split.
-- [ ] Use `--purpose confirmation --effect-floor 0.10 --mcnemar-alpha 0.01`.
-- [ ] Verify all resulting `run.db` with `tools/verify_artifacts.py`.
+- [x] Write `artifacts/...preregistration.md` BEFORE touching OOD split.
+- [x] Use `--purpose confirmation --effect-floor 0.10 --mcnemar-alpha 0.01`.
+- [x] Verify all resulting `run.db` with `tools/verify_artifacts.py`.
 
 ## Commands (canonical)
 ```bash

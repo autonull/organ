@@ -1,5 +1,5 @@
 {
-  "checked": 40,
+  "checked": 51,
   "failed": 0,
   "results": [
     {
@@ -159,7 +159,51 @@
       "ok": true
     },
     {
+      "path": "artifacts/todo6/candidate_a_ood_seed0/run.db",
+      "ok": true
+    },
+    {
+      "path": "artifacts/todo6/candidate_a_ood_seed1/run.db",
+      "ok": true
+    },
+    {
+      "path": "artifacts/todo6/candidate_a_ood_seed2/run.db",
+      "ok": true
+    },
+    {
+      "path": "artifacts/todo6/candidate_a_qwen_gated_dev/run.db",
+      "ok": true
+    },
+    {
+      "path": "artifacts/todo6/candidate_a_qwen_naive/run.db",
+      "ok": true
+    },
+    {
+      "path": "artifacts/todo6/candidate_a_qwen_residual/run.db",
+      "ok": true
+    },
+    {
+      "path": "artifacts/todo6/candidate_b_ood_seed0/run.db",
+      "ok": true
+    },
+    {
+      "path": "artifacts/todo6/candidate_b_ood_seed1/run.db",
+      "ok": true
+    },
+    {
+      "path": "artifacts/todo6/candidate_b_ood_seed2/run.db",
+      "ok": true
+    },
+    {
+      "path": "artifacts/todo6/candidate_b_smollm_smoke/run.db",
+      "ok": true
+    },
+    {
       "path": "artifacts/todo6/service_demo/workspace/db.sqlite",
+      "ok": true
+    },
+    {
+      "path": "artifacts/todo6/skill_library_8_v2/run.db",
       "ok": true
     }
   ]

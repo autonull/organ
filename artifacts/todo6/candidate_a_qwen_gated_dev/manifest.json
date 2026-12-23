@@ -1,0 +1,129 @@
+{
+  "config": {
+    "bus_layer": 22,
+    "conditions": [
+      "base",
+      "organ"
+    ],
+    "effect_floor": 0.0,
+    "eval_split": "heldout",
+    "gate_margin": 0.24676895141601562,
+    "inference_delta_scale": 1000.0,
+    "injection_rule": "prefill_only",
+    "lr": 0.01,
+    "max_eval_items": 16,
+    "max_new": 2,
+    "max_train_items": 32,
+    "mcnemar_alpha": null,
+    "model_id": "Qwen2.5-0.5B-Instruct",
+    "model_path": "/home/me/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+    "parse_completion_only": true,
+    "purpose": "exploratory",
+    "rank": 8,
+    "seeds": {
+      "dataset_order_seed": 0,
+      "generation_seed": 0,
+      "model_init_seed": 0,
+      "sham_seed": 1,
+      "socket_init_seed": 0
+    },
+    "skill_id": "hf_semantic_label_instruct",
+    "target_mode": "prefill",
+    "train_delta_scale": 2.0,
+    "train_filter": "base_wrong",
+    "train_steps": 50,
+    "trainer": "batched",
+    "use_chat_template": true
+  },
+  "eval_split": "heldout",
+  "format": "organforge-experiment-v1",
+  "injection_rule": "prefill_only",
+  "items": [
+    {
+      "hash": "0a56532df416ee7723f8b6487e8574eec9f833429040bcab73dd597abfe3c4ed",
+      "id": "semlabel-2000-003"
+    },
+    {
+      "hash": "4e79c8fa2b2e1a6e85e2e2f96a637e1d383aead21062e5ffc36ccae8f2a39bd0",
+      "id": "semlabel-2000-007"
+    },
+    {
+      "hash": "fd874fd7bb4a343b50362a4b6f8a3fd1b0cd374dcc1777973a77e185118d3d17",
+      "id": "semlabel-2000-029"
+    },
+    {
+      "hash": "215852dddc6f5d249a5dd0a240f5f9b067bf991120c7fe585bc3c46b2429fa8d",
+      "id": "semlabel-2000-020"
+    },
+    {
+      "hash": "b0349aa3000381c4791719666106e186bb555afe48d35efae135d164cd004c7f",
+      "id": "semlabel-2000-019"
+    },
+    {
+      "hash": "fb58c143cc3ad88f38feb1ee0171b2417053c7329a5580c456710043ca3080f7",
+      "id": "semlabel-2000-005"
+    },
+    {
+      "hash": "bf1973414103a748e57ccbcd46b510badd3acd788664502ff9abe86323dc7716",
+      "id": "semlabel-2000-000"
+    },
+    {
+      "hash": "b7136274fcadc3850a99e7425384cb9472cd1aefffd6404ba0dec701c34bf294",
+      "id": "semlabel-2000-010"
+    },
+    {
+      "hash": "624b1633e6badbc52be35331b8ad296ec0e98a37770234e8cfde1a6133735d60",
+      "id": "semlabel-2000-014"
+    },
+    {
+      "hash": "2f88e09049bcb5102557f7a9822910eafa909f3f7d98680b0cb03b9ab3f36329",
+      "id": "semlabel-2000-026"
+    },
+    {
+      "hash": "6a02a94cc530ea67c2780359a29e00b773c391527c721701c9957eeaf035922c",
+      "id": "semlabel-2000-017"
+    },
+    {
+      "hash": "c329e0b58082fdde13943feb5a4fff299b4df9f652d21a506eebeb0527843df7",
+      "id": "semlabel-2000-021"
+    },
+    {
+      "hash": "5d3b4474d0c7d64bf66e1a15e5ba70ac27f74ee8f8f40d0a6c9eeaea7d68d351",
+      "id": "semlabel-2000-027"
+    },
+    {
+      "hash": "f2936adb46012031adde439589cb10ff4e052d05e2ea3517a8b8f0e2e45e1344",
+      "id": "semlabel-2000-023"
+    },
+    {
+      "hash": "5e1ff3e1a9f341794a7435b3563c922f756fecf770d9be83487e1babb7ce490f",
+      "id": "semlabel-2000-002"
+    },
+    {
+      "hash": "dc3c349026df19eb94b1ddfff0c5b0892bf8f99cef5f8b390bd12e3b5b7b459c",
+      "id": "semlabel-2000-022"
+    }
+  ],
+  "model_fingerprint": "b3fc8ee06fb252f8ac31b7499404d13e938acfe8d0e3e82f55c4f2a737cc1c16",
+  "model_id": "Qwen2.5-0.5B-Instruct",
+  "model_path": "/home/me/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+  "purpose": "exploratory",
+  "seed_roles": {
+    "dataset_order_seed": 0,
+    "generation_seed": 0,
+    "model_init_seed": 0,
+    "sham_seed": 1,
+    "socket_init_seed": 0
+  },
+  "skill_id": "hf_semantic_label_instruct",
+  "target_mode": "prefill",
+  "train_item_ids": [
+    "semlabel-1000-028",
+    "semlabel-1000-014",
+    "semlabel-1000-005",
+    "semlabel-1000-001",
+    "semlabel-1000-059",
+    "semlabel-1000-023"
+  ],
+  "trainer": "batched"
+}

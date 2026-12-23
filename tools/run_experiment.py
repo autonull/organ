@@ -42,6 +42,8 @@ def main(argv=None) -> int:
     p.add_argument("--use-chat-template", action="store_true")
     p.add_argument("--eval-split", choices=["heldout", "ood"], default="heldout")
     p.add_argument("--target-mode", choices=["prefill", "multi_position"], default="prefill")
+    p.add_argument("--train-filter", choices=["all", "base_wrong"], default="all")
+    p.add_argument("--gate-margin", type=float)
     p.add_argument("--parse-completion-only", action="store_true")
     p.add_argument("--output", required=True)
     args = p.parse_args(argv)
@@ -76,6 +78,8 @@ def main(argv=None) -> int:
         effect_floor=args.effect_floor,
         mcnemar_alpha=args.mcnemar_alpha,
         trainer=args.trainer,
+        train_filter=args.train_filter,
+        gate_margin=args.gate_margin,
     )
     result = run_experiment(cfg, args.output)
     print(json.dumps(result["summary"], indent=2, sort_keys=True))

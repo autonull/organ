@@ -550,6 +550,113 @@ _SEMANTIC_HELDOUT = _generate_semantic_label_items(_SEMANTIC_HELDOUT_SEED, 16)
 _SEMANTIC_OOD = _generate_semantic_label_items(_SEMANTIC_OOD_SEED, 16)
 
 
+# --------------------------------------------------------------------------- #
+# HF-compatible skill: balanced word-length parity (non-semantic)
+# --------------------------------------------------------------------------- #
+
+_PARITY_TRAIN_SEED = 4000
+_PARITY_HELDOUT_SEED = 5000
+_PARITY_OOD_SEED = 6000
+
+
+def _parity_word_pools() -> dict[tuple[str, str], list[str]]:
+    """Disjoint, category-and-parity balanced pools from the word inventory."""
+    rng = Random(4100)
+    pools: dict[tuple[str, str], list[str]] = {}
+    for category, words in (("animal", _SEMANTIC_ANIMALS),
+                            ("object", _SEMANTIC_OBJECTS)):
+        for parity in ("even", "odd"):
+            chosen = [
+                w for w in sorted(set(words))
+                if (len(w) % 2 == 0) == (parity == "even")
+            ]
+            rng.shuffle(chosen)
+            pools[(category, parity)] = chosen
+    return pools
+
+
+def _generate_parity_items(
+    seed: int, per_cell: int, pools: dict[tuple[str, str], list[str]],
+    cursor: dict[tuple[str, str], int],
+) -> list[dict[str, Any]]:
+    rng = Random(seed)
+    items: list[dict[str, Any]] = []
+    for category in ("animal", "object"):
+        for parity in ("even", "odd"):
+            key = (category, parity)
+            start = cursor[key]
+            words = pools[key][start:start + per_cell]
+            cursor[key] = start + per_cell
+            answer = "A" if parity == "even" else "B"
+            for word in words:
+                items.append({
+                    "id": f"parity-{seed}-{len(items):03d}",
+                    "level": 1,
+                    "word": word,
+                    "category": parity,
+                    "word_category": category,
+                    "prompt": (
+                        f"Word: {word}. If the word has an even number of "
+                        "letters answer A; if it has an odd number of letters "
+                        "answer B. Answer with one letter."
+                    ),
+                    "answer": answer,
+                })
+    rng.shuffle(items)
+    return items
+
+
+_PARITY_POOLS = _parity_word_pools()
+_PARITY_CURSOR: dict[tuple[str, str], int] = {
+    key: 0 for key in _PARITY_POOLS
+}
+_PARITY_TRAIN = _generate_parity_items(
+    _PARITY_TRAIN_SEED, 16, _PARITY_POOLS, _PARITY_CURSOR
+)
+_PARITY_HELDOUT = _generate_parity_items(
+    _PARITY_HELDOUT_SEED, 8, _PARITY_POOLS, _PARITY_CURSOR
+)
+_PARITY_OOD = _generate_parity_items(
+    _PARITY_OOD_SEED, 8, _PARITY_POOLS, _PARITY_CURSOR
+)
+
+
+def _parity_parser(text: str) -> Optional[CoreInput]:
+    match = re.search(r"(?<![A-Za-z])([AB])(?![A-Za-z])", text)
+    if match:
+        return CoreInput(fields={"answer": match.group(1)})
+    return None
+
+
+def _parity_oracle(item: dict[str, Any]) -> str:
+    return item["answer"]
+
+
+def _parity_verify_derivation(
+    derivation: str, item: dict[str, Any], answer: str
+) -> bool:
+    return answer in derivation and item["word"] in derivation
+
+
+def _parity_derive(item: dict[str, Any]) -> str:
+    n = len(item["word"])
+    return f"{item['word']} has {n} letters ({item['category']}): answer {item['answer']}."
+
+
+def _make_parity_grounding() -> ExactParserGrounding:
+    fixtures = [
+        ("A", CoreInput(fields={"answer": "A"})),
+        ("The answer is B.", CoreInput(fields={"answer": "B"})),
+        ("A. cat", CoreInput(fields={"answer": "A"})),
+    ]
+    return ExactParserGrounding(
+        mode="exact_parser",
+        parser_ref=_parity_parser,
+        fixtures=fixtures,
+        floor=0.90,
+    )
+
+
 def _semantic_label_parser(text: str) -> Optional[CoreInput]:
     match = re.search(r"(?<![A-Za-z])([AB])(?![A-Za-z])", text)
     if match:
@@ -700,6 +807,31 @@ semantic_label_instruct_skill = Skill(
 )
 
 
+word_length_parity_instruct_skill = Skill(
+    id="hf_word_length_parity_instruct",
+    domain="word_length_parity",
+    spec=_make_spec(
+        "hf_word_length_parity_instruct",
+        "word_length_parity",
+        [{"level": 1, "fields": "word length parity", "compute": "even->A, odd->B"}],
+        len(_PARITY_TRAIN),
+        len(_PARITY_HELDOUT),
+        len(_PARITY_OOD),
+    ),
+    grounding=_make_parity_grounding(),
+    oracle=_parity_oracle,
+    verify_derivation=_parity_verify_derivation,
+    derive=_parity_derive,
+    curriculum=[{"level": 1, "fields": "word length parity", "compute": "even->A, odd->B"}],
+    train_items=_PARITY_TRAIN,
+    heldout_items=_PARITY_HELDOUT,
+    ood_items=_PARITY_OOD,
+    leakage_audit=_leakage_audit(
+        "hf_word_length_parity_instruct", _PARITY_TRAIN, _PARITY_HELDOUT, _PARITY_OOD
+    ),
+)
+
+
 # --------------------------------------------------------------------------- #
 # Registry
 # --------------------------------------------------------------------------- #
@@ -710,6 +842,7 @@ HF_INSTRUCT_SKILLS: dict[str, Skill] = {
     "hf_repeat_instruct": repeat_instruct_skill,
     "hf_arithmetic_mcq_instruct": arithmetic_mcq_instruct_skill,
     "hf_semantic_label_instruct": semantic_label_instruct_skill,
+    "hf_word_length_parity_instruct": word_length_parity_instruct_skill,
 }
 
 
@@ -744,4 +877,5 @@ __all__ = [
     "repeat_instruct_skill",
     "arithmetic_mcq_instruct_skill",
     "semantic_label_instruct_skill",
+    "word_length_parity_instruct_skill",
 ]

@@ -1,0 +1,219 @@
+{
+  "config": {
+    "bus_layer": 28,
+    "conditions": [
+      "base",
+      "organ"
+    ],
+    "effect_floor": 0.1,
+    "eval_split": "ood",
+    "gate_margin": null,
+    "inference_delta_scale": 1000.0,
+    "injection_rule": "prefill_only",
+    "lr": 0.01,
+    "max_eval_items": 32,
+    "max_new": 2,
+    "max_train_items": 32,
+    "mcnemar_alpha": 0.01,
+    "model_id": "SmolLM2-135M-Instruct",
+    "model_path": "/home/me/.cache/huggingface/hub/models--HuggingFaceTB--SmolLM2-135M-Instruct/snapshots/12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "parse_completion_only": true,
+    "purpose": "confirmation",
+    "rank": 8,
+    "seeds": {
+      "dataset_order_seed": 2,
+      "generation_seed": 2,
+      "model_init_seed": 2,
+      "sham_seed": 3,
+      "socket_init_seed": 2
+    },
+    "skill_id": "hf_word_length_parity_instruct",
+    "target_mode": "prefill",
+    "train_delta_scale": 2.0,
+    "train_filter": "all",
+    "train_steps": 50,
+    "trainer": "batched",
+    "use_chat_template": true
+  },
+  "eval_split": "ood",
+  "format": "organforge-experiment-v1",
+  "injection_rule": "prefill_only",
+  "items": [
+    {
+      "hash": "ba85757156d8053069c63293fa445640e9a92dcaf4e2c2b12752ec9888e79889",
+      "id": "parity-6000-016"
+    },
+    {
+      "hash": "ad1444c091df13f3cb2fefa0224d2e47ceac4239bcc77f1f57f7b25e8752f3ae",
+      "id": "parity-6000-025"
+    },
+    {
+      "hash": "c248456cfc6cd141ea899e4369c7e03bc3bfa65f7838466ed4a6c61bf7dc653b",
+      "id": "parity-6000-018"
+    },
+    {
+      "hash": "cc845d2fa9770cf7fb93087171ec4852fae5ad7162b6de2e4c3d85b65e9a74ea",
+      "id": "parity-6000-031"
+    },
+    {
+      "hash": "117e9f48b509fc118ff920b7f3e688c9b4472bc0f92e9e3214992dce96976205",
+      "id": "parity-6000-029"
+    },
+    {
+      "hash": "df7896194aebf7b9546ea5d3f0f202a59efbc4fcaba7cd2db1336d5d2a1231ea",
+      "id": "parity-6000-020"
+    },
+    {
+      "hash": "f1fd54cbe7e828ec331c4a394cc8428c1d02be138c728946e20cea540ab0ceed",
+      "id": "parity-6000-000"
+    },
+    {
+      "hash": "24ae4284d2b2f7a0d86304747d613034f8d037509876f42e3f63e626d0f1ab9b",
+      "id": "parity-6000-004"
+    },
+    {
+      "hash": "0289616bd37671a38e3deaa9bdff7c007b35f503f57cf5d7b37aff67995f8bb7",
+      "id": "parity-6000-010"
+    },
+    {
+      "hash": "f2e00bdf035b862a569146871981c3241ccec920a6f000aa82e1d0bb88284540",
+      "id": "parity-6000-007"
+    },
+    {
+      "hash": "b4d675d42dadfc45f614100a35481d53be4764dfcade1915550f2c3e65b313d9",
+      "id": "parity-6000-014"
+    },
+    {
+      "hash": "96eee2a6f4cdf985f2716bfe9c40b208ce22fbfa6f3dfe1e32260ed85b1b1fe5",
+      "id": "parity-6000-017"
+    },
+    {
+      "hash": "90fdd11b30073137e0c1e059dcc9d63ca432069865d68710f97fb76863be0953",
+      "id": "parity-6000-022"
+    },
+    {
+      "hash": "bd5060b8cc7c9e11cc86a2bb0d16f20d0dceff7355b52c08d0302c30602b7ef9",
+      "id": "parity-6000-028"
+    },
+    {
+      "hash": "575036ff1d928199529f69a7c269b1d4c88bf69d853419a864e56e42afb417d6",
+      "id": "parity-6000-015"
+    },
+    {
+      "hash": "9cf432e8e4b5db8a1015a7e3052449cd9b6560fc109ce1b0b6c365c53ffc8cd7",
+      "id": "parity-6000-012"
+    },
+    {
+      "hash": "ea06054e166f4df036dc3684c14dc0a061c2c3094a66b6ee0c723c5f28aceea8",
+      "id": "parity-6000-013"
+    },
+    {
+      "hash": "258621bee3e74e0cce1379d8bc3df5d3f601c558f420dc7902694a1776de1306",
+      "id": "parity-6000-027"
+    },
+    {
+      "hash": "e39aacf7df6f08f691faffa6caad7aac1006ad723f75caff34bd190243106302",
+      "id": "parity-6000-001"
+    },
+    {
+      "hash": "e3e3ff9946bc4b6b02ca0275af6dc52656c8e078f33f798604c59371be7016c9",
+      "id": "parity-6000-024"
+    },
+    {
+      "hash": "4b7d9c1de69b5ce39e29672293a0e54962285ec6c7364b08d5b3cdbbf1054819",
+      "id": "parity-6000-006"
+    },
+    {
+      "hash": "35d19bd578c5698b5e1ab95a0ab8b3a26f90c330533dc99c5d118dbafaa20c14",
+      "id": "parity-6000-019"
+    },
+    {
+      "hash": "6f44960eb5a35b1e53b6f263d81fc8def12238f2128a125ec8e8add25b5699a2",
+      "id": "parity-6000-008"
+    },
+    {
+      "hash": "e96f0e4417ef97559dcc5d1fb362dfe6a6137a19c0049815f80187989947399f",
+      "id": "parity-6000-009"
+    },
+    {
+      "hash": "041f38a2222d863ce0467dffb574bade0873e8c71dbe0a70d6b5803a37b44a20",
+      "id": "parity-6000-021"
+    },
+    {
+      "hash": "057206a0d21ae8d70e35ce48d9b5a6c8e659a6c08c7bce4935ce473c471d81ec",
+      "id": "parity-6000-023"
+    },
+    {
+      "hash": "c2934f31afb0e761f89257f161f668367ffe10c1addf688b8182e688f61c8499",
+      "id": "parity-6000-005"
+    },
+    {
+      "hash": "5d705c57ec7a6af401bc0310fe4a848ecc95023b136a57e906e1395c879bed38",
+      "id": "parity-6000-026"
+    },
+    {
+      "hash": "59a1399c134a7b77c03896e11946ee51e286dd725e3770ebbe362e0ddf143225",
+      "id": "parity-6000-011"
+    },
+    {
+      "hash": "3e9a7908e8e1091daabae95d4b9c830a49bba87c1f8a00287dd5bfbce08700a4",
+      "id": "parity-6000-030"
+    },
+    {
+      "hash": "1772ec94d78bffd9ebf36dd22e423577bf31f24e9fb664a38817b473f0f69686",
+      "id": "parity-6000-002"
+    },
+    {
+      "hash": "71bede7b1632e407a817343c85f35a602cca31c2ac2fc79ce9a849b1b2306db3",
+      "id": "parity-6000-003"
+    }
+  ],
+  "model_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "model_id": "SmolLM2-135M-Instruct",
+  "model_path": "/home/me/.cache/huggingface/hub/models--HuggingFaceTB--SmolLM2-135M-Instruct/snapshots/12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "purpose": "confirmation",
+  "seed_roles": {
+    "dataset_order_seed": 2,
+    "generation_seed": 2,
+    "model_init_seed": 2,
+    "sham_seed": 3,
+    "socket_init_seed": 2
+  },
+  "skill_id": "hf_word_length_parity_instruct",
+  "target_mode": "prefill",
+  "train_item_ids": [
+    "parity-4000-003",
+    "parity-4000-021",
+    "parity-4000-039",
+    "parity-4000-049",
+    "parity-4000-015",
+    "parity-4000-055",
+    "parity-4000-009",
+    "parity-4000-018",
+    "parity-4000-030",
+    "parity-4000-006",
+    "parity-4000-022",
+    "parity-4000-035",
+    "parity-4000-014",
+    "parity-4000-059",
+    "parity-4000-008",
+    "parity-4000-011",
+    "parity-4000-044",
+    "parity-4000-004",
+    "parity-4000-031",
+    "parity-4000-045",
+    "parity-4000-024",
+    "parity-4000-000",
+    "parity-4000-033",
+    "parity-4000-063",
+    "parity-4000-026",
+    "parity-4000-036",
+    "parity-4000-061",
+    "parity-4000-052",
+    "parity-4000-050",
+    "parity-4000-012",
+    "parity-4000-057",
+    "parity-4000-020"
+  ],
+  "trainer": "batched"
+}

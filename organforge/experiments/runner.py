@@ -13,7 +13,7 @@ import os
 import random
 import sqlite3
 import time
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from pathlib import Path
 from typing import Any
 
@@ -73,6 +73,8 @@ class ExperimentConfig:
     parse_completion_only: bool = False
     mcnemar_alpha: float | None = None
     trainer: str = "batched"
+    train_filter: str = "all"
+    gate_margin: float | None = None
 
     def to_dict(self) -> dict[str, Any]:
         d = asdict(self)
@@ -144,6 +146,24 @@ def ordered_items(items: list[dict[str, Any]], seed: int) -> list[dict[str, Any]
     ordered = sorted(items, key=lambda it: str(it["id"]))
     random.Random(seed).shuffle(ordered)
     return ordered
+
+
+def prompt_answer_margin(
+    adapter: HFAdapter,
+    prompt: str,
+    use_chat_template: bool = False,
+) -> float:
+    """Top-1 minus top-2 logit margin at the first answer position."""
+    ids = adapter._encode_ids(prompt, use_chat_template=use_chat_template)
+    wrapper = adapter.model
+    wrapper.eval()
+    with torch.no_grad():
+        logits = wrapper.forward(
+            torch.tensor([ids], dtype=torch.long)
+        )
+    last = logits[0, -1, :].to(torch.float32)
+    top2 = torch.topk(last, 2).values
+    return float((top2[0] - top2[1]).item())
 
 
 def _prefill_target_from_hidden(
@@ -301,6 +321,12 @@ def evaluate_condition(
     model_fingerprint: str,
     config_hash: str,
 ) -> tuple[list[PerItemDiagnostic], float, dict[str, Any]]:
+    margin_by_item: dict[str, float] = {}
+    if socket is not None and config.gate_margin is not None:
+        for item in items:
+            margin_by_item[str(item["id"])] = prompt_answer_margin(
+                adapter, item["prompt"], config.use_chat_template
+            )
     hook = None
     handle = None
     if socket is not None:
@@ -310,9 +336,17 @@ def evaluate_condition(
         handle = register_organ_hook(adapter, config.bus_layer, hook)
     records: list[PerItemDiagnostic] = []
     correct = 0
+    eligible_requests = 0
     try:
         for item in items:
+            should_fire = True
+            if socket is not None and config.gate_margin is not None:
+                margin = margin_by_item[str(item["id"])]
+                should_fire = margin < config.gate_margin
+            if should_fire:
+                eligible_requests += 1
             if hook is not None:
+                hook.set_active(should_fire)
                 hook.reset()
             prompt = item["prompt"]
             start = time.perf_counter()
@@ -364,6 +398,7 @@ def evaluate_condition(
         if handle is not None:
             handle.remove()
     stats = asdict(hook.stats) if hook is not None else {"requests": 0, "forward_calls": 0, "injections": 0, "skipped_calls": 0}
+    stats["eligible_requests"] = eligible_requests
     accuracy = correct / len(items) if items else 0.0
     return records, accuracy, stats
 
@@ -429,15 +464,44 @@ def run_experiment(
     if config.max_eval_items is not None:
         eval_items = eval_items[: config.max_eval_items]
 
+    if config.train_filter not in ("all", "base_wrong"):
+        raise ValueError(f"Unknown train_filter: {config.train_filter!r}")
+    training_skill = skill
+    effective_max_train = config.max_train_items
+    n_train_candidates = len(skill.train_items)
+    if config.train_filter == "base_wrong":
+        pool = ordered_items(list(skill.train_items), config.seeds.dataset_order_seed)
+        if config.max_train_items is not None:
+            pool = pool[: config.max_train_items]
+        n_train_candidates = len(pool)
+        wrong_items = []
+        for item in pool:
+            tokens = list(adapter.generate(item["prompt"], {
+                "max_new": config.max_new,
+                "temperature": 0.0,
+                "seed": config.seeds.generation_seed,
+                "use_chat_template": config.use_chat_template,
+            }))
+            raw = "".join(tokens)
+            parse_text = raw if config.parse_completion_only else (
+                item["prompt"] + raw
+            )
+            parsed = skill.grounding.parse(parse_text)
+            parsed_answer = parsed.fields.get("answer", "") if parsed else ""
+            if parsed_answer.strip().lower() != str(item["answer"]).strip().lower():
+                wrong_items.append(item)
+        training_skill = replace(skill, train_items=wrong_items)
+        effective_max_train = None
+
     dataset, train_ids = build_training_dataset(
         wrapper,
         adapter,
-        skill,
+        training_skill,
         config.bus_layer,
         config.use_chat_template,
         config.train_delta_scale,
         config.seeds.dataset_order_seed,
-        config.max_train_items,
+        effective_max_train,
         target_mode=config.target_mode,
     )
     if not dataset:
@@ -511,11 +575,18 @@ def run_experiment(
             expected = 0
         elif config.injection_rule == "per_step":
             expected = stats["forward_calls"]
+        elif config.gate_margin is not None:
+            expected = stats.get("eligible_requests", len(eval_items))
         else:
             expected = len(eval_items)
         if cond_socket is None:
             ok = stats["injections"] == 0 and stats["requests"] == 0
         elif config.injection_rule == "per_step":
+            ok = (
+                stats["injections"] == expected
+                and stats["requests"] == len(eval_items)
+            )
+        elif config.gate_margin is not None:
             ok = (
                 stats["injections"] == expected
                 and stats["requests"] == len(eval_items)
@@ -552,10 +623,35 @@ def run_experiment(
                 alpha=config.mcnemar_alpha if config.mcnemar_alpha is not None else 0.05,
             )
 
+    subset_accuracy: dict[str, dict[str, float]] = {}
+    if "base" in records_by_condition:
+        base_records = records_by_condition["base"]
+        wrong_ids = [r.item_id for r in base_records if not r.grader_result]
+        right_ids = [r.item_id for r in base_records if r.grader_result]
+        for condition in config.conditions:
+            cond_map = {
+                r.item_id: r.grader_result
+                for r in records_by_condition[condition]
+            }
+            subset_accuracy[condition] = {
+                "base_wrong_subset": (
+                    sum(cond_map.get(k, False) for k in wrong_ids) / len(wrong_ids)
+                    if wrong_ids else 0.0
+                ),
+                "base_right_subset": (
+                    sum(cond_map.get(k, False) for k in right_ids) / len(right_ids)
+                    if right_ids else 0.0
+                ),
+                "base_wrong_n": len(wrong_ids),
+                "base_right_n": len(right_ids),
+            }
+
     summary = {
         "manifest_hash": m_hash,
         "purpose": config.purpose,
         "trainer": config.trainer,
+        "train_filter": config.train_filter,
+        "gate_margin": config.gate_margin,
         "model_id": config.model_id,
         "skill_id": skill.id,
         "conditions": list(config.conditions),
@@ -568,6 +664,8 @@ def run_experiment(
         "eval_split": config.eval_split,
         "n_eval_items": len(eval_items),
         "n_train_items": len(dataset),
+        "n_train_candidates": n_train_candidates,
+        "subset_accuracy": subset_accuracy,
         "paired_stats": paired_stats,
         "train_result": {
             "host_mutated": train_result.host_mutated,

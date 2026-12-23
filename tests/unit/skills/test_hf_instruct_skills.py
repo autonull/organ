@@ -36,3 +36,20 @@ def test_semantic_label_skill_is_clean_and_parses_letters():
         | {it["word"] for it in skill.ood_items}
     )
     assert len(words) == 128
+
+
+def test_word_length_parity_skill_is_balanced_and_leakage_free():
+    from collections import Counter
+    skill = get_hf_instruct_skill("hf_word_length_parity_instruct")
+    assert skill is not None
+    assert skill.panel().passes_nn is True
+    assert skill.leakage_audit["leakage_free"] is True
+    splits = (skill.train_items, skill.heldout_items, skill.ood_items)
+    all_words = [it["word"] for split in splits for it in split]
+    assert len(all_words) == len(set(all_words)) == 128
+    for split in splits:
+        labels = Counter(it["answer"] for it in split)
+        assert labels["A"] == labels["B"]
+        for it in split:
+            expected = "A" if len(it["word"]) % 2 == 0 else "B"
+            assert it["answer"] == expected
