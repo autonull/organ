@@ -1,5 +1,5 @@
 {
-  "checked": 61,
+  "checked": 64,
   "failed": 0,
   "results": [
     {
@@ -211,6 +211,14 @@
       "ok": true
     },
     {
+      "path": "artifacts/todo6/candidate_a_v4_probe_thresh/run.db",
+      "ok": true
+    },
+    {
+      "path": "artifacts/todo6/candidate_a_v4_probe_v2/run.db",
+      "ok": true
+    },
+    {
       "path": "artifacts/todo6/candidate_b_ood_seed0/run.db",
       "ok": true
     },
@@ -244,6 +252,10 @@
     },
     {
       "path": "artifacts/todo6/skill_library_8_v2/run.db",
+      "ok": true
+    },
+    {
+      "path": "artifacts/todo6/skill_library_8_v3/run.db",
       "ok": true
     }
   ]

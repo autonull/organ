@@ -85,3 +85,24 @@ base-right preservation still miss the strict bar. Do not promote; next
 improvement must come from a better abstention rule chosen on dev (not OOD).
 
 Artifacts: `artifacts/todo6/candidate_a_v3_*`.
+
+## Follow-up v4 — abstention / zero-target diagnostics (dev + seen-OOD probe)
+Added weighted socket training (`sample_weights` in `train_socket`) and
+zero-target regularization on base-right training states
+(`--right-zero-weight`). Dev sweep (`candidate_a_v4_explore/`):
+- weight 0.0: organ-always 93.75%; chosen gate 0.75 -> 96.88%, base-right 100%
+- weight 0.05: same as 0.0
+- weight 0.1: organ-always 96.88%; chosen gate 0.75 -> 96.88%, base-right 100%
+- weight 0.25: organ-always 90.63%, lower lift
+Zero-target regularization did not improve the selected dev gate. On the
+already-seen v2 OOD panel (diagnostic only, not confirmation):
+- weight 0.1 + gate 0.75: unchanged (+28.1 pp, base-right 88.9%)
+- weight 0.0 + a more conservative dev-selected threshold 0.37665:
+  base 56.25% -> 78.13% (+21.9 pp, p=0.0391), base-right 94.4% (1/18
+  degraded), base-wrong 57.1% (8/14 fixed), all invariants pass.
+
+Lower-threshold abstention trades some lift for better base-right preservation.
+A new pre-registered fresh panel is needed before promoting any v4 variant;
+results here are exploratory only.
+
+Artifacts: `artifacts/todo6/candidate_a_v4_*`.

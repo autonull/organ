@@ -96,6 +96,7 @@ def train_socket(
     lr: float = 0.01,
     seed: int = 0,
     mode: str = "batched",
+    sample_weights: list[float] | None = None,
 ) -> TrainResult:
     """Train socket on frozen host.
 
@@ -123,27 +124,37 @@ def train_socket(
     socket.to(torch.float32).train()
     opt = torch.optim.SGD(socket.parameters(), lr=lr)
     total_loss = 0.0
+    if sample_weights is None:
+        weights_list = [1.0] * len(dataset)
+    else:
+        if len(sample_weights) != len(dataset):
+            raise ValueError("sample_weights length must match dataset")
+        weights_list = [float(w) for w in sample_weights]
     if mode == "batched":
         cores = torch.stack([
             c.detach().to(torch.bfloat16).to(torch.float32) for c, _ in dataset
         ])
         targets = torch.stack([t.detach().to(torch.float32) for _, t in dataset])
+        weights = torch.tensor(weights_list, dtype=torch.float32)
+        if float(weights.sum().item()) <= 0.0:
+            raise ValueError("sample_weights sum must be positive")
         for _ in range(steps):
             opt.zero_grad()
             delta = socket(cores)
-            loss = ((delta - targets) ** 2).mean()
+            per_sample = ((delta - targets) ** 2).mean(dim=1)
+            loss = (per_sample * weights).sum() / weights.sum()
             loss.backward()
             opt.step()
             total_loss += float(loss.item())
         loss_value = total_loss / max(1, steps)
     else:
         for _ in range(steps):
-            for core, target in dataset:
+            for (core, target), weight in zip(dataset, weights_list):
                 opt.zero_grad()
                 hidden = core.detach().to(torch.bfloat16).to(torch.float32)
                 tgt = target.detach().to(torch.float32)
                 delta = socket(hidden)
-                loss = ((delta - tgt) ** 2).mean()
+                loss = (((delta - tgt) ** 2).mean()) * weight
                 loss.backward()
                 opt.step()
                 total_loss += float(loss.item())

@@ -75,6 +75,7 @@ class ExperimentConfig:
     trainer: str = "batched"
     train_filter: str = "all"
     gate_margin: float | None = None
+    right_zero_weight: float = 0.0
 
     def to_dict(self) -> dict[str, Any]:
         d = asdict(self)
@@ -280,6 +281,32 @@ def build_training_dataset(
     return dataset, ids
 
 
+def build_zero_target_dataset(
+    wrapper: Any,
+    adapter: HFAdapter,
+    items: list[dict[str, Any]],
+    bus_layer: int,
+    use_chat_template: bool,
+) -> tuple[list[tuple[torch.Tensor, torch.Tensor]], list[str]]:
+    """Core states with zero delta targets (preserve base-right items)."""
+    dataset: list[tuple[torch.Tensor, torch.Tensor]] = []
+    ids: list[str] = []
+    wrapper.eval()
+    for item in items:
+        ids_in = adapter._encode_ids(
+            item["prompt"], use_chat_template=use_chat_template
+        )
+        with torch.no_grad():
+            hidden = wrapper.forward(
+                torch.tensor([ids_in], dtype=torch.long),
+                layer_override=bus_layer,
+            )
+        core = hidden[0, len(ids_in) - 1, :].to(torch.float32)
+        dataset.append((core, torch.zeros_like(core)))
+        ids.append(str(item["id"]))
+    return dataset, ids
+
+
 def make_sham_socket(trained: TorchSocket, seed: int) -> TorchSocket:
     """Random non-zero socket matched to the trained delta magnitude."""
     sham = TorchSocket(trained.d_model, trained.rank)
@@ -475,6 +502,7 @@ def run_experiment(
             pool = pool[: config.max_train_items]
         n_train_candidates = len(pool)
         wrong_items = []
+        right_items = []
         for item in pool:
             tokens = list(adapter.generate(item["prompt"], {
                 "max_new": config.max_new,
@@ -490,6 +518,8 @@ def run_experiment(
             parsed_answer = parsed.fields.get("answer", "") if parsed else ""
             if parsed_answer.strip().lower() != str(item["answer"]).strip().lower():
                 wrong_items.append(item)
+            else:
+                right_items.append(item)
         training_skill = replace(skill, train_items=wrong_items)
         effective_max_train = None
 
@@ -504,6 +534,19 @@ def run_experiment(
         effective_max_train,
         target_mode=config.target_mode,
     )
+    sample_weights = None
+    if config.train_filter == "base_wrong" and config.right_zero_weight > 0.0:
+        zero_rows, zero_ids = build_zero_target_dataset(
+            wrapper, adapter, right_items, config.bus_layer,
+            config.use_chat_template,
+        )
+        if zero_rows:
+            sample_weights = (
+                [1.0] * len(dataset)
+                + [float(config.right_zero_weight)] * len(zero_rows)
+            )
+            dataset = dataset + zero_rows
+            train_ids = train_ids + zero_ids
     if not dataset:
         raise RuntimeError("Empty training dataset")
 
@@ -522,6 +565,7 @@ def run_experiment(
         lr=config.lr,
         seed=config.seeds.socket_init_seed,
         mode=config.trainer,
+        sample_weights=sample_weights,
     )
     host_mutated = host_fingerprint(wrapper) != train_result.host_fingerprint_before
     invariants = {

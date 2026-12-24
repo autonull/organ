@@ -74,11 +74,23 @@ revert, 39/39 sealed bundles offline-verified.
   all invariants/receipts pass. Strict HOLD (p >= 0.01).
 - Report updated: `artifacts/todo6_candidate_a_result.md`.
 
+## Follow-up — Candidate A v4 diagnostics (zero targets + threshold trade-off)
+- Added weighted socket training (`sample_weights`) and base-right zero-target
+  regularization (`--right-zero-weight`).
+- Dev sweep: weights 0.0/0.05/0.1 reach 96.88% with base-right 100%; weight 0.1
+  improves organ-always 93.75% -> 96.88%; weight 0.25 reduces lift.
+- Seen-OOD diagnostic probe (not confirmation): weight 0.1 unchanged (+28.1 pp,
+  base-right 88.9%); conservative threshold 0.37665 gives +21.9 pp (p=0.039),
+  base-right 94.4% (1/18 degraded), base-wrong 57.1%. Need a new fresh panel
+  before promoting.
+
 ## Remaining next steps
-- Candidate A: improve abstention on dev to preserve 100% base-right while
-  keeping the base-wrong lift; need a larger/different dev set for selection,
-  pre-register before any new OOD panel.
-- Candidate C: optional larger-n eval or fresh split for per-task p-values.
+- Candidate A: pre-register a new fresh OOD panel for the conservative
+  abstention variant (threshold selected on dev by a stated rule) if pursuing
+  promotion; zero-target regularization was not a dev win.
+- Candidate C: larger-n rerun completed (`todo6-v3`, 16 items/task): base
+  14.06% -> routed 49.22% (+35.16 pp), sealed PASS, no task degraded; per-task
+  p-values improved (4 tasks p<0.05, Task 8 p=0.0039). Report updated.
 - Keep all new sealed bundles in `tools/verify_artifacts.py` audit.
 
 ## Immediate resource facts

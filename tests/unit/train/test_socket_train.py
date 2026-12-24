@@ -91,6 +91,25 @@ def test_train_result_fields():
     assert isinstance(result.loss, float)
 
 
+def test_sample_weights_are_accepted_and_validated():
+    host = _host()
+    socket = TorchSocket(d_model=4)
+    ds = _dataset()
+    result = train_socket(
+        host, socket, ds, steps=2, seed=5,
+        sample_weights=[1.0, 1.0, 0.1, 0.1],
+    )
+    assert result.host_mutated is False
+    assert result.socket_grad_nonzero is True
+    try:
+        train_socket(host, TorchSocket(d_model=4), ds, steps=1,
+                     sample_weights=[1.0])
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("mismatched sample_weights must be rejected")
+
+
 def test_item_mode_matches_interface():
     host = _host()
     socket = TorchSocket(d_model=4)
