@@ -1,8 +1,8 @@
 # TODO6.md — Prepared Next Campaign (Economical, High-Signal)
 
-**Status:** campaign complete/updated 2026-12-24. D PASS, C PASS (v3 larger-n
-PASS), B confirmed on fresh 64-item OOD (3/3 strict PASS), A not promoted
-(HOLD on three fresh OOD panels).
+**Status:** campaign extended 2026-12-24. D PASS, C PASS (v3 larger-n PASS),
+B confirmed on fresh 64-item OOD (3/3 strict PASS), A v7 learned error-probe
+gate confirmed on fresh3 64-item OOD (3/3 strict PASS).
 **Foundation:** verified semantic skill (`21.9% -> 68.8%` OOD, p<0.01, 3 seeds),
 8-skill modular library (`12.5% -> 54.7%`, 0.055% host params), bit-identical
 revert, 39/39 sealed bundles offline-verified.
@@ -92,13 +92,6 @@ revert, 39/39 sealed bundles offline-verified.
   all invariants/receipts pass. Strict **HOLD** -> Candidate A not promoted.
 - Report updated: `artifacts/todo6_candidate_a_result.md`.
 
-## Campaign outcome
-- Candidate A: dev PASS but HOLD on three fresh OOD panels; do not promote.
-- Candidate B: confirmed on fresh 64-item OOD (3/3 strict PASS).
-- Candidate C: PASS at n=8 and larger-n n=16 (todo6-v3).
-- Candidate D: service-level mount/route/revert demo PASS.
-- All sealed artifacts verified by `tools/verify_artifacts.py`.
-
 ## Follow-up — Candidate A v6 confidence-selection diagnostic (2026-12-24)
 - Added `tools/explore_confidence_selection.py` (two-pass base/organ margin
   selection rule sweep).
@@ -110,10 +103,29 @@ revert, 39/39 sealed bundles offline-verified.
 - Conclusion: organ learns across words; abstention cannot yet identify
   base-right items on fresh words. No promotion.
 
+## Follow-up — Candidate A v7 learned base-error probe (2026-12-24)
+- Added `organforge/experiments/abstention.py` (hidden feature extraction +
+  deterministic logistic base-error probe), dev sweep tool
+  `tools/explore_error_probe_gate.py`, and canonical runner CLI/manifest
+  support (`--error-probe-path`, `--error-probe-threshold`, probe SHA-256).
+- Dev-selected probe (hidden states, l2=0.1, threshold 4.9149): dev 96.88%
+  with base-right 100%, base-wrong 85.7%.
+- Pre-registered fresh3 64-word OOD confirmation: 3/3 seeds **PASS**,
+  base 51.56% -> organ 75.0% (+23.44 pp, p<=0.000275), base-right 97-100%,
+  base-wrong 48.4-51.6%, all invariants and sealed receipts pass.
+- Report updated: `artifacts/todo6_candidate_a_result.md`.
+
+## Campaign outcome
+- Candidate A: confirmed on fresh3 OOD with learned base-error probe gate
+  (3/3 strict PASS); hold for sham/null/control promotion review.
+- Candidate B: confirmed on fresh 64-item OOD (3/3 strict PASS).
+- Candidate C: PASS at n=8 and larger-n n=16 (todo6-v3).
+- Candidate D: service-level mount/route/revert demo PASS.
+- All sealed artifacts verified by `tools/verify_artifacts.py`.
+
 ## Remaining next steps (next campaign)
-- Candidate A: redesign abstention (e.g., a separately trained base-error
-  detector on hidden states) with a larger dev split; current margin/confidence
-  gates do not generalize to fresh words.
+- Candidate A: run sham/null/prompt-only controls and service-path demo for
+  the learned error-probe gate before promotion.
 - Optional: further larger-n confirmation for Candidate C per-task p-values.
 - Keep all new sealed bundles in `tools/verify_artifacts.py` audit.
 

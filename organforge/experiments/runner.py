@@ -27,6 +27,10 @@ from organforge.evidence.event_log import EventLog
 from organforge.evidence.receipts import store_receipt
 from organforge.evidence.stats import paired_binary_stats
 from organforge.evidence.verify import verify_bundle
+from organforge.experiments.abstention import (
+    LinearErrorProbe,
+    extract_last_hidden_features,
+)
 from organforge.experiments.hook import OrganHook, register_organ_hook
 from organforge.train.socket_train import (
     TorchSocket,
@@ -76,6 +80,8 @@ class ExperimentConfig:
     train_filter: str = "all"
     gate_margin: float | None = None
     right_zero_weight: float = 0.0
+    error_probe_path: str | None = None
+    error_probe_threshold: float | None = None
 
     def to_dict(self) -> dict[str, Any]:
         d = asdict(self)
@@ -349,7 +355,22 @@ def evaluate_condition(
     config_hash: str,
 ) -> tuple[list[PerItemDiagnostic], float, dict[str, Any]]:
     margin_by_item: dict[str, float] = {}
-    if socket is not None and config.gate_margin is not None:
+    probe_score_by_item: dict[str, float] = {}
+    if socket is not None and config.error_probe_path is not None:
+        if config.error_probe_threshold is None:
+            raise ValueError("error_probe_threshold required with error_probe_path")
+        probe_payload = json.loads(
+            Path(config.error_probe_path).read_text()
+        )
+        probe = LinearErrorProbe.from_dict(probe_payload)
+        features = extract_last_hidden_features(
+            adapter, [item["prompt"] for item in items],
+            config.use_chat_template, config.bus_layer,
+        )
+        scores = probe.score(features).tolist()
+        for item, score in zip(items, scores):
+            probe_score_by_item[str(item["id"])] = float(score)
+    elif socket is not None and config.gate_margin is not None:
         for item in items:
             margin_by_item[str(item["id"])] = prompt_answer_margin(
                 adapter, item["prompt"], config.use_chat_template
@@ -367,7 +388,10 @@ def evaluate_condition(
     try:
         for item in items:
             should_fire = True
-            if socket is not None and config.gate_margin is not None:
+            if socket is not None and config.error_probe_path is not None:
+                score = probe_score_by_item[str(item["id"])]
+                should_fire = score >= float(config.error_probe_threshold)
+            elif socket is not None and config.gate_margin is not None:
                 margin = margin_by_item[str(item["id"])]
                 should_fire = margin < config.gate_margin
             if should_fire:
@@ -582,6 +606,14 @@ def run_experiment(
     }
 
     cfg_hash = hashlib.sha256(canonical(config.to_dict()).encode("utf-8")).hexdigest()[:16]
+    error_probe_info = None
+    if config.error_probe_path is not None:
+        probe_path = Path(config.error_probe_path)
+        error_probe_info = {
+            "path": str(probe_path),
+            "sha256": hashlib.sha256(probe_path.read_bytes()).hexdigest(),
+            "threshold": config.error_probe_threshold,
+        }
     manifest = {
         "format": "organforge-experiment-v1",
         "purpose": config.purpose,
@@ -592,6 +624,7 @@ def run_experiment(
         "skill_id": skill.id,
         "eval_split": config.eval_split,
         "config": config.to_dict(),
+        "error_probe": error_probe_info,
         "target_mode": config.target_mode,
         "seed_roles": config.seeds.to_dict(),
         "injection_rule": config.injection_rule,
@@ -615,11 +648,15 @@ def run_experiment(
         records.extend(r.to_dict() for r in cond_records)
         records_by_condition[condition] = cond_records
         accuracy[condition] = cond_acc
+        gated = (
+            config.gate_margin is not None
+            or config.error_probe_path is not None
+        )
         if cond_socket is None:
             expected = 0
         elif config.injection_rule == "per_step":
             expected = stats["forward_calls"]
-        elif config.gate_margin is not None:
+        elif gated:
             expected = stats.get("eligible_requests", len(eval_items))
         else:
             expected = len(eval_items)
@@ -630,7 +667,7 @@ def run_experiment(
                 stats["injections"] == expected
                 and stats["requests"] == len(eval_items)
             )
-        elif config.gate_margin is not None:
+        elif gated:
             ok = (
                 stats["injections"] == expected
                 and stats["requests"] == len(eval_items)
@@ -696,6 +733,7 @@ def run_experiment(
         "trainer": config.trainer,
         "train_filter": config.train_filter,
         "gate_margin": config.gate_margin,
+        "error_probe": error_probe_info,
         "model_id": config.model_id,
         "skill_id": skill.id,
         "conditions": list(config.conditions),

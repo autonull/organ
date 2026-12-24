@@ -147,3 +147,31 @@ The organ itself learns the task across fresh words; the unsolved problem is an
 abstention signal that identifies base-right items without touching OOD.
 
 Artifacts: `artifacts/todo6/candidate_a_v6_*`.
+
+## Follow-up v7 — learned base-error probe gate (PASS on fresh3 OOD)
+Built infrastructure for learned abstention:
+- `organforge/experiments/abstention.py`: last-token hidden feature extraction
+  and deterministic L2 logistic base-error probe.
+- `tools/explore_error_probe_gate.py`: dev-only probe/threshold sweep and
+  probe export (`candidate_a_v7_probe_dev/best_probe.json`).
+- Canonical runner support: `--error-probe-path` / `--error-probe-threshold`,
+  with probe SHA-256 recorded in the manifest/receipt path.
+
+Dev-selected probe (hidden states, l2=0.1, pos_weight=1.0, threshold 4.9149):
+dev base 78.13% -> 96.88%, base-right 100%, base-wrong 85.7%, 14/32 fired.
+Diagnostic on already-seen fresh2: +17.19 pp (p=0.000977), base-right 100%.
+
+Pre-registered on fresh3 64-word OOD panel
+(`artifacts/todo6/candidate_a_v7_preregistration.md`):
+
+| Seed | Base | Organ | Lift | McNemar p | Base-right | Base-wrong | Verdict |
+|---|---:|---:|---:|---:|---:|---:|---|
+| 0 | 51.56% | 75.00% | +23.44 pp | 6.1e-05 | 100% | 48.4% | **PASS** |
+| 1 | 51.56% | 75.00% | +23.44 pp | 0.000275 | 97.0% | 51.6% | **PASS** |
+| 2 | 51.56% | 75.00% | +23.44 pp | 0.000275 | 97.0% | 51.6% | **PASS** |
+
+All 3 seeds pass effect floor 0.10 and alpha 0.01; all invariants and sealed
+receipts verify offline. Candidate A's learned error-probe gate is confirmed
+on fresh OOD (still not promoted until sham/null/control review).
+
+Artifacts: `artifacts/todo6/candidate_a_v7_*`.

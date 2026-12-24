@@ -45,6 +45,8 @@ def main(argv=None) -> int:
     p.add_argument("--train-filter", choices=["all", "base_wrong"], default="all")
     p.add_argument("--gate-margin", type=float)
     p.add_argument("--right-zero-weight", type=float, default=0.0)
+    p.add_argument("--error-probe-path")
+    p.add_argument("--error-probe-threshold", type=float)
     p.add_argument("--parse-completion-only", action="store_true")
     p.add_argument("--output", required=True)
     args = p.parse_args(argv)
@@ -82,6 +84,8 @@ def main(argv=None) -> int:
         train_filter=args.train_filter,
         gate_margin=args.gate_margin,
         right_zero_weight=args.right_zero_weight,
+        error_probe_path=args.error_probe_path,
+        error_probe_threshold=args.error_probe_threshold,
     )
     result = run_experiment(cfg, args.output)
     print(json.dumps(result["summary"], indent=2, sort_keys=True))
