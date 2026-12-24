@@ -54,6 +54,41 @@ def test_fresh_semantic_ood_skill_uses_unused_words():
     assert fresh_ood.isdisjoint(used)
 
 
+def test_large_semantic_ood_skill_uses_64_unused_words():
+    large = get_hf_instruct_skill("hf_semantic_label_large_instruct")
+    v1 = get_hf_instruct_skill("hf_semantic_label_instruct")
+    fresh = get_hf_instruct_skill("hf_semantic_label_fresh_instruct")
+    assert large is not None and large.leakage_audit["leakage_free"] is True
+    used = {
+        it["word"]
+        for skill in (v1, fresh)
+        for split in (skill.train_items, skill.heldout_items, skill.ood_items)
+        for it in split
+    }
+    ood_words = {it["word"] for it in large.ood_items}
+    assert len(ood_words) == 64
+    assert len(ood_words & used) == 0  # train/heldout shared v1 words not in OOD
+    for it in large.ood_items:
+        expected = "A" if it["category"] == "animal" else "B"
+        assert it["answer"] == expected
+
+
+def test_fresh_parity_ood_skill_uses_disjoint_new_words():
+    v1 = get_hf_instruct_skill("hf_word_length_parity_instruct")
+    fresh = get_hf_instruct_skill("hf_word_length_parity_fresh_instruct")
+    assert fresh is not None and fresh.leakage_audit["leakage_free"] is True
+    old_words = {
+        it["word"]
+        for split in (v1.train_items, v1.heldout_items, v1.ood_items)
+        for it in split
+    }
+    fresh_words = {it["word"] for it in fresh.ood_items}
+    assert len(fresh_words) == 64
+    assert fresh_words.isdisjoint(old_words)
+    for it in fresh.ood_items:
+        assert it["answer"] == ("A" if len(it["word"]) % 2 == 0 else "B")
+
+
 def test_word_length_parity_skill_is_balanced_and_leakage_free():
     from collections import Counter
     skill = get_hf_instruct_skill("hf_word_length_parity_instruct")

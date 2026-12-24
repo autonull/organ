@@ -66,3 +66,22 @@ items. Next: a pre-registered larger fresh panel and/or a more conservative
 abstention rule to protect base-right while preserving the lift.
 
 Artifacts: `artifacts/todo6/candidate_a_v2_*`.
+
+## Follow-up v3 — large fresh OOD panel (64 items)
+Pre-registered (`artifacts/todo6/candidate_a_v3_preregistration.md`) on
+`hf_semantic_label_large_instruct`, a fresh 64-word OOD panel disjoint from v1
+and v2, using the unchanged v2 residual+gate method.
+
+Result across seeds 0/1/2 (identical outcomes):
+- Base 70.31% -> organ 84.38% (+14.06 pp, net +9, exact McNemar p = 0.07835)
+- Base-right subset 86.7% (6/45 degraded)
+- Base-wrong subset 0% -> 78.9% (15/19 fixed)
+- All invariants and sealed receipts verify offline
+- Strict pre-registered verdict: **HOLD** on all 3 seeds (p >= alpha 0.01).
+
+The effect is positive on both fresh panels (+28.1 pp on 32 items; +14.1 pp on
+64 items) and base-wrong recovery is strong, but overall significance and
+base-right preservation still miss the strict bar. Do not promote; next
+improvement must come from a better abstention rule chosen on dev (not OOD).
+
+Artifacts: `artifacts/todo6/candidate_a_v3_*`.

@@ -33,3 +33,19 @@ promote as a confirmed claim yet; a larger OOD panel or lower-variance training
 could settle seed-level significance.
 
 Artifacts: `artifacts/todo6/candidate_b_*`.
+
+## Follow-up v2 — fresh 64-item OOD panel
+Pre-registered before running (`artifacts/todo6/candidate_b_v2_preregistration.md`)
+on `hf_word_length_parity_fresh_instruct`: same dev-chosen method, fresh 64-word
+OOD panel (32 A / 32 B, balanced by category/parity, disjoint from v1 words).
+
+| Seed | Base | Organ | Lift | McNemar p | Net fixed | Strict verdict |
+|---|---:|---:|---:|---:|---:|---|
+| 0 | 9.375% | 48.44% | +39.06 pp | 0.0 | +25 | **PASS** |
+| 1 | 9.375% | 48.44% | +39.06 pp | 0.0 | +25 | **PASS** |
+| 2 | 9.375% | 59.38% | +50.00 pp | 0.0 | +32 | **PASS** |
+
+All 3 seeds pass effect floor 0.10 and alpha 0.01; all invariants and sealed
+receipts verify offline. Candidate B is now strictly confirmed on fresh OOD.
+
+Artifacts: `artifacts/todo6/candidate_b_v2_*`.

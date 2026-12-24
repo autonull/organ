@@ -1,7 +1,8 @@
 # TODO6.md — Prepared Next Campaign (Economical, High-Signal)
 
-**Status:** all four candidates attempted 2026-12-23. D PASS, C PASS,
-B dev PASS + OOD 2/3 strict PASS, A dev PASS + OOD HOLD.
+**Status:** all four candidates attempted; updated 2026-12-24. D PASS,
+C PASS, B confirmed on fresh 64-item OOD (3/3 strict PASS), A dev PASS but
+OOD HOLD on both fresh panels.
 **Foundation:** verified semantic skill (`21.9% -> 68.8%` OOD, p<0.01, 3 seeds),
 8-skill modular library (`12.5% -> 54.7%`, 0.055% host params), bit-identical
 revert, 39/39 sealed bundles offline-verified.
@@ -55,11 +56,28 @@ revert, 39/39 sealed bundles offline-verified.
   above floor.
 - Report updated: `artifacts/todo6_candidate_a_result.md`.
 
+## Follow-up — Candidate B v2 (fresh 64-item OOD panel, 2026-12-24)
+- Pre-registered on a fresh 64-word parity OOD panel disjoint from v1
+  (`hf_word_length_parity_fresh_instruct`,
+  `artifacts/todo6/candidate_b_v2_preregistration.md`).
+- OOD 3 seeds: base 9.375% -> organ 48.44% / 48.44% / 59.38%
+  (+39.1 / +39.1 / +50.0 pp), exact McNemar p = 0.0 for all 3; all invariants
+  and sealed receipts pass. **All 3 seeds strict PASS** -> Candidate B
+  confirmed on fresh OOD. Report updated:
+  `artifacts/todo6_candidate_b_result.md`.
+
+## Follow-up — Candidate A v3 (large fresh 64-item OOD panel, 2026-12-24)
+- Pre-registered on `hf_semantic_label_large_instruct` (fresh 64-word OOD
+  disjoint from v1/v2, unchanged v2 residual+gate method).
+- OOD 3 seeds identical: base 70.31% -> organ 84.38% (+14.06 pp, net +9,
+  p=0.07835), base-right 86.7% (6/45 degraded), base-wrong 78.9% (15/19 fixed),
+  all invariants/receipts pass. Strict HOLD (p >= 0.01).
+- Report updated: `artifacts/todo6_candidate_a_result.md`.
+
 ## Remaining next steps
-- Candidate A: run a pre-registered larger fresh OOD panel and/or more
-  conservative abstention to preserve 100% base-right while keeping lift.
-- Candidate B: resolve seed-2 significance (larger OOD panel or lower-variance
-  training) under a new pre-registration.
+- Candidate A: improve abstention on dev to preserve 100% base-right while
+  keeping the base-wrong lift; need a larger/different dev set for selection,
+  pre-register before any new OOD panel.
 - Candidate C: optional larger-n eval or fresh split for per-task p-values.
 - Keep all new sealed bundles in `tools/verify_artifacts.py` audit.
 

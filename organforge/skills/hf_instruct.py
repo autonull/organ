@@ -632,6 +632,65 @@ _PARITY_OOD = _generate_parity_items(
     _PARITY_OOD_SEED, 8, _PARITY_POOLS, _PARITY_CURSOR
 )
 
+# Fresh parity OOD panel (64 items, 16 per category/parity cell) from new words
+# not used by the v1 skill's train/held-out/OOD splits.
+_PARITY_FRESH_SEED = 8000
+_PARITY_FRESH_ANIMALS_EVEN = [
+    "ibex", "oryx", "puma", "lynx", "mink", "vole", "hare", "bull",
+    "calf", "foal", "colt", "lamb", "boar", "crow", "wren", "newt",
+]
+_PARITY_FRESH_ANIMALS_ODD = [
+    "ant", "bee", "cod", "eel", "emu", "hen", "jay", "koi",
+    "ram", "rat", "yak", "ape", "bug", "cub", "doe", "ewe",
+]
+_PARITY_FRESH_OBJECTS_EVEN = [
+    "nail", "bolt", "hook", "rope", "tile", "pipe", "wire", "plug",
+    "tray", "rack", "sack", "funnel", "button", "zipper", "trowel", "mallet",
+]
+_PARITY_FRESH_OBJECTS_ODD = [
+    "nut", "pin", "rod", "bar", "mop", "rag", "jug", "tub",
+    "can", "jar", "lid", "box", "bag", "bin", "tin", "pen",
+]
+_PARITY_FRESH_POOLS: dict[tuple[str, str], list[str]] = {
+    ("animal", "even"): _PARITY_FRESH_ANIMALS_EVEN,
+    ("animal", "odd"): _PARITY_FRESH_ANIMALS_ODD,
+    ("object", "even"): _PARITY_FRESH_OBJECTS_EVEN,
+    ("object", "odd"): _PARITY_FRESH_OBJECTS_ODD,
+}
+_PARITY_FRESH_OOD = _generate_parity_items(
+    _PARITY_FRESH_SEED, 16, _PARITY_FRESH_POOLS,
+    {key: 0 for key in _PARITY_FRESH_POOLS},
+)
+
+
+def _generate_large_semantic_ood() -> list[dict[str, Any]]:
+    """Fresh 64-word semantic OOD panel from words unused by v1 splits."""
+    rng = Random(9000)
+    rows = (
+        [(w, "animal", "A") for w in
+         _PARITY_FRESH_ANIMALS_EVEN + _PARITY_FRESH_ANIMALS_ODD]
+        + [(w, "object", "B") for w in
+           _PARITY_FRESH_OBJECTS_EVEN + _PARITY_FRESH_OBJECTS_ODD]
+    )
+    rng.shuffle(rows)
+    return [
+        {
+            "id": f"semlabel-large-{i:03d}",
+            "level": 1,
+            "word": word,
+            "category": category,
+            "prompt": (
+                f"Word: {word}. If it is an animal answer A; if it is an "
+                "object answer B. Answer with one letter."
+            ),
+            "answer": answer,
+        }
+        for i, (word, category, answer) in enumerate(rows)
+    ]
+
+
+_SEMANTIC_LARGE_OOD = _generate_large_semantic_ood()
+
 
 def _parity_parser(text: str) -> Optional[CoreInput]:
     match = re.search(r"(?<![A-Za-z])([AB])(?![A-Za-z])", text)
@@ -845,6 +904,32 @@ semantic_label_fresh_instruct_skill = Skill(
 )
 
 
+semantic_label_large_instruct_skill = Skill(
+    id="hf_semantic_label_large_instruct",
+    domain="semantic_label",
+    spec=_make_spec(
+        "hf_semantic_label_large_instruct",
+        "semantic_label",
+        [{"level": 1, "fields": "animal/object word", "compute": "arbitrary A/B label"}],
+        len(_SEMANTIC_TRAIN),
+        len(_SEMANTIC_HELDOUT),
+        len(_SEMANTIC_LARGE_OOD),
+    ),
+    grounding=_make_semantic_label_grounding(),
+    oracle=_semantic_label_oracle,
+    verify_derivation=_semantic_label_verify_derivation,
+    derive=_semantic_label_derive,
+    curriculum=[{"level": 1, "fields": "animal/object word", "compute": "arbitrary A/B label"}],
+    train_items=_SEMANTIC_TRAIN,
+    heldout_items=_SEMANTIC_HELDOUT,
+    ood_items=_SEMANTIC_LARGE_OOD,
+    leakage_audit=_leakage_audit(
+        "hf_semantic_label_large_instruct",
+        _SEMANTIC_TRAIN, _SEMANTIC_HELDOUT, _SEMANTIC_LARGE_OOD,
+    ),
+)
+
+
 word_length_parity_instruct_skill = Skill(
     id="hf_word_length_parity_instruct",
     domain="word_length_parity",
@@ -870,6 +955,32 @@ word_length_parity_instruct_skill = Skill(
 )
 
 
+word_length_parity_fresh_instruct_skill = Skill(
+    id="hf_word_length_parity_fresh_instruct",
+    domain="word_length_parity",
+    spec=_make_spec(
+        "hf_word_length_parity_fresh_instruct",
+        "word_length_parity",
+        [{"level": 1, "fields": "word length parity", "compute": "even->A, odd->B"}],
+        len(_PARITY_TRAIN),
+        len(_PARITY_HELDOUT),
+        len(_PARITY_FRESH_OOD),
+    ),
+    grounding=_make_parity_grounding(),
+    oracle=_parity_oracle,
+    verify_derivation=_parity_verify_derivation,
+    derive=_parity_derive,
+    curriculum=[{"level": 1, "fields": "word length parity", "compute": "even->A, odd->B"}],
+    train_items=_PARITY_TRAIN,
+    heldout_items=_PARITY_HELDOUT,
+    ood_items=_PARITY_FRESH_OOD,
+    leakage_audit=_leakage_audit(
+        "hf_word_length_parity_fresh_instruct",
+        _PARITY_TRAIN, _PARITY_HELDOUT, _PARITY_FRESH_OOD,
+    ),
+)
+
+
 # --------------------------------------------------------------------------- #
 # Registry
 # --------------------------------------------------------------------------- #
@@ -881,7 +992,9 @@ HF_INSTRUCT_SKILLS: dict[str, Skill] = {
     "hf_arithmetic_mcq_instruct": arithmetic_mcq_instruct_skill,
     "hf_semantic_label_instruct": semantic_label_instruct_skill,
     "hf_semantic_label_fresh_instruct": semantic_label_fresh_instruct_skill,
+    "hf_semantic_label_large_instruct": semantic_label_large_instruct_skill,
     "hf_word_length_parity_instruct": word_length_parity_instruct_skill,
+    "hf_word_length_parity_fresh_instruct": word_length_parity_fresh_instruct_skill,
 }
 
 
@@ -917,5 +1030,7 @@ __all__ = [
     "arithmetic_mcq_instruct_skill",
     "semantic_label_instruct_skill",
     "semantic_label_fresh_instruct_skill",
+    "semantic_label_large_instruct_skill",
     "word_length_parity_instruct_skill",
+    "word_length_parity_fresh_instruct_skill",
 ]
