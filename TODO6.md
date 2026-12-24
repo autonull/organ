@@ -99,9 +99,21 @@ revert, 39/39 sealed bundles offline-verified.
 - Candidate D: service-level mount/route/revert demo PASS.
 - All sealed artifacts verified by `tools/verify_artifacts.py`.
 
+## Follow-up — Candidate A v6 confidence-selection diagnostic (2026-12-24)
+- Added `tools/explore_confidence_selection.py` (two-pass base/organ margin
+  selection rule sweep).
+- Dev: delta -0.5 matches prior gate (96.88%, base-right 100%).
+- Seen v2 OOD: delta 0.25 preserves base-right 100% at 84.38% (+28.1 pp);
+  organ-always 90.63% but degrades 2/18 base-right.
+- Fresh2 OOD: organ-always 82.81% (+23.4 pp) but degrades 6/38 base-right;
+  confidence rule gives only 62.5% (+3.1 pp) at base-right 100%.
+- Conclusion: organ learns across words; abstention cannot yet identify
+  base-right items on fresh words. No promotion.
+
 ## Remaining next steps (next campaign)
-- Candidate A: redesign residual target or abstention signal using a larger
-  dev split; current margin threshold does not generalize to fresh words.
+- Candidate A: redesign abstention (e.g., a separately trained base-error
+  detector on hidden states) with a larger dev split; current margin/confidence
+  gates do not generalize to fresh words.
 - Optional: further larger-n confirmation for Candidate C per-task p-values.
 - Keep all new sealed bundles in `tools/verify_artifacts.py` audit.
 

@@ -1,0 +1,19 @@
+{
+  "base_accuracy": 0.59375,
+  "chosen_rule": {
+    "base_gate": true,
+    "base_right_subset": 1.0,
+    "base_threshold": 0.01428985595703125,
+    "base_wrong_subset": 0.038461538461538464,
+    "delta": -0.5,
+    "fired_n": 1,
+    "routed_accuracy": 0.609375
+  },
+  "invariants": {
+    "base_mut_zero": true,
+    "gradient_isolation": true
+  },
+  "organ_always_accuracy": 0.828125,
+  "train_residual_n": 18,
+  "wall_time_s": 400.67577743530273
+}

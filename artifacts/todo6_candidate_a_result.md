@@ -128,3 +128,22 @@ weakly to truly new words. Candidate A is **not promoted**; a stronger residual
 target or abstention signal is needed in a future campaign.
 
 Artifacts: `artifacts/todo6/candidate_a_v5_*`.
+
+## Follow-up v6 — two-pass margin-confidence selection diagnostic
+Added `tools/explore_confidence_selection.py` to train residual sockets, measure
+base and organ answer margins, and sweep selection rules (`fire iff
+organ_margin >= base_margin + delta`, optionally with a base-margin threshold).
+
+Dev (self-selected rule delta -0.5): 96.88% routed, base-right 100%, base-wrong
+85.7% — no better than the margin gate. On the seen v2 OOD panel, delta 0.25
+preserved base-right 100% while reaching 84.38% (+28.1 pp, base-wrong 64.3%),
+same overall routed accuracy as the margin gate; organ-always reached 90.63%
+but degraded 2/18 base-right items. On the fresh2 OOD panel, organ-always was
+82.81% (+23.4 pp) but degraded 6/38 base-right; delta 0.25 gave only 62.5%
+(+3.1 pp), and the best base-right-100 rule fired 1 item.
+
+Confidence selection did not beat the simpler abstention gate consistently.
+The organ itself learns the task across fresh words; the unsolved problem is an
+abstention signal that identifies base-right items without touching OOD.
+
+Artifacts: `artifacts/todo6/candidate_a_v6_*`.
