@@ -1,8 +1,8 @@
 # TODO6.md — Prepared Next Campaign (Economical, High-Signal)
 
-**Status:** all four candidates attempted; updated 2026-12-24. D PASS,
-C PASS, B confirmed on fresh 64-item OOD (3/3 strict PASS), A dev PASS but
-OOD HOLD on both fresh panels.
+**Status:** campaign complete/updated 2026-12-24. D PASS, C PASS (v3 larger-n
+PASS), B confirmed on fresh 64-item OOD (3/3 strict PASS), A not promoted
+(HOLD on three fresh OOD panels).
 **Foundation:** verified semantic skill (`21.9% -> 68.8%` OOD, p<0.01, 3 seeds),
 8-skill modular library (`12.5% -> 54.7%`, 0.055% host params), bit-identical
 revert, 39/39 sealed bundles offline-verified.
@@ -84,13 +84,25 @@ revert, 39/39 sealed bundles offline-verified.
   base-right 94.4% (1/18 degraded), base-wrong 57.1%. Need a new fresh panel
   before promoting.
 
-## Remaining next steps
-- Candidate A: pre-register a new fresh OOD panel for the conservative
-  abstention variant (threshold selected on dev by a stated rule) if pursuing
-  promotion; zero-target regularization was not a dev win.
-- Candidate C: larger-n rerun completed (`todo6-v3`, 16 items/task): base
-  14.06% -> routed 49.22% (+35.16 pp), sealed PASS, no task degraded; per-task
-  p-values improved (4 tasks p<0.05, Task 8 p=0.0039). Report updated.
+## Follow-up — Candidate A v5 (conservative abstention, fresh2 OOD, 2026-12-24)
+- Pre-registered on `hf_semantic_label_fresh2_instruct` (fresh 64-word OOD
+  disjoint from all prior inventories); threshold 0.37665 chosen by dev rule.
+- OOD 3 seeds identical: base 59.38% -> organ 65.63% (+6.25 pp, net +4,
+  p=0.21875), base-right 97.4% (1/38 degraded), base-wrong 19.2% (5/26 fixed),
+  all invariants/receipts pass. Strict **HOLD** -> Candidate A not promoted.
+- Report updated: `artifacts/todo6_candidate_a_result.md`.
+
+## Campaign outcome
+- Candidate A: dev PASS but HOLD on three fresh OOD panels; do not promote.
+- Candidate B: confirmed on fresh 64-item OOD (3/3 strict PASS).
+- Candidate C: PASS at n=8 and larger-n n=16 (todo6-v3).
+- Candidate D: service-level mount/route/revert demo PASS.
+- All sealed artifacts verified by `tools/verify_artifacts.py`.
+
+## Remaining next steps (next campaign)
+- Candidate A: redesign residual target or abstention signal using a larger
+  dev split; current margin threshold does not generalize to fresh words.
+- Optional: further larger-n confirmation for Candidate C per-task p-values.
 - Keep all new sealed bundles in `tools/verify_artifacts.py` audit.
 
 ## Immediate resource facts

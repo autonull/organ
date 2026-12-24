@@ -1,0 +1,334 @@
+{
+  "config": {
+    "bus_layer": 22,
+    "conditions": [
+      "base",
+      "organ"
+    ],
+    "effect_floor": 0.1,
+    "eval_split": "ood",
+    "gate_margin": 0.3766498565673828,
+    "inference_delta_scale": 1000.0,
+    "injection_rule": "prefill_only",
+    "lr": 0.01,
+    "max_eval_items": 64,
+    "max_new": 2,
+    "max_train_items": 64,
+    "mcnemar_alpha": 0.01,
+    "model_id": "Qwen2.5-0.5B-Instruct",
+    "model_path": "/home/me/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+    "parse_completion_only": true,
+    "purpose": "confirmation",
+    "rank": 8,
+    "right_zero_weight": 0.0,
+    "seeds": {
+      "dataset_order_seed": 1,
+      "generation_seed": 1,
+      "model_init_seed": 1,
+      "sham_seed": 2,
+      "socket_init_seed": 1
+    },
+    "skill_id": "hf_semantic_label_fresh2_instruct",
+    "target_mode": "prefill",
+    "train_delta_scale": 2.0,
+    "train_filter": "base_wrong",
+    "train_steps": 50,
+    "trainer": "batched",
+    "use_chat_template": true
+  },
+  "eval_split": "ood",
+  "format": "organforge-experiment-v1",
+  "injection_rule": "prefill_only",
+  "items": [
+    {
+      "hash": "e0637ddf91a1d0342aa02d190d69ef3d7bd6e7b53440417cc542ba89b2dcb7c1",
+      "id": "semlabel-fresh2-022"
+    },
+    {
+      "hash": "11b3ccfbff6869fd89ef2c470a59eef08634e75820a32c4301a164b69937469d",
+      "id": "semlabel-fresh2-012"
+    },
+    {
+      "hash": "df724a72ed2e48e9cde874b913770203106591c281dcc92f481d902dda71e390",
+      "id": "semlabel-fresh2-052"
+    },
+    {
+      "hash": "bdbe53753231133f67a40e063bd41e31fe73387fa5091ea4d24daeda7e647719",
+      "id": "semlabel-fresh2-003"
+    },
+    {
+      "hash": "0b9a74541acdfa978ef5436959a662b178f96d4b7adfee9a22537bcb9db41cae",
+      "id": "semlabel-fresh2-019"
+    },
+    {
+      "hash": "1512896a0b1e656cde41e707288661e022e1cf2787c8ca54355eff2ece1e2f45",
+      "id": "semlabel-fresh2-005"
+    },
+    {
+      "hash": "0fe423858274bfb0aa57a54e58306c23fadeebd275362a42ea7aec361622a527",
+      "id": "semlabel-fresh2-060"
+    },
+    {
+      "hash": "893c3e00882b3b79a9a1e4883ab721a5c1631468f842e5cead43217a45baa1d9",
+      "id": "semlabel-fresh2-058"
+    },
+    {
+      "hash": "c58605aef3ca30e0dcefe403fc4c21b11ead982fab3a5d7140b70bc4fca4ee48",
+      "id": "semlabel-fresh2-002"
+    },
+    {
+      "hash": "5c648bf633df0164d19edb77d6e34cce8bcf3ffaadb5a0bd9457ee1b1204efc3",
+      "id": "semlabel-fresh2-033"
+    },
+    {
+      "hash": "14228a4e57f97fb328c3723f81424cead1f1b5d969f91c58ee65f322a8deab8e",
+      "id": "semlabel-fresh2-010"
+    },
+    {
+      "hash": "9e1c1c05a0d6bda7b36a226e10ce7b923be368f5fa993f61923aa6143f206e77",
+      "id": "semlabel-fresh2-008"
+    },
+    {
+      "hash": "fc79b8423fd406689becdb223d56bd22a83de1baf8129f0623859b0b0c3009bf",
+      "id": "semlabel-fresh2-029"
+    },
+    {
+      "hash": "4b0c0f6fddbfe1a4ea7aefc849e136d0283736409c5951ae29d7645eac40b415",
+      "id": "semlabel-fresh2-026"
+    },
+    {
+      "hash": "593b863d8eb88735bf5fde1898b8f630f05d947b8de5243aa25fc338752523f0",
+      "id": "semlabel-fresh2-025"
+    },
+    {
+      "hash": "8b1335b31c1b27da731974c1956309975347f616b36ef3afb6fabd6ca87f1827",
+      "id": "semlabel-fresh2-009"
+    },
+    {
+      "hash": "d0b20be503a09db3cfb6dea5b563ae29bcaf013853ae03afbc5bb9e686613946",
+      "id": "semlabel-fresh2-044"
+    },
+    {
+      "hash": "1e5a7777eba69149e4608993edcf6966481d79278e9c88f459d418be171f9a0b",
+      "id": "semlabel-fresh2-018"
+    },
+    {
+      "hash": "541eabace376f05c7d9cf028610dd24a17b9ca81125039831d4b7f76432bff5d",
+      "id": "semlabel-fresh2-062"
+    },
+    {
+      "hash": "f15844ac33a8fee887e29e33ad43cc072c6ec03c38b4df4d83ab571cafa201d0",
+      "id": "semlabel-fresh2-011"
+    },
+    {
+      "hash": "347fa0d9da1c06246ae5442a1362670791f5f3ee4ba4b9413da395a1cd8dc71f",
+      "id": "semlabel-fresh2-047"
+    },
+    {
+      "hash": "71ba100a9a0f2f52d32684e2944026f50ed8363bf2d2229bd9c13b139dd2f966",
+      "id": "semlabel-fresh2-040"
+    },
+    {
+      "hash": "960790b512aa5ee3fae65d2c11f372bbb058702f02d85d71b551c718188edea0",
+      "id": "semlabel-fresh2-015"
+    },
+    {
+      "hash": "6b345f9039cbc0460e6acdc98797b7fb7686a8828fabcd339d659d8ae51f38b0",
+      "id": "semlabel-fresh2-039"
+    },
+    {
+      "hash": "eadcbb62a5d4f6323300c40c26ef2b97883991320d7b92e9e51d94d6b94610d2",
+      "id": "semlabel-fresh2-056"
+    },
+    {
+      "hash": "21107b0ba5c86f4324bb22a01cc23250141c54a153ff4f73668738263318c6ce",
+      "id": "semlabel-fresh2-057"
+    },
+    {
+      "hash": "5005f5dbfb079a3aaa1715dfefb333c3d538d2e331e01c1794740fbe8ea55a84",
+      "id": "semlabel-fresh2-032"
+    },
+    {
+      "hash": "377836b15e53099b23bdb9aad51c90d9b9f87cad6b5f04ecb8e29957b9bcb23e",
+      "id": "semlabel-fresh2-023"
+    },
+    {
+      "hash": "a550e6fe798a45b4159353543a78a4ff8b85c2d2413e9942523ba9068737303d",
+      "id": "semlabel-fresh2-049"
+    },
+    {
+      "hash": "983dfbef6492dd4a5e89a8a1403f0629f60af731876c193ebdd9d8e0b78124e5",
+      "id": "semlabel-fresh2-043"
+    },
+    {
+      "hash": "3087e26fae33d4e5a1c49fb241772f636823e65b984814acc10149693b136c48",
+      "id": "semlabel-fresh2-021"
+    },
+    {
+      "hash": "330795ce697dfe1cdf44f6160563d6033e0190816be913f48ab8e0723ded16ef",
+      "id": "semlabel-fresh2-045"
+    },
+    {
+      "hash": "e3ae315e68ee52bf7c9ac46c6a64bf91d5954e66275d5de04c208f136b24e195",
+      "id": "semlabel-fresh2-042"
+    },
+    {
+      "hash": "658772915935cc7969f1f1be5f6031631c90f18614df1c99f8974455042b2dca",
+      "id": "semlabel-fresh2-034"
+    },
+    {
+      "hash": "39f2731edd529b8f272400ce2aa85d4a892c3241534bc30e08a559492b5c7cbb",
+      "id": "semlabel-fresh2-035"
+    },
+    {
+      "hash": "f297df768de5598e53c8224847b631c4b9b1d228ce9a61c01543ea7e8307062f",
+      "id": "semlabel-fresh2-046"
+    },
+    {
+      "hash": "6a21e52448b249739995a54dbf5c5cbf5311e190320f056cce98237bb96cd183",
+      "id": "semlabel-fresh2-020"
+    },
+    {
+      "hash": "34a62ea7fd603baf1bc22831d7d3f2d659a2dabc836013a98dac548841e0c2ea",
+      "id": "semlabel-fresh2-061"
+    },
+    {
+      "hash": "7b7383adc435cb90257fe0e5b04a78c5df69c9d7cef41e09e4d0335bf2205a3f",
+      "id": "semlabel-fresh2-037"
+    },
+    {
+      "hash": "d6bc0bee3fdc4f6d1299fc928c97ff11f5f0de9fb203df87eb91a37670608bd8",
+      "id": "semlabel-fresh2-014"
+    },
+    {
+      "hash": "ada6757eecf283f42511846a0d769ac6c4ff069219e25f2bc098febb47d52428",
+      "id": "semlabel-fresh2-063"
+    },
+    {
+      "hash": "a5313109e17b4a4362030878de7e3b5eb71adbf2efeea4efcac7dd3f9bdb636a",
+      "id": "semlabel-fresh2-053"
+    },
+    {
+      "hash": "cab151c347c1b9dccc25a3c392da2a434af970589380524797b49257b02a9115",
+      "id": "semlabel-fresh2-000"
+    },
+    {
+      "hash": "d233650a6debbbbb5ba452382dab1e95ccfee6bc6fc3b9f78350dc7518fe27e1",
+      "id": "semlabel-fresh2-038"
+    },
+    {
+      "hash": "8746c423fa212c02386d0e88cea509ccee9d1382857c55ee3a8b8f360b491fe8",
+      "id": "semlabel-fresh2-027"
+    },
+    {
+      "hash": "6384fa3880fa6f6889bc83897bbb5ccc4e4c17a9df2af1625ec4411ad65c287e",
+      "id": "semlabel-fresh2-050"
+    },
+    {
+      "hash": "ede4845798476aa47701d5ea0be063d125f9f7d1088dba22caac004784a0c828",
+      "id": "semlabel-fresh2-001"
+    },
+    {
+      "hash": "ddbf27161a3c0238dad244bd046e02ca2e2a4a05328c58ea9b2b3b83813d8728",
+      "id": "semlabel-fresh2-055"
+    },
+    {
+      "hash": "10a78705acdebc5b20a30eed4f402b491989ec73bcf2ec4018b0c2e31cb6fcb7",
+      "id": "semlabel-fresh2-006"
+    },
+    {
+      "hash": "82ae1c45844eba71e95501b824e281910e04984523549f6c6fe76673e224a529",
+      "id": "semlabel-fresh2-013"
+    },
+    {
+      "hash": "15deb64db2a84583753e5ad6fc593acf1073c90651b669156502e7b11285038f",
+      "id": "semlabel-fresh2-024"
+    },
+    {
+      "hash": "c9e7f21c7bf2261e31fdff8162642a99a24bc1469a1fe48f3adef77542d00920",
+      "id": "semlabel-fresh2-041"
+    },
+    {
+      "hash": "209fe9658e1335aa66f90d352262f92f4f5b77bcc3ae4b7ec4a7055a739200e1",
+      "id": "semlabel-fresh2-030"
+    },
+    {
+      "hash": "461cf89140ba96791778e518dee8a998fbdebf43f4c3cd621852b0339bf74b6e",
+      "id": "semlabel-fresh2-028"
+    },
+    {
+      "hash": "6ba447d6d4ebfa8e2a433f895cbd75a21fd8f9b67970117dffc0d1a8794aa408",
+      "id": "semlabel-fresh2-059"
+    },
+    {
+      "hash": "319acb5964f0b0d0243ed82987d17f7e2263dde684f7a0b04cd22996380002f3",
+      "id": "semlabel-fresh2-031"
+    },
+    {
+      "hash": "418050ae36666e71c242bd3fd46768ea7f6c92d1fb222dab1512617fe6b31c0b",
+      "id": "semlabel-fresh2-007"
+    },
+    {
+      "hash": "f580033a1664a66194fd2f1717fee4ac505f6cdd4f1c0873d6d0743205051e59",
+      "id": "semlabel-fresh2-016"
+    },
+    {
+      "hash": "e99644dda946bc78cc2d86618eb6d73b23e915a29af397aec86788478a8cf062",
+      "id": "semlabel-fresh2-004"
+    },
+    {
+      "hash": "71b3e159f7cebfbeb6623f482f63c0aa918b05b367be60bf120531429ff1aef0",
+      "id": "semlabel-fresh2-048"
+    },
+    {
+      "hash": "a51f5b5b9551cd4137ccd8cf8893df8f656dbabc23aa4d68298c8790354d89c1",
+      "id": "semlabel-fresh2-051"
+    },
+    {
+      "hash": "3dc65951321ef0b4eb4b8b67661d369e2b4072bc0479842a2c4d38f5518460bb",
+      "id": "semlabel-fresh2-054"
+    },
+    {
+      "hash": "5f4c86275d35c5c19f01d6ce6fdd1875519a357327cd52c1d76e2498020cdb8c",
+      "id": "semlabel-fresh2-036"
+    },
+    {
+      "hash": "105474e534094dcdc367d12f30c3d4fc64a6399a9e9ec8cb2fc86977faa1ba7c",
+      "id": "semlabel-fresh2-017"
+    }
+  ],
+  "model_fingerprint": "b3fc8ee06fb252f8ac31b7499404d13e938acfe8d0e3e82f55c4f2a737cc1c16",
+  "model_id": "Qwen2.5-0.5B-Instruct",
+  "model_path": "/home/me/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+  "purpose": "confirmation",
+  "seed_roles": {
+    "dataset_order_seed": 1,
+    "generation_seed": 1,
+    "model_init_seed": 1,
+    "sham_seed": 2,
+    "socket_init_seed": 1
+  },
+  "skill_id": "hf_semantic_label_fresh2_instruct",
+  "target_mode": "prefill",
+  "train_item_ids": [
+    "semlabel-1000-046",
+    "semlabel-1000-023",
+    "semlabel-1000-058",
+    "semlabel-1000-059",
+    "semlabel-1000-036",
+    "semlabel-1000-001",
+    "semlabel-1000-056",
+    "semlabel-1000-053",
+    "semlabel-1000-014",
+    "semlabel-1000-025",
+    "semlabel-1000-048",
+    "semlabel-1000-051",
+    "semlabel-1000-049",
+    "semlabel-1000-028",
+    "semlabel-1000-005",
+    "semlabel-1000-034",
+    "semlabel-1000-006",
+    "semlabel-1000-022"
+  ],
+  "trainer": "batched"
+}

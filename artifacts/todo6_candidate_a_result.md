@@ -106,3 +106,25 @@ A new pre-registered fresh panel is needed before promoting any v4 variant;
 results here are exploratory only.
 
 Artifacts: `artifacts/todo6/candidate_a_v4_*`.
+
+## Follow-up v5 — pre-registered conservative abstention on fresh2 OOD
+Pre-registered (`artifacts/todo6/candidate_a_v5_preregistration.md`) on
+`hf_semantic_label_fresh2_instruct`, a 64-word OOD panel from new words
+disjoint from all prior semantic/parity inventories. Gate threshold
+0.3766498565673828 selected by the stated dev-only rule (smallest threshold
+with 100% base-right and >=50% base-wrong recovery).
+
+Fresh2 OOD result across seeds 0/1/2 (identical outcomes):
+- Base 59.38% -> organ 65.63% (+6.25 pp, net +4, exact McNemar p = 0.21875)
+- Base-right subset 97.4% (1/38 degraded)
+- Base-wrong subset 0% -> 19.2% (5/26 fixed)
+- All invariants and sealed receipts pass
+- Strict pre-registered verdict: **HOLD** on all 3 seeds.
+
+Across three fresh OOD panels Candidate A shows positive lift (+28.1 pp,
++14.1 pp, +6.25 pp) but never reaches strict alpha 0.01; conservative
+abstention preserves base-right better on the seen panel but generalizes
+weakly to truly new words. Candidate A is **not promoted**; a stronger residual
+target or abstention signal is needed in a future campaign.
+
+Artifacts: `artifacts/todo6/candidate_a_v5_*`.

@@ -1,0 +1,98 @@
+{
+  "accuracy": {
+    "base": 0.59375,
+    "organ": 0.65625
+  },
+  "conditions": [
+    "base",
+    "organ"
+  ],
+  "eval_split": "ood",
+  "gate_margin": 0.3766498565673828,
+  "injection": {
+    "base": {
+      "eligible_requests": 64,
+      "expected_injections": 0,
+      "forward_calls": 0,
+      "injections": 0,
+      "ok": true,
+      "requests": 0,
+      "skipped_calls": 0
+    },
+    "organ": {
+      "eligible_requests": 12,
+      "expected_injections": 12,
+      "forward_calls": 128,
+      "injections": 12,
+      "ok": true,
+      "requests": 64,
+      "skipped_calls": 116
+    }
+  },
+  "invariants": {
+    "base_mut_zero": true,
+    "gradient_isolation": true,
+    "injection_count": true,
+    "zero_init_noop": true
+  },
+  "invariants_ok": true,
+  "lift": {
+    "organ": 0.0625
+  },
+  "manifest_hash": "01468e3756b8446784a7e893c8636851315320870cb08e0c092f5fb3adab4a90",
+  "model_id": "Qwen2.5-0.5B-Instruct",
+  "n_eval_items": 64,
+  "n_train_candidates": 64,
+  "n_train_items": 18,
+  "paired_stats": {
+    "organ": {
+      "accuracy_diff": 0.0625,
+      "alpha": 0.01,
+      "base_accuracy": 0.59375,
+      "discordant_base_right_treatment_wrong": 1,
+      "discordant_base_wrong_treatment_right": 5,
+      "mcnemar_exact_p": 0.21875,
+      "n": 64,
+      "net_corrected_items": 4,
+      "significant": false,
+      "treatment_accuracy": 0.65625
+    }
+  },
+  "purpose": "confirmation",
+  "receipt_event_id": "experiment-1",
+  "receipt_sha256": "cca5f1671bdff26ecf6c22c6e856a6fc528ebfef22a8810886bd0a4112251d66",
+  "receipt_verified": true,
+  "seeds": {
+    "dataset_order_seed": 0,
+    "generation_seed": 0,
+    "model_init_seed": 0,
+    "sham_seed": 1,
+    "socket_init_seed": 0
+  },
+  "skill_id": "hf_semantic_label_fresh2_instruct",
+  "subset_accuracy": {
+    "base": {
+      "base_right_n": 38,
+      "base_right_subset": 1.0,
+      "base_wrong_n": 26,
+      "base_wrong_subset": 0.0
+    },
+    "organ": {
+      "base_right_n": 38,
+      "base_right_subset": 0.9736842105263158,
+      "base_wrong_n": 26,
+      "base_wrong_subset": 0.19230769230769232
+    }
+  },
+  "train_filter": "base_wrong",
+  "train_result": {
+    "host_grads_all_none": true,
+    "host_mutated": false,
+    "loss": 0.0010278436588123442,
+    "socket_grad_nonzero": true,
+    "steps": 50
+  },
+  "trainer": "batched",
+  "verdict": "HOLD",
+  "wall_time_s": 354.2348292819952
+}

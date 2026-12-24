@@ -54,6 +54,28 @@ def test_fresh_semantic_ood_skill_uses_unused_words():
     assert fresh_ood.isdisjoint(used)
 
 
+def test_fresh2_semantic_ood_uses_new_disjoint_words():
+    fresh2 = get_hf_instruct_skill("hf_semantic_label_fresh2_instruct")
+    assert fresh2 is not None and fresh2.leakage_audit["leakage_free"] is True
+    prior = (
+        "hf_semantic_label_instruct",
+        "hf_semantic_label_fresh_instruct",
+        "hf_semantic_label_large_instruct",
+        "hf_word_length_parity_instruct",
+        "hf_word_length_parity_fresh_instruct",
+    )
+    used = set()
+    for sid in prior:
+        skill = get_hf_instruct_skill(sid)
+        for split in (skill.train_items, skill.heldout_items, skill.ood_items):
+            used |= {it["word"] for it in split}
+    words = {it["word"] for it in fresh2.ood_items}
+    assert len(words) == 64
+    assert words.isdisjoint(used)
+    for it in fresh2.ood_items:
+        assert it["answer"] == ("A" if it["category"] == "animal" else "B")
+
+
 def test_large_semantic_ood_skill_uses_64_unused_words():
     large = get_hf_instruct_skill("hf_semantic_label_large_instruct")
     v1 = get_hf_instruct_skill("hf_semantic_label_instruct")

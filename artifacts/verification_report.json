@@ -1,5 +1,5 @@
 {
-  "checked": 64,
+  "checked": 67,
   "failed": 0,
   "results": [
     {
@@ -216,6 +216,18 @@
     },
     {
       "path": "artifacts/todo6/candidate_a_v4_probe_v2/run.db",
+      "ok": true
+    },
+    {
+      "path": "artifacts/todo6/candidate_a_v5_ood_seed0/run.db",
+      "ok": true
+    },
+    {
+      "path": "artifacts/todo6/candidate_a_v5_ood_seed1/run.db",
+      "ok": true
+    },
+    {
+      "path": "artifacts/todo6/candidate_a_v5_ood_seed2/run.db",
       "ok": true
     },
     {
