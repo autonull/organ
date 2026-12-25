@@ -1,0 +1,115 @@
+{
+  "answer_format": {
+    "adaptation": "prompt instructions disclose answer labels/letters",
+    "format": "single-letter A=negative B=positive"
+  },
+  "config": {
+    "bus_layer": 28,
+    "conditions": [
+      "base",
+      "organ"
+    ],
+    "effect_floor": 0.0,
+    "error_probe_path": null,
+    "error_probe_threshold": null,
+    "eval_split": "heldout",
+    "gate_margin": null,
+    "inference_delta_scale": 1000.0,
+    "injection_rule": "prefill_only",
+    "lr": 0.01,
+    "max_eval_items": 8,
+    "max_new": 2,
+    "max_train_items": 16,
+    "mcnemar_alpha": null,
+    "model_id": "SmolLM2-135M-Instruct",
+    "model_path": "/home/me/.cache/huggingface/hub/models--HuggingFaceTB--SmolLM2-135M-Instruct/snapshots/12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "parse_completion_only": true,
+    "purpose": "exploratory",
+    "rank": 8,
+    "right_zero_weight": 0.0,
+    "seeds": {
+      "dataset_order_seed": 0,
+      "generation_seed": 0,
+      "model_init_seed": 0,
+      "sham_seed": 1,
+      "socket_init_seed": 0
+    },
+    "skill_id": "hf_public_sst2_instruct",
+    "target_mode": "prefill",
+    "train_delta_scale": 2.0,
+    "train_filter": "all",
+    "train_steps": 10,
+    "trainer": "batched",
+    "use_chat_template": true
+  },
+  "error_probe": null,
+  "eval_split": "heldout",
+  "format": "organforge-experiment-v1",
+  "injection_rule": "prefill_only",
+  "items": [
+    {
+      "hash": "5f8877bb274ba313fd2789226146e818b4442084b322bee63a19eee475affb0a",
+      "id": "sst2-dev-0029"
+    },
+    {
+      "hash": "fabdf4e2f7c525431b43286bd1d7ef4a64a2df324c1b07c92c622a05273c5712",
+      "id": "sst2-dev-0028"
+    },
+    {
+      "hash": "167b37bc9ff5900d5761688f6573ea4f1967a7ff16e54c6fc852bf1a57184d35",
+      "id": "sst2-dev-0024"
+    },
+    {
+      "hash": "8d23408a6b3c7323064abff9db721da202ba4053b318d3852425ffbddcd3c734",
+      "id": "sst2-dev-0033"
+    },
+    {
+      "hash": "e39fd87e644831611b77db4390efbd5b3afbb5af92643d19e67a13a42affaf71",
+      "id": "sst2-dev-0035"
+    },
+    {
+      "hash": "5616aa49140811fe2fff7c8ad00ede3e0859ec805c74943b238d3171cabd27b4",
+      "id": "sst2-dev-0060"
+    },
+    {
+      "hash": "d99cde21925a9f12e70838499ffd879af4fdb99d333e2e47707217f261bab4c2",
+      "id": "sst2-dev-0023"
+    },
+    {
+      "hash": "551c7cab6949a4386abdf0694da36ec74c1090107acba7e46f1c0d9332b420dc",
+      "id": "sst2-dev-0040"
+    }
+  ],
+  "model_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "model_id": "SmolLM2-135M-Instruct",
+  "model_path": "/home/me/.cache/huggingface/hub/models--HuggingFaceTB--SmolLM2-135M-Instruct/snapshots/12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "purpose": "exploratory",
+  "seed_roles": {
+    "dataset_order_seed": 0,
+    "generation_seed": 0,
+    "model_init_seed": 0,
+    "sham_seed": 1,
+    "socket_init_seed": 0
+  },
+  "skill_id": "hf_public_sst2_instruct",
+  "target_mode": "prefill",
+  "train_item_ids": [
+    "sst2-train-0029",
+    "sst2-train-0028",
+    "sst2-train-0024",
+    "sst2-train-0033",
+    "sst2-train-0035",
+    "sst2-train-0060",
+    "sst2-train-0023",
+    "sst2-train-0040",
+    "sst2-train-0011",
+    "sst2-train-0027",
+    "sst2-train-0061",
+    "sst2-train-0003",
+    "sst2-train-0005",
+    "sst2-train-0007",
+    "sst2-train-0042",
+    "sst2-train-0045"
+  ],
+  "trainer": "batched"
+}

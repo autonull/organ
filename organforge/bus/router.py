@@ -63,6 +63,8 @@ class Router:
         self.last_decision: dict | None = None
         # Default gate: fire only when score >= 0.5 and cosine >= 0.5.
         self.gate: Law18Gate = Law18Gate(p_min=0.5)
+        # Optional learned base-error probes: slot_id -> (probe, threshold).
+        self._error_probes: dict[int, tuple[object, float]] = {}
 
     # -- slot management --------------------------------------------------
 
@@ -79,6 +81,7 @@ class Router:
             return
         self._slots.pop(slot_id, None)
         self._alphas.pop(slot_id, None)
+        self._error_probes.pop(slot_id, None)
         if self.active_slot == slot_id:
             self.active_slot = 0
         self.last_decision = None
@@ -88,6 +91,14 @@ class Router:
         if slot_id not in self._slots:
             raise ValueError(f"slot {slot_id} is not mounted")
         self.active_slot = slot_id
+
+    def set_error_probe(
+        self, slot_id: int, probe: object, threshold: float
+    ) -> None:
+        """Attach a learned base-error probe gate to *slot_id*."""
+        if slot_id not in self._slots:
+            raise ValueError(f"slot {slot_id} is not mounted")
+        self._error_probes[slot_id] = (probe, float(threshold))
 
     def set_alpha(self, slot_id: int, alpha: float) -> None:
         if slot_id not in self._slots:
@@ -170,6 +181,34 @@ class Router:
         finally:
             self.active_slot = prev_active
         h_last = last_hidden_vector(h_all)
+
+        probe_scores: dict[int, float] = {}
+        if self._error_probes:
+            import torch  # local import keeps Router torch-free by default
+
+            tensor = torch.tensor([h_last], dtype=torch.float32)
+            best_slot, best_score = 0, None
+            for slot_id, (probe, threshold) in self._error_probes.items():
+                if slot_id not in self._slots:
+                    continue
+                score = float(probe.score(tensor).reshape(-1)[0].item())
+                probe_scores[slot_id] = score
+                if score >= threshold and (
+                    best_score is None or score > best_score
+                ):
+                    best_slot, best_score = slot_id, score
+            self.active_slot = best_slot
+            self.last_decision = {
+                "slot": best_slot,
+                "fire": best_slot != 0,
+                "slot_scores": dict(probe_scores),
+                "probe_scores": dict(probe_scores),
+                "p_min": gate.p_min,
+                "prompt_hash": __import__("hashlib").sha256(
+                    prompt.encode("utf-8")
+                ).hexdigest()[:16],
+            }
+            return dict(self.last_decision)
 
         # Score each mounted organ by cosine(h_last, prototype).
         slot_scores: dict[int, float] = {}

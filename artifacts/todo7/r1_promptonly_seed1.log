@@ -1,0 +1,67 @@
+{
+  "accuracy": {
+    "base": 0.6875
+  },
+  "conditions": [
+    "base"
+  ],
+  "error_probe": null,
+  "eval_split": "ood",
+  "gate_margin": null,
+  "injection": {
+    "base": {
+      "eligible_requests": 64,
+      "expected_injections": 0,
+      "forward_calls": 0,
+      "injections": 0,
+      "ok": true,
+      "requests": 0,
+      "skipped_calls": 0
+    }
+  },
+  "invariants": {
+    "base_mut_zero": true,
+    "gradient_isolation": true,
+    "injection_count": true,
+    "zero_init_noop": true
+  },
+  "invariants_ok": true,
+  "lift": {},
+  "manifest_hash": "ebf8fd07fdc7fafa3d6ca29328216def2145c4d96ff818f3165c032b1aca607f",
+  "model_id": "Qwen2.5-0.5B-Instruct",
+  "n_eval_items": 64,
+  "n_train_candidates": 64,
+  "n_train_items": 64,
+  "paired_stats": {},
+  "purpose": "exploratory",
+  "receipt_event_id": "experiment-1",
+  "receipt_sha256": "8f74255cbcf93556c1baba15eec526219b3342225d84cedfdeba1918eef5125a",
+  "receipt_verified": true,
+  "seeds": {
+    "dataset_order_seed": 1,
+    "generation_seed": 1,
+    "model_init_seed": 1,
+    "sham_seed": 2,
+    "socket_init_seed": 1
+  },
+  "skill_id": "hf_semantic_label_fresh3_fewshot_instruct",
+  "subset_accuracy": {
+    "base": {
+      "base_right_n": 44,
+      "base_right_subset": 1.0,
+      "base_wrong_n": 20,
+      "base_wrong_subset": 0.0
+    }
+  },
+  "train_filter": "all",
+  "train_result": {
+    "host_grads_all_none": true,
+    "host_mutated": false,
+    "loss": 0.0009709700616076589,
+    "socket_grad_nonzero": true,
+    "steps": 50
+  },
+  "trainer": "batched",
+  "verdict": "HOLD",
+  "wall_time_s": 1161.2625057570112
+}

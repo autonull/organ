@@ -144,3 +144,36 @@ def test_gate_boundary_fires_at_exact_thresholds():
 def test_gate_empty_scores_quiet_host():
     gate = Law18Gate(p_min=0.5)
     assert gate.decide((1.0, 0.0), {}) == (0, False)
+
+
+class _FixedProbe:
+    def __init__(self, value: float) -> None:
+        self.value = value
+
+    def score(self, tensor):
+        import torch
+
+        return torch.full((tensor.shape[0],), self.value)
+
+
+def test_error_probe_gate_fires_above_threshold():
+    router = _router_with_organ()
+    router.set_error_probe(1, _FixedProbe(5.0), threshold=4.9)
+    decision = router.route("hello")
+    assert decision["slot"] == 1
+    assert decision["fire"] is True
+
+
+def test_error_probe_gate_quiet_below_threshold():
+    router = _router_with_organ()
+    router.set_error_probe(1, _FixedProbe(1.0), threshold=4.9)
+    decision = router.route("hello")
+    assert decision["slot"] == 0
+    assert decision["fire"] is False
+
+
+def test_error_probe_gate_cleared_on_unmount():
+    router = _router_with_organ()
+    router.set_error_probe(1, _FixedProbe(5.0), threshold=1.0)
+    router.unmount(1)
+    assert 1 not in router._error_probes

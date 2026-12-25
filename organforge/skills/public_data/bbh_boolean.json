@@ -1,0 +1,1765 @@
+{
+  "answer_format": "single-word True/False",
+  "name": "bbh_boolean",
+  "source": "lukaemon/bbh:boolean_expressions",
+  "splits": {
+    "confirmation": [
+      {
+        "answer": "True",
+        "content": "( False or not not not False ) is",
+        "id": "bbh-bool-confirmation-0000",
+        "input": "( False or not not not False ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\n( False or not not not False ) is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "False and ( True and not False ) is",
+        "id": "bbh-bool-confirmation-0001",
+        "input": "False and ( True and not False ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse and ( True and not False ) is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "False or True and not not not False is",
+        "id": "bbh-bool-confirmation-0002",
+        "input": "False or True and not not not False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse or True and not not not False is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "False and False and False or not False is",
+        "id": "bbh-bool-confirmation-0003",
+        "input": "False and False and False or not False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse and False and False or not False is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "not False and False or False or False is",
+        "id": "bbh-bool-confirmation-0004",
+        "input": "not False and False or False or False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot False and False or False or False is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "( not not not False or True ) is",
+        "id": "bbh-bool-confirmation-0005",
+        "input": "( not not not False or True ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\n( not not not False or True ) is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "( not False or True ) and True is",
+        "id": "bbh-bool-confirmation-0006",
+        "input": "( not False or True ) and True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\n( not False or True ) and True is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "False or not ( False ) or True is",
+        "id": "bbh-bool-confirmation-0007",
+        "input": "False or not ( False ) or True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse or not ( False ) or True is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "not ( False or ( False ) ) is",
+        "id": "bbh-bool-confirmation-0008",
+        "input": "not ( False or ( False ) ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot ( False or ( False ) ) is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "True and not True or False and True is",
+        "id": "bbh-bool-confirmation-0009",
+        "input": "True and not True or False and True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nTrue and not True or False and True is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "True or not not ( not False ) is",
+        "id": "bbh-bool-confirmation-0010",
+        "input": "True or not not ( not False ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nTrue or not not ( not False ) is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "True or ( not ( True ) ) is",
+        "id": "bbh-bool-confirmation-0011",
+        "input": "True or ( not ( True ) ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nTrue or ( not ( True ) ) is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "False or True and not False or True is",
+        "id": "bbh-bool-confirmation-0012",
+        "input": "False or True and not False or True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse or True and not False or True is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "not not ( not True ) or False is",
+        "id": "bbh-bool-confirmation-0013",
+        "input": "not not ( not True ) or False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot not ( not True ) or False is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "( ( True ) ) or not False is",
+        "id": "bbh-bool-confirmation-0014",
+        "input": "( ( True ) ) or not False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\n( ( True ) ) or not False is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "not False and True or ( True ) is",
+        "id": "bbh-bool-confirmation-0015",
+        "input": "not False and True or ( True ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot False and True or ( True ) is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "not True or ( False and True ) is",
+        "id": "bbh-bool-confirmation-0016",
+        "input": "not True or ( False and True ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot True or ( False and True ) is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "not False and False or True and True is",
+        "id": "bbh-bool-confirmation-0017",
+        "input": "not False and False or True and True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot False and False or True and True is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "( not False or ( True ) ) is",
+        "id": "bbh-bool-confirmation-0018",
+        "input": "( not False or ( True ) ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\n( not False or ( True ) ) is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "not True or False and True and True is",
+        "id": "bbh-bool-confirmation-0019",
+        "input": "not True or False and True and True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot True or False and True and True is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "False and not ( True ) or True is",
+        "id": "bbh-bool-confirmation-0020",
+        "input": "False and not ( True ) or True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse and not ( True ) or True is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "( True or not False ) or False is",
+        "id": "bbh-bool-confirmation-0021",
+        "input": "( True or not False ) or False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\n( True or not False ) or False is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "False and False or True and not False is",
+        "id": "bbh-bool-confirmation-0022",
+        "input": "False and False or True and not False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse and False or True and not False is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "( ( not ( True ) ) ) is",
+        "id": "bbh-bool-confirmation-0023",
+        "input": "( ( not ( True ) ) ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\n( ( not ( True ) ) ) is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "False or not False or True and True is",
+        "id": "bbh-bool-confirmation-0024",
+        "input": "False or not False or True and True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse or not False or True and True is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "True or ( True or not True ) is",
+        "id": "bbh-bool-confirmation-0025",
+        "input": "True or ( True or not True ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nTrue or ( True or not True ) is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "False and True or ( not False ) is",
+        "id": "bbh-bool-confirmation-0026",
+        "input": "False and True or ( not False ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse and True or ( not False ) is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "not False and ( False or False ) is",
+        "id": "bbh-bool-confirmation-0027",
+        "input": "not False and ( False or False ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot False and ( False or False ) is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "( not ( False ) or False ) is",
+        "id": "bbh-bool-confirmation-0028",
+        "input": "( not ( False ) or False ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\n( not ( False ) or False ) is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "not False and False and False and True is",
+        "id": "bbh-bool-confirmation-0029",
+        "input": "not False and False and False and True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot False and False and False and True is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "False or not False or not not True is",
+        "id": "bbh-bool-confirmation-0030",
+        "input": "False or not False or not not True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse or not False or not not True is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "not ( False ) or not not False is",
+        "id": "bbh-bool-confirmation-0031",
+        "input": "not ( False ) or not not False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot ( False ) or not not False is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "not not not False and True or False is",
+        "id": "bbh-bool-confirmation-0032",
+        "input": "not not not False and True or False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot not not False and True or False is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "( not False and False and False ) is",
+        "id": "bbh-bool-confirmation-0033",
+        "input": "( not False and False and False ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\n( not False and False and False ) is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "( True or not not not False ) is",
+        "id": "bbh-bool-confirmation-0034",
+        "input": "( True or not not not False ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\n( True or not not not False ) is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "True or ( True or not False ) is",
+        "id": "bbh-bool-confirmation-0035",
+        "input": "True or ( True or not False ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nTrue or ( True or not False ) is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "not False or False or ( False ) is",
+        "id": "bbh-bool-confirmation-0036",
+        "input": "not False or False or ( False ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot False or False or ( False ) is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "False and False and not ( False ) is",
+        "id": "bbh-bool-confirmation-0037",
+        "input": "False and False and not ( False ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse and False and not ( False ) is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "not True and True and True or False is",
+        "id": "bbh-bool-confirmation-0038",
+        "input": "not True and True and True or False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot True and True and True or False is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "False and not ( False or False ) is",
+        "id": "bbh-bool-confirmation-0039",
+        "input": "False and not ( False or False ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse and not ( False or False ) is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "not False and not True or not True is",
+        "id": "bbh-bool-confirmation-0040",
+        "input": "not False and not True or not True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot False and not True or not True is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "True and True and True or not False is",
+        "id": "bbh-bool-confirmation-0041",
+        "input": "True and True and True or not False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nTrue and True and True or not False is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "True and not True or False or True is",
+        "id": "bbh-bool-confirmation-0042",
+        "input": "True and not True or False or True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nTrue and not True or False or True is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "True and ( not ( True ) ) is",
+        "id": "bbh-bool-confirmation-0043",
+        "input": "True and ( not ( True ) ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nTrue and ( not ( True ) ) is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "False or ( not not not True ) is",
+        "id": "bbh-bool-confirmation-0044",
+        "input": "False or ( not not not True ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse or ( not not not True ) is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "not True and ( False or True ) is",
+        "id": "bbh-bool-confirmation-0045",
+        "input": "not True and ( False or True ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot True and ( False or True ) is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "False and not True and True and False is",
+        "id": "bbh-bool-confirmation-0046",
+        "input": "False and not True and True and False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse and not True and True and False is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "not ( False ) and ( False ) is",
+        "id": "bbh-bool-confirmation-0047",
+        "input": "not ( False ) and ( False ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot ( False ) and ( False ) is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "( not False ) or True and False is",
+        "id": "bbh-bool-confirmation-0048",
+        "input": "( not False ) or True and False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\n( not False ) or True and False is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "False or ( False ) and not False is",
+        "id": "bbh-bool-confirmation-0049",
+        "input": "False or ( False ) and not False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse or ( False ) and not False is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "True and not True and True and True is",
+        "id": "bbh-bool-confirmation-0050",
+        "input": "True and not True and True and True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nTrue and not True and True and True is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "not True or False or not not True is",
+        "id": "bbh-bool-confirmation-0051",
+        "input": "not True or False or not not True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot True or False or not not True is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "True or ( not False ) or True is",
+        "id": "bbh-bool-confirmation-0052",
+        "input": "True or ( not False ) or True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nTrue or ( not False ) or True is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "not True and ( False ) and False is",
+        "id": "bbh-bool-confirmation-0053",
+        "input": "not True and ( False ) and False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot True and ( False ) and False is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "not True and not True and not True is",
+        "id": "bbh-bool-confirmation-0054",
+        "input": "not True and not True and not True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot True and not True and not True is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "False and True and ( not False ) is",
+        "id": "bbh-bool-confirmation-0055",
+        "input": "False and True and ( not False ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse and True and ( not False ) is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "False and not ( ( True ) ) is",
+        "id": "bbh-bool-confirmation-0056",
+        "input": "False and not ( ( True ) ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse and not ( ( True ) ) is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "not ( ( False and True ) ) is",
+        "id": "bbh-bool-confirmation-0057",
+        "input": "not ( ( False and True ) ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot ( ( False and True ) ) is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "not ( False ) and ( True ) is",
+        "id": "bbh-bool-confirmation-0058",
+        "input": "not ( False ) and ( True ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot ( False ) and ( True ) is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "False or ( not False ) and True is",
+        "id": "bbh-bool-confirmation-0059",
+        "input": "False or ( not False ) and True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse or ( not False ) and True is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "( False and True or not False ) is",
+        "id": "bbh-bool-confirmation-0060",
+        "input": "( False and True or not False ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\n( False and True or not False ) is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "True and not False and not not True is",
+        "id": "bbh-bool-confirmation-0061",
+        "input": "True and not False and not not True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nTrue and not False and not not True is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "( True ) and True and not True is",
+        "id": "bbh-bool-confirmation-0062",
+        "input": "( True ) and True and not True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\n( True ) and True and not True is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "not ( False and True ) and True is",
+        "id": "bbh-bool-confirmation-0063",
+        "input": "not ( False and True ) and True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot ( False and True ) and True is\nAnswer with one word."
+      }
+    ],
+    "dev": [
+      {
+        "answer": "True",
+        "content": "True and ( False ) or not False is",
+        "id": "bbh-bool-dev-0000",
+        "input": "True and ( False ) or not False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nTrue and ( False ) or not False is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "True and False or ( not False ) is",
+        "id": "bbh-bool-dev-0001",
+        "input": "True and False or ( not False ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nTrue and False or ( not False ) is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "False or not ( True ) and False is",
+        "id": "bbh-bool-dev-0002",
+        "input": "False or not ( True ) and False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse or not ( True ) and False is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "( True or False ) or not True is",
+        "id": "bbh-bool-dev-0003",
+        "input": "( True or False ) or not True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\n( True or False ) or not True is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "True and not False or ( True ) is",
+        "id": "bbh-bool-dev-0004",
+        "input": "True and not False or ( True ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nTrue and not False or ( True ) is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "False or ( not ( False ) ) is",
+        "id": "bbh-bool-dev-0005",
+        "input": "False or ( not ( False ) ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse or ( not ( False ) ) is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "False or not True and True or True is",
+        "id": "bbh-bool-dev-0006",
+        "input": "False or not True and True or True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse or not True and True or True is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "not False or True and False or False is",
+        "id": "bbh-bool-dev-0007",
+        "input": "not False or True and False or False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot False or True and False or False is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "not False or True or False and False is",
+        "id": "bbh-bool-dev-0008",
+        "input": "not False or True or False and False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot False or True or False and False is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "False and False and not ( True ) is",
+        "id": "bbh-bool-dev-0009",
+        "input": "False and False and not ( True ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse and False and not ( True ) is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "False or ( not False ) and False is",
+        "id": "bbh-bool-dev-0010",
+        "input": "False or ( not False ) and False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse or ( not False ) and False is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "not True or False and True or False is",
+        "id": "bbh-bool-dev-0011",
+        "input": "not True or False and True or False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot True or False and True or False is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "( True ) and not True or True is",
+        "id": "bbh-bool-dev-0012",
+        "input": "( True ) and not True or True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\n( True ) and not True or True is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "False or ( False ) or not True is",
+        "id": "bbh-bool-dev-0013",
+        "input": "False or ( False ) or not True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse or ( False ) or not True is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "True or not False and False and False is",
+        "id": "bbh-bool-dev-0014",
+        "input": "True or not False and False and False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nTrue or not False and False and False is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "False and False or not True and True is",
+        "id": "bbh-bool-dev-0015",
+        "input": "False and False or not True and True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse and False or not True and True is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "False or not False and ( False ) is",
+        "id": "bbh-bool-dev-0016",
+        "input": "False or not False and ( False ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse or not False and ( False ) is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "False and ( not False ) or False is",
+        "id": "bbh-bool-dev-0017",
+        "input": "False and ( not False ) or False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse and ( not False ) or False is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "True and not False or False and False is",
+        "id": "bbh-bool-dev-0018",
+        "input": "True and not False or False and False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nTrue and not False or False and False is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "not True and False or False and False is",
+        "id": "bbh-bool-dev-0019",
+        "input": "not True and False or False and False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot True and False or False and False is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "not True or True and False or False is",
+        "id": "bbh-bool-dev-0020",
+        "input": "not True or True and False or False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot True or True and False or False is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "not True and False or False and True is",
+        "id": "bbh-bool-dev-0021",
+        "input": "not True and False or False and True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot True and False or False and True is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "( not False ) or not not False is",
+        "id": "bbh-bool-dev-0022",
+        "input": "( not False ) or not not False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\n( not False ) or not not False is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "True or not True or not not True is",
+        "id": "bbh-bool-dev-0023",
+        "input": "True or not True or not not True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nTrue or not True or not not True is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "( False or not False and False ) is",
+        "id": "bbh-bool-dev-0024",
+        "input": "( False or not False and False ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\n( False or not False and False ) is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "False and False or not True and False is",
+        "id": "bbh-bool-dev-0025",
+        "input": "False and False or not True and False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse and False or not True and False is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "not not not False and True and False is",
+        "id": "bbh-bool-dev-0026",
+        "input": "not not not False and True and False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot not not False and True and False is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "True or not ( ( False ) ) is",
+        "id": "bbh-bool-dev-0027",
+        "input": "True or not ( ( False ) ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nTrue or not ( ( False ) ) is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "False or not False or False or False is",
+        "id": "bbh-bool-dev-0028",
+        "input": "False or not False or False or False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse or not False or False or False is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "not ( False or False and False ) is",
+        "id": "bbh-bool-dev-0029",
+        "input": "not ( False or False and False ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot ( False or False and False ) is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "( not False ) or ( True ) is",
+        "id": "bbh-bool-dev-0030",
+        "input": "( not False ) or ( True ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\n( not False ) or ( True ) is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "False or ( False or not False ) is",
+        "id": "bbh-bool-dev-0031",
+        "input": "False or ( False or not False ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse or ( False or not False ) is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "True or not False and True and False is",
+        "id": "bbh-bool-dev-0032",
+        "input": "True or not False and True and False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nTrue or not False and True and False is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "not ( True or False ) or True is",
+        "id": "bbh-bool-dev-0033",
+        "input": "not ( True or False ) or True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot ( True or False ) or True is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "not ( True or True ) and True is",
+        "id": "bbh-bool-dev-0034",
+        "input": "not ( True or True ) and True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot ( True or True ) and True is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "not False or ( False ) or True is",
+        "id": "bbh-bool-dev-0035",
+        "input": "not False or ( False ) or True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot False or ( False ) or True is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "True and False and not True or False is",
+        "id": "bbh-bool-dev-0036",
+        "input": "True and False and not True or False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nTrue and False and not True or False is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "False or not not not False and True is",
+        "id": "bbh-bool-dev-0037",
+        "input": "False or not not not False and True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse or not not not False and True is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "False or ( True and not True ) is",
+        "id": "bbh-bool-dev-0038",
+        "input": "False or ( True and not True ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse or ( True and not True ) is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "not True and ( True and True ) is",
+        "id": "bbh-bool-dev-0039",
+        "input": "not True and ( True and True ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot True and ( True and True ) is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "( not True ) and True or True is",
+        "id": "bbh-bool-dev-0040",
+        "input": "( not True ) and True or True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\n( not True ) and True or True is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "not False or ( ( False ) ) is",
+        "id": "bbh-bool-dev-0041",
+        "input": "not False or ( ( False ) ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot False or ( ( False ) ) is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "not ( False ) or not not True is",
+        "id": "bbh-bool-dev-0042",
+        "input": "not ( False ) or not not True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot ( False ) or not not True is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "True and ( not True or False ) is",
+        "id": "bbh-bool-dev-0043",
+        "input": "True and ( not True or False ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nTrue and ( not True or False ) is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "False or False and False or not True is",
+        "id": "bbh-bool-dev-0044",
+        "input": "False or False and False or not True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse or False and False or not True is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "( True and not True and False ) is",
+        "id": "bbh-bool-dev-0045",
+        "input": "( True and not True and False ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\n( True and not True and False ) is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "False or False or not True or False is",
+        "id": "bbh-bool-dev-0046",
+        "input": "False or False or not True or False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse or False or not True or False is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "not False or ( True or True ) is",
+        "id": "bbh-bool-dev-0047",
+        "input": "not False or ( True or True ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot False or ( True or True ) is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "False and not ( not not False ) is",
+        "id": "bbh-bool-dev-0048",
+        "input": "False and not ( not not False ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse and not ( not not False ) is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "not not not ( False ) and False is",
+        "id": "bbh-bool-dev-0049",
+        "input": "not not not ( False ) and False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot not not ( False ) and False is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "False and not False and ( False ) is",
+        "id": "bbh-bool-dev-0050",
+        "input": "False and not False and ( False ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse and not False and ( False ) is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "not False or not not not not True is",
+        "id": "bbh-bool-dev-0051",
+        "input": "not False or not not not not True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot False or not not not not True is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "False or True or False and not False is",
+        "id": "bbh-bool-dev-0052",
+        "input": "False or True or False and not False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse or True or False and not False is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "not not not ( True and False ) is",
+        "id": "bbh-bool-dev-0053",
+        "input": "not not not ( True and False ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot not not ( True and False ) is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "( not False and ( True ) ) is",
+        "id": "bbh-bool-dev-0054",
+        "input": "( not False and ( True ) ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\n( not False and ( True ) ) is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "not True or not False and not False is",
+        "id": "bbh-bool-dev-0055",
+        "input": "not True or not False and not False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot True or not False and not False is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "False and not ( False and True ) is",
+        "id": "bbh-bool-dev-0056",
+        "input": "False and not ( False and True ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse and not ( False and True ) is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "True and not ( False or False ) is",
+        "id": "bbh-bool-dev-0057",
+        "input": "True and not ( False or False ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nTrue and not ( False or False ) is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "True and True and False and not True is",
+        "id": "bbh-bool-dev-0058",
+        "input": "True and True and False and not True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nTrue and True and False and not True is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "( True ) or True and not True is",
+        "id": "bbh-bool-dev-0059",
+        "input": "( True ) or True and not True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\n( True ) or True and not True is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "not not True and not False or True is",
+        "id": "bbh-bool-dev-0060",
+        "input": "not not True and not False or True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot not True and not False or True is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "True or True or not False or False is",
+        "id": "bbh-bool-dev-0061",
+        "input": "True or True or not False or False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nTrue or True or not False or False is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "not ( True or True or False ) is",
+        "id": "bbh-bool-dev-0062",
+        "input": "not ( True or True or False ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot ( True or True or False ) is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "False or not ( True ) and True is",
+        "id": "bbh-bool-dev-0063",
+        "input": "False or not ( True ) and True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse or not ( True ) and True is\nAnswer with one word."
+      }
+    ],
+    "fresh_ood": [
+      {
+        "answer": "False",
+        "content": "False or ( not False and False ) is",
+        "id": "bbh-bool-fresh_ood-0000",
+        "input": "False or ( not False and False ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse or ( not False and False ) is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "not False and False and True or False is",
+        "id": "bbh-bool-fresh_ood-0001",
+        "input": "not False and False and True or False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot False and False and True or False is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "False or ( False and not False ) is",
+        "id": "bbh-bool-fresh_ood-0002",
+        "input": "False or ( False and not False ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse or ( False and not False ) is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "True or False or not True or False is",
+        "id": "bbh-bool-fresh_ood-0003",
+        "input": "True or False or not True or False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nTrue or False or not True or False is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "( ( not True and True ) ) is",
+        "id": "bbh-bool-fresh_ood-0004",
+        "input": "( ( not True and True ) ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\n( ( not True and True ) ) is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "not False or not not False and False is",
+        "id": "bbh-bool-fresh_ood-0005",
+        "input": "not False or not not False and False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot False or not not False and False is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "not False and not False and not False is",
+        "id": "bbh-bool-fresh_ood-0006",
+        "input": "not False and not False and not False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot False and not False and not False is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "False or not False or True or True is",
+        "id": "bbh-bool-fresh_ood-0007",
+        "input": "False or not False or True or True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse or not False or True or True is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "not ( True ) and ( False ) is",
+        "id": "bbh-bool-fresh_ood-0008",
+        "input": "not ( True ) and ( False ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot ( True ) and ( False ) is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "not True and True or True and False is",
+        "id": "bbh-bool-fresh_ood-0009",
+        "input": "not True and True or True and False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot True and True or True and False is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "True and True or False and not True is",
+        "id": "bbh-bool-fresh_ood-0010",
+        "input": "True and True or False and not True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nTrue and True or False and not True is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "False or not not not not not False is",
+        "id": "bbh-bool-fresh_ood-0011",
+        "input": "False or not not not not not False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse or not not not not not False is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "False and ( False or not False ) is",
+        "id": "bbh-bool-fresh_ood-0012",
+        "input": "False and ( False or not False ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse and ( False or not False ) is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "True and not True or True and True is",
+        "id": "bbh-bool-fresh_ood-0013",
+        "input": "True and not True or True and True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nTrue and not True or True and True is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "( True ) and False or not False is",
+        "id": "bbh-bool-fresh_ood-0014",
+        "input": "( True ) and False or not False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\n( True ) and False or not False is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "False or False and not not not False is",
+        "id": "bbh-bool-fresh_ood-0015",
+        "input": "False or False and not not not False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse or False and not not not False is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "( not False or False and True ) is",
+        "id": "bbh-bool-fresh_ood-0016",
+        "input": "( not False or False and True ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\n( not False or False and True ) is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "( not ( False ) and False ) is",
+        "id": "bbh-bool-fresh_ood-0017",
+        "input": "( not ( False ) and False ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\n( not ( False ) and False ) is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "not ( True or False or True ) is",
+        "id": "bbh-bool-fresh_ood-0018",
+        "input": "not ( True or False or True ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot ( True or False or True ) is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "True or False and not ( True ) is",
+        "id": "bbh-bool-fresh_ood-0019",
+        "input": "True or False and not ( True ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nTrue or False and not ( True ) is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "( False ) or not True and False is",
+        "id": "bbh-bool-fresh_ood-0020",
+        "input": "( False ) or not True and False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\n( False ) or not True and False is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "( not not True and not False ) is",
+        "id": "bbh-bool-fresh_ood-0021",
+        "input": "( not not True and not False ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\n( not not True and not False ) is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "( not True and False or True ) is",
+        "id": "bbh-bool-fresh_ood-0022",
+        "input": "( not True and False or True ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\n( not True and False or True ) is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "True or ( ( not True ) ) is",
+        "id": "bbh-bool-fresh_ood-0023",
+        "input": "True or ( ( not True ) ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nTrue or ( ( not True ) ) is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "True or False or not True or True is",
+        "id": "bbh-bool-fresh_ood-0024",
+        "input": "True or False or not True or True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nTrue or False or not True or True is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "not False or True and not not True is",
+        "id": "bbh-bool-fresh_ood-0025",
+        "input": "not False or True and not not True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot False or True and not not True is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "not not not not not not not False is",
+        "id": "bbh-bool-fresh_ood-0026",
+        "input": "not not not not not not not False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot not not not not not not False is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "True or False and not True and False is",
+        "id": "bbh-bool-fresh_ood-0027",
+        "input": "True or False and not True and False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nTrue or False and not True and False is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "not not not not True or not True is",
+        "id": "bbh-bool-fresh_ood-0028",
+        "input": "not not not not True or not True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot not not not True or not True is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "not ( True ) or False or True is",
+        "id": "bbh-bool-fresh_ood-0029",
+        "input": "not ( True ) or False or True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot ( True ) or False or True is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "not ( not not True ) or False is",
+        "id": "bbh-bool-fresh_ood-0030",
+        "input": "not ( not not True ) or False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot ( not not True ) or False is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "not not ( True ) and not False is",
+        "id": "bbh-bool-fresh_ood-0031",
+        "input": "not not ( True ) and not False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot not ( True ) and not False is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "not not ( False and not False ) is",
+        "id": "bbh-bool-fresh_ood-0032",
+        "input": "not not ( False and not False ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot not ( False and not False ) is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "not not not not not not not True is",
+        "id": "bbh-bool-fresh_ood-0033",
+        "input": "not not not not not not not True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot not not not not not not True is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "( True or True or not False ) is",
+        "id": "bbh-bool-fresh_ood-0034",
+        "input": "( True or True or not False ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\n( True or True or not False ) is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "True and not ( True or False ) is",
+        "id": "bbh-bool-fresh_ood-0035",
+        "input": "True and not ( True or False ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nTrue and not ( True or False ) is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "False or False or True and not False is",
+        "id": "bbh-bool-fresh_ood-0036",
+        "input": "False or False or True and not False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse or False or True and not False is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "( ( not True ) or True ) is",
+        "id": "bbh-bool-fresh_ood-0037",
+        "input": "( ( not True ) or True ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\n( ( not True ) or True ) is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "not False and not True and not False is",
+        "id": "bbh-bool-fresh_ood-0038",
+        "input": "not False and not True and not False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot False and not True and not False is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "not not not not ( not False ) is",
+        "id": "bbh-bool-fresh_ood-0039",
+        "input": "not not not not ( not False ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot not not not ( not False ) is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "not True or False or ( True ) is",
+        "id": "bbh-bool-fresh_ood-0040",
+        "input": "not True or False or ( True ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot True or False or ( True ) is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "( not not not True and True ) is",
+        "id": "bbh-bool-fresh_ood-0041",
+        "input": "( not not not True and True ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\n( not not not True and True ) is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "( False ) and ( not False ) is",
+        "id": "bbh-bool-fresh_ood-0042",
+        "input": "( False ) and ( not False ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\n( False ) and ( not False ) is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "not not ( False and not True ) is",
+        "id": "bbh-bool-fresh_ood-0043",
+        "input": "not not ( False and not True ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot not ( False and not True ) is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "False or not True or False or False is",
+        "id": "bbh-bool-fresh_ood-0044",
+        "input": "False or not True or False or False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse or not True or False or False is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "( not ( True or False ) ) is",
+        "id": "bbh-bool-fresh_ood-0045",
+        "input": "( not ( True or False ) ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\n( not ( True or False ) ) is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "True and False or ( not True ) is",
+        "id": "bbh-bool-fresh_ood-0046",
+        "input": "True and False or ( not True ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nTrue and False or ( not True ) is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "False and not True and True or False is",
+        "id": "bbh-bool-fresh_ood-0047",
+        "input": "False and not True and True or False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse and not True and True or False is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "True and not not not not not True is",
+        "id": "bbh-bool-fresh_ood-0048",
+        "input": "True and not not not not not True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nTrue and not not not not not True is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "( False ) and not False and True is",
+        "id": "bbh-bool-fresh_ood-0049",
+        "input": "( False ) and not False and True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\n( False ) and not False and True is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "True or not False and ( False ) is",
+        "id": "bbh-bool-fresh_ood-0050",
+        "input": "True or not False and ( False ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nTrue or not False and ( False ) is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "( False or True and not True ) is",
+        "id": "bbh-bool-fresh_ood-0051",
+        "input": "( False or True and not True ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\n( False or True and not True ) is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "False or ( True ) or not True is",
+        "id": "bbh-bool-fresh_ood-0052",
+        "input": "False or ( True ) or not True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse or ( True ) or not True is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "False and False or not ( True ) is",
+        "id": "bbh-bool-fresh_ood-0053",
+        "input": "False and False or not ( True ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse and False or not ( True ) is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "True or not False and True or True is",
+        "id": "bbh-bool-fresh_ood-0054",
+        "input": "True or not False and True or True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nTrue or not False and True or True is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "not ( True ) and ( True ) is",
+        "id": "bbh-bool-fresh_ood-0055",
+        "input": "not ( True ) and ( True ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot ( True ) and ( True ) is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "not False or not ( not False ) is",
+        "id": "bbh-bool-fresh_ood-0056",
+        "input": "not False or not ( not False ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot False or not ( not False ) is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "( ( not False ) ) and True is",
+        "id": "bbh-bool-fresh_ood-0057",
+        "input": "( ( not False ) ) and True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\n( ( not False ) ) and True is\nAnswer with one word."
+      }
+    ],
+    "train": [
+      {
+        "answer": "False",
+        "content": "not True or False or ( False ) is",
+        "id": "bbh-bool-train-0000",
+        "input": "not True or False or ( False ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot True or False or ( False ) is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "not False and not not True and True is",
+        "id": "bbh-bool-train-0001",
+        "input": "not False and not not True and True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot False and not not True and True is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "not not True and not True or True is",
+        "id": "bbh-bool-train-0002",
+        "input": "not not True and not True or True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot not True and not True or True is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "False and False or False or not True is",
+        "id": "bbh-bool-train-0003",
+        "input": "False and False or False or not True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse and False or False or not True is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "True or not ( ( True ) ) is",
+        "id": "bbh-bool-train-0004",
+        "input": "True or not ( ( True ) ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nTrue or not ( ( True ) ) is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "not True or not False and not True is",
+        "id": "bbh-bool-train-0005",
+        "input": "not True or not False and not True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot True or not False and not True is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "( False ) or False and not True is",
+        "id": "bbh-bool-train-0006",
+        "input": "( False ) or False and not True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\n( False ) or False and not True is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "not not ( False or not True ) is",
+        "id": "bbh-bool-train-0007",
+        "input": "not not ( False or not True ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot not ( False or not True ) is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "not False or True or True and False is",
+        "id": "bbh-bool-train-0008",
+        "input": "not False or True or True and False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot False or True or True and False is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "False or not not True or not False is",
+        "id": "bbh-bool-train-0009",
+        "input": "False or not not True or not False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse or not not True or not False is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "not not True and True and not True is",
+        "id": "bbh-bool-train-0010",
+        "input": "not not True and True and not True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot not True and True and not True is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "True and True and not not not False is",
+        "id": "bbh-bool-train-0011",
+        "input": "True and True and not not not False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nTrue and True and not not not False is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "not True or ( True or False ) is",
+        "id": "bbh-bool-train-0012",
+        "input": "not True or ( True or False ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot True or ( True or False ) is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "not not not ( False and True ) is",
+        "id": "bbh-bool-train-0013",
+        "input": "not not not ( False and True ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot not not ( False and True ) is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "( not True ) and ( False ) is",
+        "id": "bbh-bool-train-0014",
+        "input": "( not True ) and ( False ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\n( not True ) and ( False ) is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "( False ) or not False or True is",
+        "id": "bbh-bool-train-0015",
+        "input": "( False ) or not False or True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\n( False ) or not False or True is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "( ( not False ) and False ) is",
+        "id": "bbh-bool-train-0016",
+        "input": "( ( not False ) and False ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\n( ( not False ) and False ) is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "True or False and not False and True is",
+        "id": "bbh-bool-train-0017",
+        "input": "True or False and not False and True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nTrue or False and not False and True is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "not not ( not False or True ) is",
+        "id": "bbh-bool-train-0018",
+        "input": "not not ( not False or True ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot not ( not False or True ) is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "False or not True or True and False is",
+        "id": "bbh-bool-train-0019",
+        "input": "False or not True or True and False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse or not True or True and False is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "( not not True ) or not False is",
+        "id": "bbh-bool-train-0020",
+        "input": "( not not True ) or not False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\n( not not True ) or not False is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "False and not ( not not True ) is",
+        "id": "bbh-bool-train-0021",
+        "input": "False and not ( not not True ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse and not ( not not True ) is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "not not False or False and not True is",
+        "id": "bbh-bool-train-0022",
+        "input": "not not False or False and not True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot not False or False and not True is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "not not not True and False and False is",
+        "id": "bbh-bool-train-0023",
+        "input": "not not not True and False and False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot not not True and False and False is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "not ( not False ) and not False is",
+        "id": "bbh-bool-train-0024",
+        "input": "not ( not False ) and not False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot ( not False ) and not False is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "( not False ) or ( False ) is",
+        "id": "bbh-bool-train-0025",
+        "input": "( not False ) or ( False ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\n( not False ) or ( False ) is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "not False or True and False and False is",
+        "id": "bbh-bool-train-0026",
+        "input": "not False or True and False and False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot False or True and False and False is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "not ( not not False ) and True is",
+        "id": "bbh-bool-train-0027",
+        "input": "not ( not not False ) and True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot ( not not False ) and True is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "( not True ) and True and False is",
+        "id": "bbh-bool-train-0028",
+        "input": "( not True ) and True and False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\n( not True ) and True and False is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "not True or False and False and False is",
+        "id": "bbh-bool-train-0029",
+        "input": "not True or False and False and False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot True or False and False and False is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "( not False ) and False or True is",
+        "id": "bbh-bool-train-0030",
+        "input": "( not False ) and False or True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\n( not False ) and False or True is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "not not not False or False and False is",
+        "id": "bbh-bool-train-0031",
+        "input": "not not not False or False and False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot not not False or False and False is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "not False and False or True or False is",
+        "id": "bbh-bool-train-0032",
+        "input": "not False and False or True or False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot False and False or True or False is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "False or not True and not not False is",
+        "id": "bbh-bool-train-0033",
+        "input": "False or not True and not not False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse or not True and not not False is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "not True and True and not not False is",
+        "id": "bbh-bool-train-0034",
+        "input": "not True and True and not not False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot True and True and not not False is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "( True ) and True or not True is",
+        "id": "bbh-bool-train-0035",
+        "input": "( True ) and True or not True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\n( True ) and True or not True is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "not False and False and False or False is",
+        "id": "bbh-bool-train-0036",
+        "input": "not False and False and False or False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot False and False and False or False is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "False and not True and False and True is",
+        "id": "bbh-bool-train-0037",
+        "input": "False and not True and False and True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse and not True and False and True is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "not ( False or False or True ) is",
+        "id": "bbh-bool-train-0038",
+        "input": "not ( False or False or True ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot ( False or False or True ) is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "not not False and not not not False is",
+        "id": "bbh-bool-train-0039",
+        "input": "not not False and not not not False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot not False and not not not False is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "True and not not False and not False is",
+        "id": "bbh-bool-train-0040",
+        "input": "True and not not False and not False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nTrue and not not False and not False is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "not False or ( not not False ) is",
+        "id": "bbh-bool-train-0041",
+        "input": "not False or ( not not False ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot False or ( not not False ) is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "( False ) and False or not False is",
+        "id": "bbh-bool-train-0042",
+        "input": "( False ) and False or not False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\n( False ) and False or not False is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "not not False or not False or True is",
+        "id": "bbh-bool-train-0043",
+        "input": "not not False or not False or True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot not False or not False or True is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "True and not not ( not False ) is",
+        "id": "bbh-bool-train-0044",
+        "input": "True and not not ( not False ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nTrue and not not ( not False ) is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "False and not False or False and True is",
+        "id": "bbh-bool-train-0045",
+        "input": "False and not False or False and True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse and not False or False and True is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "True and not False and True or True is",
+        "id": "bbh-bool-train-0046",
+        "input": "True and not False and True or True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nTrue and not False and True or True is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "not True or True and False and False is",
+        "id": "bbh-bool-train-0047",
+        "input": "not True or True and False and False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot True or True and False and False is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "( not ( False ) ) or False is",
+        "id": "bbh-bool-train-0048",
+        "input": "( not ( False ) ) or False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\n( not ( False ) ) or False is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "not True and False or False or True is",
+        "id": "bbh-bool-train-0049",
+        "input": "not True and False or False or True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot True and False or False or True is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "not ( True or True ) and False is",
+        "id": "bbh-bool-train-0050",
+        "input": "not ( True or True ) and False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot ( True or True ) and False is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "not not not not True and not True is",
+        "id": "bbh-bool-train-0051",
+        "input": "not not not not True and not True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot not not not True and not True is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "( True and not not not True ) is",
+        "id": "bbh-bool-train-0052",
+        "input": "( True and not not not True ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\n( True and not not not True ) is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "False and False and not True and False is",
+        "id": "bbh-bool-train-0053",
+        "input": "False and False and not True and False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse and False and not True and False is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "not True and True and False and True is",
+        "id": "bbh-bool-train-0054",
+        "input": "not True and True and False and True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot True and True and False and True is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "not True or False or True and True is",
+        "id": "bbh-bool-train-0055",
+        "input": "not True or False or True and True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot True or False or True and True is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "False and False and not not not True is",
+        "id": "bbh-bool-train-0056",
+        "input": "False and False and not not not True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nFalse and False and not not not True is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "( True and not True and True ) is",
+        "id": "bbh-bool-train-0057",
+        "input": "( True and not True and True ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\n( True and not True and True ) is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "not ( not not not not False ) is",
+        "id": "bbh-bool-train-0058",
+        "input": "not ( not not not not False ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot ( not not not not False ) is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "not False or ( True ) and True is",
+        "id": "bbh-bool-train-0059",
+        "input": "not False or ( True ) and True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot False or ( True ) and True is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "not not ( True ) or not True is",
+        "id": "bbh-bool-train-0060",
+        "input": "not not ( True ) or not True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot not ( True ) or not True is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "True or False or not True and True is",
+        "id": "bbh-bool-train-0061",
+        "input": "True or False or not True and True is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nTrue or False or not True and True is\nAnswer with one word."
+      },
+      {
+        "answer": "False",
+        "content": "not ( True and True ) or False is",
+        "id": "bbh-bool-train-0062",
+        "input": "not ( True and True ) or False is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\nnot ( True and True ) or False is\nAnswer with one word."
+      },
+      {
+        "answer": "True",
+        "content": "( False or not False or False ) is",
+        "id": "bbh-bool-train-0063",
+        "input": "( False or not False or False ) is",
+        "prompt": "Evaluate the boolean expression and answer True or False.\n( False or not False or False ) is\nAnswer with one word."
+      }
+    ]
+  }
+}

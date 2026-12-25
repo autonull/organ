@@ -1,0 +1,163 @@
+{
+  "accuracy": {
+    "base": 0.203125,
+    "null": 0.203125,
+    "organ": 0.3125,
+    "sham": 0.203125
+  },
+  "conditions": [
+    "base",
+    "organ",
+    "sham",
+    "null"
+  ],
+  "error_probe": {
+    "path": "artifacts/todo7/r3_probe_dev/best_probe.json",
+    "sha256": "850ac8733d734e2572dccd3a181a67163453ad44644c37b3056b22830d0a433b",
+    "threshold": 2.2305965423583984
+  },
+  "eval_split": "ood",
+  "gate_margin": null,
+  "injection": {
+    "base": {
+      "eligible_requests": 64,
+      "expected_injections": 0,
+      "forward_calls": 0,
+      "injections": 0,
+      "ok": true,
+      "requests": 0,
+      "skipped_calls": 0
+    },
+    "null": {
+      "eligible_requests": 53,
+      "expected_injections": 53,
+      "forward_calls": 128,
+      "injections": 53,
+      "ok": true,
+      "requests": 64,
+      "skipped_calls": 75
+    },
+    "organ": {
+      "eligible_requests": 53,
+      "expected_injections": 53,
+      "forward_calls": 128,
+      "injections": 53,
+      "ok": true,
+      "requests": 64,
+      "skipped_calls": 75
+    },
+    "sham": {
+      "eligible_requests": 53,
+      "expected_injections": 53,
+      "forward_calls": 128,
+      "injections": 53,
+      "ok": true,
+      "requests": 64,
+      "skipped_calls": 75
+    }
+  },
+  "invariants": {
+    "base_mut_zero": true,
+    "gradient_isolation": true,
+    "injection_count": true,
+    "zero_init_noop": true
+  },
+  "invariants_ok": true,
+  "lift": {
+    "null": 0.0,
+    "organ": 0.109375,
+    "sham": 0.0
+  },
+  "manifest_hash": "bf76e3f5dd9a243a87320fe2e97f7eab063501a785c3331f95b2cd67638df131",
+  "model_id": "SmolLM2-135M-Instruct",
+  "n_eval_items": 64,
+  "n_train_candidates": 64,
+  "n_train_items": 55,
+  "paired_stats": {
+    "null": {
+      "accuracy_diff": 0.0,
+      "alpha": 0.01,
+      "base_accuracy": 0.203125,
+      "discordant_base_right_treatment_wrong": 0,
+      "discordant_base_wrong_treatment_right": 0,
+      "mcnemar_exact_p": 1.0,
+      "n": 64,
+      "net_corrected_items": 0,
+      "significant": false,
+      "treatment_accuracy": 0.203125
+    },
+    "organ": {
+      "accuracy_diff": 0.109375,
+      "alpha": 0.01,
+      "base_accuracy": 0.203125,
+      "discordant_base_right_treatment_wrong": 2,
+      "discordant_base_wrong_treatment_right": 9,
+      "mcnemar_exact_p": 0.06543,
+      "n": 64,
+      "net_corrected_items": 7,
+      "significant": false,
+      "treatment_accuracy": 0.3125
+    },
+    "sham": {
+      "accuracy_diff": 0.0,
+      "alpha": 0.01,
+      "base_accuracy": 0.203125,
+      "discordant_base_right_treatment_wrong": 0,
+      "discordant_base_wrong_treatment_right": 0,
+      "mcnemar_exact_p": 1.0,
+      "n": 64,
+      "net_corrected_items": 0,
+      "significant": false,
+      "treatment_accuracy": 0.203125
+    }
+  },
+  "purpose": "confirmation",
+  "receipt_event_id": "experiment-1",
+  "receipt_sha256": "284defe2337273f839667dde2847720a45bed6113861986dda930174c81c990d",
+  "receipt_verified": true,
+  "seeds": {
+    "dataset_order_seed": 0,
+    "generation_seed": 0,
+    "model_init_seed": 0,
+    "sham_seed": 1,
+    "socket_init_seed": 0
+  },
+  "skill_id": "hf_semantic_label_fresh4_instruct",
+  "subset_accuracy": {
+    "base": {
+      "base_right_n": 13,
+      "base_right_subset": 1.0,
+      "base_wrong_n": 51,
+      "base_wrong_subset": 0.0
+    },
+    "null": {
+      "base_right_n": 13,
+      "base_right_subset": 1.0,
+      "base_wrong_n": 51,
+      "base_wrong_subset": 0.0
+    },
+    "organ": {
+      "base_right_n": 13,
+      "base_right_subset": 0.8461538461538461,
+      "base_wrong_n": 51,
+      "base_wrong_subset": 0.17647058823529413
+    },
+    "sham": {
+      "base_right_n": 13,
+      "base_right_subset": 1.0,
+      "base_wrong_n": 51,
+      "base_wrong_subset": 0.0
+    }
+  },
+  "train_filter": "base_wrong",
+  "train_result": {
+    "host_grads_all_none": true,
+    "host_mutated": false,
+    "loss": 6.853448307083455e-05,
+    "socket_grad_nonzero": true,
+    "steps": 50
+  },
+  "trainer": "batched",
+  "verdict": "HOLD",
+  "wall_time_s": 663.5727641470148
+}

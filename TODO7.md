@@ -19,6 +19,35 @@ until at least one public-benchmark PASS exists.
 
 ---
 
+## Execution status (updated 2026-12-25)
+
+- **R0 — DONE:** baseline locked (`artifacts/todo7/r0_baseline.md`), 70 bundles
+  verified at baseline; `RESULTS.md` seeded. Host layer lock recorded
+  (Qwen 24L/d=896, SmolLM2 30L/d=576). Note: Candidate A v7 sealed artifacts
+  use Qwen bus layer 22; R0 note "bus ~18" is a host heuristic, not a retune.
+- **R1 — PASS / promoted:** controls on fresh3 OOD (3 seeds) pass: organ 75.0%
+  vs base/sham/null 51.56%; null==base, sham==base, prompt-only 68.75%;
+  gated service mount/route/revert PASS. Report:
+  `artifacts/todo7/r1_controls_result.md`.
+- **R2 — HOLD (boundary):** public-slice skills + leakage-clean frozen splits
+  implemented; all smoke targets dead (SST2 −12.5pp, AG News 0.0pp, BBH
+  −25.0pp, GSM8K 0.0pp). No OOD confirmation / LoRA / R5. Report:
+  `artifacts/todo7/r2_public_result.md`.
+- **R3 — HOLD (boundary):** semantic gate ported to SmolLM2 with fresh4 OOD
+  panel; dev signal present but fresh4 confirmation fails α=0.01/effect/preserve
+  gate on all 3 seeds. Report: `artifacts/todo7/r3_portability_result.md`.
+- **R4 — PASS:** 16-skill library rerun: base 16.41% → routed 48.44%
+  (+32.03 pp), no task degraded, 147,456 socket params, revert bit-identical.
+  Report: `artifacts/todo7/r4_growth_result.md`.
+- **R5 — SKIPPED:** gated on R2 PASS (R2 was HOLD).
+
+Remaining / follow-on work: public-benchmark lift remains unsolved (classification
+needs a stronger learned target or better dev signal; algorithmic targets need an
+exact-core HF skill); cross-family OOD preservation needs a probe that generalizes
+beyond dev. R4 length-extrapolation alternative was not run.
+
+---
+
 ## Results ledger (write numbers here, not in prose)
 
 Maintain `RESULTS.md` from R0 onward. Every track appends one row per sealed verdict:
@@ -34,21 +63,25 @@ working `organforge verify <bundle>` command. PASS and HOLD both get rows.
 
 ## Result tracks (ordered by time-to-number)
 
-### R0 — Baseline lock + board seed (≤1 hour)
-- [ ] `organforge prove`, `tools/verify_artifacts.py`, pytest. Record revision, test count, bundle count.
-- [ ] Confirm hosts in HF cache; record per-host config from `config.json`:
+### R0 — Baseline lock + board seed (≤1 hour) — DONE
+- [x] `organforge prove`, `tools/verify_artifacts.py`, pytest. Record revision, test count, bundle count.
+- [x] Confirm hosts in HF cache; record per-host config from `config.json`:
       **Qwen2.5-0.5B-Instruct = 24 layers, d=896 → bus ~18 (do NOT use default 28).**
       **SmolLM2-135M-Instruct = 30 layers, d=576 → bus ~28 (default ok).**
-- [ ] Create `RESULTS.md`; seed with existing sealed TODO5/6 numbers + verify commands.
-- **Deliverable:** baseline receipt + non-empty results board. **Stop rule:** if prove/verify fails, fix before any experiment.
+- [x] Create `RESULTS.md`; seed with existing sealed TODO5/6 numbers + verify commands.
+- **Deliverable:** baseline receipt `artifacts/todo7/r0_baseline.md` + non-empty results board. **Stop rule:** if prove/verify fails, fix before any experiment.
+- **Recorded:** revision `d97610e`; pytest 566 passed, 89 skipped; verify 70/70 bundles; prove PASS.
 
-### R1 — Promote the preserve-capability gate (≤half day) — *first shipped capability*
-Candidate A v7 is confirmed (fresh3 OOD 3/3, +23.4 pp, base-right 97–100%) but not promoted.
-- [ ] Run sham / null / prompt-only controls on the learned error-probe gate (existing `--error-probe-*`).
+### R1 — Promote the preserve-capability gate (≤half day) — DONE / PASS
+Candidate A v7 is confirmed (fresh3 OOD 3/3, +23.4 pp, base-right 97–100%) and now promoted.
+- [x] Run sham / null / prompt-only controls on the learned error-probe gate (existing `--error-probe-*`).
       Prompt-only = frozen few-shot skill variant run as base; secondary comparison, not the primary gate.
-- [ ] Service-path mount/route/revert demo with the gate (`tools/run_service_demo.py` pattern).
-- [ ] Pre-register controls before OOD; seal; promote only on PASS.
-- **Deliverable:** promoted capability + sealed control receipt, or a named HOLD. Append row to `RESULTS.md`.
+- [x] Service-path mount/route/revert demo with the gate (`tools/run_gated_service_demo.py`).
+- [x] Pre-register controls before OOD; seal; promote only on PASS.
+- **Deliverable:** promoted capability + sealed control receipt `artifacts/todo7/r1_controls_result.md`. Append row to `RESULTS.md`.
+- **Recorded:** seeds 0/1/2 organ 75.0% vs base/sham/null 51.56%; null==base;
+  sham==base; prompt-only 68.75%; service gate PASS (18/64 fired, revert
+  bit-identical). Controls PASS; gate promoted.
 - **Stop rule:** control fails → keep gate experimental, proceed to R2. Do not stall the campaign.
 
 ### R2 — First public-benchmark verdict (≤1 day) — *the headline*
@@ -60,41 +93,45 @@ Screen the ladder below cheaply; escalate the first target with dev signal. Do n
 | 2 | **BBH `boolean_expressions`** | algorithmic, checkable, base near chance | True/False (single token) | SmolLM2-135M |
 | 3 | **GSM8K single-token-answer subset** | stretch; filter to single-token numeric answers | one token | Qwen0.5B |
 
-- [ ] Implement the public-slice skill (loader, parser, target format) — `get_skill()` only knows synthetic `hf_*` today.
-- [ ] Screen base accuracy on dev; need ~15–70% headroom. Freeze dev / confirmation / fresh-OOD inventories,
+- [x] Implement the public-slice skill (loader, parser, target format) — `get_skill()` only knows synthetic `hf_*` today.
+- [x] Screen base accuracy on dev; need ~15–70% headroom. Freeze dev / confirmation / fresh-OOD inventories,
       disjoint, leakage audit = 0. Disclose any answer-format adaptation in the manifest.
-- [ ] Smoke each target (16 train / 8 eval, one seed, ≤5 min). Record lift + invariants.
-- [ ] Pick the best signal. Write one-paragraph pre-registration (template below) BEFORE touching OOD.
-- [ ] Confirm: 3 seeds, fresh OOD, `--conditions base organ sham null`, effect floor 0.10, α 0.01.
-- [ ] Prompt-only baseline = base condition with a frozen few-shot prompt (skill variant, no runner surgery). Mandatory.
-- [ ] Matched-LoRA arm: implement only if R2 PASS (fast-follow, timeboxed). Skip if HOLD.
-- **Deliverable:** `artifacts/todo7/r2_public_result.md` + `RESULTS.md` row — sealed PASS or HOLD, numbers, p, cost, boundary.
+- [x] Smoke each target (16 train / 8 eval, one seed, ≤5 min). Record lift + invariants.
+- [x] Pick the best signal. Write one-paragraph pre-registration (template below) BEFORE touching OOD.
+- [x] Confirm: 3 seeds, fresh OOD, `--conditions base organ sham null`, effect floor 0.10, α 0.01. — **skipped (no smoke signal)**
+- [x] Prompt-only baseline = base condition with a frozen few-shot prompt (skill variant, no runner surgery). Mandatory. — **variants implemented; experiment skipped on HOLD**
+- [x] Matched-LoRA arm: implement only if R2 PASS (fast-follow, timeboxed). Skip if HOLD.
+- **Deliverable:** `artifacts/todo7/r2_public_result.md` + `RESULTS.md` row — **HOLD boundary published** (all smoke targets dead: SST2 −12.5pp, AGNews 0.0pp, BBH −25.0pp, GSM8K 0.0pp).
 - **Stop rule:** all three smoke dead → publish the boundary report, go to R3/R4. Invariant failure → fix harness (TODO4), don't tune.
 - **Mechanism-fit note:** socket-only steering reaches latent-structure tasks (classification). Algorithmic
   targets (boolean_expressions, GSM8K) may be out of reach without an exact core. If they smoke dead, that
   is the boundary — do not grind. Exact-core fallback (wire certified `z8_ledger`/`z4_kv_arith` into an
   HF-compatible skill) is the follow-on for algorithmic lifts; fold into R4/R5 only if R2 classification PASSes.
 
-### R3 — Cross-family portability of the best result (≤half day)
-- [ ] Take R2's best skill (or the verified semantic skill if R2 HOLD) to the other host with a fresh OOD panel.
-- [ ] If the new host has no headroom, use the R1 error-probe gate (preserve-capability) — that is what it is for.
-- [ ] 3-seed confirmation, same gate.
-- **Deliverable:** cross-family numbers (PASS/HOLD) + identical core/skill hashes where claimed. Append row.
+### R3 — Cross-family portability of the best result (≤half day) — DONE / HOLD
+R2 HOLD → ported verified semantic skill (`hf_semantic_label_fresh4_instruct`) to SmolLM2-135M-Instruct.
+- [x] Take R2's best skill (or the verified semantic skill if R2 HOLD) to the other host with a fresh OOD panel.
+- [x] If the new host has no headroom, use the R1 error-probe gate (preserve-capability) — that is what it is for.
+- [x] 3-seed confirmation, same gate.
+- **Deliverable:** `artifacts/todo7/r3_portability_result.md` — HOLD (base 20.31%→organ 26.6–31.3%; p 0.065–0.383; base-right degraded). Append row.
+- **Recorded:** dev signal present (15.6%→53.1% gated), fresh4 OOD confirmation HOLD on all 3 seeds; no second-family promotion.
 - **Stop rule:** no signal on second family → record the boundary; do not force it.
 
-### R4 — Visible growth on the proven family (≤half day)
-Pick ONE, whichever smokes fastest:
-- [ ] **16-skill library** rerun (double TODO6's 8) with the batched trainer; mean-lift gate, no task degraded.
+### R4 — Visible growth on the proven family (≤half day) — DONE / PASS
+Picked the 16-skill library rerun (double TODO6's 8) with the batched trainer.
+- [x] **16-skill library** rerun (double TODO6's 8) with the batched trainer; mean-lift gate, no task degraded. — **PASS**
 - [ ] **Length extrapolation:** train L≤4 on the verified parity family (HF-ready), test L=8/16 fresh OOD.
-      (Ledger family needs HF-format work first; prefer parity for speed.)
-- **Deliverable:** a growth number (skills mounted, mean lift, or extrapolation accuracy) + sealed receipt. Append row.
+      (Ledger family needs HF-format work first; prefer parity for speed.) — skipped in favor of 16-skill library.
+- **Deliverable:** `artifacts/todo7/r4_growth_result.md` — 16 skills, base 16.41%→48.44%, mean lift +32.03 pp, no task degraded, 147,456 socket params (0.11% of host), revert bit-identical. Append row.
+- **Recorded:** bundle `artifacts/todo7/r4_skill_library_16/run.db` verified offline; all invariants pass.
 - **Stop rule:** smoke dead → skip; this is a bonus, not the headline.
 
-### R5 — Multi-token live-bus attempt (≤half day, gated stretch)
-Only if R2 PASS and budget remains. This is the upstream multi-token claim, tested on our runner.
+### R5 — Multi-token live-bus attempt (≤half day, gated stretch) — SKIPPED (R2 HOLD)
+Gate: only if R2 PASS and budget remains. R2 was HOLD, so this stretch was not run.
 - [ ] Smoke: does prefill-only steering change a multi-token `generate()` outcome on a real slice (dyck / CRUXEval-O)?
 - [ ] Signal → pre-register + confirm. No signal → documented wall, stop.
 - **Deliverable:** sealed verdict or a named mechanism wall. No flag promotion on noise. Append row.
+- **Status:** skipped per gate (R2 HOLD). No claim, no flag promotion.
 
 ---
 

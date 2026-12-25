@@ -775,6 +775,48 @@ def _generate_fresh3_semantic_ood() -> list[dict[str, Any]]:
 
 _SEMANTIC_FRESH3_OOD = _generate_fresh3_semantic_ood()
 
+_SEMANTIC_FRESH4_ANIMALS = [
+    "anteater", "armadillo", "barracuda", "condor", "cougar", "cuckoo",
+    "echidna", "elk", "macaw", "magpie", "manatee", "mongoose", "ox",
+    "pheasant", "porcupine", "rhinoceros", "tapir", "toucan", "viper",
+    "wombat", "anchovy", "angelfish", "barnacle", "bullfrog", "catfish",
+    "centipede", "chameleon", "cicada", "clam", "cockroach", "crayfish",
+    "dodo",
+]
+_SEMANTIC_FRESH4_OBJECTS = [
+    "accordion", "aquarium", "bagpipe", "bangle", "barbell",
+    "binoculars", "blouse", "buckle", "casket", "cello", "chandelier",
+    "chest", "coaster", "couch", "crate", "dictionary", "dish", "dress",
+    "drill", "fan", "hanger", "harp", "hatchet", "helmet", "hinge",
+    "horn", "hose", "iron", "key", "kite", "laptop", "leash",
+]
+
+
+def _generate_fresh4_semantic_ood() -> list[dict[str, Any]]:
+    rng = Random(12000)
+    rows = (
+        [(w, "animal", "A") for w in _SEMANTIC_FRESH4_ANIMALS]
+        + [(w, "object", "B") for w in _SEMANTIC_FRESH4_OBJECTS]
+    )
+    rng.shuffle(rows)
+    return [
+        {
+            "id": f"semlabel-fresh4-{i:03d}",
+            "level": 1,
+            "word": word,
+            "category": category,
+            "prompt": (
+                f"Word: {word}. If it is an animal answer A; if it is an "
+                "object answer B. Answer with one letter."
+            ),
+            "answer": answer,
+        }
+        for i, (word, category, answer) in enumerate(rows)
+    ]
+
+
+_SEMANTIC_FRESH4_OOD = _generate_fresh4_semantic_ood()
+
 
 def _parity_parser(text: str) -> Optional[CoreInput]:
     match = re.search(r"(?<![A-Za-z])([AB])(?![A-Za-z])", text)
@@ -1066,6 +1108,80 @@ semantic_label_fresh3_instruct_skill = Skill(
 )
 
 
+semantic_label_fresh4_instruct_skill = Skill(
+    id="hf_semantic_label_fresh4_instruct",
+    domain="semantic_label",
+    spec=_make_spec(
+        "hf_semantic_label_fresh4_instruct",
+        "semantic_label",
+        [{"level": 1, "fields": "animal/object word", "compute": "arbitrary A/B label"}],
+        len(_SEMANTIC_TRAIN),
+        len(_SEMANTIC_HELDOUT),
+        len(_SEMANTIC_FRESH4_OOD),
+    ),
+    grounding=_make_semantic_label_grounding(),
+    oracle=_semantic_label_oracle,
+    verify_derivation=_semantic_label_verify_derivation,
+    derive=_semantic_label_derive,
+    curriculum=[{"level": 1, "fields": "animal/object word", "compute": "arbitrary A/B label"}],
+    train_items=_SEMANTIC_TRAIN,
+    heldout_items=_SEMANTIC_HELDOUT,
+    ood_items=_SEMANTIC_FRESH4_OOD,
+    leakage_audit=_leakage_audit(
+        "hf_semantic_label_fresh4_instruct",
+        _SEMANTIC_TRAIN, _SEMANTIC_HELDOUT, _SEMANTIC_FRESH4_OOD,
+    ),
+)
+
+
+def _make_fewshot_prefix() -> str:
+    """Frozen 4-shot prefix drawn deterministically from the train split."""
+    animals = [it for it in _SEMANTIC_TRAIN if it["category"] == "animal"][:2]
+    objects = [it for it in _SEMANTIC_TRAIN if it["category"] == "object"][:2]
+    exemplars = [animals[0], objects[0], animals[1], objects[1]]
+    lines = [
+        f"Word: {it['word']}. If it is an animal answer A; if it is an "
+        f"object answer B. Answer with one letter. {it['answer']}"
+        for it in exemplars
+    ]
+    return "Examples:\n" + "\n".join(lines) + "\n\n"
+
+
+def _with_fewshot(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    prefix = _make_fewshot_prefix()
+    return [{**it, "prompt": prefix + it["prompt"]} for it in items]
+
+
+_SEMANTIC_TRAIN_FEWSHOT = _with_fewshot(_SEMANTIC_TRAIN)
+_SEMANTIC_HELDOUT_FEWSHOT = _with_fewshot(_SEMANTIC_HELDOUT)
+
+
+semantic_label_fresh3_fewshot_instruct_skill = Skill(
+    id="hf_semantic_label_fresh3_fewshot_instruct",
+    domain="semantic_label",
+    spec=_make_spec(
+        "hf_semantic_label_fresh3_fewshot_instruct",
+        "semantic_label",
+        [{"level": 1, "fields": "animal/object word", "compute": "arbitrary A/B label"}],
+        len(_SEMANTIC_TRAIN_FEWSHOT),
+        len(_SEMANTIC_HELDOUT_FEWSHOT),
+        len(_SEMANTIC_FRESH3_OOD),
+    ),
+    grounding=_make_semantic_label_grounding(),
+    oracle=_semantic_label_oracle,
+    verify_derivation=_semantic_label_verify_derivation,
+    derive=_semantic_label_derive,
+    curriculum=[{"level": 1, "fields": "animal/object word", "compute": "arbitrary A/B label"}],
+    train_items=_SEMANTIC_TRAIN_FEWSHOT,
+    heldout_items=_SEMANTIC_HELDOUT_FEWSHOT,
+    ood_items=_with_fewshot(_SEMANTIC_FRESH3_OOD),
+    leakage_audit=_leakage_audit(
+        "hf_semantic_label_fresh3_fewshot_instruct",
+        _SEMANTIC_TRAIN, _SEMANTIC_HELDOUT, _SEMANTIC_FRESH3_OOD,
+    ),
+)
+
+
 word_length_parity_instruct_skill = Skill(
     id="hf_word_length_parity_instruct",
     domain="word_length_parity",
@@ -1131,6 +1247,8 @@ HF_INSTRUCT_SKILLS: dict[str, Skill] = {
     "hf_semantic_label_large_instruct": semantic_label_large_instruct_skill,
     "hf_semantic_label_fresh2_instruct": semantic_label_fresh2_instruct_skill,
     "hf_semantic_label_fresh3_instruct": semantic_label_fresh3_instruct_skill,
+    "hf_semantic_label_fresh4_instruct": semantic_label_fresh4_instruct_skill,
+    "hf_semantic_label_fresh3_fewshot_instruct": semantic_label_fresh3_fewshot_instruct_skill,
     "hf_word_length_parity_instruct": word_length_parity_instruct_skill,
     "hf_word_length_parity_fresh_instruct": word_length_parity_fresh_instruct_skill,
 }
@@ -1171,6 +1289,9 @@ __all__ = [
     "semantic_label_large_instruct_skill",
     "semantic_label_fresh2_instruct_skill",
     "semantic_label_fresh3_instruct_skill",
+    "semantic_label_fresh4_instruct_skill",
+    "semantic_label_fresh3_fewshot_instruct_skill",
+    "semantic_label_fresh3_fewshot_instruct_skill",
     "word_length_parity_instruct_skill",
     "word_length_parity_fresh_instruct_skill",
 ]

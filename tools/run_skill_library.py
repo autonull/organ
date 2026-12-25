@@ -22,7 +22,12 @@ from organforge.experiments.runner import (
 from organforge.grounding.exact_parser import CoreInput, ExactParserGrounding
 from organforge.train.socket_train import TorchSocket, train_socket, zero_init_socket_is_noop
 
-PAIRS = [("A", "B"), ("B", "A"), ("C", "D"), ("D", "C"), ("E", "F"), ("F", "E"), ("G", "H"), ("H", "G")]
+PAIRS = [
+    ("A", "B"), ("B", "A"), ("C", "D"), ("D", "C"),
+    ("E", "F"), ("F", "E"), ("G", "H"), ("H", "G"),
+    ("I", "J"), ("J", "I"), ("K", "L"), ("L", "K"),
+    ("M", "N"), ("N", "M"), ("O", "P"), ("P", "O"),
+]
 
 
 def _make_parser(labels):

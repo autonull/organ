@@ -1,0 +1,115 @@
+{
+  "answer_format": {
+    "adaptation": "prompt instructions disclose answer labels/letters",
+    "format": "single-token numeric answer (Qwen2.5-0.5B tokenizer)"
+  },
+  "config": {
+    "bus_layer": 18,
+    "conditions": [
+      "base",
+      "organ"
+    ],
+    "effect_floor": 0.0,
+    "error_probe_path": null,
+    "error_probe_threshold": null,
+    "eval_split": "heldout",
+    "gate_margin": null,
+    "inference_delta_scale": 1000.0,
+    "injection_rule": "prefill_only",
+    "lr": 0.01,
+    "max_eval_items": 8,
+    "max_new": 2,
+    "max_train_items": 16,
+    "mcnemar_alpha": null,
+    "model_id": "Qwen2.5-0.5B-Instruct",
+    "model_path": "/home/me/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+    "parse_completion_only": true,
+    "purpose": "exploratory",
+    "rank": 8,
+    "right_zero_weight": 0.0,
+    "seeds": {
+      "dataset_order_seed": 0,
+      "generation_seed": 0,
+      "model_init_seed": 0,
+      "sham_seed": 1,
+      "socket_init_seed": 0
+    },
+    "skill_id": "hf_public_gsm8k_instruct",
+    "target_mode": "prefill",
+    "train_delta_scale": 2.0,
+    "train_filter": "all",
+    "train_steps": 10,
+    "trainer": "batched",
+    "use_chat_template": true
+  },
+  "error_probe": null,
+  "eval_split": "heldout",
+  "format": "organforge-experiment-v1",
+  "injection_rule": "prefill_only",
+  "items": [
+    {
+      "hash": "16faf54788fe3e7cfb7c24800760781a8787a6191af3647d22d6c3d13d8c492a",
+      "id": "gsm8k-dev-0029"
+    },
+    {
+      "hash": "9d96382f84dfd37c73c82ce3cc5b310aeb7f2212588044d7033e5db7c236450d",
+      "id": "gsm8k-dev-0028"
+    },
+    {
+      "hash": "202a25189508c8480a31622bf9234d5b7e0051e8aa7ebd4ac9edecda5e4f2d82",
+      "id": "gsm8k-dev-0024"
+    },
+    {
+      "hash": "e5a48fd07e39263278c3732bea4ff872c367c509c1dbbe0b0181b781bffd7caf",
+      "id": "gsm8k-dev-0033"
+    },
+    {
+      "hash": "bb40930882627b1d242b71024930411f00352d3e7a1d69cd8767d4adc5c23837",
+      "id": "gsm8k-dev-0035"
+    },
+    {
+      "hash": "9f8343fe2ff63d3630a189ca12d6903d148fc390886492f89f9aff3a451f2896",
+      "id": "gsm8k-dev-0060"
+    },
+    {
+      "hash": "e235b9f7cf99070fcdd853c09b89e0d75256b74b582278b2a9b23b9716422b44",
+      "id": "gsm8k-dev-0023"
+    },
+    {
+      "hash": "3fce7f125b4a628826b553133e94b1efb5d1fc1a4546fb3fb4a6d9a66f7b2641",
+      "id": "gsm8k-dev-0040"
+    }
+  ],
+  "model_fingerprint": "b3fc8ee06fb252f8ac31b7499404d13e938acfe8d0e3e82f55c4f2a737cc1c16",
+  "model_id": "Qwen2.5-0.5B-Instruct",
+  "model_path": "/home/me/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+  "purpose": "exploratory",
+  "seed_roles": {
+    "dataset_order_seed": 0,
+    "generation_seed": 0,
+    "model_init_seed": 0,
+    "sham_seed": 1,
+    "socket_init_seed": 0
+  },
+  "skill_id": "hf_public_gsm8k_instruct",
+  "target_mode": "prefill",
+  "train_item_ids": [
+    "gsm8k-train-0029",
+    "gsm8k-train-0028",
+    "gsm8k-train-0024",
+    "gsm8k-train-0033",
+    "gsm8k-train-0035",
+    "gsm8k-train-0060",
+    "gsm8k-train-0023",
+    "gsm8k-train-0040",
+    "gsm8k-train-0011",
+    "gsm8k-train-0027",
+    "gsm8k-train-0061",
+    "gsm8k-train-0003",
+    "gsm8k-train-0005",
+    "gsm8k-train-0007",
+    "gsm8k-train-0042",
+    "gsm8k-train-0045"
+  ],
+  "trainer": "batched"
+}

@@ -125,8 +125,10 @@ def get_skill(skill_id: str):
     from organforge.skills.hf_completion_chat import get_hf_completion_chat_skill
     from organforge.skills.hf_next_word_chat import get_hf_next_word_chat_skill
     from organforge.skills.hf_repeat_chat import get_hf_repeat_chat_skill
+    from organforge.skills.hf_public import get_hf_public_skill
 
     for getter in (
+        get_hf_public_skill,
         get_hf_instruct_skill,
         get_hf_completion_skill,
         get_hf_arithmetic_skill,
@@ -509,6 +511,14 @@ def run_experiment(
         split_items = list(skill.heldout_items)
     elif config.eval_split == "ood":
         split_items = list(getattr(skill, "ood_items", []))
+    elif config.eval_split == "confirmation":
+        split_items = list(
+            getattr(skill, "confirmation_items", getattr(skill, "ood_items", []))
+        )
+    elif config.eval_split == "fresh_ood":
+        split_items = list(
+            getattr(skill, "fresh_ood_items", getattr(skill, "ood_items", []))
+        )
     else:
         raise ValueError(f"Unknown eval_split: {config.eval_split!r}")
     eval_items = ordered_items(split_items, config.seeds.dataset_order_seed)
@@ -622,6 +632,7 @@ def run_experiment(
         "model_path": model_path,
         "model_fingerprint": model_fp,
         "skill_id": skill.id,
+        "answer_format": (skill.spec.to_dict().get("target") or {}),
         "eval_split": config.eval_split,
         "config": config.to_dict(),
         "error_probe": error_probe_info,

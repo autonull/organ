@@ -143,3 +143,38 @@ def test_word_length_parity_skill_is_balanced_and_leakage_free():
         for it in split:
             expected = "A" if len(it["word"]) % 2 == 0 else "B"
             assert it["answer"] == expected
+
+
+def test_fresh3_fewshot_skill_is_frozen_variant():
+    from organforge.skills.hf_instruct import get_hf_instruct_skill
+
+    base = get_hf_instruct_skill("hf_semantic_label_fresh3_instruct")
+    few = get_hf_instruct_skill("hf_semantic_label_fresh3_fewshot_instruct")
+    assert few is not None
+    assert len(few.ood_items) == len(base.ood_items)
+    assert all(
+        it["answer"] == base_it["answer"]
+        and it["prompt"].startswith("Examples:")
+        and it["prompt"].endswith(base_it["prompt"])
+        for it, base_it in zip(few.ood_items, base.ood_items)
+    )
+
+
+def test_fresh4_semantic_ood_uses_new_disjoint_words():
+    from organforge.skills.hf_instruct import get_hf_instruct_skill
+
+    fresh4 = get_hf_instruct_skill("hf_semantic_label_fresh4_instruct")
+    assert fresh4 is not None and fresh4.leakage_audit["leakage_free"] is True
+    used = set()
+    for sid in (
+        "hf_semantic_label_instruct", "hf_semantic_label_fresh_instruct",
+        "hf_semantic_label_large_instruct", "hf_semantic_label_fresh2_instruct",
+        "hf_semantic_label_fresh3_instruct",
+        "hf_word_length_parity_instruct",
+        "hf_word_length_parity_fresh_instruct",
+    ):
+        skill = get_hf_instruct_skill(sid)
+        for split in (skill.train_items, skill.heldout_items, skill.ood_items):
+            used |= {it["word"] for it in split}
+    words = {it["word"] for it in fresh4.ood_items}
+    assert len(words) == 64 and words.isdisjoint(used)

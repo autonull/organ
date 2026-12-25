@@ -1,0 +1,115 @@
+{
+  "answer_format": {
+    "adaptation": "prompt instructions disclose answer labels/letters",
+    "format": "single-letter A=World B=Sports C=Business D=Sci/Tech"
+  },
+  "config": {
+    "bus_layer": 28,
+    "conditions": [
+      "base",
+      "organ"
+    ],
+    "effect_floor": 0.0,
+    "error_probe_path": null,
+    "error_probe_threshold": null,
+    "eval_split": "heldout",
+    "gate_margin": null,
+    "inference_delta_scale": 1000.0,
+    "injection_rule": "prefill_only",
+    "lr": 0.01,
+    "max_eval_items": 8,
+    "max_new": 2,
+    "max_train_items": 16,
+    "mcnemar_alpha": null,
+    "model_id": "SmolLM2-135M-Instruct",
+    "model_path": "/home/me/.cache/huggingface/hub/models--HuggingFaceTB--SmolLM2-135M-Instruct/snapshots/12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "parse_completion_only": true,
+    "purpose": "exploratory",
+    "rank": 8,
+    "right_zero_weight": 0.0,
+    "seeds": {
+      "dataset_order_seed": 0,
+      "generation_seed": 0,
+      "model_init_seed": 0,
+      "sham_seed": 1,
+      "socket_init_seed": 0
+    },
+    "skill_id": "hf_public_agnews_instruct",
+    "target_mode": "prefill",
+    "train_delta_scale": 2.0,
+    "train_filter": "all",
+    "train_steps": 10,
+    "trainer": "batched",
+    "use_chat_template": true
+  },
+  "error_probe": null,
+  "eval_split": "heldout",
+  "format": "organforge-experiment-v1",
+  "injection_rule": "prefill_only",
+  "items": [
+    {
+      "hash": "92b6fc05e1b39fae85b43d2ab0c643e7b9d9d935f3f76d8c5dba109d23de0253",
+      "id": "agnews-dev-0029"
+    },
+    {
+      "hash": "4fef87d89623052d595733532a4129526217d69cb48405fe80df6ca53c7511c5",
+      "id": "agnews-dev-0028"
+    },
+    {
+      "hash": "5ecd43777efd0a899c648154a7278983c8f1057c7d7d890dd7628c10ef626858",
+      "id": "agnews-dev-0024"
+    },
+    {
+      "hash": "6d2d3b2f6b6e9a1b26d5575a00baac30520e6b1c57cdec8ac39b18e2e38f7fe1",
+      "id": "agnews-dev-0033"
+    },
+    {
+      "hash": "e55ba0071585c54a6ae83f7391f972a4fb363765d895a4a5e4f3760cfb7225c4",
+      "id": "agnews-dev-0035"
+    },
+    {
+      "hash": "d0e1988950d13b838f90311817c9669dfbb9b6482fc09aeedfd3a027e56c2b5f",
+      "id": "agnews-dev-0060"
+    },
+    {
+      "hash": "63f70f0fe4b75e5c31ff60376290dbdfdd3ccb9aae67e3ea0649572d5e183762",
+      "id": "agnews-dev-0023"
+    },
+    {
+      "hash": "7939ce1b6351c6261ad499a8f77437a21bffef9d7143677b7fad455ccc449081",
+      "id": "agnews-dev-0040"
+    }
+  ],
+  "model_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "model_id": "SmolLM2-135M-Instruct",
+  "model_path": "/home/me/.cache/huggingface/hub/models--HuggingFaceTB--SmolLM2-135M-Instruct/snapshots/12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "purpose": "exploratory",
+  "seed_roles": {
+    "dataset_order_seed": 0,
+    "generation_seed": 0,
+    "model_init_seed": 0,
+    "sham_seed": 1,
+    "socket_init_seed": 0
+  },
+  "skill_id": "hf_public_agnews_instruct",
+  "target_mode": "prefill",
+  "train_item_ids": [
+    "agnews-train-0029",
+    "agnews-train-0028",
+    "agnews-train-0024",
+    "agnews-train-0033",
+    "agnews-train-0035",
+    "agnews-train-0060",
+    "agnews-train-0023",
+    "agnews-train-0040",
+    "agnews-train-0011",
+    "agnews-train-0027",
+    "agnews-train-0061",
+    "agnews-train-0003",
+    "agnews-train-0005",
+    "agnews-train-0007",
+    "agnews-train-0042",
+    "agnews-train-0045"
+  ],
+  "trainer": "batched"
+}

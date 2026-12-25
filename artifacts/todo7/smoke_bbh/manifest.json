@@ -1,0 +1,115 @@
+{
+  "answer_format": {
+    "adaptation": "prompt instructions disclose answer labels/letters",
+    "format": "single-word True/False"
+  },
+  "config": {
+    "bus_layer": 28,
+    "conditions": [
+      "base",
+      "organ"
+    ],
+    "effect_floor": 0.0,
+    "error_probe_path": null,
+    "error_probe_threshold": null,
+    "eval_split": "heldout",
+    "gate_margin": null,
+    "inference_delta_scale": 1000.0,
+    "injection_rule": "prefill_only",
+    "lr": 0.01,
+    "max_eval_items": 8,
+    "max_new": 2,
+    "max_train_items": 16,
+    "mcnemar_alpha": null,
+    "model_id": "SmolLM2-135M-Instruct",
+    "model_path": "/home/me/.cache/huggingface/hub/models--HuggingFaceTB--SmolLM2-135M-Instruct/snapshots/12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "parse_completion_only": true,
+    "purpose": "exploratory",
+    "rank": 8,
+    "right_zero_weight": 0.0,
+    "seeds": {
+      "dataset_order_seed": 0,
+      "generation_seed": 0,
+      "model_init_seed": 0,
+      "sham_seed": 1,
+      "socket_init_seed": 0
+    },
+    "skill_id": "hf_public_bbh_boolean_instruct",
+    "target_mode": "prefill",
+    "train_delta_scale": 2.0,
+    "train_filter": "all",
+    "train_steps": 10,
+    "trainer": "batched",
+    "use_chat_template": true
+  },
+  "error_probe": null,
+  "eval_split": "heldout",
+  "format": "organforge-experiment-v1",
+  "injection_rule": "prefill_only",
+  "items": [
+    {
+      "hash": "60722280f9b70a5358d9a1bf4c0460c56cd20fec2a242ea5d20939b6d5e57f56",
+      "id": "bbh-bool-dev-0029"
+    },
+    {
+      "hash": "87f72ba2dde671f27739ab5750869acc83f484074f5189d43901174d70a1061d",
+      "id": "bbh-bool-dev-0028"
+    },
+    {
+      "hash": "4b45079352d2bdb13e6ed07d56b67412a9b8e73e87c0792239c3408064eae89e",
+      "id": "bbh-bool-dev-0024"
+    },
+    {
+      "hash": "5235fe0aafc74d820f0938c296fa4abb2aac13d53852238c8eefa73901e8cd52",
+      "id": "bbh-bool-dev-0033"
+    },
+    {
+      "hash": "f327ea91c024b0053dbd248600fe4779a3cd9b39dec3cd3484946cd01f7a5a81",
+      "id": "bbh-bool-dev-0035"
+    },
+    {
+      "hash": "f40f017c30a3c384c3649668292992d7c9ee57733ee1b7c20f1941957f19d573",
+      "id": "bbh-bool-dev-0060"
+    },
+    {
+      "hash": "7d6aab2716089d99be866def52d2edd93b32d801c179cf6f31c0229cc75f4cbb",
+      "id": "bbh-bool-dev-0023"
+    },
+    {
+      "hash": "8b7fd091926151d79b7d09993666fb4e794d604c19e95563b3cd92ad88bd057b",
+      "id": "bbh-bool-dev-0040"
+    }
+  ],
+  "model_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "model_id": "SmolLM2-135M-Instruct",
+  "model_path": "/home/me/.cache/huggingface/hub/models--HuggingFaceTB--SmolLM2-135M-Instruct/snapshots/12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "purpose": "exploratory",
+  "seed_roles": {
+    "dataset_order_seed": 0,
+    "generation_seed": 0,
+    "model_init_seed": 0,
+    "sham_seed": 1,
+    "socket_init_seed": 0
+  },
+  "skill_id": "hf_public_bbh_boolean_instruct",
+  "target_mode": "prefill",
+  "train_item_ids": [
+    "bbh-bool-train-0029",
+    "bbh-bool-train-0028",
+    "bbh-bool-train-0024",
+    "bbh-bool-train-0033",
+    "bbh-bool-train-0035",
+    "bbh-bool-train-0060",
+    "bbh-bool-train-0023",
+    "bbh-bool-train-0040",
+    "bbh-bool-train-0011",
+    "bbh-bool-train-0027",
+    "bbh-bool-train-0061",
+    "bbh-bool-train-0003",
+    "bbh-bool-train-0005",
+    "bbh-bool-train-0007",
+    "bbh-bool-train-0042",
+    "bbh-bool-train-0045"
+  ],
+  "trainer": "batched"
+}

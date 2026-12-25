@@ -40,7 +40,7 @@ def main(argv=None) -> int:
     p.add_argument("--mcnemar-alpha", type=float)
     p.add_argument("--trainer", choices=["batched", "item"], default="batched")
     p.add_argument("--use-chat-template", action="store_true")
-    p.add_argument("--eval-split", choices=["heldout", "ood"], default="heldout")
+    p.add_argument("--eval-split", choices=["heldout", "ood", "confirmation", "fresh_ood"], default="heldout")
     p.add_argument("--target-mode", choices=["prefill", "multi_position"], default="prefill")
     p.add_argument("--train-filter", choices=["all", "base_wrong"], default="all")
     p.add_argument("--gate-margin", type=float)

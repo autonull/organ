@@ -1078,6 +1078,8 @@ class WorkbenchService:
         prototype: Any | None = None,
         tau: float | None = None,
         p_min: float | None = None,
+        error_probe_path: str | None = None,
+        error_probe_threshold: float | None = None,
     ) -> dict[str, Any]:
         """Mount an organ with interference-gated admission (P2-3).
 
@@ -1199,6 +1201,20 @@ class WorkbenchService:
             self._router.gate.mus[slot_id] = organ.prototype
             # Do NOT force active_slot here — Law-18 decides per request
             # in route(). Alpha is stored on the slot.
+            if error_probe_path is not None:
+                if error_probe_threshold is None:
+                    raise ValueError(
+                        "error_probe_threshold required with error_probe_path"
+                    )
+                from organforge.experiments.abstention import LinearErrorProbe
+
+                probe_payload = json.loads(
+                    Path(error_probe_path).read_text()
+                )
+                probe = LinearErrorProbe.from_dict(probe_payload)
+                self._router.set_error_probe(
+                    slot_id, probe, float(error_probe_threshold)
+                )
             self._router.set_alpha(slot_id, alpha)
             self._hook_handles[slot_id] = self._register_organ_hook(slot_id, alpha)
 

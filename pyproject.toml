@@ -21,7 +21,7 @@ organforge = "organforge.cli.main:main"
 include = ["organforge*"]
 
 [tool.setuptools.package-data]
-organforge = ["py.typed"]
+organforge = ["py.typed", "skills/public_data/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

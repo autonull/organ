@@ -1,0 +1,33 @@
+{
+  "verdict": "PASS",
+  "num_skills": 16,
+  "base_accuracy": 0.1640625,
+  "routed_accuracy": 0.484375,
+  "socket_param_fraction": 0.0010962,
+  "revert_bit_identical": true,
+  "invariants": {
+    "base_mut_zero": true,
+    "gradient_isolation": true,
+    "zero_init_noop": true,
+    "at_most_one_fires_per_request": true,
+    "bit_identical_revert": true
+  },
+  "wall_time_s": 834.6631269454956,
+  "receipt_verified": true
+}
+Task 1. 0.0 -> 0.4375 p 0.015625
+Task 2. 0.1875 -> 0.5625 p 0.03125
+Task 3. 0.375 -> 0.4375 p 1.0
+Task 4. 0.0 -> 0.4375 p 0.015625
+Task 5. 0.125 -> 0.5625 p 0.015625
+Task 6. 0.0 -> 0.4375 p 0.015625
+Task 7. 0.4375 -> 0.5 p 1.0
+Task 8. 0.0 -> 0.5625 p 0.003906
+Task 9. 0.0 -> 0.4375 p 0.015625
+Task 10. 0.0 -> 0.5 p 0.007812
+Task 11. 0.0625 -> 0.4375 p 0.03125
+Task 12. 0.0625 -> 0.4375 p 0.03125
+Task 13. 0.5 -> 0.5 p 1.0
+Task 14. 0.0 -> 0.3125 p 0.0625
+Task 15. 0.4375 -> 0.5 p 1.0
+Task 16. 0.4375 -> 0.6875 p 0.289062

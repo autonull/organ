@@ -1,0 +1,47 @@
+{
+  "base_accuracy": 0.515625,
+  "cli_verify": "organforge verify: OK \u2014 sealed bundle at 'artifacts/todo7/r1_gated_service_demo/workspace/db.sqlite'",
+  "gated_accuracy": 0.75,
+  "gated_fires": 18,
+  "invariants": {
+    "base_mut_zero": true,
+    "base_right_preserved": true,
+    "bit_identical_revert": true,
+    "gate_threshold_matches_routing": true,
+    "gradient_isolation": true,
+    "revert_ok": true,
+    "zero_init_noop": true
+  },
+  "lift": 0.234375,
+  "manifest_hash": "2fe398a0e03adf6a",
+  "n_items": 64,
+  "paired": {
+    "accuracy_diff": 0.234375,
+    "alpha": 0.01,
+    "base_accuracy": 0.515625,
+    "discordant_base_right_treatment_wrong": 0,
+    "discordant_base_wrong_treatment_right": 15,
+    "mcnemar_exact_p": 6.1e-05,
+    "n": 64,
+    "net_corrected_items": 15,
+    "significant": true,
+    "treatment_accuracy": 0.75
+  },
+  "receipt_verified": true,
+  "train": {
+    "canonical": true,
+    "host_grads_all_none": true,
+    "host_mutated": false,
+    "loss": 0.0010278436588123442,
+    "organ_id": "candidate-a-v7",
+    "prototype_width": 896,
+    "skill_id": "hf_semantic_label_fresh3_instruct",
+    "socket_grad_nonzero": true,
+    "status": "done",
+    "steps": 50,
+    "zero_init_noop": true
+  },
+  "verdict": "PASS",
+  "wall_time_s": 1383.312421321869,
+  "workspace_db": "artifacts/todo7/r1_gated_service_demo/workspace/db.sqlite"
+}
