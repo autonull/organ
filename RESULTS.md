@@ -1,7 +1,8 @@
 # OrganForge Results Ledger
 
-Plan: `TODO7.md` (v7). One row per sealed verdict. Every row has a bundle path and a
-working offline verify command (`organforge verify <bundle>`).
+Active plan: `TODO8.md` (v8). Prior campaign: `TODO7.md` (v7, closed at `cf083aa`).
+One row per sealed verdict. Every row has a bundle path and a working offline
+verify command (`organforge verify <bundle>`).
 
 | Track | Task | Host | Base→Organ | Lift | p (McNemar) | Verdict | Bundle | Verify |
 |---|---|---|---|---|---|---|---|---|
