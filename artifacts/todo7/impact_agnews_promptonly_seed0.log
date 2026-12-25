@@ -1,0 +1,67 @@
+{
+  "accuracy": {
+    "base": 0.203125
+  },
+  "conditions": [
+    "base"
+  ],
+  "error_probe": null,
+  "eval_split": "confirmation",
+  "gate_margin": null,
+  "injection": {
+    "base": {
+      "eligible_requests": 128,
+      "expected_injections": 0,
+      "forward_calls": 0,
+      "injections": 0,
+      "ok": true,
+      "requests": 0,
+      "skipped_calls": 0
+    }
+  },
+  "invariants": {
+    "base_mut_zero": true,
+    "gradient_isolation": true,
+    "injection_count": true,
+    "zero_init_noop": true
+  },
+  "invariants_ok": true,
+  "lift": {},
+  "manifest_hash": "2b5a9b05cbc74851cb23cd9769db5bf27d499f029a73e30838ba77bd580b7c03",
+  "model_id": "SmolLM2-135M-Instruct",
+  "n_eval_items": 128,
+  "n_train_candidates": 512,
+  "n_train_items": 512,
+  "paired_stats": {},
+  "purpose": "exploratory",
+  "receipt_event_id": "experiment-1",
+  "receipt_sha256": "006beffb9cdb0ab007d04281c044d4ef72dcc9b11f56eccfc0a3b55c5356fc11",
+  "receipt_verified": true,
+  "seeds": {
+    "dataset_order_seed": 0,
+    "generation_seed": 0,
+    "model_init_seed": 0,
+    "sham_seed": 1,
+    "socket_init_seed": 0
+  },
+  "skill_id": "hf_public_agnews_fewshot_instruct",
+  "subset_accuracy": {
+    "base": {
+      "base_right_n": 26,
+      "base_right_subset": 1.0,
+      "base_wrong_n": 102,
+      "base_wrong_subset": 0.0
+    }
+  },
+  "train_filter": "all",
+  "train_result": {
+    "host_grads_all_none": true,
+    "host_mutated": false,
+    "loss": 0.8516863584518433,
+    "socket_grad_nonzero": true,
+    "steps": 300
+  },
+  "trainer": "ce_e2e",
+  "verdict": "HOLD",
+  "wall_time_s": 63.11122221901314
+}

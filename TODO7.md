@@ -19,6 +19,36 @@ until at least one public-benchmark PASS exists.
 
 ---
 
+## Impact track (added 2026-12-25 — first public-benchmark PASS)
+
+R2 HOLD was caused by the gradient-proxy socket trainer (`train_socket` on
+16 items / 10 steps, inference scale 1000), not by the socket mechanism.
+Adding `organforge/train/socket_e2e.py` (`--trainer ce_e2e`, `--device cuda`):
+end-to-end full-vocabulary answer CE through the frozen upper layers into the
+same zero-init rank-8 socket, train/inference scale matched at 10.0, 512 train
+items, 300 steps, lr 0.02.
+
+- **AG News / SmolLM2-135M-Instruct — PASS (headline):**
+  - Confirmation (128, 3 seeds): base 21.88% → organ 48.44–73.44%
+    (+26.6 to +51.6 pp), exact McNemar p ≤ 9.6e-5, null==base, sham collapsed.
+  - Untouched fresh OOD (128, 3 seeds): base 30.47% → organ 52.34–67.97%
+    (+21.9 to +37.5 pp), p ≤ 0.001762, null==base, sham collapsed.
+  - Prompt-only few-shot secondary: 20.31% (below bare base).
+  - Bundles: `artifacts/todo7/impact_agnews_confirm_seed{0,1,2}/run.db` and
+    `impact_agnews_fresh_seed{0,1,2}/run.db`. Report: `artifacts/todo7/impact_result.md`.
+- **SST-2 / SmolLM2 — HOLD:** dev 51.56% → 77.34%, confirmation 3 seeds
+  68.75% / 52.34% / 60.94% (p 0.014 / 0.727 / 0.374). No tuning; boundary logged.
+- **AG News / Qwen2.5-0.5B-Instruct (bus layer 18) — PASS (cross-family):**
+  confirmation base 44.53% → organ 84.38–89.84% (+39.8–45.3 pp, p=0.0);
+  fresh OOD base 49.22% → organ 82.81–87.50% (+33.6–38.3 pp, p=0.0);
+  base-right 93–95%; 6/6 sealed PASS with identical skill/split hashes.
+  Report: `artifacts/todo7/impact_agnews_qwen_result.md`.
+
+Honest caveats: seed variance on socket init (SmolLM2 confirmation 48–73%),
+base-right degradation on some SmolLM2 seeds (28.6–89.3% preserved; Qwen
+93–95%), and GPU use (RTX 3080, ~76–80 s/seed). Host weights are never
+updated; socket params are 147,456 (0.11% of SmolLM2, 0.029% of Qwen).
+
 ## Execution status (updated 2026-12-25)
 
 - **R0 — DONE:** baseline locked (`artifacts/todo7/r0_baseline.md`), 70 bundles

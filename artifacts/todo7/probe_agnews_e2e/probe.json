@@ -1,0 +1,71 @@
+{
+  "base_mut_zero": true,
+  "bus_layer": 28,
+  "class_ids": [
+    49,
+    50,
+    51,
+    52
+  ],
+  "dev_base": 0.2344,
+  "device": "cuda",
+  "history": [
+    {
+      "dev_base": 0.2344,
+      "dev_organ": 0.2812,
+      "loss": 1.8978,
+      "step": 0
+    },
+    {
+      "dev_base": 0.2344,
+      "dev_organ": 0.1719,
+      "loss": 1.6834,
+      "step": 25
+    },
+    {
+      "dev_base": 0.2344,
+      "dev_organ": 0.2344,
+      "loss": 1.3558,
+      "step": 50
+    },
+    {
+      "dev_base": 0.2344,
+      "dev_organ": 0.3281,
+      "loss": 1.3353,
+      "step": 75
+    },
+    {
+      "dev_base": 0.2344,
+      "dev_organ": 0.375,
+      "loss": 1.3119,
+      "step": 100
+    },
+    {
+      "dev_base": 0.2344,
+      "dev_organ": 0.3594,
+      "loss": 1.269,
+      "step": 125
+    },
+    {
+      "dev_base": 0.2344,
+      "dev_organ": 0.3594,
+      "loss": 1.1953,
+      "step": 149
+    }
+  ],
+  "host_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "labels": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "lr": 0.02,
+  "model_id": "SmolLM2-135M-Instruct",
+  "rank": 8,
+  "scale": 5.0,
+  "seed": 0,
+  "skill_id": "hf_public_agnews_instruct",
+  "steps": 150,
+  "wall_time_s": 30.0
+}

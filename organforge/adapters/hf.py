@@ -143,6 +143,9 @@ class _HFModelWrapper(nn.Module):
 
         if self._is_hf_model:
             # Use HF model's built-in hidden states output
+            input_ids = input_ids.to(
+                device=next(self._model.parameters()).device
+            )
             outputs = self._model(
                 input_ids=input_ids,
                 output_hidden_states=True,
@@ -246,12 +249,8 @@ class _HFModelWrapper(nn.Module):
             # Direct rotary_emb attribute
             cos, sin = self._model.rotary_emb(hidden_states, position_ids)
 
-        # Prepare attention_mask
-        if attention_mask is None:
-            batch_size, seq_len = hidden_states.shape[:2]
-            attention_mask = torch.ones((batch_size, seq_len), dtype=hidden_states.dtype, device=device)
-
-        # Pass through layers from start_layer to end
+        # Pass through layers from start_layer to end; None lets HF layers apply
+        # causal masking (a float (batch, seq) mask breaks batched SDPA).
         h = hidden_states
         for i in range(start_layer, len(self._layers)):
             layer = self._layers[i]
@@ -297,7 +296,9 @@ class _HFModelWrapper(nn.Module):
     ) -> torch.Tensor:
         """Greedy token-by-token generation."""
         torch.manual_seed(seed)
-        ids = input_ids.clone()
+        ids = input_ids.clone().to(
+            device=next(self._model.parameters()).device
+        )
         for _ in range(max_new):
             logits = self.forward(ids)[:, -1, :]
             if temperature == 0.0:

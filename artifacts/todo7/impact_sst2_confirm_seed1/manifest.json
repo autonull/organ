@@ -1,0 +1,1094 @@
+{
+  "answer_format": {
+    "adaptation": "prompt instructions disclose answer labels/letters",
+    "format": "single-letter A=negative B=positive"
+  },
+  "config": {
+    "bus_layer": 28,
+    "conditions": [
+      "base",
+      "organ",
+      "sham",
+      "null"
+    ],
+    "device": "cuda",
+    "effect_floor": 0.1,
+    "error_probe_path": null,
+    "error_probe_threshold": null,
+    "eval_split": "confirmation",
+    "gate_margin": null,
+    "inference_delta_scale": 10.0,
+    "injection_rule": "prefill_only",
+    "lr": 0.02,
+    "max_eval_items": 128,
+    "max_new": 2,
+    "max_train_items": 512,
+    "mcnemar_alpha": 0.01,
+    "model_id": "SmolLM2-135M-Instruct",
+    "model_path": "/home/me/.cache/huggingface/hub/models--HuggingFaceTB--SmolLM2-135M-Instruct/snapshots/12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "parse_completion_only": true,
+    "purpose": "confirmation",
+    "rank": 8,
+    "right_zero_weight": 0.0,
+    "seeds": {
+      "dataset_order_seed": 1,
+      "generation_seed": 1,
+      "model_init_seed": 1,
+      "sham_seed": 2,
+      "socket_init_seed": 1
+    },
+    "skill_id": "hf_public_sst2_instruct",
+    "target_mode": "prefill",
+    "train_delta_scale": 2.0,
+    "train_filter": "all",
+    "train_steps": 300,
+    "trainer": "ce_e2e",
+    "use_chat_template": true
+  },
+  "error_probe": null,
+  "eval_split": "confirmation",
+  "format": "organforge-experiment-v1",
+  "injection_rule": "prefill_only",
+  "items": [
+    {
+      "hash": "65dfcaec3b415d7934b331403e8c94f87f807bfaf9cdf24a72ab8c2dec974d39",
+      "id": "sst2-confirmation-0014"
+    },
+    {
+      "hash": "81fdc4e9d65dd85e13e11c7736f97743291d3882335f0dfe379c70d6341574e7",
+      "id": "sst2-confirmation-0046"
+    },
+    {
+      "hash": "6297857df89ab8e4da358220f732e7cf8e570de00b573b30af39ac45d8acac0e",
+      "id": "sst2-confirmation-0071"
+    },
+    {
+      "hash": "707541038183645d10140d414c9b97ca327c770bfe867a95539807c13d421f81",
+      "id": "sst2-confirmation-0036"
+    },
+    {
+      "hash": "ac8fba4080d4eaa2d7cccd00ea461045186b4bc2feb02aa9304f18949b6a86f8",
+      "id": "sst2-confirmation-0095"
+    },
+    {
+      "hash": "2ff5791494948e1ca44c34c372358e61b3ca3a37e6bd66154d6464bacae1d46a",
+      "id": "sst2-confirmation-0113"
+    },
+    {
+      "hash": "698b705e9096c071b6e792f86424ea382f8c5403d0242dcb110ecf6e3d0028b9",
+      "id": "sst2-confirmation-0084"
+    },
+    {
+      "hash": "2674c1bcc65795c673d7c412e23b14af54438b8ff3a782e35d3de6a21a9ed60c",
+      "id": "sst2-confirmation-0017"
+    },
+    {
+      "hash": "0019e22f9993ed4cb3071dff024037b6ec01c250862ebe35e6489c1161a33385",
+      "id": "sst2-confirmation-0004"
+    },
+    {
+      "hash": "fd195253cf8149bbb125b78ab51c04323202c0e686e377d6f7c09bcf874837f8",
+      "id": "sst2-confirmation-0051"
+    },
+    {
+      "hash": "e977f466a70ba431f8c8a2f425214d5fd27d8c1e22cf4bc725c8d89b1f5011e0",
+      "id": "sst2-confirmation-0099"
+    },
+    {
+      "hash": "775109315c5d4ab0fe38d1c3852c275fd1336ed8b7aa1e8ce66175de81de5dac",
+      "id": "sst2-confirmation-0076"
+    },
+    {
+      "hash": "fbd94858f392c1f1af04df287e3772e4cf01f70584df75f75d480a4b125ec086",
+      "id": "sst2-confirmation-0094"
+    },
+    {
+      "hash": "c4eaacfb98b49811031a9552a5c1a52c9f9a2cf45486a145bba69dfa76703425",
+      "id": "sst2-confirmation-0122"
+    },
+    {
+      "hash": "9051f971c2fde18dd3b6775f39028644ebbf83355cd3ccdec649b624a25fbe76",
+      "id": "sst2-confirmation-0087"
+    },
+    {
+      "hash": "2afaf2b979304e4a492799509f0df54a02396a9a22260fc1c922de32ce69884b",
+      "id": "sst2-confirmation-0080"
+    },
+    {
+      "hash": "83258f1ef73afb19ebfbf86f13b03fa20e9c12ab6677dc21c0c87946a188aa11",
+      "id": "sst2-confirmation-0038"
+    },
+    {
+      "hash": "dee182b52ed5403317c94edffddd2c6a084e6b919fa84e6c71e922bb3a885107",
+      "id": "sst2-confirmation-0124"
+    },
+    {
+      "hash": "1b252db6a691d38ee6de8e4cba2de789fd7f7c6a2f9edee0d2031660562a8123",
+      "id": "sst2-confirmation-0007"
+    },
+    {
+      "hash": "5f5749c23ddec614b5bbfbfcf3b958eaf8bb3428d83ed58fdd43e64d5b85ebb5",
+      "id": "sst2-confirmation-0016"
+    },
+    {
+      "hash": "88490234cbfc2df30930891d05846629ecd73867c0015a3f7486525975266c8c",
+      "id": "sst2-confirmation-0021"
+    },
+    {
+      "hash": "955912769fc87aadc6ace3082baf546a5a9908e9e442df12e041c2a2fcc583d5",
+      "id": "sst2-confirmation-0041"
+    },
+    {
+      "hash": "55b901059c9e39fbad189007eef38ef4ef91c4b75c84a9bd0a489cee5e816c85",
+      "id": "sst2-confirmation-0020"
+    },
+    {
+      "hash": "01b0943aa1b9d83c2683fbe1574db7ac90c57fae00ebe61ee6836a00a3104a5d",
+      "id": "sst2-confirmation-0079"
+    },
+    {
+      "hash": "c00d1bcfe7434e7403b108a365c8a0b975312eb4069ba13dc5e9ec81398a3703",
+      "id": "sst2-confirmation-0105"
+    },
+    {
+      "hash": "be98b767d5d141d9d431b8b0199227d6ec040e47a785bbcfa9fea021c80420ae",
+      "id": "sst2-confirmation-0061"
+    },
+    {
+      "hash": "1f6b5b0d834c6dff043b476ceab11a6db79c8405610a6be03cacdf4af620c27c",
+      "id": "sst2-confirmation-0110"
+    },
+    {
+      "hash": "175d1aa3d73736a6f526e889a289394fda64581c923f0117d9c5a737d0893da3",
+      "id": "sst2-confirmation-0086"
+    },
+    {
+      "hash": "056dd599d70cf383ce8b0cc8ee5b1da5f8f06f788e4c8c87cc4b56c74d47cbc3",
+      "id": "sst2-confirmation-0022"
+    },
+    {
+      "hash": "67fde6f5cebf6f51dfd57f96aa230e92db3aecb47cbad194516b88dc0fd0bcc2",
+      "id": "sst2-confirmation-0009"
+    },
+    {
+      "hash": "8d4ef0bee4b7617f7011bdc7cde698b42c7a48f7397a38b0101a35639c625f37",
+      "id": "sst2-confirmation-0039"
+    },
+    {
+      "hash": "51e0256e45356b2aaf2e2cf4aa5deead6807aeaab1de679c8a82ffe958f7085e",
+      "id": "sst2-confirmation-0052"
+    },
+    {
+      "hash": "512101e3181b4e4be1177b54fe5811140f816a46e05a92c1c4fdb7c3d1bff7e0",
+      "id": "sst2-confirmation-0088"
+    },
+    {
+      "hash": "d669f5b8afc30a84d82e219a15b27c1caef1ef66e9c12fef5db0b3047ad53dd2",
+      "id": "sst2-confirmation-0074"
+    },
+    {
+      "hash": "0e4f909ca57e87d68e74203622d042177a313f4d868cbd9e94c37cefd583918b",
+      "id": "sst2-confirmation-0050"
+    },
+    {
+      "hash": "3359b502934703eb92c0984de538632121f1992af65dd4a340cb1a3f61aca4ae",
+      "id": "sst2-confirmation-0107"
+    },
+    {
+      "hash": "98b02031fc317bb4fe97f7ecdc78b10788b0ccc031341c4cd5fe4bd330ddf8cc",
+      "id": "sst2-confirmation-0033"
+    },
+    {
+      "hash": "1de9310c89b0e541fa05c4ec2b46646c244bd70506d23ad662f40f90a17a9212",
+      "id": "sst2-confirmation-0010"
+    },
+    {
+      "hash": "2d65ae886035bf4d6111e83f68e170880856e92d5255e149eaa20dd9b759ffad",
+      "id": "sst2-confirmation-0006"
+    },
+    {
+      "hash": "56f2974c0dc2e3ef35f035b9d5c56152ce34a47a4b19c6c60e7fc4c99dbb67b2",
+      "id": "sst2-confirmation-0059"
+    },
+    {
+      "hash": "8aafedb07c9e1ddc5548fc2f07edd28b9b24b525783489a4e5c7c8390080391d",
+      "id": "sst2-confirmation-0096"
+    },
+    {
+      "hash": "88e6f8606ad7c8bf1d83d2722b4c399a2f3cc0518a3e523a5421f34face609e1",
+      "id": "sst2-confirmation-0005"
+    },
+    {
+      "hash": "ac718769ec3c503bf464e8b54b2b853e26049e8497b8c522981494d4ba8cd85b",
+      "id": "sst2-confirmation-0045"
+    },
+    {
+      "hash": "4d2be03e7bb6b3dd65277b55e09a383175ae25d14a3b94178c59b14d9d582760",
+      "id": "sst2-confirmation-0043"
+    },
+    {
+      "hash": "72f4bb7359271202d9c582f3376624c283f17176cdd377f79e4a290fa4165966",
+      "id": "sst2-confirmation-0035"
+    },
+    {
+      "hash": "b06a343a978ea25edf0bcf9d5705b02647f6d3853fe66e6040a61b9ecd549d8a",
+      "id": "sst2-confirmation-0101"
+    },
+    {
+      "hash": "02c5ceffdc7070b60ed5196401ba4cba7c3ec8db43eb21cf96cbe9694d4dfb99",
+      "id": "sst2-confirmation-0011"
+    },
+    {
+      "hash": "35fa8e3090df5f7740b283204d88eaeb76dd2b408b334d516d0316a8bc7cbbaf",
+      "id": "sst2-confirmation-0066"
+    },
+    {
+      "hash": "a814605ad9d0421a4bcc5d3f1e8f5742a400ba785d11b2c0f2390f58535fdc1b",
+      "id": "sst2-confirmation-0112"
+    },
+    {
+      "hash": "842757a091577e329c247ed4c0fe385a4a35ed5cc55b22d2b881e1749b2dc1cc",
+      "id": "sst2-confirmation-0125"
+    },
+    {
+      "hash": "f46b386bd0b93b530a7e1e75670c11ad3c260b44d93afa5953d12bd250790f27",
+      "id": "sst2-confirmation-0047"
+    },
+    {
+      "hash": "d1c62c618cc5667b940c01aa0da050ca80569553827060bc74dfadd6f191690a",
+      "id": "sst2-confirmation-0090"
+    },
+    {
+      "hash": "ef1cae2db572da12c2f31ca0696b8215838bdd2f4069e99538eb03030cdd6171",
+      "id": "sst2-confirmation-0030"
+    },
+    {
+      "hash": "d7818860f7024eaae01e629224367789ed3d1706c8f905f6bc9a28677c1af1ce",
+      "id": "sst2-confirmation-0126"
+    },
+    {
+      "hash": "cbea3201924bd1088ca73a8ac981625c06c42d1e9ea60f74423495775ee52a30",
+      "id": "sst2-confirmation-0116"
+    },
+    {
+      "hash": "d7ad95932c895170c716fee1aec5b58e93a4c5d554ed1276b8c3d134b45d950d",
+      "id": "sst2-confirmation-0025"
+    },
+    {
+      "hash": "35c4bff484646bbb08cf0e3b2e6f05d9e930fe9e3030e8386f1ff03c58b4d5e0",
+      "id": "sst2-confirmation-0121"
+    },
+    {
+      "hash": "d80222b9de4b20b36763b95638f1946d54c896c65fcf6779fa08991e00703ab3",
+      "id": "sst2-confirmation-0065"
+    },
+    {
+      "hash": "f9b5ae3a2f8c4a09a5e2b68e12ec43443c8f2fa8c89dcd28da895ac20cba3913",
+      "id": "sst2-confirmation-0031"
+    },
+    {
+      "hash": "624463561ca848300634eb02b5c58eb77a11144b833f210993909df116ced680",
+      "id": "sst2-confirmation-0081"
+    },
+    {
+      "hash": "070e7cd923f189b1e35088dc77532f7369d549ca6dfc1396772ec6befcb2b60a",
+      "id": "sst2-confirmation-0068"
+    },
+    {
+      "hash": "027f7ff34e49f6122208e381faf60ec6608e0fed03a0dac1769ca251b2c030ac",
+      "id": "sst2-confirmation-0018"
+    },
+    {
+      "hash": "7ceca9a278be4731a9da67f2a813e316bf6a241fab10741b62b37b6d06bef168",
+      "id": "sst2-confirmation-0019"
+    },
+    {
+      "hash": "5a9a388fd3b02968a5a8a6ead4fc93b469a29b0d0c054463b088b1ef6de23f48",
+      "id": "sst2-confirmation-0024"
+    },
+    {
+      "hash": "8522ca7ab78a2830dbbae42a34b316914dd96caf180d280636b5fa9d9c9d175b",
+      "id": "sst2-confirmation-0085"
+    },
+    {
+      "hash": "7f7f64eb56467c4d54da720862e184606b1ff556d1f67a08433774c335d2b345",
+      "id": "sst2-confirmation-0064"
+    },
+    {
+      "hash": "25cbb635a3066ef26c69767a1a3166b61715b2f57200dba686707b7d25bdfe11",
+      "id": "sst2-confirmation-0042"
+    },
+    {
+      "hash": "ab4950eb6275e02e75caeb819c924304eb3c724834f2937a110f77e84bf024ee",
+      "id": "sst2-confirmation-0120"
+    },
+    {
+      "hash": "d87575ccf4a246a07409ebe02f40c4c001812a4b0d76f7d2de16bdbef756233a",
+      "id": "sst2-confirmation-0073"
+    },
+    {
+      "hash": "279edf5a78799bda051b982b90b855450d151bdfdd266270744470ff7bc8746b",
+      "id": "sst2-confirmation-0023"
+    },
+    {
+      "hash": "301ef0d33590f3fd60497c56f78697407035ab76d592194d141e9d1caae248c2",
+      "id": "sst2-confirmation-0111"
+    },
+    {
+      "hash": "c917d5849831b41214ce9551e7bbea4653365dff3766fb5d1275d6289208364d",
+      "id": "sst2-confirmation-0053"
+    },
+    {
+      "hash": "d9dcf7d36362b2179f2455c27d919320bb637b9db0e5a50d3af75a24d4506990",
+      "id": "sst2-confirmation-0103"
+    },
+    {
+      "hash": "3de0429aeafdf95d6b24154818a923b7e5c8c5f0fc50fc840c1953bc4ca7e043",
+      "id": "sst2-confirmation-0037"
+    },
+    {
+      "hash": "268a1554dd84518508b325f3be8707b3cd9f18718da1442af8d70db79e60b443",
+      "id": "sst2-confirmation-0058"
+    },
+    {
+      "hash": "c053cb24161aba2b507502c76f669ef06f3e2030cbfe73dc76a6d3c4fa343c39",
+      "id": "sst2-confirmation-0082"
+    },
+    {
+      "hash": "28b89d6ba9237d7c9ed4404779285f11adf3491e9862e970f4156526306e1abf",
+      "id": "sst2-confirmation-0078"
+    },
+    {
+      "hash": "606f4f5ee234f9e9557e87bad9054da5ce69912d1b985fc34d939930c9ab3c8e",
+      "id": "sst2-confirmation-0044"
+    },
+    {
+      "hash": "8b5a9ecb4a5860e79cc1649db2cd9f7978a3bfd77ed9d3e6599589eaeb545faf",
+      "id": "sst2-confirmation-0104"
+    },
+    {
+      "hash": "948052760e411312d5b9d04b1114a62a86fbdcd4d6c0186d4527383494654e7e",
+      "id": "sst2-confirmation-0070"
+    },
+    {
+      "hash": "eecdba9cfba52d52dd16f6c1fdb08ac06d907bca45a3428cc1dcb64ebb79ecff",
+      "id": "sst2-confirmation-0119"
+    },
+    {
+      "hash": "beb5b8f26b626a26ad136b3bda1473370b435376eee9e595ec6931759fcf83b4",
+      "id": "sst2-confirmation-0056"
+    },
+    {
+      "hash": "37c637b71da4ed8872278c2295e63fc5fc1923373a6b069f1cf3a57970350db5",
+      "id": "sst2-confirmation-0028"
+    },
+    {
+      "hash": "80a68a97d16f211252e60deca1de47e503e4caf47a25632022aeefe3b834de73",
+      "id": "sst2-confirmation-0067"
+    },
+    {
+      "hash": "ab2875b2b29c2574efb5903e3cdca9cbe43fe1f832a73d5dea5cccb935fc3f93",
+      "id": "sst2-confirmation-0091"
+    },
+    {
+      "hash": "123e1ce722a984aa9d5a132028a248ed5573e23cd07fe52b4a01a08eef58922d",
+      "id": "sst2-confirmation-0054"
+    },
+    {
+      "hash": "b56f5ed47858576f628afdd461b44fa7e66386e01f99b7872a2ad618460af916",
+      "id": "sst2-confirmation-0027"
+    },
+    {
+      "hash": "7c37589e4e1301e2bea69d65e7a740fcb86523d2c8c1b513f9d557a362213621",
+      "id": "sst2-confirmation-0114"
+    },
+    {
+      "hash": "376214004ce610fbecf3990fa98692abe251ee1d959dd403cc889f3f4fa88c7e",
+      "id": "sst2-confirmation-0001"
+    },
+    {
+      "hash": "0e371b891ae7c37866273746bcb0111133d2ed0486e1d6e88a0147f40f704240",
+      "id": "sst2-confirmation-0069"
+    },
+    {
+      "hash": "6b6d04e05570c64415e2f6ffbe22ff7a562776b4e8345a2ad1b1e5bba8e02a01",
+      "id": "sst2-confirmation-0115"
+    },
+    {
+      "hash": "2d6a61aaab928a01464ccde6438155f6f04741ab368363b5c51737e5f1f5eeb7",
+      "id": "sst2-confirmation-0093"
+    },
+    {
+      "hash": "44f89b4a5800970b7d11c237512ee95aa1b50266f7d6845f469b42f62ff76263",
+      "id": "sst2-confirmation-0002"
+    },
+    {
+      "hash": "57d318c5fff741bcf4db752f7b5d82991ce09f6bf4b0deb323b0041f2b63d859",
+      "id": "sst2-confirmation-0109"
+    },
+    {
+      "hash": "cb67b3c9abde46d7de6a2f3e9bef9e522931d2b5200090817013f3ce6b06fda7",
+      "id": "sst2-confirmation-0040"
+    },
+    {
+      "hash": "d682a62945868b95d387e25e960c99382ccb71b403d6d780fa69cf51fb295224",
+      "id": "sst2-confirmation-0013"
+    },
+    {
+      "hash": "9824001362df4596fdcabfdfdb0d70c15d25efe5a0d8b8fac15a7221486df1df",
+      "id": "sst2-confirmation-0075"
+    },
+    {
+      "hash": "149ff41780a5122bd32bc4f7938ed0c92acc30cf925639f630ae067e94c27d88",
+      "id": "sst2-confirmation-0029"
+    },
+    {
+      "hash": "5796807b06165c06120753530eca7fa74694c0c20ae0db92fc6765c9d437e721",
+      "id": "sst2-confirmation-0092"
+    },
+    {
+      "hash": "a0bc4d0a97031d98a1ec5c353a04a4842202598bb312cffecdab2a2c02379fb5",
+      "id": "sst2-confirmation-0127"
+    },
+    {
+      "hash": "511cf56921ef13af7d9a6a48c1dafdfb1d651cd72215ed3458cbd94c96ed1198",
+      "id": "sst2-confirmation-0117"
+    },
+    {
+      "hash": "e8bef68cddef746c5fc9fb3290e7f5fc310817a66b0634eb5d8278b0be5e7287",
+      "id": "sst2-confirmation-0089"
+    },
+    {
+      "hash": "ad1921d8ddf58566d2be49bbbaf3c413d64ae3704c1f8ba88a091064ece46e5c",
+      "id": "sst2-confirmation-0000"
+    },
+    {
+      "hash": "61ea4e254708735d68dab12b81070551537cdd5d1c55f3d4b9b90e9cde2a6fdd",
+      "id": "sst2-confirmation-0098"
+    },
+    {
+      "hash": "1b0f9058a2d23f6233604d77663be5957a681a35faadfcba24d8534d05fd9f09",
+      "id": "sst2-confirmation-0118"
+    },
+    {
+      "hash": "e42ba88b33ab7772f1fe1f278d6bffb44e0c9f8c9257d5ad619e51407929b2a1",
+      "id": "sst2-confirmation-0077"
+    },
+    {
+      "hash": "63317f58e7f66b750fe6d47be97bf9a453c5d12dacffeff118f7c72b52a26da1",
+      "id": "sst2-confirmation-0055"
+    },
+    {
+      "hash": "317fdeec3841846b6cedcc570024625a851c534b98512ce959ed5be610d081b2",
+      "id": "sst2-confirmation-0049"
+    },
+    {
+      "hash": "9898712a733dba7dcb92cc18b068a66c68db4598f67429e7be2d48513723be34",
+      "id": "sst2-confirmation-0106"
+    },
+    {
+      "hash": "34a752cab827f53be51505b64862a3c912ced379a1c4a040bef988a964cf6098",
+      "id": "sst2-confirmation-0003"
+    },
+    {
+      "hash": "4d18cce0aa4d604ba4de1f7e0355cf7a267185896db383bd8141c0f043c99916",
+      "id": "sst2-confirmation-0062"
+    },
+    {
+      "hash": "a30105e83705bc5461bb022cd690c2264b7bdf1710e558a4216afdd41a6527a4",
+      "id": "sst2-confirmation-0012"
+    },
+    {
+      "hash": "a2fdadb64a6537061885ee603d56a5c0e18f0b5f6776c3135f47a4b7d9d46a61",
+      "id": "sst2-confirmation-0026"
+    },
+    {
+      "hash": "b4afc2baf1f9af1d011a9edde30cca97588ee9e8780636badfa0b744cfd26cef",
+      "id": "sst2-confirmation-0100"
+    },
+    {
+      "hash": "b5a3e611e544b7f772aeff0956fe591b1f63f1eae423bfa069365cfda6d02541",
+      "id": "sst2-confirmation-0048"
+    },
+    {
+      "hash": "47461601852e7374da13363f2d311e9d1161d5f64211d883a6a8f4bc024c4ba4",
+      "id": "sst2-confirmation-0083"
+    },
+    {
+      "hash": "b47aa492d9f8227954696db84580c98b68843b1d5e8bdf27bdbb7fe6a2929aa7",
+      "id": "sst2-confirmation-0060"
+    },
+    {
+      "hash": "3e123641f2cfcad8117cd4fffa8bf4e4c6c7f986222d422fd77f3520418b28f9",
+      "id": "sst2-confirmation-0057"
+    },
+    {
+      "hash": "53946024e14b5bd4b42d88028f8d23e4b42210675e8b5b3d645b73181d196e7b",
+      "id": "sst2-confirmation-0123"
+    },
+    {
+      "hash": "25377cbb819756e05c56ab2b44e3f42309a10b730a1831962c51e749c03e0aab",
+      "id": "sst2-confirmation-0063"
+    },
+    {
+      "hash": "643a5583b384ebeccc70d53afc4632f634fe86caa5294ff04528e4c648650865",
+      "id": "sst2-confirmation-0015"
+    },
+    {
+      "hash": "9649d1aa0506decff22ebe1318979208b5f7fa706ae18c2423342dc59b153d8c",
+      "id": "sst2-confirmation-0032"
+    },
+    {
+      "hash": "813bf52720b9c1e5280355eed8cb61760715fb99acbafcf6ac7040980072e23d",
+      "id": "sst2-confirmation-0008"
+    },
+    {
+      "hash": "0ca788e3e401ec9a932d7bb526db92495465a7e4d392afa5894ef8b726cd5229",
+      "id": "sst2-confirmation-0097"
+    },
+    {
+      "hash": "43c0334a010851f11468330f0efef9c8f1e63de8c0794c9f41d9959e1baec24f",
+      "id": "sst2-confirmation-0102"
+    },
+    {
+      "hash": "6ba01bf1b975ac07f2680d224151a5d3b4d6dde757ac280caad483c659ac767c",
+      "id": "sst2-confirmation-0108"
+    },
+    {
+      "hash": "da5ac2330d2f43e6ce6065473457fc185c35cc22489b63805db92085a8c09ee0",
+      "id": "sst2-confirmation-0072"
+    },
+    {
+      "hash": "925b2d36e462a46ce19b71bc01fa13ae2dd336d8086c41b3fd5ef65f03d6cc65",
+      "id": "sst2-confirmation-0034"
+    }
+  ],
+  "model_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "model_id": "SmolLM2-135M-Instruct",
+  "model_path": "/home/me/.cache/huggingface/hub/models--HuggingFaceTB--SmolLM2-135M-Instruct/snapshots/12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "purpose": "confirmation",
+  "seed_roles": {
+    "dataset_order_seed": 1,
+    "generation_seed": 1,
+    "model_init_seed": 1,
+    "sham_seed": 2,
+    "socket_init_seed": 1
+  },
+  "skill_id": "hf_public_sst2_instruct",
+  "target_mode": "prefill",
+  "train_item_ids": [
+    "sst2-train-0338",
+    "sst2-train-0315",
+    "sst2-train-0133",
+    "sst2-train-0401",
+    "sst2-train-0078",
+    "sst2-train-0053",
+    "sst2-train-0455",
+    "sst2-train-0373",
+    "sst2-train-0467",
+    "sst2-train-0344",
+    "sst2-train-0071",
+    "sst2-train-0358",
+    "sst2-train-0089",
+    "sst2-train-0174",
+    "sst2-train-0063",
+    "sst2-train-0336",
+    "sst2-train-0077",
+    "sst2-train-0084",
+    "sst2-train-0406",
+    "sst2-train-0067",
+    "sst2-train-0163",
+    "sst2-train-0198",
+    "sst2-train-0080",
+    "sst2-train-0226",
+    "sst2-train-0394",
+    "sst2-train-0100",
+    "sst2-train-0047",
+    "sst2-train-0354",
+    "sst2-train-0273",
+    "sst2-train-0122",
+    "sst2-train-0393",
+    "sst2-train-0450",
+    "sst2-train-0160",
+    "sst2-train-0342",
+    "sst2-train-0183",
+    "sst2-train-0289",
+    "sst2-train-0285",
+    "sst2-train-0123",
+    "sst2-train-0419",
+    "sst2-train-0500",
+    "sst2-train-0073",
+    "sst2-train-0497",
+    "sst2-train-0220",
+    "sst2-train-0179",
+    "sst2-train-0229",
+    "sst2-train-0101",
+    "sst2-train-0038",
+    "sst2-train-0165",
+    "sst2-train-0171",
+    "sst2-train-0167",
+    "sst2-train-0405",
+    "sst2-train-0192",
+    "sst2-train-0271",
+    "sst2-train-0062",
+    "sst2-train-0098",
+    "sst2-train-0181",
+    "sst2-train-0244",
+    "sst2-train-0059",
+    "sst2-train-0415",
+    "sst2-train-0121",
+    "sst2-train-0492",
+    "sst2-train-0348",
+    "sst2-train-0128",
+    "sst2-train-0251",
+    "sst2-train-0292",
+    "sst2-train-0184",
+    "sst2-train-0225",
+    "sst2-train-0498",
+    "sst2-train-0138",
+    "sst2-train-0363",
+    "sst2-train-0131",
+    "sst2-train-0327",
+    "sst2-train-0031",
+    "sst2-train-0418",
+    "sst2-train-0400",
+    "sst2-train-0412",
+    "sst2-train-0379",
+    "sst2-train-0134",
+    "sst2-train-0420",
+    "sst2-train-0045",
+    "sst2-train-0357",
+    "sst2-train-0460",
+    "sst2-train-0079",
+    "sst2-train-0305",
+    "sst2-train-0335",
+    "sst2-train-0223",
+    "sst2-train-0329",
+    "sst2-train-0178",
+    "sst2-train-0236",
+    "sst2-train-0382",
+    "sst2-train-0321",
+    "sst2-train-0247",
+    "sst2-train-0120",
+    "sst2-train-0050",
+    "sst2-train-0168",
+    "sst2-train-0432",
+    "sst2-train-0076",
+    "sst2-train-0443",
+    "sst2-train-0111",
+    "sst2-train-0485",
+    "sst2-train-0135",
+    "sst2-train-0005",
+    "sst2-train-0106",
+    "sst2-train-0208",
+    "sst2-train-0269",
+    "sst2-train-0298",
+    "sst2-train-0210",
+    "sst2-train-0445",
+    "sst2-train-0091",
+    "sst2-train-0388",
+    "sst2-train-0365",
+    "sst2-train-0278",
+    "sst2-train-0161",
+    "sst2-train-0069",
+    "sst2-train-0103",
+    "sst2-train-0367",
+    "sst2-train-0378",
+    "sst2-train-0353",
+    "sst2-train-0472",
+    "sst2-train-0341",
+    "sst2-train-0441",
+    "sst2-train-0147",
+    "sst2-train-0267",
+    "sst2-train-0214",
+    "sst2-train-0352",
+    "sst2-train-0149",
+    "sst2-train-0334",
+    "sst2-train-0041",
+    "sst2-train-0288",
+    "sst2-train-0437",
+    "sst2-train-0495",
+    "sst2-train-0475",
+    "sst2-train-0142",
+    "sst2-train-0484",
+    "sst2-train-0023",
+    "sst2-train-0252",
+    "sst2-train-0003",
+    "sst2-train-0166",
+    "sst2-train-0447",
+    "sst2-train-0027",
+    "sst2-train-0070",
+    "sst2-train-0243",
+    "sst2-train-0426",
+    "sst2-train-0404",
+    "sst2-train-0219",
+    "sst2-train-0093",
+    "sst2-train-0237",
+    "sst2-train-0020",
+    "sst2-train-0414",
+    "sst2-train-0057",
+    "sst2-train-0361",
+    "sst2-train-0279",
+    "sst2-train-0019",
+    "sst2-train-0233",
+    "sst2-train-0304",
+    "sst2-train-0238",
+    "sst2-train-0173",
+    "sst2-train-0506",
+    "sst2-train-0037",
+    "sst2-train-0384",
+    "sst2-train-0330",
+    "sst2-train-0104",
+    "sst2-train-0480",
+    "sst2-train-0509",
+    "sst2-train-0239",
+    "sst2-train-0141",
+    "sst2-train-0312",
+    "sst2-train-0188",
+    "sst2-train-0125",
+    "sst2-train-0154",
+    "sst2-train-0190",
+    "sst2-train-0326",
+    "sst2-train-0029",
+    "sst2-train-0381",
+    "sst2-train-0350",
+    "sst2-train-0386",
+    "sst2-train-0065",
+    "sst2-train-0272",
+    "sst2-train-0153",
+    "sst2-train-0310",
+    "sst2-train-0205",
+    "sst2-train-0383",
+    "sst2-train-0316",
+    "sst2-train-0440",
+    "sst2-train-0429",
+    "sst2-train-0204",
+    "sst2-train-0021",
+    "sst2-train-0286",
+    "sst2-train-0185",
+    "sst2-train-0324",
+    "sst2-train-0504",
+    "sst2-train-0193",
+    "sst2-train-0417",
+    "sst2-train-0482",
+    "sst2-train-0434",
+    "sst2-train-0320",
+    "sst2-train-0140",
+    "sst2-train-0491",
+    "sst2-train-0463",
+    "sst2-train-0227",
+    "sst2-train-0068",
+    "sst2-train-0054",
+    "sst2-train-0109",
+    "sst2-train-0306",
+    "sst2-train-0034",
+    "sst2-train-0200",
+    "sst2-train-0144",
+    "sst2-train-0372",
+    "sst2-train-0294",
+    "sst2-train-0385",
+    "sst2-train-0040",
+    "sst2-train-0431",
+    "sst2-train-0072",
+    "sst2-train-0349",
+    "sst2-train-0387",
+    "sst2-train-0407",
+    "sst2-train-0469",
+    "sst2-train-0317",
+    "sst2-train-0423",
+    "sst2-train-0075",
+    "sst2-train-0099",
+    "sst2-train-0435",
+    "sst2-train-0026",
+    "sst2-train-0126",
+    "sst2-train-0049",
+    "sst2-train-0452",
+    "sst2-train-0465",
+    "sst2-train-0172",
+    "sst2-train-0146",
+    "sst2-train-0477",
+    "sst2-train-0025",
+    "sst2-train-0411",
+    "sst2-train-0442",
+    "sst2-train-0293",
+    "sst2-train-0494",
+    "sst2-train-0308",
+    "sst2-train-0297",
+    "sst2-train-0368",
+    "sst2-train-0490",
+    "sst2-train-0487",
+    "sst2-train-0222",
+    "sst2-train-0347",
+    "sst2-train-0043",
+    "sst2-train-0499",
+    "sst2-train-0425",
+    "sst2-train-0274",
+    "sst2-train-0466",
+    "sst2-train-0209",
+    "sst2-train-0438",
+    "sst2-train-0444",
+    "sst2-train-0217",
+    "sst2-train-0402",
+    "sst2-train-0318",
+    "sst2-train-0362",
+    "sst2-train-0033",
+    "sst2-train-0290",
+    "sst2-train-0446",
+    "sst2-train-0309",
+    "sst2-train-0396",
+    "sst2-train-0158",
+    "sst2-train-0039",
+    "sst2-train-0323",
+    "sst2-train-0156",
+    "sst2-train-0024",
+    "sst2-train-0108",
+    "sst2-train-0064",
+    "sst2-train-0152",
+    "sst2-train-0030",
+    "sst2-train-0470",
+    "sst2-train-0478",
+    "sst2-train-0202",
+    "sst2-train-0459",
+    "sst2-train-0268",
+    "sst2-train-0114",
+    "sst2-train-0501",
+    "sst2-train-0264",
+    "sst2-train-0468",
+    "sst2-train-0355",
+    "sst2-train-0430",
+    "sst2-train-0483",
+    "sst2-train-0082",
+    "sst2-train-0018",
+    "sst2-train-0074",
+    "sst2-train-0203",
+    "sst2-train-0009",
+    "sst2-train-0115",
+    "sst2-train-0010",
+    "sst2-train-0489",
+    "sst2-train-0496",
+    "sst2-train-0261",
+    "sst2-train-0129",
+    "sst2-train-0399",
+    "sst2-train-0132",
+    "sst2-train-0096",
+    "sst2-train-0215",
+    "sst2-train-0175",
+    "sst2-train-0197",
+    "sst2-train-0159",
+    "sst2-train-0012",
+    "sst2-train-0058",
+    "sst2-train-0242",
+    "sst2-train-0254",
+    "sst2-train-0164",
+    "sst2-train-0232",
+    "sst2-train-0150",
+    "sst2-train-0139",
+    "sst2-train-0416",
+    "sst2-train-0476",
+    "sst2-train-0471",
+    "sst2-train-0081",
+    "sst2-train-0085",
+    "sst2-train-0035",
+    "sst2-train-0448",
+    "sst2-train-0439",
+    "sst2-train-0094",
+    "sst2-train-0056",
+    "sst2-train-0366",
+    "sst2-train-0127",
+    "sst2-train-0143",
+    "sst2-train-0007",
+    "sst2-train-0231",
+    "sst2-train-0008",
+    "sst2-train-0042",
+    "sst2-train-0036",
+    "sst2-train-0016",
+    "sst2-train-0505",
+    "sst2-train-0282",
+    "sst2-train-0046",
+    "sst2-train-0092",
+    "sst2-train-0299",
+    "sst2-train-0281",
+    "sst2-train-0090",
+    "sst2-train-0325",
+    "sst2-train-0479",
+    "sst2-train-0462",
+    "sst2-train-0307",
+    "sst2-train-0234",
+    "sst2-train-0169",
+    "sst2-train-0313",
+    "sst2-train-0319",
+    "sst2-train-0486",
+    "sst2-train-0275",
+    "sst2-train-0000",
+    "sst2-train-0177",
+    "sst2-train-0413",
+    "sst2-train-0182",
+    "sst2-train-0248",
+    "sst2-train-0211",
+    "sst2-train-0422",
+    "sst2-train-0376",
+    "sst2-train-0456",
+    "sst2-train-0510",
+    "sst2-train-0186",
+    "sst2-train-0246",
+    "sst2-train-0028",
+    "sst2-train-0218",
+    "sst2-train-0105",
+    "sst2-train-0287",
+    "sst2-train-0265",
+    "sst2-train-0066",
+    "sst2-train-0262",
+    "sst2-train-0196",
+    "sst2-train-0002",
+    "sst2-train-0488",
+    "sst2-train-0374",
+    "sst2-train-0337",
+    "sst2-train-0511",
+    "sst2-train-0449",
+    "sst2-train-0180",
+    "sst2-train-0295",
+    "sst2-train-0454",
+    "sst2-train-0263",
+    "sst2-train-0207",
+    "sst2-train-0453",
+    "sst2-train-0409",
+    "sst2-train-0276",
+    "sst2-train-0102",
+    "sst2-train-0006",
+    "sst2-train-0116",
+    "sst2-train-0257",
+    "sst2-train-0086",
+    "sst2-train-0087",
+    "sst2-train-0331",
+    "sst2-train-0395",
+    "sst2-train-0296",
+    "sst2-train-0303",
+    "sst2-train-0314",
+    "sst2-train-0360",
+    "sst2-train-0157",
+    "sst2-train-0022",
+    "sst2-train-0240",
+    "sst2-train-0474",
+    "sst2-train-0375",
+    "sst2-train-0250",
+    "sst2-train-0189",
+    "sst2-train-0421",
+    "sst2-train-0266",
+    "sst2-train-0083",
+    "sst2-train-0398",
+    "sst2-train-0055",
+    "sst2-train-0260",
+    "sst2-train-0339",
+    "sst2-train-0458",
+    "sst2-train-0044",
+    "sst2-train-0191",
+    "sst2-train-0377",
+    "sst2-train-0345",
+    "sst2-train-0397",
+    "sst2-train-0359",
+    "sst2-train-0280",
+    "sst2-train-0187",
+    "sst2-train-0088",
+    "sst2-train-0340",
+    "sst2-train-0212",
+    "sst2-train-0206",
+    "sst2-train-0408",
+    "sst2-train-0436",
+    "sst2-train-0124",
+    "sst2-train-0245",
+    "sst2-train-0017",
+    "sst2-train-0301",
+    "sst2-train-0201",
+    "sst2-train-0258",
+    "sst2-train-0255",
+    "sst2-train-0300",
+    "sst2-train-0145",
+    "sst2-train-0155",
+    "sst2-train-0097",
+    "sst2-train-0343",
+    "sst2-train-0424",
+    "sst2-train-0259",
+    "sst2-train-0464",
+    "sst2-train-0256",
+    "sst2-train-0364",
+    "sst2-train-0481",
+    "sst2-train-0170",
+    "sst2-train-0380",
+    "sst2-train-0061",
+    "sst2-train-0151",
+    "sst2-train-0370",
+    "sst2-train-0322",
+    "sst2-train-0095",
+    "sst2-train-0051",
+    "sst2-train-0328",
+    "sst2-train-0284",
+    "sst2-train-0428",
+    "sst2-train-0213",
+    "sst2-train-0473",
+    "sst2-train-0148",
+    "sst2-train-0235",
+    "sst2-train-0502",
+    "sst2-train-0112",
+    "sst2-train-0346",
+    "sst2-train-0118",
+    "sst2-train-0176",
+    "sst2-train-0119",
+    "sst2-train-0283",
+    "sst2-train-0503",
+    "sst2-train-0224",
+    "sst2-train-0507",
+    "sst2-train-0113",
+    "sst2-train-0270",
+    "sst2-train-0493",
+    "sst2-train-0371",
+    "sst2-train-0216",
+    "sst2-train-0110",
+    "sst2-train-0351",
+    "sst2-train-0195",
+    "sst2-train-0451",
+    "sst2-train-0004",
+    "sst2-train-0277",
+    "sst2-train-0332",
+    "sst2-train-0013",
+    "sst2-train-0011",
+    "sst2-train-0015",
+    "sst2-train-0162",
+    "sst2-train-0461",
+    "sst2-train-0052",
+    "sst2-train-0302",
+    "sst2-train-0117",
+    "sst2-train-0508",
+    "sst2-train-0369",
+    "sst2-train-0136",
+    "sst2-train-0228",
+    "sst2-train-0356",
+    "sst2-train-0001",
+    "sst2-train-0392",
+    "sst2-train-0390",
+    "sst2-train-0311",
+    "sst2-train-0221",
+    "sst2-train-0199",
+    "sst2-train-0427",
+    "sst2-train-0457",
+    "sst2-train-0014",
+    "sst2-train-0249",
+    "sst2-train-0048",
+    "sst2-train-0107",
+    "sst2-train-0403",
+    "sst2-train-0194",
+    "sst2-train-0333",
+    "sst2-train-0241",
+    "sst2-train-0230",
+    "sst2-train-0389",
+    "sst2-train-0253",
+    "sst2-train-0060",
+    "sst2-train-0130",
+    "sst2-train-0032",
+    "sst2-train-0391",
+    "sst2-train-0410",
+    "sst2-train-0433",
+    "sst2-train-0291",
+    "sst2-train-0137"
+  ],
+  "trainer": "ce_e2e"
+}

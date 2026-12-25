@@ -51,6 +51,12 @@ def _write(name: str, payload: dict) -> None:
     print(f"{name}: {counts} -> {path}")
 
 
+N_TRAIN = 64
+N_DEV = 64
+N_CONFIRM = 64
+N_OOD = 64
+
+
 def _finish(name, source, format_note, splits, prompt_map, id_prefix):
     def build(split, rows):
         out = []
@@ -83,10 +89,10 @@ def build_sst2() -> None:
         ]
 
     splits = {
-        "train": _take(rows(train), 64, seen, 7001),
-        "dev": _take(rows(val), 64, seen, 7002),
-        "confirmation": _take(rows(val), 64, seen, 7003),
-        "fresh_ood": _take(rows(val), 64, seen, 7004),
+        "train": _take(rows(train), N_TRAIN, seen, 7001),
+        "dev": _take(rows(val), N_DEV, seen, 7002),
+        "confirmation": _take(rows(val), N_CONFIRM, seen, 7003),
+        "fresh_ood": _take(rows(val), N_OOD, seen, 7004),
     }
 
     def prompt(r):
@@ -114,10 +120,10 @@ def build_agnews() -> None:
         ]
 
     splits = {
-        "train": _take(rows(train), 64, seen, 7101),
-        "dev": _take(rows(train), 64, seen, 7102),
-        "confirmation": _take(rows(test), 64, seen, 7103),
-        "fresh_ood": _take(rows(test), 64, seen, 7104),
+        "train": _take(rows(train), N_TRAIN, seen, 7101),
+        "dev": _take(rows(train), N_DEV, seen, 7102),
+        "confirmation": _take(rows(test), N_CONFIRM, seen, 7103),
+        "fresh_ood": _take(rows(test), N_OOD, seen, 7104),
     }
 
     def prompt(r):
@@ -143,10 +149,10 @@ def build_bbh_boolean() -> None:
     ]
     random.Random(7201).shuffle(rows)
     chunks = {
-        "train": rows[:64],
-        "dev": rows[64:128],
-        "confirmation": rows[128:192],
-        "fresh_ood": rows[192:],
+        "train": rows[:N_TRAIN],
+        "dev": rows[N_TRAIN:N_TRAIN + N_DEV],
+        "confirmation": rows[N_TRAIN + N_DEV:N_TRAIN + N_DEV + N_CONFIRM],
+        "fresh_ood": rows[N_TRAIN + N_DEV + N_CONFIRM:],
     }
 
     def prompt(r):
@@ -199,10 +205,10 @@ def build_gsm8k() -> None:
 
     seen: set[str] = set()
     splits = {
-        "train": _take(rows(train), 64, seen, 7301),
-        "dev": _take(rows(train), 64, seen, 7302),
-        "confirmation": _take(rows(test), 64, seen, 7303),
-        "fresh_ood": _take(rows(test), 64, seen, 7304),
+        "train": _take(rows(train), N_TRAIN, seen, 7301),
+        "dev": _take(rows(train), N_DEV, seen, 7302),
+        "confirmation": _take(rows(test), N_CONFIRM, seen, 7303),
+        "fresh_ood": _take(rows(test), N_OOD, seen, 7304),
     }
 
     def prompt(r):
@@ -221,6 +227,10 @@ def build_gsm8k() -> None:
 
 def main(argv=None) -> int:
     p = argparse.ArgumentParser()
+    p.add_argument("--train", type=int, default=64)
+    p.add_argument("--dev", type=int, default=64)
+    p.add_argument("--confirmation", type=int, default=64)
+    p.add_argument("--ood", type=int, default=64)
     p.add_argument(
         "--targets", nargs="+",
         default=["sst2", "agnews", "bbh_boolean", "gsm8k_single_token"],
@@ -232,6 +242,8 @@ def main(argv=None) -> int:
         "bbh_boolean": build_bbh_boolean,
         "gsm8k_single_token": build_gsm8k,
     }
+    global N_TRAIN, N_DEV, N_CONFIRM, N_OOD
+    N_TRAIN, N_DEV, N_CONFIRM, N_OOD = args.train, args.dev, args.confirmation, args.ood
     for target in args.targets:
         builders[target]()
     return 0

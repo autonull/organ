@@ -82,6 +82,7 @@ class ExperimentConfig:
     right_zero_weight: float = 0.0
     error_probe_path: str | None = None
     error_probe_threshold: float | None = None
+    device: str = "cpu"
 
     def to_dict(self) -> dict[str, Any]:
         d = asdict(self)
@@ -505,6 +506,8 @@ def run_experiment(
     if config.use_chat_template:
         adapter.set_chat_template(True)
     adapter.freeze()
+    if config.device != "cpu":
+        adapter.model.to(config.device)
     wrapper = adapter.model
     model_fp = adapter.fingerprint()
 
@@ -559,50 +562,79 @@ def run_experiment(
         training_skill = replace(skill, train_items=wrong_items)
         effective_max_train = None
 
-    dataset, train_ids = build_training_dataset(
-        wrapper,
-        adapter,
-        training_skill,
-        config.bus_layer,
-        config.use_chat_template,
-        config.train_delta_scale,
-        config.seeds.dataset_order_seed,
-        effective_max_train,
-        target_mode=config.target_mode,
-    )
-    sample_weights = None
-    if config.train_filter == "base_wrong" and config.right_zero_weight > 0.0:
-        zero_rows, zero_ids = build_zero_target_dataset(
-            wrapper, adapter, right_items, config.bus_layer,
-            config.use_chat_template,
-        )
-        if zero_rows:
-            sample_weights = (
-                [1.0] * len(dataset)
-                + [float(config.right_zero_weight)] * len(zero_rows)
-            )
-            dataset = dataset + zero_rows
-            train_ids = train_ids + zero_ids
-    if not dataset:
-        raise RuntimeError("Empty training dataset")
+    if config.trainer == "ce_e2e":
+        from organforge.train.socket_e2e import train_socket_e2e
 
-    sample_core = dataset[0][0]
+        e2e_items = ordered_items(
+            list(training_skill.train_items), config.seeds.dataset_order_seed
+        )
+        if effective_max_train is not None:
+            e2e_items = e2e_items[:effective_max_train]
+        if not e2e_items:
+            raise RuntimeError("Empty training dataset")
+        train_ids = [str(it["id"]) for it in e2e_items]
+        dataset = []
+        sample_core = torch.zeros(adapter.d_model, dtype=torch.float32)
+    else:
+        dataset, train_ids = build_training_dataset(
+            wrapper,
+            adapter,
+            training_skill,
+            config.bus_layer,
+            config.use_chat_template,
+            config.train_delta_scale,
+            config.seeds.dataset_order_seed,
+            effective_max_train,
+            target_mode=config.target_mode,
+        )
+        sample_weights = None
+        if config.train_filter == "base_wrong" and config.right_zero_weight > 0.0:
+            zero_rows, zero_ids = build_zero_target_dataset(
+                wrapper, adapter, right_items, config.bus_layer,
+                config.use_chat_template,
+            )
+            if zero_rows:
+                sample_weights = (
+                    [1.0] * len(dataset)
+                    + [float(config.right_zero_weight)] * len(zero_rows)
+                )
+                dataset = dataset + zero_rows
+                train_ids = train_ids + zero_ids
+        if not dataset:
+            raise RuntimeError("Empty training dataset")
+        sample_core = dataset[0][0].detach().cpu()
+
     # Role 2: socket init seed, applied before TorchSocket construction.
     torch.manual_seed(config.seeds.socket_init_seed)
     socket = TorchSocket(d_model=adapter.d_model, rank=config.rank)
     zero_socket = TorchSocket(d_model=adapter.d_model, rank=config.rank)
     zero_noop = zero_init_socket_is_noop(zero_socket, sample_core)
 
-    train_result = train_socket(
-        host=wrapper,
-        socket=socket,
-        dataset=dataset,
-        steps=config.train_steps,
-        lr=config.lr,
-        seed=config.seeds.socket_init_seed,
-        mode=config.trainer,
-        sample_weights=sample_weights,
-    )
+    if config.trainer == "ce_e2e":
+        train_result = train_socket_e2e(
+            wrapper=wrapper,
+            adapter=adapter,
+            socket=socket,
+            items=e2e_items,
+            bus_layer=config.bus_layer,
+            use_chat_template=config.use_chat_template,
+            scale=config.inference_delta_scale,
+            steps=config.train_steps,
+            lr=config.lr,
+            seed=config.seeds.socket_init_seed,
+        )
+    else:
+        train_result = train_socket(
+            host=wrapper,
+            socket=socket,
+            dataset=dataset,
+            steps=config.train_steps,
+            lr=config.lr,
+            seed=config.seeds.socket_init_seed,
+            mode=config.trainer,
+            sample_weights=sample_weights if config.trainer != "ce_e2e" else None,
+        )
+    socket = socket.to(next(wrapper.parameters()).device)
     host_mutated = host_fingerprint(wrapper) != train_result.host_fingerprint_before
     invariants = {
         "base_mut_zero": bool(
@@ -655,6 +687,8 @@ def run_experiment(
     injection: dict[str, Any] = {}
     for condition in config.conditions:
         cond_socket = _condition_socket(condition, socket, config, zero_socket)
+        if cond_socket is not None:
+            cond_socket = cond_socket.to(next(wrapper.parameters()).device)
         cond_records, cond_acc, stats = evaluate_condition(
             adapter, skill, eval_items, config, condition, cond_socket, model_fp, cfg_hash
         )
@@ -758,7 +792,7 @@ def run_experiment(
         },
         "eval_split": config.eval_split,
         "n_eval_items": len(eval_items),
-        "n_train_items": len(dataset),
+        "n_train_items": len(train_ids),
         "n_train_candidates": n_train_candidates,
         "subset_accuracy": subset_accuracy,
         "paired_stats": paired_stats,

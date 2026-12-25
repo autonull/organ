@@ -38,7 +38,8 @@ def main(argv=None) -> int:
     p.add_argument("--purpose", default="exploratory")
     p.add_argument("--effect-floor", type=float, default=0.0)
     p.add_argument("--mcnemar-alpha", type=float)
-    p.add_argument("--trainer", choices=["batched", "item"], default="batched")
+    p.add_argument("--trainer", choices=["batched", "item", "ce_e2e"], default="batched")
+    p.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
     p.add_argument("--use-chat-template", action="store_true")
     p.add_argument("--eval-split", choices=["heldout", "ood", "confirmation", "fresh_ood"], default="heldout")
     p.add_argument("--target-mode", choices=["prefill", "multi_position"], default="prefill")
@@ -86,6 +87,7 @@ def main(argv=None) -> int:
         right_zero_weight=args.right_zero_weight,
         error_probe_path=args.error_probe_path,
         error_probe_threshold=args.error_probe_threshold,
+        device=args.device,
     )
     result = run_experiment(cfg, args.output)
     print(json.dumps(result["summary"], indent=2, sort_keys=True))
