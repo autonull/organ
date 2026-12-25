@@ -1,0 +1,260 @@
+{
+  "answer_format": {
+    "format": "grounded CoreInput + oracle answer + derivation"
+  },
+  "config": {
+    "bus_layer": 28,
+    "conditions": [
+      "base",
+      "organ",
+      "sham",
+      "null"
+    ],
+    "effect_floor": 0.0,
+    "error_probe_path": null,
+    "error_probe_threshold": null,
+    "eval_split": "heldout",
+    "gate_margin": null,
+    "inference_delta_scale": 1000.0,
+    "injection_rule": "prefill_only",
+    "lr": 0.01,
+    "max_eval_items": 32,
+    "max_new": 2,
+    "max_train_items": 64,
+    "mcnemar_alpha": null,
+    "model_id": "SmolLM2-135M-Instruct",
+    "model_path": "/home/me/.cache/huggingface/hub/models--HuggingFaceTB--SmolLM2-135M-Instruct/snapshots/12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "parse_completion_only": true,
+    "purpose": "exploratory",
+    "rank": 8,
+    "right_zero_weight": 0.0,
+    "seeds": {
+      "dataset_order_seed": 0,
+      "generation_seed": 0,
+      "model_init_seed": 0,
+      "sham_seed": 1,
+      "socket_init_seed": 0
+    },
+    "skill_id": "hf_parity_length_extrapolate_instruct",
+    "target_mode": "prefill",
+    "train_delta_scale": 2.0,
+    "train_filter": "all",
+    "train_steps": 50,
+    "trainer": "batched",
+    "use_chat_template": true
+  },
+  "error_probe": null,
+  "eval_split": "heldout",
+  "format": "organforge-experiment-v1",
+  "injection_rule": "prefill_only",
+  "items": [
+    {
+      "hash": "f84002a5651402087ab6a2815b499bd51ccdaf6ca8b2a5cfc45ebe4fc9276737",
+      "id": "parity-len-dev-003"
+    },
+    {
+      "hash": "66adbdf602ec127c1d3232470c5560f44045d8be0a9b244b616c3273d12138ab",
+      "id": "parity-len-dev-007"
+    },
+    {
+      "hash": "2ce1e93155b5169c8e4c71528a85a44536aead60e0f8e9033f0631cbe4293d2d",
+      "id": "parity-len-dev-029"
+    },
+    {
+      "hash": "8bc0218c4d8e685e4632f67299ffc161b02e4fad639074608d5533610456e5f6",
+      "id": "parity-len-dev-020"
+    },
+    {
+      "hash": "a29359e9943b753b071539c4acf4fe9ae7e16ad191d74ff27ecb120f26cdf312",
+      "id": "parity-len-dev-019"
+    },
+    {
+      "hash": "2385eac8feebaea764388a86a348d7eaec8d81cdf5b7ac3c94a17e3c5a58d339",
+      "id": "parity-len-dev-005"
+    },
+    {
+      "hash": "40a0f16dd284a0076a8320be10a19efec9d23d65141b4d4343ca40b28a7ea105",
+      "id": "parity-len-dev-000"
+    },
+    {
+      "hash": "0c532940841f65e13484eea581762c7517e50a9dfeec76a061d341335eed7917",
+      "id": "parity-len-dev-010"
+    },
+    {
+      "hash": "a49b1e22d7fa0665809ae426eea7a91ce478052c78f3d83af3fcf95260f42eab",
+      "id": "parity-len-dev-014"
+    },
+    {
+      "hash": "18a7c4a52ff7cee01312d9d4b52d55ddbbf307506f62051908905f1b606f88fe",
+      "id": "parity-len-dev-026"
+    },
+    {
+      "hash": "0c7f289b5ee96ccd245b6d90501bb140cc85a9ac929f01502f3a16c5c9f0d0aa",
+      "id": "parity-len-dev-017"
+    },
+    {
+      "hash": "326bb422fa46c3d22b7f899aed168a7c27d0fa9503e807c4b26d0a6644fd5ef1",
+      "id": "parity-len-dev-021"
+    },
+    {
+      "hash": "03d9c09f0ba7b7dc6d39474a214c10295187f5d80496265b44375b4b52386941",
+      "id": "parity-len-dev-027"
+    },
+    {
+      "hash": "f7e5fbf27218250c3785f6575656489973c1a1e51f8b22cbd9e897015f7e4aa1",
+      "id": "parity-len-dev-023"
+    },
+    {
+      "hash": "de525afbde6225bc0300de63e933b09eae3728d55037e160329fef7ce494baf6",
+      "id": "parity-len-dev-002"
+    },
+    {
+      "hash": "c255fa4a8019633bb0b030154061df65c48f7a603df0a924b85d50b0d3f85166",
+      "id": "parity-len-dev-022"
+    },
+    {
+      "hash": "bcc5fd5ce09a362ce679974424eff7ca3f7a46a42424f7d2c23e418858f953ea",
+      "id": "parity-len-dev-004"
+    },
+    {
+      "hash": "26bf2fc6ffab6c8ce01a69f1fe0a98875b9137e8fd65a8985e49b04f326394bc",
+      "id": "parity-len-dev-025"
+    },
+    {
+      "hash": "dd34b85846237f103808ec5fb89decbd9a99cf6a8cf0d46dd808e22ebb5ee058",
+      "id": "parity-len-dev-006"
+    },
+    {
+      "hash": "03d9897373d6492fff07d0103e5ec0b630b772278c66293a15420a1cd29a9116",
+      "id": "parity-len-dev-018"
+    },
+    {
+      "hash": "6980002194effe73504f68899a2605108c721cf645da42c482d6f274ea652c3d",
+      "id": "parity-len-dev-011"
+    },
+    {
+      "hash": "9dbafbf0bc1fcbce71937c7c3d917eb2e632b2fd75f135939c568a398fb67e15",
+      "id": "parity-len-dev-030"
+    },
+    {
+      "hash": "9315271bda4d33e540f8155319f401f731755d4897a435fac6638f1b690d3bde",
+      "id": "parity-len-dev-009"
+    },
+    {
+      "hash": "a134f642a6d45134a93e4c356ddf7a86e4d5345bac870b35b78851251a2aa05a",
+      "id": "parity-len-dev-012"
+    },
+    {
+      "hash": "e0778e8fa8923c1817ea785229dec654d011873894c1e6c94e1d01fbe7c6d992",
+      "id": "parity-len-dev-015"
+    },
+    {
+      "hash": "3aa48ff443a9d948cc0b90734fbbdea836ffcec1554413deecc9f56821df3818",
+      "id": "parity-len-dev-016"
+    },
+    {
+      "hash": "d826183d0cdd578b15c8333af6232b4fdf93d7632deeae1f427db7ae8b32d34f",
+      "id": "parity-len-dev-008"
+    },
+    {
+      "hash": "cce3af43c2597084a7751435a2aa90e91546654b32c24740b31476c9f49523a2",
+      "id": "parity-len-dev-001"
+    },
+    {
+      "hash": "675770bb7d69eb0e9e4fc44c66a4315fff84825c1705a8d551305a191d1f0e78",
+      "id": "parity-len-dev-013"
+    },
+    {
+      "hash": "330d9f0f09551b74d8224f002f9f890e1536faf5fe850a7f529ffef4c134d4c5",
+      "id": "parity-len-dev-028"
+    },
+    {
+      "hash": "a1b5c517ed4ccfa1a8940be74b1db2234ad7dcb2829ce04f63102d775999696c",
+      "id": "parity-len-dev-031"
+    },
+    {
+      "hash": "a35602bd3001b0d53b97086d308b03d88ca667ca28368ec51098e939463bb5ea",
+      "id": "parity-len-dev-024"
+    }
+  ],
+  "model_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "model_id": "SmolLM2-135M-Instruct",
+  "model_path": "/home/me/.cache/huggingface/hub/models--HuggingFaceTB--SmolLM2-135M-Instruct/snapshots/12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "purpose": "exploratory",
+  "seed_roles": {
+    "dataset_order_seed": 0,
+    "generation_seed": 0,
+    "model_init_seed": 0,
+    "sham_seed": 1,
+    "socket_init_seed": 0
+  },
+  "skill_id": "hf_parity_length_extrapolate_instruct",
+  "target_mode": "prefill",
+  "train_item_ids": [
+    "parity-len-train-029",
+    "parity-len-train-028",
+    "parity-len-train-024",
+    "parity-len-train-033",
+    "parity-len-train-035",
+    "parity-len-train-060",
+    "parity-len-train-023",
+    "parity-len-train-040",
+    "parity-len-train-011",
+    "parity-len-train-027",
+    "parity-len-train-061",
+    "parity-len-train-003",
+    "parity-len-train-005",
+    "parity-len-train-007",
+    "parity-len-train-042",
+    "parity-len-train-045",
+    "parity-len-train-012",
+    "parity-len-train-059",
+    "parity-len-train-000",
+    "parity-len-train-055",
+    "parity-len-train-001",
+    "parity-len-train-044",
+    "parity-len-train-041",
+    "parity-len-train-014",
+    "parity-len-train-015",
+    "parity-len-train-017",
+    "parity-len-train-047",
+    "parity-len-train-020",
+    "parity-len-train-063",
+    "parity-len-train-010",
+    "parity-len-train-062",
+    "parity-len-train-054",
+    "parity-len-train-036",
+    "parity-len-train-051",
+    "parity-len-train-021",
+    "parity-len-train-004",
+    "parity-len-train-043",
+    "parity-len-train-052",
+    "parity-len-train-009",
+    "parity-len-train-038",
+    "parity-len-train-034",
+    "parity-len-train-058",
+    "parity-len-train-039",
+    "parity-len-train-006",
+    "parity-len-train-046",
+    "parity-len-train-018",
+    "parity-len-train-008",
+    "parity-len-train-057",
+    "parity-len-train-013",
+    "parity-len-train-037",
+    "parity-len-train-022",
+    "parity-len-train-030",
+    "parity-len-train-019",
+    "parity-len-train-053",
+    "parity-len-train-050",
+    "parity-len-train-025",
+    "parity-len-train-031",
+    "parity-len-train-032",
+    "parity-len-train-016",
+    "parity-len-train-002",
+    "parity-len-train-026",
+    "parity-len-train-056",
+    "parity-len-train-048",
+    "parity-len-train-049"
+  ],
+  "trainer": "batched"
+}

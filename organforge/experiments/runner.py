@@ -126,8 +126,10 @@ def get_skill(skill_id: str):
     from organforge.skills.hf_next_word_chat import get_hf_next_word_chat_skill
     from organforge.skills.hf_repeat_chat import get_hf_repeat_chat_skill
     from organforge.skills.hf_public import get_hf_public_skill
+    from organforge.skills.hf_parity_length import get_hf_parity_length_skill
 
     for getter in (
+        get_hf_parity_length_skill,
         get_hf_public_skill,
         get_hf_instruct_skill,
         get_hf_completion_skill,

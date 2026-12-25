@@ -38,13 +38,18 @@ until at least one public-benchmark PASS exists.
   gate on all 3 seeds. Report: `artifacts/todo7/r3_portability_result.md`.
 - **R4 — PASS:** 16-skill library rerun: base 16.41% → routed 48.44%
   (+32.03 pp), no task degraded, 147,456 socket params, revert bit-identical.
-  Report: `artifacts/todo7/r4_growth_result.md`.
+  Report: `artifacts/todo7/r4_growth_result.md`. Length-extrapolation
+  alternative also run: fresh L8/L16 parity 1.56%→46.9–50.0% (p=0, 3 seeds),
+  **gate PASS with named mechanism boundary** (format/majority-class
+  acquisition, not true length-generalizing parity computation). Report:
+  `artifacts/todo7/r4_ext_result.md`.
 - **R5 — SKIPPED:** gated on R2 PASS (R2 was HOLD).
 
 Remaining / follow-on work: public-benchmark lift remains unsolved (classification
 needs a stronger learned target or better dev signal; algorithmic targets need an
 exact-core HF skill); cross-family OOD preservation needs a probe that generalizes
-beyond dev. R4 length-extrapolation alternative was not run.
+beyond dev; parity socket collapses to a constant letter rather than computing
+length parity.
 
 ---
 
@@ -120,10 +125,10 @@ R2 HOLD → ported verified semantic skill (`hf_semantic_label_fresh4_instruct`)
 ### R4 — Visible growth on the proven family (≤half day) — DONE / PASS
 Picked the 16-skill library rerun (double TODO6's 8) with the batched trainer.
 - [x] **16-skill library** rerun (double TODO6's 8) with the batched trainer; mean-lift gate, no task degraded. — **PASS**
-- [ ] **Length extrapolation:** train L≤4 on the verified parity family (HF-ready), test L=8/16 fresh OOD.
-      (Ledger family needs HF-format work first; prefer parity for speed.) — skipped in favor of 16-skill library.
-- **Deliverable:** `artifacts/todo7/r4_growth_result.md` — 16 skills, base 16.41%→48.44%, mean lift +32.03 pp, no task degraded, 147,456 socket params (0.11% of host), revert bit-identical. Append row.
-- **Recorded:** bundle `artifacts/todo7/r4_skill_library_16/run.db` verified offline; all invariants pass.
+- [x] **Length extrapolation:** train L≤4 on the verified parity family (HF-ready), test L=8/16 fresh OOD.
+      (Ledger family needs HF-format work first; prefer parity for speed.) — **PASS (gate) / named boundary**
+- **Deliverable:** `artifacts/todo7/r4_growth_result.md` (16 skills, +32.03 pp mean lift) and `artifacts/todo7/r4_ext_result.md` (fresh L8/L16 extrapolation: 1.56%→46.9–50.0%, p=0, 3 seeds; majority-class/format boundary). Append rows.
+- **Recorded:** bundles `artifacts/todo7/r4_skill_library_16/run.db` and `artifacts/todo7/r4_ext_confirm_seed{0,1,2}/run.db` verified offline; all invariants pass.
 - **Stop rule:** smoke dead → skip; this is a bonus, not the headline.
 
 ### R5 — Multi-token live-bus attempt (≤half day, gated stretch) — SKIPPED (R2 HOLD)
