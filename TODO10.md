@@ -2,7 +2,8 @@
 
 **Plan revision:** v10.3 (expanded expectations, relaxed requirements, sealed)
 **Prepared:** 2026-12-26 · **Status:** §4 breakthrough MET; N1–N5 PASS;
-243 sealed bundles, 608 tests, integrity gate PASS — see §10
+243 sealed bundles, 608 tests, integrity gate PASS; §11 candidate backlog
+for the next revision
 **Baseline:** `453ab6c` / TODO9 v9 — 228 sealed bundles verify offline,
 593 tests pass, `organforge prove` PASS, `organforge capability` CLI +
 `CapabilityManifest` shipped, `artifacts/todo9/close_report.md`.
@@ -468,4 +469,70 @@ certificates), `organforge capability pipeline`, `organforge capability serve
 hard at 0 wrong certified answers and 100% tamper detection; coverage and
 false fires remain reported economic metrics. No OOD tuning, no threshold
 loosening on sealed runs, no multi-hour sweeps.
+
+---
+
+## 11. Candidate possibilities backlog (not yet pre-registered)
+
+Additions considered for the next revision. None carry a sealed claim; each
+needs its own pre-registered gate, kill rule, and sealed `run.db` before it can
+be cited. No candidate loosens soundness (0 wrong certified answers, 100%
+tamper detection, `BaseMut=0`, bit-identical revert, offline verification).
+
+### 11.1 Capability expansion (what the program can certify)
+
+| # | Possibility | Novelty | Utility | Cost | Notes |
+|---|---|---|---|---|---|
+| C1 | **SQL/table exact core** (`sql_query`): run read-only sqlite on an embedded table in the prompt; certify result by replay on a canonical schema | Medium | High | CPU | Real-world data queries; must whitelist SQL verbs and bound runtime/size |
+| C2 | **Network/address math core** (`cidr_arith`): IPv4 subnet containment, host counts, CIDR merge via `ipaddress` stdlib | Medium | High | CPU | Deterministic, stdlib-only; strong ops value |
+| C3 | **Table/CSV aggregation core** (`csv_aggregate`): filtered group-by/sum/avg over prompt-embedded rows | Medium | High | CPU | Replays exact arithmetic; pairs with `{prev}` pipelines |
+| C4 | **Calendar/recurrence core** (`calendar_arith`): weekday, business-day offsets, recurrence expansion | Low–Med | Med | CPU | Extends `date_arith`; timezone-free by design (UTC only) |
+| C5 | **Pipeline planner selection**: controller emits a multi-token plan choosing a 2–3 step chain instead of one core | High | High | ≤10 min GPU | Generalizes one-token delegation; selector vocabulary becomes authorized chain IDs |
+| C6 | **Branching/conditional pipelines**: steps may emit a branch key that selects the next authorized core | High | Medium | CPU + small GPU | Needs cycle/step bounds and per-step certification; borrows from N5 |
+
+### 11.2 Trust and evidence
+
+| # | Possibility | Novelty | Utility | Cost | Notes |
+|---|---|---|---|---|---|
+| T1 | **J — multi-host unanimous agreement**: two/three frozen hosts must agree on the core before a receipt is issued; disagreement abstains | High | High | ≤10 min GPU | Repurposes P1's 0.5 pp host variance into precision |
+| T2 | **Merkle transparency log for receipts**: append receipts to a Merkle tree with inclusion proofs; `organforge verify` checks proof offline | Medium | High | CPU | Extends `EventLog`; enables third-party audit without the DB |
+| T3 | **Manifest signing and key pinning**: optional detached signature over `program_digest`; verify signature before serving | Medium | High | CPU | Avoids trusting file provenance alone; use stdlib-only scheme or audited library |
+| T4 | **Receipt expiry/revocation and policy checks**: receipts carry validity window and manifest version; verifier rejects revoked/expired | Medium | Medium | CPU | Product-grade lifecycle; needs revocation distribution model |
+| T5 | **Adversarial verifier fuzzing / differential cores**: property-based fuzz of all 10+ cores and mutation of derivation fields | Medium | High | CPU | Strengthens the "exact core" claim; target 100% rejection of mutated derivations |
+| T6 | **Independent re-implementation cross-check**: a second implementation of each core (different algorithm) must agree before certifying | High | Very High | CPU | The strongest possible soundness statement; borrows the existing dual-evaluator pattern in `exact_core_solver` |
+| T7 | **Golden receipt corpus and CI regression gate**: frozen valid/tampered receipts re-verified on every commit | Low–Med | High | CPU | Locks in tamper detection so later refactors cannot regress it |
+
+### 11.3 Economics, cost, and deployment
+
+| # | Possibility | Novelty | Utility | Cost | Notes |
+|---|---|---|---|---|---|
+| E1 | **Measured energy headroom**: read real GPU energy (NVML) during the P2 arms instead of `joules=null`; keep measured/unavailable reported honestly | Medium | Medium | CPU + short GPU | Only if readings are real; no estimates |
+| E2 | **Risk–coverage curve and calibrated abstention**: sweep selector margin on dev only; publish accuracy-vs-coverage and expected cost per certified answer | Medium | High | ≤5 min GPU | Replaces single-threshold claims with an economic frontier |
+| E3 | **Certified answer cache**: key on prompt/derivation/core-spec hash; cache hits verify against the same certificate and never bypass the verifier | Low–Med | Medium | CPU | Cuts repeated serving cost; must not hide tamper |
+| E4 | **SLA latency benchmark**: p50/p95/p99 per certified answer for CLI, runtime, and standalone verify | Low | Medium | CPU | Tangible deployment readiness metric |
+| E5 | **Streaming/batched pipeline execution**: batch independent certified pipelines across prompts | Medium | Medium | ≤5 min GPU | Economies of scale; report wall time per certified answer |
+
+### 11.4 Robustness and scope
+
+| # | Possibility | Novelty | Utility | Cost | Notes |
+|---|---|---|---|---|---|
+| R1 | **Paraphrase/format robustness for the selector**: held-out prompt rewrites of the same core tasks; coverage reported, soundness hard | Medium | High | ≤10 min GPU | Tests whether 1.000 coverage is template-specific |
+| R2 | **Long-context / noisy-prompt selector test**: distractors before/after the core prompt | Medium | Medium | ≤10 min GPU | Measures selector brittleness; abstention preferred over error |
+| R3 | **Arabic-numeral / locale variants** for numeric cores | Low | Medium | CPU | Extends input surface without changing soundness |
+| R4 | **Authored domain expansion via declarative core spec**: define a new exact core in a manifest-declared DSL so breadth does not require new Python per core | High | High | Medium | Highest long-term leverage; needs a safe DSL and proof of replay |
+
+### Suggested order (leverage per unit effort)
+1. **T6** dual-implementation cross-check and **T7** golden receipt corpus —
+   they protect every other claim and are CPU-only.
+2. **C5** pipeline-planner selection and **C1/C2** high-value exact cores —
+   they expand certified capability rather than re-measuring it.
+3. **T1** multi-host agreement and **T2** Merkle receipt proofs — they turn
+   known variance into precision and make audit third-party-verifiable.
+4. **E2** risk–coverage economics and **R1** paraphrase robustness — they keep
+   reported metrics honest and expose template overfitting.
+5. **R4** declarative core spec — highest long-term leverage, largest design risk.
+
+**Non-goals (unchanged):** socket arithmetic training, host weight mutation,
+arbitrary open-world code execution, fabricated energy numbers, unsealed
+claims, threshold loosening on sealed runs, and multi-hour sweeps.
 
