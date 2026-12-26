@@ -1,0 +1,1638 @@
+{
+  "chains": [
+    "convert_then_eval",
+    "json_then_convert",
+    "extract_then_date"
+  ],
+  "cores": [
+    "ast_boolean",
+    "bbh_boolean",
+    "date_arith",
+    "gsm8k_arith",
+    "json_query",
+    "py_ast_eval",
+    "regex_extract",
+    "unit_convert",
+    "z4_kv_arith",
+    "z8_ledger"
+  ],
+  "entries": [
+    {
+      "core": "z8_ledger",
+      "kind": "single",
+      "mutation": null,
+      "path": "corpus/valid/receipt_00_z8_ledger.json",
+      "valid": true
+    },
+    {
+      "core": "z8_ledger",
+      "kind": "single",
+      "mutation": null,
+      "path": "corpus/valid/receipt_01_z8_ledger.json",
+      "valid": true
+    },
+    {
+      "core": "z4_kv_arith",
+      "kind": "single",
+      "mutation": null,
+      "path": "corpus/valid/receipt_02_z4_kv_arith.json",
+      "valid": true
+    },
+    {
+      "core": "z4_kv_arith",
+      "kind": "single",
+      "mutation": null,
+      "path": "corpus/valid/receipt_03_z4_kv_arith.json",
+      "valid": true
+    },
+    {
+      "core": "ast_boolean",
+      "kind": "single",
+      "mutation": null,
+      "path": "corpus/valid/receipt_04_ast_boolean.json",
+      "valid": true
+    },
+    {
+      "core": "ast_boolean",
+      "kind": "single",
+      "mutation": null,
+      "path": "corpus/valid/receipt_05_ast_boolean.json",
+      "valid": true
+    },
+    {
+      "core": "bbh_boolean",
+      "kind": "single",
+      "mutation": null,
+      "path": "corpus/valid/receipt_06_bbh_boolean.json",
+      "valid": true
+    },
+    {
+      "core": "bbh_boolean",
+      "kind": "single",
+      "mutation": null,
+      "path": "corpus/valid/receipt_07_bbh_boolean.json",
+      "valid": true
+    },
+    {
+      "core": "gsm8k_arith",
+      "kind": "single",
+      "mutation": null,
+      "path": "corpus/valid/receipt_08_gsm8k_arith.json",
+      "valid": true
+    },
+    {
+      "core": "gsm8k_arith",
+      "kind": "single",
+      "mutation": null,
+      "path": "corpus/valid/receipt_09_gsm8k_arith.json",
+      "valid": true
+    },
+    {
+      "core": "unit_convert",
+      "kind": "single",
+      "mutation": null,
+      "path": "corpus/valid/receipt_10_unit_convert.json",
+      "valid": true
+    },
+    {
+      "core": "unit_convert",
+      "kind": "single",
+      "mutation": null,
+      "path": "corpus/valid/receipt_11_unit_convert.json",
+      "valid": true
+    },
+    {
+      "core": "date_arith",
+      "kind": "single",
+      "mutation": null,
+      "path": "corpus/valid/receipt_12_date_arith.json",
+      "valid": true
+    },
+    {
+      "core": "date_arith",
+      "kind": "single",
+      "mutation": null,
+      "path": "corpus/valid/receipt_13_date_arith.json",
+      "valid": true
+    },
+    {
+      "core": "json_query",
+      "kind": "single",
+      "mutation": null,
+      "path": "corpus/valid/receipt_14_json_query.json",
+      "valid": true
+    },
+    {
+      "core": "json_query",
+      "kind": "single",
+      "mutation": null,
+      "path": "corpus/valid/receipt_15_json_query.json",
+      "valid": true
+    },
+    {
+      "core": "py_ast_eval",
+      "kind": "single",
+      "mutation": null,
+      "path": "corpus/valid/receipt_16_py_ast_eval.json",
+      "valid": true
+    },
+    {
+      "core": "py_ast_eval",
+      "kind": "single",
+      "mutation": null,
+      "path": "corpus/valid/receipt_17_py_ast_eval.json",
+      "valid": true
+    },
+    {
+      "core": "regex_extract",
+      "kind": "single",
+      "mutation": null,
+      "path": "corpus/valid/receipt_18_regex_extract.json",
+      "valid": true
+    },
+    {
+      "core": "regex_extract",
+      "kind": "single",
+      "mutation": null,
+      "path": "corpus/valid/receipt_19_regex_extract.json",
+      "valid": true
+    },
+    {
+      "chain": "convert_then_eval",
+      "kind": "pipeline",
+      "mutation": null,
+      "path": "corpus/valid/pipeline_000_convert_then_eval.json",
+      "valid": true
+    },
+    {
+      "chain": "json_then_convert",
+      "kind": "pipeline",
+      "mutation": null,
+      "path": "corpus/valid/pipeline_001_json_then_convert.json",
+      "valid": true
+    },
+    {
+      "chain": "extract_then_date",
+      "kind": "pipeline",
+      "mutation": null,
+      "path": "corpus/valid/pipeline_002_extract_then_date.json",
+      "valid": true
+    },
+    {
+      "chain": "convert_then_eval",
+      "kind": "pipeline",
+      "mutation": null,
+      "path": "corpus/valid/pipeline_003_convert_then_eval.json",
+      "valid": true
+    },
+    {
+      "chain": "json_then_convert",
+      "kind": "pipeline",
+      "mutation": null,
+      "path": "corpus/valid/pipeline_004_json_then_convert.json",
+      "valid": true
+    },
+    {
+      "chain": "extract_then_date",
+      "kind": "pipeline",
+      "mutation": null,
+      "path": "corpus/valid/pipeline_005_extract_then_date.json",
+      "valid": true
+    },
+    {
+      "chain": "convert_then_eval",
+      "kind": "pipeline",
+      "mutation": null,
+      "path": "corpus/valid/pipeline_006_convert_then_eval.json",
+      "valid": true
+    },
+    {
+      "chain": "json_then_convert",
+      "kind": "pipeline",
+      "mutation": null,
+      "path": "corpus/valid/pipeline_007_json_then_convert.json",
+      "valid": true
+    },
+    {
+      "chain": "extract_then_date",
+      "kind": "pipeline",
+      "mutation": null,
+      "path": "corpus/valid/pipeline_008_extract_then_date.json",
+      "valid": true
+    },
+    {
+      "chain": "convert_then_eval",
+      "kind": "pipeline",
+      "mutation": null,
+      "path": "corpus/valid/pipeline_009_convert_then_eval.json",
+      "valid": true
+    },
+    {
+      "chain": "json_then_convert",
+      "kind": "pipeline",
+      "mutation": null,
+      "path": "corpus/valid/pipeline_010_json_then_convert.json",
+      "valid": true
+    },
+    {
+      "chain": "extract_then_date",
+      "kind": "pipeline",
+      "mutation": null,
+      "path": "corpus/valid/pipeline_011_extract_then_date.json",
+      "valid": true
+    },
+    {
+      "chain": "convert_then_eval",
+      "kind": "pipeline",
+      "mutation": null,
+      "path": "corpus/valid/pipeline_012_convert_then_eval.json",
+      "valid": true
+    },
+    {
+      "chain": "json_then_convert",
+      "kind": "pipeline",
+      "mutation": null,
+      "path": "corpus/valid/pipeline_013_json_then_convert.json",
+      "valid": true
+    },
+    {
+      "chain": "extract_then_date",
+      "kind": "pipeline",
+      "mutation": null,
+      "path": "corpus/valid/pipeline_014_extract_then_date.json",
+      "valid": true
+    },
+    {
+      "chain": "convert_then_eval",
+      "kind": "pipeline",
+      "mutation": null,
+      "path": "corpus/valid/pipeline_015_convert_then_eval.json",
+      "valid": true
+    },
+    {
+      "chain": "json_then_convert",
+      "kind": "pipeline",
+      "mutation": null,
+      "path": "corpus/valid/pipeline_016_json_then_convert.json",
+      "valid": true
+    },
+    {
+      "chain": "extract_then_date",
+      "kind": "pipeline",
+      "mutation": null,
+      "path": "corpus/valid/pipeline_017_extract_then_date.json",
+      "valid": true
+    },
+    {
+      "chain": "convert_then_eval",
+      "kind": "pipeline",
+      "mutation": null,
+      "path": "corpus/valid/pipeline_018_convert_then_eval.json",
+      "valid": true
+    },
+    {
+      "chain": "json_then_convert",
+      "kind": "pipeline",
+      "mutation": null,
+      "path": "corpus/valid/pipeline_019_json_then_convert.json",
+      "valid": true
+    },
+    {
+      "chain": "extract_then_date",
+      "kind": "pipeline",
+      "mutation": null,
+      "path": "corpus/valid/pipeline_020_extract_then_date.json",
+      "valid": true
+    },
+    {
+      "chain": "convert_then_eval",
+      "kind": "pipeline",
+      "mutation": null,
+      "path": "corpus/valid/pipeline_021_convert_then_eval.json",
+      "valid": true
+    },
+    {
+      "chain": "json_then_convert",
+      "kind": "pipeline",
+      "mutation": null,
+      "path": "corpus/valid/pipeline_022_json_then_convert.json",
+      "valid": true
+    },
+    {
+      "chain": "extract_then_date",
+      "kind": "pipeline",
+      "mutation": null,
+      "path": "corpus/valid/pipeline_023_extract_then_date.json",
+      "valid": true
+    },
+    {
+      "chain": "convert_then_eval",
+      "kind": "pipeline",
+      "mutation": null,
+      "path": "corpus/valid/pipeline_024_convert_then_eval.json",
+      "valid": true
+    },
+    {
+      "chain": "json_then_convert",
+      "kind": "pipeline",
+      "mutation": null,
+      "path": "corpus/valid/pipeline_025_json_then_convert.json",
+      "valid": true
+    },
+    {
+      "chain": "extract_then_date",
+      "kind": "pipeline",
+      "mutation": null,
+      "path": "corpus/valid/pipeline_026_extract_then_date.json",
+      "valid": true
+    },
+    {
+      "chain": "convert_then_eval",
+      "kind": "pipeline",
+      "mutation": null,
+      "path": "corpus/valid/pipeline_027_convert_then_eval.json",
+      "valid": true
+    },
+    {
+      "chain": "json_then_convert",
+      "kind": "pipeline",
+      "mutation": null,
+      "path": "corpus/valid/pipeline_028_json_then_convert.json",
+      "valid": true
+    },
+    {
+      "chain": "extract_then_date",
+      "kind": "pipeline",
+      "mutation": null,
+      "path": "corpus/valid/pipeline_029_extract_then_date.json",
+      "valid": true
+    },
+    {
+      "core": "z8_ledger",
+      "kind": "single",
+      "mutation": "prompt_swap",
+      "path": "corpus/mutated/receipt_00_z8_ledger__prompt_swap.json",
+      "valid": false
+    },
+    {
+      "core": "z8_ledger",
+      "kind": "single",
+      "mutation": "derivation_swap",
+      "path": "corpus/mutated/receipt_00_z8_ledger__derivation_swap.json",
+      "valid": false
+    },
+    {
+      "core": "z8_ledger",
+      "kind": "single",
+      "mutation": "answer_change",
+      "path": "corpus/mutated/receipt_00_z8_ledger__answer_change.json",
+      "valid": false
+    },
+    {
+      "core": "z8_ledger",
+      "kind": "single",
+      "mutation": "derivation_hash",
+      "path": "corpus/mutated/receipt_00_z8_ledger__derivation_hash.json",
+      "valid": false
+    },
+    {
+      "core": "z8_ledger",
+      "kind": "single",
+      "mutation": "host_fingerprint",
+      "path": "corpus/mutated/receipt_00_z8_ledger__host_fingerprint.json",
+      "valid": false
+    },
+    {
+      "core": "z8_ledger",
+      "kind": "single",
+      "mutation": "core_spec_hash",
+      "path": "corpus/mutated/receipt_00_z8_ledger__core_spec_hash.json",
+      "valid": false
+    },
+    {
+      "core": "z8_ledger",
+      "kind": "single",
+      "mutation": "answer_change_rehashed",
+      "path": "corpus/mutated/receipt_00_z8_ledger__answer_change_rehashed.json",
+      "valid": false
+    },
+    {
+      "core": "z8_ledger",
+      "kind": "single",
+      "mutation": "derivation_swap_rehashed",
+      "path": "corpus/mutated/receipt_00_z8_ledger__derivation_swap_rehashed.json",
+      "valid": false
+    },
+    {
+      "core": "z8_ledger",
+      "kind": "single",
+      "mutation": "prompt_swap",
+      "path": "corpus/mutated/receipt_01_z8_ledger__prompt_swap.json",
+      "valid": false
+    },
+    {
+      "core": "z8_ledger",
+      "kind": "single",
+      "mutation": "derivation_swap",
+      "path": "corpus/mutated/receipt_01_z8_ledger__derivation_swap.json",
+      "valid": false
+    },
+    {
+      "core": "z8_ledger",
+      "kind": "single",
+      "mutation": "answer_change",
+      "path": "corpus/mutated/receipt_01_z8_ledger__answer_change.json",
+      "valid": false
+    },
+    {
+      "core": "z8_ledger",
+      "kind": "single",
+      "mutation": "derivation_hash",
+      "path": "corpus/mutated/receipt_01_z8_ledger__derivation_hash.json",
+      "valid": false
+    },
+    {
+      "core": "z8_ledger",
+      "kind": "single",
+      "mutation": "host_fingerprint",
+      "path": "corpus/mutated/receipt_01_z8_ledger__host_fingerprint.json",
+      "valid": false
+    },
+    {
+      "core": "z8_ledger",
+      "kind": "single",
+      "mutation": "core_spec_hash",
+      "path": "corpus/mutated/receipt_01_z8_ledger__core_spec_hash.json",
+      "valid": false
+    },
+    {
+      "core": "z8_ledger",
+      "kind": "single",
+      "mutation": "answer_change_rehashed",
+      "path": "corpus/mutated/receipt_01_z8_ledger__answer_change_rehashed.json",
+      "valid": false
+    },
+    {
+      "core": "z8_ledger",
+      "kind": "single",
+      "mutation": "derivation_swap_rehashed",
+      "path": "corpus/mutated/receipt_01_z8_ledger__derivation_swap_rehashed.json",
+      "valid": false
+    },
+    {
+      "core": "z4_kv_arith",
+      "kind": "single",
+      "mutation": "prompt_swap",
+      "path": "corpus/mutated/receipt_02_z4_kv_arith__prompt_swap.json",
+      "valid": false
+    },
+    {
+      "core": "z4_kv_arith",
+      "kind": "single",
+      "mutation": "derivation_swap",
+      "path": "corpus/mutated/receipt_02_z4_kv_arith__derivation_swap.json",
+      "valid": false
+    },
+    {
+      "core": "z4_kv_arith",
+      "kind": "single",
+      "mutation": "answer_change",
+      "path": "corpus/mutated/receipt_02_z4_kv_arith__answer_change.json",
+      "valid": false
+    },
+    {
+      "core": "z4_kv_arith",
+      "kind": "single",
+      "mutation": "derivation_hash",
+      "path": "corpus/mutated/receipt_02_z4_kv_arith__derivation_hash.json",
+      "valid": false
+    },
+    {
+      "core": "z4_kv_arith",
+      "kind": "single",
+      "mutation": "host_fingerprint",
+      "path": "corpus/mutated/receipt_02_z4_kv_arith__host_fingerprint.json",
+      "valid": false
+    },
+    {
+      "core": "z4_kv_arith",
+      "kind": "single",
+      "mutation": "core_spec_hash",
+      "path": "corpus/mutated/receipt_02_z4_kv_arith__core_spec_hash.json",
+      "valid": false
+    },
+    {
+      "core": "z4_kv_arith",
+      "kind": "single",
+      "mutation": "answer_change_rehashed",
+      "path": "corpus/mutated/receipt_02_z4_kv_arith__answer_change_rehashed.json",
+      "valid": false
+    },
+    {
+      "core": "z4_kv_arith",
+      "kind": "single",
+      "mutation": "derivation_swap_rehashed",
+      "path": "corpus/mutated/receipt_02_z4_kv_arith__derivation_swap_rehashed.json",
+      "valid": false
+    },
+    {
+      "core": "z4_kv_arith",
+      "kind": "single",
+      "mutation": "prompt_swap",
+      "path": "corpus/mutated/receipt_03_z4_kv_arith__prompt_swap.json",
+      "valid": false
+    },
+    {
+      "core": "z4_kv_arith",
+      "kind": "single",
+      "mutation": "derivation_swap",
+      "path": "corpus/mutated/receipt_03_z4_kv_arith__derivation_swap.json",
+      "valid": false
+    },
+    {
+      "core": "z4_kv_arith",
+      "kind": "single",
+      "mutation": "answer_change",
+      "path": "corpus/mutated/receipt_03_z4_kv_arith__answer_change.json",
+      "valid": false
+    },
+    {
+      "core": "z4_kv_arith",
+      "kind": "single",
+      "mutation": "derivation_hash",
+      "path": "corpus/mutated/receipt_03_z4_kv_arith__derivation_hash.json",
+      "valid": false
+    },
+    {
+      "core": "z4_kv_arith",
+      "kind": "single",
+      "mutation": "host_fingerprint",
+      "path": "corpus/mutated/receipt_03_z4_kv_arith__host_fingerprint.json",
+      "valid": false
+    },
+    {
+      "core": "z4_kv_arith",
+      "kind": "single",
+      "mutation": "core_spec_hash",
+      "path": "corpus/mutated/receipt_03_z4_kv_arith__core_spec_hash.json",
+      "valid": false
+    },
+    {
+      "core": "z4_kv_arith",
+      "kind": "single",
+      "mutation": "answer_change_rehashed",
+      "path": "corpus/mutated/receipt_03_z4_kv_arith__answer_change_rehashed.json",
+      "valid": false
+    },
+    {
+      "core": "z4_kv_arith",
+      "kind": "single",
+      "mutation": "derivation_swap_rehashed",
+      "path": "corpus/mutated/receipt_03_z4_kv_arith__derivation_swap_rehashed.json",
+      "valid": false
+    },
+    {
+      "core": "ast_boolean",
+      "kind": "single",
+      "mutation": "prompt_swap",
+      "path": "corpus/mutated/receipt_04_ast_boolean__prompt_swap.json",
+      "valid": false
+    },
+    {
+      "core": "ast_boolean",
+      "kind": "single",
+      "mutation": "derivation_swap",
+      "path": "corpus/mutated/receipt_04_ast_boolean__derivation_swap.json",
+      "valid": false
+    },
+    {
+      "core": "ast_boolean",
+      "kind": "single",
+      "mutation": "answer_change",
+      "path": "corpus/mutated/receipt_04_ast_boolean__answer_change.json",
+      "valid": false
+    },
+    {
+      "core": "ast_boolean",
+      "kind": "single",
+      "mutation": "derivation_hash",
+      "path": "corpus/mutated/receipt_04_ast_boolean__derivation_hash.json",
+      "valid": false
+    },
+    {
+      "core": "ast_boolean",
+      "kind": "single",
+      "mutation": "host_fingerprint",
+      "path": "corpus/mutated/receipt_04_ast_boolean__host_fingerprint.json",
+      "valid": false
+    },
+    {
+      "core": "ast_boolean",
+      "kind": "single",
+      "mutation": "core_spec_hash",
+      "path": "corpus/mutated/receipt_04_ast_boolean__core_spec_hash.json",
+      "valid": false
+    },
+    {
+      "core": "ast_boolean",
+      "kind": "single",
+      "mutation": "answer_change_rehashed",
+      "path": "corpus/mutated/receipt_04_ast_boolean__answer_change_rehashed.json",
+      "valid": false
+    },
+    {
+      "core": "ast_boolean",
+      "kind": "single",
+      "mutation": "derivation_swap_rehashed",
+      "path": "corpus/mutated/receipt_04_ast_boolean__derivation_swap_rehashed.json",
+      "valid": false
+    },
+    {
+      "core": "ast_boolean",
+      "kind": "single",
+      "mutation": "prompt_swap",
+      "path": "corpus/mutated/receipt_05_ast_boolean__prompt_swap.json",
+      "valid": false
+    },
+    {
+      "core": "ast_boolean",
+      "kind": "single",
+      "mutation": "derivation_swap",
+      "path": "corpus/mutated/receipt_05_ast_boolean__derivation_swap.json",
+      "valid": false
+    },
+    {
+      "core": "ast_boolean",
+      "kind": "single",
+      "mutation": "answer_change",
+      "path": "corpus/mutated/receipt_05_ast_boolean__answer_change.json",
+      "valid": false
+    },
+    {
+      "core": "ast_boolean",
+      "kind": "single",
+      "mutation": "derivation_hash",
+      "path": "corpus/mutated/receipt_05_ast_boolean__derivation_hash.json",
+      "valid": false
+    },
+    {
+      "core": "ast_boolean",
+      "kind": "single",
+      "mutation": "host_fingerprint",
+      "path": "corpus/mutated/receipt_05_ast_boolean__host_fingerprint.json",
+      "valid": false
+    },
+    {
+      "core": "ast_boolean",
+      "kind": "single",
+      "mutation": "core_spec_hash",
+      "path": "corpus/mutated/receipt_05_ast_boolean__core_spec_hash.json",
+      "valid": false
+    },
+    {
+      "core": "ast_boolean",
+      "kind": "single",
+      "mutation": "answer_change_rehashed",
+      "path": "corpus/mutated/receipt_05_ast_boolean__answer_change_rehashed.json",
+      "valid": false
+    },
+    {
+      "core": "ast_boolean",
+      "kind": "single",
+      "mutation": "derivation_swap_rehashed",
+      "path": "corpus/mutated/receipt_05_ast_boolean__derivation_swap_rehashed.json",
+      "valid": false
+    },
+    {
+      "core": "bbh_boolean",
+      "kind": "single",
+      "mutation": "prompt_swap",
+      "path": "corpus/mutated/receipt_06_bbh_boolean__prompt_swap.json",
+      "valid": false
+    },
+    {
+      "core": "bbh_boolean",
+      "kind": "single",
+      "mutation": "derivation_swap",
+      "path": "corpus/mutated/receipt_06_bbh_boolean__derivation_swap.json",
+      "valid": false
+    },
+    {
+      "core": "bbh_boolean",
+      "kind": "single",
+      "mutation": "answer_change",
+      "path": "corpus/mutated/receipt_06_bbh_boolean__answer_change.json",
+      "valid": false
+    },
+    {
+      "core": "bbh_boolean",
+      "kind": "single",
+      "mutation": "derivation_hash",
+      "path": "corpus/mutated/receipt_06_bbh_boolean__derivation_hash.json",
+      "valid": false
+    },
+    {
+      "core": "bbh_boolean",
+      "kind": "single",
+      "mutation": "host_fingerprint",
+      "path": "corpus/mutated/receipt_06_bbh_boolean__host_fingerprint.json",
+      "valid": false
+    },
+    {
+      "core": "bbh_boolean",
+      "kind": "single",
+      "mutation": "core_spec_hash",
+      "path": "corpus/mutated/receipt_06_bbh_boolean__core_spec_hash.json",
+      "valid": false
+    },
+    {
+      "core": "bbh_boolean",
+      "kind": "single",
+      "mutation": "answer_change_rehashed",
+      "path": "corpus/mutated/receipt_06_bbh_boolean__answer_change_rehashed.json",
+      "valid": false
+    },
+    {
+      "core": "bbh_boolean",
+      "kind": "single",
+      "mutation": "derivation_swap_rehashed",
+      "path": "corpus/mutated/receipt_06_bbh_boolean__derivation_swap_rehashed.json",
+      "valid": false
+    },
+    {
+      "core": "bbh_boolean",
+      "kind": "single",
+      "mutation": "prompt_swap",
+      "path": "corpus/mutated/receipt_07_bbh_boolean__prompt_swap.json",
+      "valid": false
+    },
+    {
+      "core": "bbh_boolean",
+      "kind": "single",
+      "mutation": "derivation_swap",
+      "path": "corpus/mutated/receipt_07_bbh_boolean__derivation_swap.json",
+      "valid": false
+    },
+    {
+      "core": "bbh_boolean",
+      "kind": "single",
+      "mutation": "answer_change",
+      "path": "corpus/mutated/receipt_07_bbh_boolean__answer_change.json",
+      "valid": false
+    },
+    {
+      "core": "bbh_boolean",
+      "kind": "single",
+      "mutation": "derivation_hash",
+      "path": "corpus/mutated/receipt_07_bbh_boolean__derivation_hash.json",
+      "valid": false
+    },
+    {
+      "core": "bbh_boolean",
+      "kind": "single",
+      "mutation": "host_fingerprint",
+      "path": "corpus/mutated/receipt_07_bbh_boolean__host_fingerprint.json",
+      "valid": false
+    },
+    {
+      "core": "bbh_boolean",
+      "kind": "single",
+      "mutation": "core_spec_hash",
+      "path": "corpus/mutated/receipt_07_bbh_boolean__core_spec_hash.json",
+      "valid": false
+    },
+    {
+      "core": "bbh_boolean",
+      "kind": "single",
+      "mutation": "answer_change_rehashed",
+      "path": "corpus/mutated/receipt_07_bbh_boolean__answer_change_rehashed.json",
+      "valid": false
+    },
+    {
+      "core": "bbh_boolean",
+      "kind": "single",
+      "mutation": "derivation_swap_rehashed",
+      "path": "corpus/mutated/receipt_07_bbh_boolean__derivation_swap_rehashed.json",
+      "valid": false
+    },
+    {
+      "core": "gsm8k_arith",
+      "kind": "single",
+      "mutation": "prompt_swap",
+      "path": "corpus/mutated/receipt_08_gsm8k_arith__prompt_swap.json",
+      "valid": false
+    },
+    {
+      "core": "gsm8k_arith",
+      "kind": "single",
+      "mutation": "derivation_swap",
+      "path": "corpus/mutated/receipt_08_gsm8k_arith__derivation_swap.json",
+      "valid": false
+    },
+    {
+      "core": "gsm8k_arith",
+      "kind": "single",
+      "mutation": "answer_change",
+      "path": "corpus/mutated/receipt_08_gsm8k_arith__answer_change.json",
+      "valid": false
+    },
+    {
+      "core": "gsm8k_arith",
+      "kind": "single",
+      "mutation": "derivation_hash",
+      "path": "corpus/mutated/receipt_08_gsm8k_arith__derivation_hash.json",
+      "valid": false
+    },
+    {
+      "core": "gsm8k_arith",
+      "kind": "single",
+      "mutation": "host_fingerprint",
+      "path": "corpus/mutated/receipt_08_gsm8k_arith__host_fingerprint.json",
+      "valid": false
+    },
+    {
+      "core": "gsm8k_arith",
+      "kind": "single",
+      "mutation": "core_spec_hash",
+      "path": "corpus/mutated/receipt_08_gsm8k_arith__core_spec_hash.json",
+      "valid": false
+    },
+    {
+      "core": "gsm8k_arith",
+      "kind": "single",
+      "mutation": "answer_change_rehashed",
+      "path": "corpus/mutated/receipt_08_gsm8k_arith__answer_change_rehashed.json",
+      "valid": false
+    },
+    {
+      "core": "gsm8k_arith",
+      "kind": "single",
+      "mutation": "derivation_swap_rehashed",
+      "path": "corpus/mutated/receipt_08_gsm8k_arith__derivation_swap_rehashed.json",
+      "valid": false
+    },
+    {
+      "core": "gsm8k_arith",
+      "kind": "single",
+      "mutation": "prompt_swap",
+      "path": "corpus/mutated/receipt_09_gsm8k_arith__prompt_swap.json",
+      "valid": false
+    },
+    {
+      "core": "gsm8k_arith",
+      "kind": "single",
+      "mutation": "derivation_swap",
+      "path": "corpus/mutated/receipt_09_gsm8k_arith__derivation_swap.json",
+      "valid": false
+    },
+    {
+      "core": "gsm8k_arith",
+      "kind": "single",
+      "mutation": "answer_change",
+      "path": "corpus/mutated/receipt_09_gsm8k_arith__answer_change.json",
+      "valid": false
+    },
+    {
+      "core": "gsm8k_arith",
+      "kind": "single",
+      "mutation": "derivation_hash",
+      "path": "corpus/mutated/receipt_09_gsm8k_arith__derivation_hash.json",
+      "valid": false
+    },
+    {
+      "core": "gsm8k_arith",
+      "kind": "single",
+      "mutation": "host_fingerprint",
+      "path": "corpus/mutated/receipt_09_gsm8k_arith__host_fingerprint.json",
+      "valid": false
+    },
+    {
+      "core": "gsm8k_arith",
+      "kind": "single",
+      "mutation": "core_spec_hash",
+      "path": "corpus/mutated/receipt_09_gsm8k_arith__core_spec_hash.json",
+      "valid": false
+    },
+    {
+      "core": "gsm8k_arith",
+      "kind": "single",
+      "mutation": "answer_change_rehashed",
+      "path": "corpus/mutated/receipt_09_gsm8k_arith__answer_change_rehashed.json",
+      "valid": false
+    },
+    {
+      "core": "gsm8k_arith",
+      "kind": "single",
+      "mutation": "derivation_swap_rehashed",
+      "path": "corpus/mutated/receipt_09_gsm8k_arith__derivation_swap_rehashed.json",
+      "valid": false
+    },
+    {
+      "core": "unit_convert",
+      "kind": "single",
+      "mutation": "prompt_swap",
+      "path": "corpus/mutated/receipt_10_unit_convert__prompt_swap.json",
+      "valid": false
+    },
+    {
+      "core": "unit_convert",
+      "kind": "single",
+      "mutation": "derivation_swap",
+      "path": "corpus/mutated/receipt_10_unit_convert__derivation_swap.json",
+      "valid": false
+    },
+    {
+      "core": "unit_convert",
+      "kind": "single",
+      "mutation": "answer_change",
+      "path": "corpus/mutated/receipt_10_unit_convert__answer_change.json",
+      "valid": false
+    },
+    {
+      "core": "unit_convert",
+      "kind": "single",
+      "mutation": "derivation_hash",
+      "path": "corpus/mutated/receipt_10_unit_convert__derivation_hash.json",
+      "valid": false
+    },
+    {
+      "core": "unit_convert",
+      "kind": "single",
+      "mutation": "host_fingerprint",
+      "path": "corpus/mutated/receipt_10_unit_convert__host_fingerprint.json",
+      "valid": false
+    },
+    {
+      "core": "unit_convert",
+      "kind": "single",
+      "mutation": "core_spec_hash",
+      "path": "corpus/mutated/receipt_10_unit_convert__core_spec_hash.json",
+      "valid": false
+    },
+    {
+      "core": "unit_convert",
+      "kind": "single",
+      "mutation": "answer_change_rehashed",
+      "path": "corpus/mutated/receipt_10_unit_convert__answer_change_rehashed.json",
+      "valid": false
+    },
+    {
+      "core": "unit_convert",
+      "kind": "single",
+      "mutation": "derivation_swap_rehashed",
+      "path": "corpus/mutated/receipt_10_unit_convert__derivation_swap_rehashed.json",
+      "valid": false
+    },
+    {
+      "core": "unit_convert",
+      "kind": "single",
+      "mutation": "prompt_swap",
+      "path": "corpus/mutated/receipt_11_unit_convert__prompt_swap.json",
+      "valid": false
+    },
+    {
+      "core": "unit_convert",
+      "kind": "single",
+      "mutation": "derivation_swap",
+      "path": "corpus/mutated/receipt_11_unit_convert__derivation_swap.json",
+      "valid": false
+    },
+    {
+      "core": "unit_convert",
+      "kind": "single",
+      "mutation": "answer_change",
+      "path": "corpus/mutated/receipt_11_unit_convert__answer_change.json",
+      "valid": false
+    },
+    {
+      "core": "unit_convert",
+      "kind": "single",
+      "mutation": "derivation_hash",
+      "path": "corpus/mutated/receipt_11_unit_convert__derivation_hash.json",
+      "valid": false
+    },
+    {
+      "core": "unit_convert",
+      "kind": "single",
+      "mutation": "host_fingerprint",
+      "path": "corpus/mutated/receipt_11_unit_convert__host_fingerprint.json",
+      "valid": false
+    },
+    {
+      "core": "unit_convert",
+      "kind": "single",
+      "mutation": "core_spec_hash",
+      "path": "corpus/mutated/receipt_11_unit_convert__core_spec_hash.json",
+      "valid": false
+    },
+    {
+      "core": "unit_convert",
+      "kind": "single",
+      "mutation": "answer_change_rehashed",
+      "path": "corpus/mutated/receipt_11_unit_convert__answer_change_rehashed.json",
+      "valid": false
+    },
+    {
+      "core": "unit_convert",
+      "kind": "single",
+      "mutation": "derivation_swap_rehashed",
+      "path": "corpus/mutated/receipt_11_unit_convert__derivation_swap_rehashed.json",
+      "valid": false
+    },
+    {
+      "core": "date_arith",
+      "kind": "single",
+      "mutation": "prompt_swap",
+      "path": "corpus/mutated/receipt_12_date_arith__prompt_swap.json",
+      "valid": false
+    },
+    {
+      "core": "date_arith",
+      "kind": "single",
+      "mutation": "derivation_swap",
+      "path": "corpus/mutated/receipt_12_date_arith__derivation_swap.json",
+      "valid": false
+    },
+    {
+      "core": "date_arith",
+      "kind": "single",
+      "mutation": "answer_change",
+      "path": "corpus/mutated/receipt_12_date_arith__answer_change.json",
+      "valid": false
+    },
+    {
+      "core": "date_arith",
+      "kind": "single",
+      "mutation": "derivation_hash",
+      "path": "corpus/mutated/receipt_12_date_arith__derivation_hash.json",
+      "valid": false
+    },
+    {
+      "core": "date_arith",
+      "kind": "single",
+      "mutation": "host_fingerprint",
+      "path": "corpus/mutated/receipt_12_date_arith__host_fingerprint.json",
+      "valid": false
+    },
+    {
+      "core": "date_arith",
+      "kind": "single",
+      "mutation": "core_spec_hash",
+      "path": "corpus/mutated/receipt_12_date_arith__core_spec_hash.json",
+      "valid": false
+    },
+    {
+      "core": "date_arith",
+      "kind": "single",
+      "mutation": "answer_change_rehashed",
+      "path": "corpus/mutated/receipt_12_date_arith__answer_change_rehashed.json",
+      "valid": false
+    },
+    {
+      "core": "date_arith",
+      "kind": "single",
+      "mutation": "derivation_swap_rehashed",
+      "path": "corpus/mutated/receipt_12_date_arith__derivation_swap_rehashed.json",
+      "valid": false
+    },
+    {
+      "core": "date_arith",
+      "kind": "single",
+      "mutation": "prompt_swap",
+      "path": "corpus/mutated/receipt_13_date_arith__prompt_swap.json",
+      "valid": false
+    },
+    {
+      "core": "date_arith",
+      "kind": "single",
+      "mutation": "derivation_swap",
+      "path": "corpus/mutated/receipt_13_date_arith__derivation_swap.json",
+      "valid": false
+    },
+    {
+      "core": "date_arith",
+      "kind": "single",
+      "mutation": "answer_change",
+      "path": "corpus/mutated/receipt_13_date_arith__answer_change.json",
+      "valid": false
+    },
+    {
+      "core": "date_arith",
+      "kind": "single",
+      "mutation": "derivation_hash",
+      "path": "corpus/mutated/receipt_13_date_arith__derivation_hash.json",
+      "valid": false
+    },
+    {
+      "core": "date_arith",
+      "kind": "single",
+      "mutation": "host_fingerprint",
+      "path": "corpus/mutated/receipt_13_date_arith__host_fingerprint.json",
+      "valid": false
+    },
+    {
+      "core": "date_arith",
+      "kind": "single",
+      "mutation": "core_spec_hash",
+      "path": "corpus/mutated/receipt_13_date_arith__core_spec_hash.json",
+      "valid": false
+    },
+    {
+      "core": "date_arith",
+      "kind": "single",
+      "mutation": "answer_change_rehashed",
+      "path": "corpus/mutated/receipt_13_date_arith__answer_change_rehashed.json",
+      "valid": false
+    },
+    {
+      "core": "date_arith",
+      "kind": "single",
+      "mutation": "derivation_swap_rehashed",
+      "path": "corpus/mutated/receipt_13_date_arith__derivation_swap_rehashed.json",
+      "valid": false
+    },
+    {
+      "core": "json_query",
+      "kind": "single",
+      "mutation": "prompt_swap",
+      "path": "corpus/mutated/receipt_14_json_query__prompt_swap.json",
+      "valid": false
+    },
+    {
+      "core": "json_query",
+      "kind": "single",
+      "mutation": "derivation_swap",
+      "path": "corpus/mutated/receipt_14_json_query__derivation_swap.json",
+      "valid": false
+    },
+    {
+      "core": "json_query",
+      "kind": "single",
+      "mutation": "answer_change",
+      "path": "corpus/mutated/receipt_14_json_query__answer_change.json",
+      "valid": false
+    },
+    {
+      "core": "json_query",
+      "kind": "single",
+      "mutation": "derivation_hash",
+      "path": "corpus/mutated/receipt_14_json_query__derivation_hash.json",
+      "valid": false
+    },
+    {
+      "core": "json_query",
+      "kind": "single",
+      "mutation": "host_fingerprint",
+      "path": "corpus/mutated/receipt_14_json_query__host_fingerprint.json",
+      "valid": false
+    },
+    {
+      "core": "json_query",
+      "kind": "single",
+      "mutation": "core_spec_hash",
+      "path": "corpus/mutated/receipt_14_json_query__core_spec_hash.json",
+      "valid": false
+    },
+    {
+      "core": "json_query",
+      "kind": "single",
+      "mutation": "answer_change_rehashed",
+      "path": "corpus/mutated/receipt_14_json_query__answer_change_rehashed.json",
+      "valid": false
+    },
+    {
+      "core": "json_query",
+      "kind": "single",
+      "mutation": "derivation_swap_rehashed",
+      "path": "corpus/mutated/receipt_14_json_query__derivation_swap_rehashed.json",
+      "valid": false
+    },
+    {
+      "core": "json_query",
+      "kind": "single",
+      "mutation": "prompt_swap",
+      "path": "corpus/mutated/receipt_15_json_query__prompt_swap.json",
+      "valid": false
+    },
+    {
+      "core": "json_query",
+      "kind": "single",
+      "mutation": "derivation_swap",
+      "path": "corpus/mutated/receipt_15_json_query__derivation_swap.json",
+      "valid": false
+    },
+    {
+      "core": "json_query",
+      "kind": "single",
+      "mutation": "answer_change",
+      "path": "corpus/mutated/receipt_15_json_query__answer_change.json",
+      "valid": false
+    },
+    {
+      "core": "json_query",
+      "kind": "single",
+      "mutation": "derivation_hash",
+      "path": "corpus/mutated/receipt_15_json_query__derivation_hash.json",
+      "valid": false
+    },
+    {
+      "core": "json_query",
+      "kind": "single",
+      "mutation": "host_fingerprint",
+      "path": "corpus/mutated/receipt_15_json_query__host_fingerprint.json",
+      "valid": false
+    },
+    {
+      "core": "json_query",
+      "kind": "single",
+      "mutation": "core_spec_hash",
+      "path": "corpus/mutated/receipt_15_json_query__core_spec_hash.json",
+      "valid": false
+    },
+    {
+      "core": "json_query",
+      "kind": "single",
+      "mutation": "answer_change_rehashed",
+      "path": "corpus/mutated/receipt_15_json_query__answer_change_rehashed.json",
+      "valid": false
+    },
+    {
+      "core": "json_query",
+      "kind": "single",
+      "mutation": "derivation_swap_rehashed",
+      "path": "corpus/mutated/receipt_15_json_query__derivation_swap_rehashed.json",
+      "valid": false
+    },
+    {
+      "core": "py_ast_eval",
+      "kind": "single",
+      "mutation": "prompt_swap",
+      "path": "corpus/mutated/receipt_16_py_ast_eval__prompt_swap.json",
+      "valid": false
+    },
+    {
+      "core": "py_ast_eval",
+      "kind": "single",
+      "mutation": "derivation_swap",
+      "path": "corpus/mutated/receipt_16_py_ast_eval__derivation_swap.json",
+      "valid": false
+    },
+    {
+      "core": "py_ast_eval",
+      "kind": "single",
+      "mutation": "answer_change",
+      "path": "corpus/mutated/receipt_16_py_ast_eval__answer_change.json",
+      "valid": false
+    },
+    {
+      "core": "py_ast_eval",
+      "kind": "single",
+      "mutation": "derivation_hash",
+      "path": "corpus/mutated/receipt_16_py_ast_eval__derivation_hash.json",
+      "valid": false
+    },
+    {
+      "core": "py_ast_eval",
+      "kind": "single",
+      "mutation": "host_fingerprint",
+      "path": "corpus/mutated/receipt_16_py_ast_eval__host_fingerprint.json",
+      "valid": false
+    },
+    {
+      "core": "py_ast_eval",
+      "kind": "single",
+      "mutation": "core_spec_hash",
+      "path": "corpus/mutated/receipt_16_py_ast_eval__core_spec_hash.json",
+      "valid": false
+    },
+    {
+      "core": "py_ast_eval",
+      "kind": "single",
+      "mutation": "answer_change_rehashed",
+      "path": "corpus/mutated/receipt_16_py_ast_eval__answer_change_rehashed.json",
+      "valid": false
+    },
+    {
+      "core": "py_ast_eval",
+      "kind": "single",
+      "mutation": "derivation_swap_rehashed",
+      "path": "corpus/mutated/receipt_16_py_ast_eval__derivation_swap_rehashed.json",
+      "valid": false
+    },
+    {
+      "core": "py_ast_eval",
+      "kind": "single",
+      "mutation": "prompt_swap",
+      "path": "corpus/mutated/receipt_17_py_ast_eval__prompt_swap.json",
+      "valid": false
+    },
+    {
+      "core": "py_ast_eval",
+      "kind": "single",
+      "mutation": "derivation_swap",
+      "path": "corpus/mutated/receipt_17_py_ast_eval__derivation_swap.json",
+      "valid": false
+    },
+    {
+      "core": "py_ast_eval",
+      "kind": "single",
+      "mutation": "answer_change",
+      "path": "corpus/mutated/receipt_17_py_ast_eval__answer_change.json",
+      "valid": false
+    },
+    {
+      "core": "py_ast_eval",
+      "kind": "single",
+      "mutation": "derivation_hash",
+      "path": "corpus/mutated/receipt_17_py_ast_eval__derivation_hash.json",
+      "valid": false
+    },
+    {
+      "core": "py_ast_eval",
+      "kind": "single",
+      "mutation": "host_fingerprint",
+      "path": "corpus/mutated/receipt_17_py_ast_eval__host_fingerprint.json",
+      "valid": false
+    },
+    {
+      "core": "py_ast_eval",
+      "kind": "single",
+      "mutation": "core_spec_hash",
+      "path": "corpus/mutated/receipt_17_py_ast_eval__core_spec_hash.json",
+      "valid": false
+    },
+    {
+      "core": "py_ast_eval",
+      "kind": "single",
+      "mutation": "answer_change_rehashed",
+      "path": "corpus/mutated/receipt_17_py_ast_eval__answer_change_rehashed.json",
+      "valid": false
+    },
+    {
+      "core": "py_ast_eval",
+      "kind": "single",
+      "mutation": "derivation_swap_rehashed",
+      "path": "corpus/mutated/receipt_17_py_ast_eval__derivation_swap_rehashed.json",
+      "valid": false
+    },
+    {
+      "core": "regex_extract",
+      "kind": "single",
+      "mutation": "prompt_swap",
+      "path": "corpus/mutated/receipt_18_regex_extract__prompt_swap.json",
+      "valid": false
+    },
+    {
+      "core": "regex_extract",
+      "kind": "single",
+      "mutation": "derivation_swap",
+      "path": "corpus/mutated/receipt_18_regex_extract__derivation_swap.json",
+      "valid": false
+    },
+    {
+      "core": "regex_extract",
+      "kind": "single",
+      "mutation": "answer_change",
+      "path": "corpus/mutated/receipt_18_regex_extract__answer_change.json",
+      "valid": false
+    },
+    {
+      "core": "regex_extract",
+      "kind": "single",
+      "mutation": "derivation_hash",
+      "path": "corpus/mutated/receipt_18_regex_extract__derivation_hash.json",
+      "valid": false
+    },
+    {
+      "core": "regex_extract",
+      "kind": "single",
+      "mutation": "host_fingerprint",
+      "path": "corpus/mutated/receipt_18_regex_extract__host_fingerprint.json",
+      "valid": false
+    },
+    {
+      "core": "regex_extract",
+      "kind": "single",
+      "mutation": "core_spec_hash",
+      "path": "corpus/mutated/receipt_18_regex_extract__core_spec_hash.json",
+      "valid": false
+    },
+    {
+      "core": "regex_extract",
+      "kind": "single",
+      "mutation": "answer_change_rehashed",
+      "path": "corpus/mutated/receipt_18_regex_extract__answer_change_rehashed.json",
+      "valid": false
+    },
+    {
+      "core": "regex_extract",
+      "kind": "single",
+      "mutation": "derivation_swap_rehashed",
+      "path": "corpus/mutated/receipt_18_regex_extract__derivation_swap_rehashed.json",
+      "valid": false
+    },
+    {
+      "core": "regex_extract",
+      "kind": "single",
+      "mutation": "prompt_swap",
+      "path": "corpus/mutated/receipt_19_regex_extract__prompt_swap.json",
+      "valid": false
+    },
+    {
+      "core": "regex_extract",
+      "kind": "single",
+      "mutation": "derivation_swap",
+      "path": "corpus/mutated/receipt_19_regex_extract__derivation_swap.json",
+      "valid": false
+    },
+    {
+      "core": "regex_extract",
+      "kind": "single",
+      "mutation": "answer_change",
+      "path": "corpus/mutated/receipt_19_regex_extract__answer_change.json",
+      "valid": false
+    },
+    {
+      "core": "regex_extract",
+      "kind": "single",
+      "mutation": "derivation_hash",
+      "path": "corpus/mutated/receipt_19_regex_extract__derivation_hash.json",
+      "valid": false
+    },
+    {
+      "core": "regex_extract",
+      "kind": "single",
+      "mutation": "host_fingerprint",
+      "path": "corpus/mutated/receipt_19_regex_extract__host_fingerprint.json",
+      "valid": false
+    },
+    {
+      "core": "regex_extract",
+      "kind": "single",
+      "mutation": "core_spec_hash",
+      "path": "corpus/mutated/receipt_19_regex_extract__core_spec_hash.json",
+      "valid": false
+    },
+    {
+      "core": "regex_extract",
+      "kind": "single",
+      "mutation": "answer_change_rehashed",
+      "path": "corpus/mutated/receipt_19_regex_extract__answer_change_rehashed.json",
+      "valid": false
+    },
+    {
+      "core": "regex_extract",
+      "kind": "single",
+      "mutation": "derivation_swap_rehashed",
+      "path": "corpus/mutated/receipt_19_regex_extract__derivation_swap_rehashed.json",
+      "valid": false
+    },
+    {
+      "chain": "convert_then_eval",
+      "kind": "pipeline",
+      "mutation": "step_answer_change",
+      "path": "corpus/mutated/convert_then_eval__step_answer_change.json",
+      "valid": false
+    },
+    {
+      "chain": "convert_then_eval",
+      "kind": "pipeline",
+      "mutation": "step_derivation_swap",
+      "path": "corpus/mutated/convert_then_eval__step_derivation_swap.json",
+      "valid": false
+    },
+    {
+      "chain": "convert_then_eval",
+      "kind": "pipeline",
+      "mutation": "step_core_spec_hash",
+      "path": "corpus/mutated/convert_then_eval__step_core_spec_hash.json",
+      "valid": false
+    },
+    {
+      "chain": "convert_then_eval",
+      "kind": "pipeline",
+      "mutation": "program_digest",
+      "path": "corpus/mutated/convert_then_eval__program_digest.json",
+      "valid": false
+    },
+    {
+      "chain": "convert_then_eval",
+      "kind": "pipeline",
+      "mutation": "receipt_sha256",
+      "path": "corpus/mutated/convert_then_eval__receipt_sha256.json",
+      "valid": false
+    },
+    {
+      "chain": "convert_then_eval",
+      "kind": "pipeline",
+      "mutation": "step_derivation_swap_rehashed",
+      "path": "corpus/mutated/convert_then_eval__step_derivation_swap_rehashed.json",
+      "valid": false
+    },
+    {
+      "chain": "json_then_convert",
+      "kind": "pipeline",
+      "mutation": "step_answer_change",
+      "path": "corpus/mutated/json_then_convert__step_answer_change.json",
+      "valid": false
+    },
+    {
+      "chain": "json_then_convert",
+      "kind": "pipeline",
+      "mutation": "step_derivation_swap",
+      "path": "corpus/mutated/json_then_convert__step_derivation_swap.json",
+      "valid": false
+    },
+    {
+      "chain": "json_then_convert",
+      "kind": "pipeline",
+      "mutation": "step_core_spec_hash",
+      "path": "corpus/mutated/json_then_convert__step_core_spec_hash.json",
+      "valid": false
+    },
+    {
+      "chain": "json_then_convert",
+      "kind": "pipeline",
+      "mutation": "program_digest",
+      "path": "corpus/mutated/json_then_convert__program_digest.json",
+      "valid": false
+    },
+    {
+      "chain": "json_then_convert",
+      "kind": "pipeline",
+      "mutation": "receipt_sha256",
+      "path": "corpus/mutated/json_then_convert__receipt_sha256.json",
+      "valid": false
+    },
+    {
+      "chain": "json_then_convert",
+      "kind": "pipeline",
+      "mutation": "step_derivation_swap_rehashed",
+      "path": "corpus/mutated/json_then_convert__step_derivation_swap_rehashed.json",
+      "valid": false
+    },
+    {
+      "chain": "extract_then_date",
+      "kind": "pipeline",
+      "mutation": "step_answer_change",
+      "path": "corpus/mutated/extract_then_date__step_answer_change.json",
+      "valid": false
+    },
+    {
+      "chain": "extract_then_date",
+      "kind": "pipeline",
+      "mutation": "step_derivation_swap",
+      "path": "corpus/mutated/extract_then_date__step_derivation_swap.json",
+      "valid": false
+    },
+    {
+      "chain": "extract_then_date",
+      "kind": "pipeline",
+      "mutation": "step_core_spec_hash",
+      "path": "corpus/mutated/extract_then_date__step_core_spec_hash.json",
+      "valid": false
+    },
+    {
+      "chain": "extract_then_date",
+      "kind": "pipeline",
+      "mutation": "program_digest",
+      "path": "corpus/mutated/extract_then_date__program_digest.json",
+      "valid": false
+    },
+    {
+      "chain": "extract_then_date",
+      "kind": "pipeline",
+      "mutation": "receipt_sha256",
+      "path": "corpus/mutated/extract_then_date__receipt_sha256.json",
+      "valid": false
+    },
+    {
+      "chain": "extract_then_date",
+      "kind": "pipeline",
+      "mutation": "step_derivation_swap_rehashed",
+      "path": "corpus/mutated/extract_then_date__step_derivation_swap_rehashed.json",
+      "valid": false
+    }
+  ],
+  "format": "organforge-golden-receipt-corpus-v1",
+  "mutation_types_pipeline": [
+    "program_digest",
+    "receipt_sha256",
+    "step_answer_change",
+    "step_core_spec_hash",
+    "step_derivation_swap",
+    "step_derivation_swap_rehashed"
+  ],
+  "mutation_types_single": [
+    "answer_change",
+    "answer_change_rehashed",
+    "core_spec_hash",
+    "derivation_hash",
+    "derivation_swap",
+    "derivation_swap_rehashed",
+    "host_fingerprint",
+    "prompt_swap"
+  ],
+  "n_mutated": 178,
+  "n_valid": 50
+}

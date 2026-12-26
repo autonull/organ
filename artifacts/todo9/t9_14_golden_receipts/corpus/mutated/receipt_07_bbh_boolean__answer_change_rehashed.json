@@ -1,0 +1,18 @@
+{
+  "answer": "True",
+  "capability_id": "organforge-cpr-v10-expanded",
+  "certified": true,
+  "core": "bbh_boolean",
+  "core_id": "bbh_boolean",
+  "core_spec_sha256": "cb6e97a5101c6860d52c7f73fe829b5d457141691297f1f8f6c09be9255a3985",
+  "derivation": "expr: ( True or not False ) or False\nast_eval: True\nindependent_eval: True\nanswer: True",
+  "derivation_sha256": "9e6a3646754ae86e5c99f592fec93cb42bc2de9ba002080f74a12f8a55291bcf",
+  "expected": "999999",
+  "host_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "manifest_sha256": "3fb17420ba82c500c488e2ff72ebc6834d1781a7f24237d85eeadfa00db6e76a",
+  "program_digest": "3fb17420ba82c500c488e2ff72ebc6834d1781a7f24237d85eeadfa00db6e76a",
+  "prompt": "( True or not False ) or False is",
+  "reason": "dual_evaluator_certified",
+  "receipt_sha256": "9d6b5895d5f198ac423cd04c06a7810fe41a6faf4a16ce16d6a9aeb7f581b8a6",
+  "selector_token": "D"
+}

@@ -1,0 +1,199 @@
+{
+  "cores": {
+    "ast_boolean": {
+      "eval": 786,
+      "eval_cert_failures": 0,
+      "eval_certified": 786,
+      "eval_dual_disagreements": 0,
+      "generated": 2000,
+      "generated_cert_failures": 0,
+      "generated_certified": 2000,
+      "generated_dual_disagreements": 0,
+      "mutation_attempts": 4000,
+      "mutation_rejected": 4000
+    },
+    "bbh_boolean": {
+      "eval": 2,
+      "eval_cert_failures": 0,
+      "eval_certified": 2,
+      "eval_dual_disagreements": 0,
+      "generated": 2000,
+      "generated_cert_failures": 0,
+      "generated_certified": 2000,
+      "generated_dual_disagreements": 0,
+      "mutation_attempts": 4000,
+      "mutation_rejected": 4000
+    },
+    "date_arith": {
+      "eval": 12,
+      "eval_cert_failures": 0,
+      "eval_certified": 12,
+      "eval_dual_disagreements": 0,
+      "generated": 2000,
+      "generated_cert_failures": 0,
+      "generated_certified": 2000,
+      "generated_dual_disagreements": 0,
+      "mutation_attempts": 4000,
+      "mutation_rejected": 4000
+    },
+    "gsm8k_arith": {
+      "eval": 2,
+      "eval_cert_failures": 0,
+      "eval_certified": 2,
+      "eval_dual_disagreements": 0,
+      "generated": 2000,
+      "generated_cert_failures": 0,
+      "generated_certified": 2000,
+      "generated_dual_disagreements": 0,
+      "mutation_attempts": 4000,
+      "mutation_rejected": 4000
+    },
+    "json_query": {
+      "eval": 12,
+      "eval_cert_failures": 0,
+      "eval_certified": 12,
+      "eval_dual_disagreements": 0,
+      "generated": 2000,
+      "generated_cert_failures": 0,
+      "generated_certified": 2000,
+      "generated_dual_disagreements": 0,
+      "mutation_attempts": 4000,
+      "mutation_rejected": 4000
+    },
+    "py_ast_eval": {
+      "eval": 12,
+      "eval_cert_failures": 0,
+      "eval_certified": 12,
+      "eval_dual_disagreements": 0,
+      "generated": 2000,
+      "generated_cert_failures": 0,
+      "generated_certified": 2000,
+      "generated_dual_disagreements": 0,
+      "mutation_attempts": 4000,
+      "mutation_rejected": 4000
+    },
+    "regex_extract": {
+      "eval": 12,
+      "eval_cert_failures": 0,
+      "eval_certified": 12,
+      "eval_dual_disagreements": 0,
+      "generated": 2000,
+      "generated_cert_failures": 0,
+      "generated_certified": 2000,
+      "generated_dual_disagreements": 0,
+      "mutation_attempts": 4000,
+      "mutation_rejected": 4000
+    },
+    "unit_convert": {
+      "eval": 22,
+      "eval_cert_failures": 0,
+      "eval_certified": 22,
+      "eval_dual_disagreements": 0,
+      "generated": 2000,
+      "generated_cert_failures": 0,
+      "generated_certified": 2000,
+      "generated_dual_disagreements": 0,
+      "mutation_attempts": 4000,
+      "mutation_rejected": 4000
+    },
+    "z4_kv_arith": {
+      "eval": 786,
+      "eval_cert_failures": 0,
+      "eval_certified": 786,
+      "eval_dual_disagreements": 0,
+      "generated": 2000,
+      "generated_cert_failures": 0,
+      "generated_certified": 2000,
+      "generated_dual_disagreements": 0,
+      "mutation_attempts": 4000,
+      "mutation_rejected": 4000
+    },
+    "z8_ledger": {
+      "eval": 786,
+      "eval_cert_failures": 0,
+      "eval_certified": 786,
+      "eval_dual_disagreements": 0,
+      "generated": 2000,
+      "generated_cert_failures": 0,
+      "generated_certified": 2000,
+      "generated_dual_disagreements": 0,
+      "mutation_attempts": 4000,
+      "mutation_rejected": 4000
+    }
+  },
+  "failures": [],
+  "format": "organforge-t10-dual-core-check-v1",
+  "invariants": {
+    "2000_generated_per_core": true,
+    "all_10_cores_covered": true,
+    "all_eval_and_generated_certified": true,
+    "all_forced_disagreements_abstain": true,
+    "mutation_rejection_100pct": true,
+    "no_failures": true,
+    "zero_dual_disagreements": true
+  },
+  "n_per_core_generated": 2000,
+  "receipt_sha256": "c426e58355ecf59ec347bf9a4d90257609986ca2d3a95fb6408f2a30601d19e1",
+  "synthetic_forced_disagreement": {
+    "ast_boolean": {
+      "abstained": true,
+      "certified": false,
+      "reason": "dual_core_disagreement"
+    },
+    "bbh_boolean": {
+      "abstained": true,
+      "certified": false,
+      "reason": "dual_core_disagreement"
+    },
+    "date_arith": {
+      "abstained": true,
+      "certified": false,
+      "reason": "dual_core_disagreement"
+    },
+    "gsm8k_arith": {
+      "abstained": true,
+      "certified": false,
+      "reason": "dual_core_disagreement"
+    },
+    "json_query": {
+      "abstained": true,
+      "certified": false,
+      "reason": "dual_core_disagreement"
+    },
+    "py_ast_eval": {
+      "abstained": true,
+      "certified": false,
+      "reason": "dual_core_disagreement"
+    },
+    "regex_extract": {
+      "abstained": true,
+      "certified": false,
+      "reason": "dual_core_disagreement"
+    },
+    "unit_convert": {
+      "abstained": true,
+      "certified": false,
+      "reason": "dual_core_disagreement"
+    },
+    "z4_kv_arith": {
+      "abstained": true,
+      "certified": false,
+      "reason": "dual_core_disagreement"
+    },
+    "z8_ledger": {
+      "abstained": true,
+      "certified": false,
+      "reason": "dual_core_disagreement"
+    }
+  },
+  "totals": {
+    "cert_failures": 0,
+    "dual_disagreements": 0,
+    "eval": 2432,
+    "generated": 20000,
+    "mutation_attempts": 40000,
+    "mutation_rejected": 40000
+  },
+  "verdict": "PASS",
+  "wall_time_s": 6.373889
+}

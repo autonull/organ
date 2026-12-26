@@ -1,0 +1,18 @@
+{
+  "answer": "-25,60,561,61,20000",
+  "capability_id": "organforge-cpr-v10-expanded",
+  "certified": true,
+  "core": "regex_extract",
+  "core_id": "regex_extract",
+  "core_spec_sha256": "e409e93dfb4917f1f0ebf7aa55e0ba14e7a77ee196af51f22a7a2c54e607d708",
+  "derivation": "pattern: word\nmatches: alpha,gamma,item\nanswer: alpha,gamma,item",
+  "derivation_sha256": "55647504792d7fb7b7a241febaae52e45b55cba7200fe2616e3b50ae509c98d8",
+  "expected": "-25,60,561,61,20000",
+  "host_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "manifest_sha256": "3fb17420ba82c500c488e2ff72ebc6834d1781a7f24237d85eeadfa00db6e76a",
+  "program_digest": "3fb17420ba82c500c488e2ff72ebc6834d1781a7f24237d85eeadfa00db6e76a",
+  "prompt": "regex_extract pattern=integer text=v=-25 and n=60; v=561 and n=61; item 20000",
+  "reason": "exact_replay_certified",
+  "receipt_sha256": "5ec54b7a1c11ce1028583fb598d8cb008cfd09fb296004ebe495fa5cef96858a",
+  "selector_token": "J"
+}

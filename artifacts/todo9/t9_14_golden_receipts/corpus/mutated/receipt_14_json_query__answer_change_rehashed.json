@@ -1,0 +1,18 @@
+{
+  "answer": "486",
+  "capability_id": "organforge-cpr-v10-expanded",
+  "certified": true,
+  "core": "json_query",
+  "core_id": "json_query",
+  "core_spec_sha256": "bc7c2d77ace477691c2ace4d3456e521f8e48a247397542dccc0cfc34af56d77",
+  "derivation": "path: alpha.beta.1.gamma\nvalue: 486\nanswer: 486",
+  "derivation_sha256": "7f96b455db6176a1bb95bab0b54cea4ce7ac5cf55da87c97ad5f21140e023d6c",
+  "expected": "999999",
+  "host_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "manifest_sha256": "3fb17420ba82c500c488e2ff72ebc6834d1781a7f24237d85eeadfa00db6e76a",
+  "program_digest": "3fb17420ba82c500c488e2ff72ebc6834d1781a7f24237d85eeadfa00db6e76a",
+  "prompt": "json_query path=alpha.beta.1.gamma\njson: {\"alpha\": {\"beta\": [388, {\"gamma\": 486}]}, \"delta\": {\"epsilon\": \"blue\"}}",
+  "reason": "exact_replay_certified",
+  "receipt_sha256": "1dd653035c2d285ea6c17066f7bdcbe6e19f8dd3fa30da4df3df681d9564e7fe",
+  "selector_token": "H"
+}

@@ -1,0 +1,18 @@
+{
+  "answer": "765.854400000",
+  "capability_id": "organforge-cpr-v10-expanded",
+  "certified": true,
+  "core": "z4_kv_arith",
+  "core_id": "z4_kv_arith",
+  "core_spec_sha256": "f9bac03355419e43a375c9b4fed8b1c0ec08d07444bb07fcd9758f546bf0cf08",
+  "derivation": "<<(9.71 * 2)=19.420000000>>;<<((9.71 * 2) * 3)=58.260000000>>;<<(((9.71 * 2) * 3) + 7.96)=66.220000000>>;<<((((9.71 * 2) * 3) + 7.96) * 11.52)=762.854400000>>;<<(((((9.71 * 2) * 3) + 7.96) * 11.52) + 4)=766.854400000>>;<<((((((9.71 * 2) * 3) + 7.96) * 11.52) + 4) - 1)=765.854400000>>;answer:765.854400000",
+  "derivation_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "expected": "765.854400000",
+  "host_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "manifest_sha256": "3fb17420ba82c500c488e2ff72ebc6834d1781a7f24237d85eeadfa00db6e76a",
+  "program_digest": "3fb17420ba82c500c488e2ff72ebc6834d1781a7f24237d85eeadfa00db6e76a",
+  "prompt": "a=9.71; b=10.0; c=2.42; d=7.96; e=11.52; f=2.67; compute=((((((a * 2) * 3) + d) * e) + 4) - 1)\nDerive step by step using '<<expr=result>>' annotations. End with 'answer: <number>'.",
+  "reason": "exact_core_derivation",
+  "receipt_sha256": "73834182ae6acccdf1ccf2728305fabe3fed50ec35df8a96ffb8c16ad5c8e139",
+  "selector_token": "B"
+}

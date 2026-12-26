@@ -1,0 +1,18 @@
+{
+  "answer": "102.488740000",
+  "capability_id": "organforge-cpr-v10-expanded",
+  "certified": true,
+  "core": "z4_kv_arith",
+  "core_id": "z4_kv_arith",
+  "core_spec_sha256": "f9bac03355419e43a375c9b4fed8b1c0ec08d07444bb07fcd9758f546bf0cf08",
+  "derivation": "expr:(((True and True) or (True and True)) and (True and True));answer:True",
+  "derivation_sha256": "8ece6368fd1435ffff8fd833120de233e41781c9bdaa11333573e6d066463c1d",
+  "expected": "102.488740000",
+  "host_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "manifest_sha256": "3fb17420ba82c500c488e2ff72ebc6834d1781a7f24237d85eeadfa00db6e76a",
+  "program_digest": "3fb17420ba82c500c488e2ff72ebc6834d1781a7f24237d85eeadfa00db6e76a",
+  "prompt": "a=2.65; b=10.72; c=6.97; d=2.69; e=3.33; f=6.41; compute=(((((a * b) + c) - 4) * e) - 2)\nDerive step by step using '<<expr=result>>' annotations. End with 'answer: <number>'.",
+  "reason": "exact_core_derivation",
+  "receipt_sha256": "1faa1aae48a9d17c81d331573daab959bab6e82ff8c917590a47c0f61d9ec10d",
+  "selector_token": "B"
+}

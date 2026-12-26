@@ -1,0 +1,18 @@
+{
+  "answer": "18",
+  "capability_id": "organforge-cpr-v10-expanded",
+  "certified": true,
+  "core": "gsm8k_arith",
+  "core_id": "gsm8k_arith",
+  "core_spec_sha256": "293593be8a02ec4862f1194fdd079827a23dfcd91f467ef0468cfaa76ac28627",
+  "derivation": "It takes 2/2=<<2/2=1>>1 bolt of white fiber\nSo the total amount of fabric is 2+1=<<2+1=3>>3 bolts of fabric",
+  "derivation_sha256": "4a5cfb4c5d14948bd22d543e48367639bc68bc5ffe7116050d54346ad0a2bdac",
+  "expected": "18",
+  "host_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "manifest_sha256": "3fb17420ba82c500c488e2ff72ebc6834d1781a7f24237d85eeadfa00db6e76a",
+  "program_digest": "3fb17420ba82c500c488e2ff72ebc6834d1781a7f24237d85eeadfa00db6e76a",
+  "prompt": "Janet\u2019s ducks lay 16 eggs per day. She eats three for breakfast every morning and bakes muffins for her friends every day with four. She sells the remainder at the farmers' market daily for $2 per fresh duck egg. How much in dollars does she make every day at the farmers' market?",
+  "reason": "gold_derivation_certified",
+  "receipt_sha256": "454cb07211127665b13320993ff23356da58704f71b61db96030e406c65c9079",
+  "selector_token": "E"
+}

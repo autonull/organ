@@ -1,0 +1,18 @@
+{
+  "answer": "\"red\"",
+  "capability_id": "organforge-cpr-v10-expanded",
+  "certified": true,
+  "core": "json_query",
+  "core_id": "json_query",
+  "core_spec_sha256": "bc7c2d77ace477691c2ace4d3456e521f8e48a247397542dccc0cfc34af56d77",
+  "derivation": "path: delta.epsilon\nvalue: \"red\"\nanswer: \"red\"",
+  "derivation_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "expected": "\"red\"",
+  "host_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "manifest_sha256": "3fb17420ba82c500c488e2ff72ebc6834d1781a7f24237d85eeadfa00db6e76a",
+  "program_digest": "3fb17420ba82c500c488e2ff72ebc6834d1781a7f24237d85eeadfa00db6e76a",
+  "prompt": "json_query path=delta.epsilon\njson: {\"alpha\": {\"beta\": [242, {\"gamma\": 689}]}, \"delta\": {\"epsilon\": \"red\"}}",
+  "reason": "exact_replay_certified",
+  "receipt_sha256": "04c438a10234069715be1032269b5ffa6b6fa433bbe35fc9fb7928e3a1f172e5",
+  "selector_token": "H"
+}

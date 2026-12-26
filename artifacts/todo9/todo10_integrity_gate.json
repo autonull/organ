@@ -1,7 +1,7 @@
 {
   "checks": {
     "artifacts": {
-      "checked": 243,
+      "checked": 245,
       "failed": 0,
       "ok": true
     },
@@ -34,7 +34,7 @@
     },
     "pytest": {
       "ok": true,
-      "tail": "608 passed, 89 skipped in 168.13s (0:02:48)"
+      "tail": "620 passed, 89 skipped in 96.91s (0:01:36)"
     },
     "sealed_verdicts": {
       "ok": true,
@@ -55,6 +55,16 @@
           "ok": true
         },
         "t9_13_certified_pipelines/report.json": {
+          "actual": "PASS",
+          "expected": "PASS",
+          "ok": true
+        },
+        "t9_14_golden_receipts/report.json": {
+          "actual": "PASS",
+          "expected": "PASS",
+          "ok": true
+        },
+        "t9_15_dual_core_check/report.json": {
           "actual": "PASS",
           "expected": "PASS",
           "ok": true

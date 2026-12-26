@@ -17,6 +17,7 @@ from organforge.grounding.exact_core_solver import solve_boolean_expression, ver
 from organforge.grounding.exact_cores_extra import (
     SOLVERS as EXTRA_SOLVERS, certify as certify_extra,
 )
+from organforge.grounding import dual_core
 from organforge.grounding.t9_verifier import certify as certify_curriculum
 
 ABSTAIN_TOKEN = "Q"
@@ -232,6 +233,13 @@ def certify_core(
         reason = cert["reason"]
     else:
         return {**base, "reason": "unknown_core"}
+    if ok:
+        dual = dual_core.dual_check(
+            core_id, prompt, derivation=derivation, gold_answer=str(expected),
+            primary_answer=str(trusted),
+        )
+        if not dual["agreed"]:
+            return {**base, "reason": dual["reason"]}
     return {
         **base,
         "answer": str(expected),

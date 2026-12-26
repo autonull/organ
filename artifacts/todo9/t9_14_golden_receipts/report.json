@@ -1,0 +1,57 @@
+{
+  "chains": [
+    "convert_then_eval",
+    "extract_then_date",
+    "json_then_convert"
+  ],
+  "cores": [
+    "ast_boolean",
+    "bbh_boolean",
+    "date_arith",
+    "gsm8k_arith",
+    "json_query",
+    "py_ast_eval",
+    "regex_extract",
+    "unit_convert",
+    "z4_kv_arith",
+    "z8_ledger"
+  ],
+  "failures": [],
+  "format": "organforge-t10-golden-receipts-v1",
+  "invariants": {
+    "all_10_cores_represented": true,
+    "all_3_chains_represented": true,
+    "all_mutated_rejected": true,
+    "all_valid_verified": true,
+    "cli_mutation_rejected": true,
+    "cli_verify_ok": true,
+    "no_failures": true,
+    "runs_under_10s_cpu": true
+  },
+  "mutated_rejected": 178,
+  "mutation_types_pipeline": [
+    "program_digest",
+    "receipt_sha256",
+    "step_answer_change",
+    "step_core_spec_hash",
+    "step_derivation_swap",
+    "step_derivation_swap_rehashed"
+  ],
+  "mutation_types_single": [
+    "answer_change",
+    "answer_change_rehashed",
+    "core_spec_hash",
+    "derivation_hash",
+    "derivation_swap",
+    "derivation_swap_rehashed",
+    "host_fingerprint",
+    "prompt_swap"
+  ],
+  "n_mutated": 178,
+  "n_valid": 50,
+  "receipt_sha256": "eb214c0f0e7038ed5ff71cba898ac1c4902d2e2d6a84976665855e1df5db45a8",
+  "valid_verified": 50,
+  "verdict": "PASS",
+  "verify_seconds": 0.06504,
+  "wall_time_s": 6.605967
+}

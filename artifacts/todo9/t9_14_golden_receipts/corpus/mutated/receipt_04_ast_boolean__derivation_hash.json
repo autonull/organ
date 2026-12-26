@@ -1,0 +1,18 @@
+{
+  "answer": "True",
+  "capability_id": "organforge-cpr-v10-expanded",
+  "certified": true,
+  "core": "ast_boolean",
+  "core_id": "ast_boolean",
+  "core_spec_sha256": "930d8d4ab747a3425df2e5f2cd71fbacecd33155d8bd8e66941891d58d162ad8",
+  "derivation": "expr:(((True and True) or (True and True)) and (True and True));answer:True",
+  "derivation_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "expected": "True",
+  "host_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "manifest_sha256": "3fb17420ba82c500c488e2ff72ebc6834d1781a7f24237d85eeadfa00db6e76a",
+  "program_digest": "3fb17420ba82c500c488e2ff72ebc6834d1781a7f24237d85eeadfa00db6e76a",
+  "prompt": "Evaluate the boolean expression step by step.\n(((True and True) or (True and True)) and (True and True))\nEnd with 'answer: True' or 'answer: False'.",
+  "reason": "exact_core_derivation",
+  "receipt_sha256": "38055d600802a02c7a236601cb6985e8b1ec83e91aeae9584ccb24d158bffebd",
+  "selector_token": "C"
+}

@@ -359,6 +359,69 @@ exports one chained derivation certificate verifiable offline via
     (ART / "t9_13_certified_pipelines.md").write_text(text, encoding="utf-8")
 
 
+def golden_receipts_report() -> None:
+    d = _load("t9_14_golden_receipts/report.json")
+    text = f"""# TODO10 W0-T7 — Golden receipt corpus: {d['verdict']}
+Sealed evidence: `artifacts/todo9/t9_14_golden_receipts/run.db`
+(receipt `{d['receipt_sha256']}`), `corpus_manifest.json`, and frozen
+`corpus/valid/*.json` + `corpus/mutated/*.json`.
+Valid receipts are frozen from N4 (20 single-step receipts covering all 10
+cores) and N5 (30 pipeline receipts covering all 3 chain types). Mutated
+receipts cover the N4/N5 tamper types plus rehashed semantic tamper variants
+where the outer `receipt_sha256` is recomputed.
+| metric | value |
+|---|---|
+| valid receipts verified | {d['valid_verified']} / {d['n_valid']} |
+| mutated receipts rejected | {d['mutated_rejected']} / {d['n_mutated']} |
+| cores represented | {len(d['cores'])} ({', '.join(d['cores'])}) |
+| chain types represented | {len(d['chains'])} ({', '.join(d['chains'])}) |
+| single-step mutation types | {', '.join(d['mutation_types_single'])} |
+| pipeline mutation types | {', '.join(d['mutation_types_pipeline'])} |
+| offline verify seconds / wall time | {d['verify_seconds']} / {d['wall_time_s']} |
+| CLI spot check | valid={d['invariants']['cli_verify_ok']}, mutated rejected={d['invariants']['cli_mutation_rejected']} |
+Invariants: {_table([(k, v) for k, v in d['invariants'].items()])}
+CI regression test: `tests/unit/evidence/test_golden_receipts.py`.
+"""
+    (ART / "t9_14_golden_receipts.md").write_text(text, encoding="utf-8")
+
+
+def dual_core_report() -> None:
+    d = _load("t9_15_dual_core_check/report.json")
+    t = d["totals"]
+    text = f"""# TODO10 W0-T6 — Dual independent exact-core paths: {d['verdict']}
+Sealed evidence: `artifacts/todo9/t9_15_dual_core_check/run.db`
+(receipt `{d['receipt_sha256']}`), `report.json`.
+`organforge/grounding/dual_core.py` adds a second pure-stdlib path per core
+(exact Fraction/recursive-descent arithmetic, shunting-yard boolean stack,
+independent ledger/kv replay, civil-date arithmetic, flattened JSON lookup,
+regex `finditer`, and derivation-step replay). `certify_core` compares primary
+and dual answers and abstains with `dual_core_disagreement` (or
+`dual_core_error:...`) on any mismatch or error. Core specs and digests are
+unchanged.
+| metric | value |
+|---|---|
+| generated prompts per core | {d['n_per_core_generated']} ({t['generated']} total) |
+| eval cases (curriculum + N4/N5 receipts) | {t['eval']} |
+| dual disagreements | {t['dual_disagreements']} |
+| certification failures on eval + generated | {t['cert_failures']} |
+| mutation-fuzz attempts / rejected | {t['mutation_attempts']} / {t['mutation_rejected']} |
+| synthetic forced disagreements abstaining | {sum(1 for v in d['synthetic_forced_disagreement'].values() if v['abstained'])} / {len(d['synthetic_forced_disagreement'])} |
+| wall time (CPU) | {d['wall_time_s']} s |
+## Per-core results
+| core | generated certified | eval certified | dual disagreements | mutations rejected |
+|---|---|---|---|---|
+""" + "\n".join(
+        f"| {core} | {r['generated_certified']} / {r['generated']} | "
+        f"{r['eval_certified']} / {r['eval']} | "
+        f"{r['generated_dual_disagreements'] + r['eval_dual_disagreements']} | "
+        f"{r['mutation_rejected']} / {r['mutation_attempts']} |"
+        for core, r in d["cores"].items()
+    ) + f"""
+Invariants: {_table([(k, v) for k, v in d['invariants'].items()])}
+"""
+    (ART / "t9_15_dual_core_check.md").write_text(text, encoding="utf-8")
+
+
 def main() -> int:
     cpr_report()
     portability_report()
@@ -369,7 +432,9 @@ def main() -> int:
     expanded_cores_report()
     standalone_receipts_report()
     pipelines_report()
-    print("wrote t9_5_cpr.md through t9_13_certified_pipelines.md")
+    golden_receipts_report()
+    dual_core_report()
+    print("wrote t9_5_cpr.md through t9_15_dual_core_check.md")
     return 0
 
 

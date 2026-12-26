@@ -1,0 +1,18 @@
+{
+  "answer": "132",
+  "capability_id": "organforge-cpr-v10-expanded",
+  "certified": true,
+  "core": "z8_ledger",
+  "core_id": "z8_ledger",
+  "core_spec_sha256": "be6e8db48f5b7b1977fb9a357f7189d2d291fe4b2aa824210bbb7fa434b19669",
+  "derivation": "s0=77;s1=36;s2=10;s3=-16;s4=30;s5=53;s6=80;s7=104;s8=132;answer:132",
+  "derivation_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "expected": "132",
+  "host_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "manifest_sha256": "3fb17420ba82c500c488e2ff72ebc6834d1781a7f24237d85eeadfa00db6e76a",
+  "program_digest": "3fb17420ba82c500c488e2ff72ebc6834d1781a7f24237d85eeadfa00db6e76a",
+  "prompt": "ledger balance=77; WITHDRAW 41; WITHDRAW 26; WITHDRAW 26; DEPOSIT 46; DEPOSIT 23; DEPOSIT 27; DEPOSIT 24; DEPOSIT 28; question=final_balance\nDerive step by step. End with 'answer: <number>'.",
+  "reason": "exact_core_derivation",
+  "receipt_sha256": "c2995012ed84b66d08b0cb3b4959fbad8ab6f0fc8616a97e124b697fb3103c8b",
+  "selector_token": "A"
+}

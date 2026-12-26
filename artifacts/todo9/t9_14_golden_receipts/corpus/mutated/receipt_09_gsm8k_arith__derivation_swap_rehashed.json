@@ -1,0 +1,18 @@
+{
+  "answer": "3",
+  "capability_id": "organforge-cpr-v10-expanded",
+  "certified": true,
+  "core": "gsm8k_arith",
+  "core_id": "gsm8k_arith",
+  "core_spec_sha256": "293593be8a02ec4862f1194fdd079827a23dfcd91f467ef0468cfaa76ac28627",
+  "derivation": "from: h\nto: min\nrule: 3600/60\nvalue: 22920\nanswer: 22920",
+  "derivation_sha256": "0da65d0bc47f8c73e61ce8342b79854e0642c1c4a863cfefa9b7d00d3823767e",
+  "expected": "3",
+  "host_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "manifest_sha256": "3fb17420ba82c500c488e2ff72ebc6834d1781a7f24237d85eeadfa00db6e76a",
+  "program_digest": "3fb17420ba82c500c488e2ff72ebc6834d1781a7f24237d85eeadfa00db6e76a",
+  "prompt": "A robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?",
+  "reason": "gold_derivation_certified",
+  "receipt_sha256": "f92df4897a946003c1a13ec1283f0a48ccc198d54eda0c5e20f7a9eca6df35f6",
+  "selector_token": "E"
+}

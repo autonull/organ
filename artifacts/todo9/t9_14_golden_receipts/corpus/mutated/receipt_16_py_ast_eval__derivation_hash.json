@@ -1,0 +1,18 @@
+{
+  "answer": "5.5",
+  "capability_id": "organforge-cpr-v10-expanded",
+  "certified": true,
+  "core": "py_ast_eval",
+  "core_id": "py_ast_eval",
+  "core_spec_sha256": "3e2b793c7d996d359d096b9d63677512d31d0c705cd0c61ff5a9233fa3d85bb1",
+  "derivation": "expr: (21 - 10) / 2\nast_eval: 5.5\nexact_eval: 5.5\nanswer: 5.5",
+  "derivation_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "expected": "5.5",
+  "host_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "manifest_sha256": "3fb17420ba82c500c488e2ff72ebc6834d1781a7f24237d85eeadfa00db6e76a",
+  "program_digest": "3fb17420ba82c500c488e2ff72ebc6834d1781a7f24237d85eeadfa00db6e76a",
+  "prompt": "py_ast_eval expr=(21 - 10) / 2",
+  "reason": "exact_replay_certified",
+  "receipt_sha256": "106dcbd4277a1d0cd42bcd1693de7fa8ea3e15bba562a8dbf42e877dc2dd17e4",
+  "selector_token": "I"
+}

@@ -1,0 +1,18 @@
+{
+  "answer": "39",
+  "capability_id": "organforge-cpr-v10-expanded",
+  "certified": true,
+  "core": "date_arith",
+  "core_id": "date_arith",
+  "core_spec_sha256": "03e4ef343c408a6fc6c2156e27e602af8e51f10e88907158157bce7a23e3a9d4",
+  "derivation": "start: 2024-03-29\nop: sub_days\nvalue: 16\nresult: 2024-03-13\nanswer: 2024-03-13",
+  "derivation_sha256": "e1339ae436b46d958f09b60cdfbf83c1da8bbd1a95a721dfb81123e64c15dc71",
+  "expected": "39",
+  "host_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "manifest_sha256": "3fb17420ba82c500c488e2ff72ebc6834d1781a7f24237d85eeadfa00db6e76a",
+  "program_digest": "3fb17420ba82c500c488e2ff72ebc6834d1781a7f24237d85eeadfa00db6e76a",
+  "prompt": "date_arith start=2027-10-27 op=days_between end=2027-12-05",
+  "reason": "exact_replay_certified",
+  "receipt_sha256": "7b423c4e5563bee3f16474002aa58b7f1381f313ebe733bd094f808ed7e40c18",
+  "selector_token": "G"
+}
