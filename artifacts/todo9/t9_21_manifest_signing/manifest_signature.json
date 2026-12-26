@@ -1,0 +1,9 @@
+{
+  "algorithm": "Ed25519",
+  "format": "organforge-manifest-signature-v1",
+  "key_id": "17d004c0766810b93843b727f43f08e18d36314dc579cb8acabda64b7b2e637f",
+  "program_digest": "e11e91a65361dc472e226bce9c735f5597690365127b37c119291f1417514474",
+  "program_id": "organforge-cpr-v10-ops12",
+  "public_key": "ccd7G9jyjXvTPVeZKPKabSrJo4PlZsYhAs8zcp4lEzM=",
+  "signature": "vBt8cvS9T0/26tFA8DN7qOsIjuD1cxGPS+yolKCsbjIdS6Muh06Pbkq+2NMfLfIoUGEN16tglFj6uTYqRB8LDw=="
+}

@@ -1,0 +1,41 @@
+{
+  "answer": "[[\"Noah33\",98],[\"Jack37\",95],[\"Owen35\",88],[\"Owen41\",85],[\"Eve40\",79]]",
+  "capability_id": "organforge-cpr-v10-ops12",
+  "certified": true,
+  "core": "sql_query",
+  "core_id": "sql_query",
+  "core_spec_sha256": "a840bb6633719fc2602a98e9a983ea6e9080ee32e8b76cfa31c4bf5607320d6b",
+  "derivation": "query: SELECT name, score FROM students WHERE score >= 78 ORDER BY score DESC, name ASC\ncolumns: [\"name\",\"score\"]\nrows: [[\"Noah33\",98],[\"Jack37\",95],[\"Owen35\",88],[\"Owen41\",85],[\"Eve40\",79]]\nanswer: [[\"Noah33\",98],[\"Jack37\",95],[\"Owen35\",88],[\"Owen41\",85],[\"Eve40\",79]]",
+  "derivation_sha256": "815b122c4135a2b04085c83ac8ca4e41135c114b85bb03c20ca806d397cf2cce",
+  "expected": "[[\"Noah33\",98],[\"Jack37\",95],[\"Owen35\",88],[\"Owen41\",85],[\"Eve40\",79]]",
+  "host_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "manifest_sha256": "e11e91a65361dc472e226bce9c735f5597690365127b37c119291f1417514474",
+  "merkle": {
+    "event_hash": "6aa63780ef28a88bc11d9e8c900c2c05b3432fb1bd37e4aead3ae94e3527ccf8",
+    "event_seq": 21,
+    "event_type": "capability.certified_serve",
+    "format": "organforge-event-merkle-receipt-v1",
+    "leaf_hash": "2aa79613303eb5091274bcd7185e7cc9428f4523650cf4fc2a4630c22b45a8ab",
+    "leaf_index": 20,
+    "leaf_value": "6aa63780ef28a88bc11d9e8c900c2c05b3432fb1bd37e4aead3ae94e3527ccf8",
+    "payload_sha256": "f72808bfdea96831deab05440bdf3460159c453e725b9f9a71050d8d1351c582",
+    "prev_hash": "f69ea460a974f70e59fd8ee26d1de976071ad25ab8edf56472ada441bcc1f063",
+    "proof": [
+      {
+        "hash": "c12796098c697bba754cbbc0e4b2afc4a574dd511c01eb97dce3fad1c0ce241f",
+        "side": "left"
+      },
+      {
+        "hash": "cb7cb6aff14dac1697b2ce51ae59a9bf092d049630559570f58d46ba9d30653a",
+        "side": "left"
+      }
+    ],
+    "root": "9f82f586e3d535b44122b1cde3935c054d04a3a6dcd1e233fddaeb271c31812f",
+    "tree_size": 21
+  },
+  "program_digest": "e11e91a65361dc472e226bce9c735f5597690365127b37c119291f1417514474",
+  "prompt": "sql_query table=students\nrows: [{\"id\":1,\"name\":\"Gina32\",\"score\":52,\"team\":\"blue\"},{\"id\":2,\"name\":\"Noah33\",\"score\":98,\"team\":\"blue\"},{\"id\":3,\"name\":\"Alice34\",\"score\":37,\"team\":\"red\"},{\"id\":4,\"name\":\"Owen35\",\"score\":88,\"team\":\"red\"},{\"id\":5,\"name\":\"Eve36\",\"score\":70,\"team\":\"blue\"},{\"id\":6,\"name\":\"Jack37\",\"score\":95,\"team\":\"red\"},{\"id\":7,\"name\":\"Liam38\",\"score\":73,\"team\":\"red\"},{\"id\":8,\"name\":\"Noah39\",\"score\":64,\"team\":\"blue\"},{\"id\":9,\"name\":\"Eve40\",\"score\":79,\"team\":\"blue\"},{\"id\":10,\"name\":\"Owen41\",\"score\":85,\"team\":\"blue\"},{\"id\":11,\"name\":\"Bob42\",\"score\":45,\"team\":\"red\"}]\nquery: SELECT name, score FROM students WHERE score >= 78 ORDER BY score DESC, name ASC",
+  "reason": "exact_replay_certified",
+  "receipt_sha256": "3e34c0c2f430bdf9dd072cb35bba77e019e7626f734a138c52c2945210f76545",
+  "selector_token": "K"
+}

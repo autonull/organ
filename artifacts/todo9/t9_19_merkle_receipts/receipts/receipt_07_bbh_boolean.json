@@ -1,0 +1,45 @@
+{
+  "answer": "True",
+  "capability_id": "organforge-cpr-v10-ops12",
+  "certified": true,
+  "core": "bbh_boolean",
+  "core_id": "bbh_boolean",
+  "core_spec_sha256": "cb6e97a5101c6860d52c7f73fe829b5d457141691297f1f8f6c09be9255a3985",
+  "derivation": "expr: ( True or not False ) or False\nast_eval: True\nindependent_eval: True\nanswer: True",
+  "derivation_sha256": "9e6a3646754ae86e5c99f592fec93cb42bc2de9ba002080f74a12f8a55291bcf",
+  "expected": "True",
+  "host_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "manifest_sha256": "e11e91a65361dc472e226bce9c735f5597690365127b37c119291f1417514474",
+  "merkle": {
+    "event_hash": "bc8db49272c7faf5f461856feb762727f1fe667cdae42e0aa901e8c00ee0abc7",
+    "event_seq": 8,
+    "event_type": "capability.certified_serve",
+    "format": "organforge-event-merkle-receipt-v1",
+    "leaf_hash": "01b2696a40729bde299f7612ca33bbcabf4360721e096dcff4514ddadcc9f54d",
+    "leaf_index": 7,
+    "leaf_value": "bc8db49272c7faf5f461856feb762727f1fe667cdae42e0aa901e8c00ee0abc7",
+    "payload_sha256": "82327ce955cfa166573c38f0a03887e400dc5219331f5a35789e5ae313ee4ff5",
+    "prev_hash": "f447d20ac244b5661066259aec72b37ef3c28909a3171c864a8d9e9a3fdb6061",
+    "proof": [
+      {
+        "hash": "d82efab50f6960369c0994b7d19a46ffabccb9244f8b9052e7446ecbc15a7b54",
+        "side": "left"
+      },
+      {
+        "hash": "5c0d73a34651156a5aad5eefd1c7e013f6982607677139e382c33b742d6cfabb",
+        "side": "left"
+      },
+      {
+        "hash": "063b812d2961c67fc018c310b27449eb3443eb3f18767cb1b3470bdb30972d64",
+        "side": "left"
+      }
+    ],
+    "root": "bafae0816670f85baf129e50ffb3aa80250a8acff6555d53980980da8b7579cc",
+    "tree_size": 8
+  },
+  "program_digest": "e11e91a65361dc472e226bce9c735f5597690365127b37c119291f1417514474",
+  "prompt": "( True or not False ) or False is",
+  "reason": "dual_evaluator_certified",
+  "receipt_sha256": "26fe9efad441c6282b062fb0369f704e247ccbab6be87ef4a73e811e2651474a",
+  "selector_token": "D"
+}

@@ -1,0 +1,45 @@
+{
+  "answer": "2027-02-18",
+  "capability_id": "organforge-cpr-v10-ops12",
+  "certified": true,
+  "core": "date_arith",
+  "core_id": "date_arith",
+  "core_spec_sha256": "03e4ef343c408a6fc6c2156e27e602af8e51f10e88907158157bce7a23e3a9d4",
+  "derivation": "start: 2027-05-17\nop: sub_days\nvalue: 88\nresult: 2027-02-18\nanswer: 2027-02-18",
+  "derivation_sha256": "e37011193780953768fef1386a414a1973f83ee8d4f40586c018225299fac93a",
+  "expected": "2027-02-18",
+  "host_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "manifest_sha256": "e11e91a65361dc472e226bce9c735f5597690365127b37c119291f1417514474",
+  "merkle": {
+    "event_hash": "33086391dd880c62fddd2ce28a2c829b97339098edb2d63882c3545c0002b2f1",
+    "event_seq": 14,
+    "event_type": "capability.certified_serve",
+    "format": "organforge-event-merkle-receipt-v1",
+    "leaf_hash": "379360cf92b3ac43a3ac174313dd59bde175460661d2690a08a66a7e280035ca",
+    "leaf_index": 13,
+    "leaf_value": "33086391dd880c62fddd2ce28a2c829b97339098edb2d63882c3545c0002b2f1",
+    "payload_sha256": "bf015d7f8bb81c0d7acc85cc501c526c1dfd36f5f6b1e81e41b36ed12107009a",
+    "prev_hash": "2eeff2c568c5b527636cc929578cada470d635e2e527a4e7e4d8c88aa025ba3d",
+    "proof": [
+      {
+        "hash": "d1a31a9614e812126cd7c5a8183c4cdfcf7dc2fc96f04cf3b82c3848a1b0f728",
+        "side": "left"
+      },
+      {
+        "hash": "c1c7b4a7bc6e0ce120d8e730947ee5b5a1bf36f77cc4e206152d59f0ad527bf0",
+        "side": "left"
+      },
+      {
+        "hash": "afdfa70ebb4b4018a1cc614b7994417f7c38dae09bce2ceb7178f31465c47550",
+        "side": "left"
+      }
+    ],
+    "root": "f76216a2f59f400ae1ab777b87ba1c6a21cd7dd87395943d185c8126d2a83143",
+    "tree_size": 14
+  },
+  "program_digest": "e11e91a65361dc472e226bce9c735f5597690365127b37c119291f1417514474",
+  "prompt": "date_arith start=2027-05-17 op=sub_days value=88",
+  "reason": "exact_replay_certified",
+  "receipt_sha256": "76b8c2e0c38e1d8563af606176f01b55e0755a054dbc4186bab22aba409b8f99",
+  "selector_token": "G"
+}

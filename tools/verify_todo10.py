@@ -27,6 +27,9 @@ EXPECTED_VERDICTS = {
     "t9_16_ops_cores/report.json": "PASS",
     "t9_17_pipeline_planner/report.json": "PASS",
     "t9_18_paraphrase_robustness/report.json": "PASS",
+    "t9_19_merkle_receipts/report.json": "PASS",
+    "t9_20_multi_host_agreement/report.json": "PASS",
+    "t9_21_manifest_signing/report.json": "PASS",
 }
 
 

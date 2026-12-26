@@ -1,0 +1,45 @@
+{
+  "answer": "2001:db8:efff:ffff:ffff:ffff:ffff:ffff",
+  "capability_id": "organforge-cpr-v10-ops12",
+  "certified": true,
+  "core": "cidr_arith",
+  "core_id": "cidr_arith",
+  "core_spec_sha256": "74f2cf7a78d368e21221c24e19765999b26946f071e9d56edbd3edbcff0f738c",
+  "derivation": "op: broadcast\ncidr: 2001:db8:e000::/36\nresult: 2001:db8:efff:ffff:ffff:ffff:ffff:ffff\nanswer: 2001:db8:efff:ffff:ffff:ffff:ffff:ffff",
+  "derivation_sha256": "120fdc0296bdc2008b2a99953eb3455a6904613a55ea6511d49880b4cf469659",
+  "expected": "2001:db8:efff:ffff:ffff:ffff:ffff:ffff",
+  "host_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "manifest_sha256": "e11e91a65361dc472e226bce9c735f5597690365127b37c119291f1417514474",
+  "merkle": {
+    "event_hash": "50251e1c6b77ae84b8486f576b7b7cbf7f6ff544a2c18dd1729ace19be5bc3a0",
+    "event_seq": 23,
+    "event_type": "capability.certified_serve",
+    "format": "organforge-event-merkle-receipt-v1",
+    "leaf_hash": "5dee8979b4892e4a693d5337eb0832b5129235c75d0a72c1347ebfa5a35f9c98",
+    "leaf_index": 22,
+    "leaf_value": "50251e1c6b77ae84b8486f576b7b7cbf7f6ff544a2c18dd1729ace19be5bc3a0",
+    "payload_sha256": "52f88d50ce13ef42887656fdcf1e307ca667b9e27d8977dc48a78358c38a97a0",
+    "prev_hash": "727b6340505ab8c5366fdea0b57bce2d7cc1e1137a357f5e6a0eef50217c5d06",
+    "proof": [
+      {
+        "hash": "54a1553f3f9b187cba11763ddd793016d679a5c70a0c1d4c8aa1ce5eec266114",
+        "side": "left"
+      },
+      {
+        "hash": "c12796098c697bba754cbbc0e4b2afc4a574dd511c01eb97dce3fad1c0ce241f",
+        "side": "left"
+      },
+      {
+        "hash": "cb7cb6aff14dac1697b2ce51ae59a9bf092d049630559570f58d46ba9d30653a",
+        "side": "left"
+      }
+    ],
+    "root": "d721051652986bc376719c88e8f7b3e64c011f93d2f3ce8c9d749176f3cb88c3",
+    "tree_size": 23
+  },
+  "program_digest": "e11e91a65361dc472e226bce9c735f5597690365127b37c119291f1417514474",
+  "prompt": "cidr_arith op=broadcast cidr=2001:db8:e000::/36",
+  "reason": "exact_replay_certified",
+  "receipt_sha256": "39200dd067948687879de002cad5594758a2972ed9f2135b63200d2052f331cd",
+  "selector_token": "L"
+}

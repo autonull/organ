@@ -1,12 +1,13 @@
 # TODO10.md — OrganForge v10: Portable Certified Control Programs
 
-**Plan revision:** v10.6 (Wave 1 sealed; next wave W2)
+**Plan revision:** v10.7 (Wave 2 sealed; next wave W3)
 **Prepared:** 2026-12-26 · **Status:** §4 breakthrough MET; P0–P3, N1–N5, T7,
-T6, C1+C2, C5, R1 sealed; 248 bundles, 634 tests, integrity gate PASS; next
-wave W2 in §4.
+T6, C1+C2, C5, R1, T2, T1, T3 sealed; 255 bundles, 652 tests, integrity gate
+PASS; next wave W3 in §4.
 **Baseline:** `453ab6c` / TODO9 v9 (228 bundles, 593 tests) → v10.3 sealed
 state `fe8dee3` (243 bundles, 608 tests) → W0 (245 bundles, 620 tests) → W1
-(248 bundles, 634 tests, `artifacts/todo9/todo10_integrity_gate.json`).
+(248 bundles, 634 tests) → W2 (255 bundles, 652 tests,
+`artifacts/todo9/todo10_integrity_gate.json`).
 **Scope:** `organforge/` + `tools/`. Cached hosts ≤1.5B, RTX 3080 10 GB, CPU
 fallback. **No host weight mutation; no history reinit; no prose-only claims;
 no threshold loosening on sealed runs. Energy budget ≤15 min GPU per probe.**
@@ -54,6 +55,9 @@ with 0 wrong certified answers demonstrates the program transfers even where
 | C1+C2 | Read-only SQL + CIDR/IP cores | **PASS** | 12 cores admitted, 1.000 coverage, 0 wrong certified, 6/6 SQL write/network attempts rejected |
 | C5 | Certified pipeline planner | **PASS** | 3/3 chain types selected, 60/60 pipeline receipts offline-verified, 0 wrong certified |
 | R1 | Paraphrase robustness | **PASS** | 0 wrong certified; coverage 0.946 overall; held-out template coverage published honestly |
+| T2 | Merkle transparency receipts | **PASS** | 24 receipts/12 cores offline verify no DB; 11/11 tamper cases rejected |
+| T1 | Multi-host unanimity (J) | **PASS** | 0 wrong certified; 2 disagreements abstain; agreement 0.990, coverage 0.990 |
+| T3 | Signed manifest provenance | **PASS** | Ed25519 via `cryptography`; 12 signed serves; wrong/tampered rejected; unsigned refused by policy |
 
 Three v10 discoveries shape the remaining plan: (1) **exact cores are the
 capability boundary**, so breadth and soundness of cores dominate; (2) the
@@ -100,6 +104,9 @@ certified answer, cross-host spread.
 | Manifest | `organforge/capability/control_program.py` `ControlProgramManifest` (v10.1) | Host-agnostic; `program_digest` covers core refs + selector map + gate + verifier + prereg |
 | Pipelines | `organforge/capability/pipeline.py` `execute_pipeline`, `verify_pipeline_receipt` | Authorized chains with `{prev}` substitution; reuse per-step `certify_core` |
 | Receipts | `organforge/evidence/receipts.py`, `event_log.py` | Sealed DB receipts; `verify_receipts_table` also checks verdict/manifest_hash columns |
+| Merkle transparency | `organforge/evidence/merkle.py`, `event_log.py`, `receipts.py` | Domain-separated Merkle roots + inclusion proofs; offline verify; legacy DBs verify read-only |
+| Signing | `organforge/capability/signing.py` | Detached Ed25519 over `program_digest`; audited `cryptography` only; pinned public key |
+| Multi-host | `organforge/capability/consensus.py` | Unanimity policy; disagreement/insufficient hosts map to `QUIET_HOST` |
 | Standalone verify | `organforge/evidence/verify.py` `verify_standalone_receipt` | Single receipt JSON, no DB; dispatches single-step and pipeline receipts |
 | Runtime serving | `organforge/runtime/service.py` `WorkbenchService.serve_certified` | Seals receipts into the live workspace event log |
 | CLI | `organforge/cli/capability.py` `train|mount|route|execute|serve|pipeline|revert|verify|list` | One entry point for all certified-program actions |
@@ -162,6 +169,9 @@ certified answer, cross-host spread.
 | C1+C2 | `artifacts/todo9/t9_16_ops_cores.md` | `t9_16_ops_cores/report.json`, `workspace/db.sqlite`, `control_program_manifest.json` |
 | C5 | `artifacts/todo9/t9_17_pipeline_planner.md` | `t9_17_pipeline_planner/report.json`, `workspace/db.sqlite`, `control_program_manifest.json`, `receipts/` |
 | R1 | `artifacts/todo9/t9_18_paraphrase_robustness.md` | `t9_18_paraphrase_robustness/report.json`, `workspace/db.sqlite`, `control_program_manifest.json` |
+| T2 | `artifacts/todo9/t9_19_merkle_receipts.md` | `t9_19_merkle_receipts/report.json`, `receipts/`, `workspace/db.sqlite`, `run.db` |
+| T1 | `artifacts/todo9/t9_20_multi_host_agreement.md` | `t9_20_multi_host_agreement/report.json`, `workspace/db.sqlite`, `run.db`, `control_program_manifest.json`, `hosts/` |
+| T3 | `artifacts/todo9/t9_21_manifest_signing.md` | `t9_21_manifest_signing/report.json`, `manifest_signature.json`, `public_key.pem`, `workspace/db.sqlite`, `run.db` |
 
 **Resolved during v10:** P0's 1/200 unverified GSM8K delegation and P3's 300/300
 selector injection fires were both resolved by N1 (1.000 coverage, 0/300 raw
@@ -180,13 +190,28 @@ K/L). C5 lets the same socket select manifest-authorized two-step pipelines
 (M/N/O) and executes only authorized chains. R1 evaluates held-out paraphrase
 templates with independent seeds and publishes per-core/per-template coverage
 honestly. All W1 soundness invariants hold; no sealed verdict changed.
+**Sealed during W2 (v10.7):** T2 adds pure-stdlib Merkle roots + inclusion
+proofs to `EventLog` and the receipt store; standalone `organforge verify`
+checks event-bound proofs offline without a DB (24 receipts across 12 cores,
+11/11 tamper cases rejected). T1 mounts the same manifest on the 3 P1 frozen
+hosts and serves only unanimous exact-core selections via `serve_certified`
+(0 wrong certified; 2 disagreements abstained; agreement 0.990, consensus
+coverage 0.990; BaseMut=0 and bit-identical revert on every host). T3 signs
+`program_digest` with detached Ed25519 signatures via the audited
+`cryptography` dependency, rejects wrong-key/tampered signatures/digests/
+manifests/keys, and refuses unsigned serving when policy requires. All W2
+trust invariants hold; no sealed verdict changed; README trust surface updated.
 **Published, unresolved boundaries:** P1 cross-host spread (0.5 pp, 0 wrong
-certified; HOLD preserved, non-blocking); N1 margin gate finished at
-`tau_margin=0.0` (gain came from dev-only negatives; retain as honest negative
-result); serving uses the manifest's recorded host fingerprint rather than
-loading the host in the request path; `joules=null` (no measured energy yet);
-coverage 1.000 has only been shown on the sealed template distributions
-(robustness untested → R1/R2).
+certified; HOLD preserved, non-blocking) is now handled by T1's unanimity
+policy (2 disagreements abstained, 0 wrong certified) without changing the
+sealed P1 verdict; N1 margin gate finished at `tau_margin=0.0` (gain came from
+dev-only negatives; retain as honest negative result); serving uses the
+manifest's recorded host fingerprint rather than loading the host in the
+request path; `joules=null` (no measured energy yet); coverage 1.000 has only
+been shown on the sealed template distributions (R1 published held-out
+paraphrase coverage 0.946; R2 noise robustness remains in W3). T3 signature
+policy is opt-in (`--require-signature`); Merkle roots are self-contained in
+receipts (transparency-log gossip/external anchoring remains future work).
 
 ---
 
@@ -228,8 +253,18 @@ GPU). Soundness invariants hold; W2 is unblocked.
 | C5 | Controller can select a pre-authorized pipeline, not only a single core | Reuse `execute_pipeline`; selector emits a chain ID (one token per authorized 2-step chain) or token sequence; reuse `t10_common` selector grid + sealing | ≥3 chain types selected with 0 wrong certified answers, 100% offline pipeline verification, soundness hard; coverage reported | Any wrong certified chain or unverifiable chain receipt ⇒ stop and publish exact case | `artifacts/todo9/t9_17_pipeline_planner.md` |
 | R1 | Coverage is not template overfitting: selector survives held-out paraphrases/formats | Reuse `eval_items` + generated paraphrase templates (dev-only calibration, held-out eval with independent seed); same socket pipeline | 0 wrong certified answers; per-core/per-template coverage reported honestly; no OOD tuning | Any soundness breach ⇒ stop; coverage collapse is published, not tuned away | `artifacts/todo9/t9_18_paraphrase_robustness.md` |
 
-### Wave 2 — Trust, audit, and precision (CPU + ≤10 min GPU)
+### Wave 2 — Trust, audit, and precision (CPU + ≤10 min GPU) — COMPLETE
 *Why here: turn receipt verification into auditable and multi-host precision.*
+**Sealed W2 outcome:** T2 `t9_19_merkle_receipts` PASS (24 receipts across 12
+cores, all inclusion proofs verify offline with no DB, event-log/receipt-store
+Merkle roots recorded, 11/11 tamper cases rejected); T1
+`t9_20_multi_host_agreement` PASS (3 frozen P1 hosts, 0 wrong certified,
+agreement 0.990, consensus coverage 0.990, 2 disagreements abstained,
+82.1 s total GPU, BaseMut=0 and bit-identical revert on all hosts); T3
+`t9_21_manifest_signing` PASS (Ed25519 via `cryptography`, 12/12 signed serves
+across 12 cores, wrong key/tampered digest/manifest/signature/public key
+rejected, serving refuses unsigned/invalid when required, 12.6 s CPU). No
+sealed verdict changed; §5 integrity gate PASS.
 
 | ID | Claim | Reuse / change | Gate (pre-registered) | Kill rule | Deliverable |
 |---|---|---|---|---|---|
@@ -304,6 +339,9 @@ python tools/run_dual_core_check.py --output artifacts/todo9/t9_15_dual_core_che
 python tools/run_ops_cores.py --output artifacts/todo9/t9_16_ops_cores
 python tools/run_pipeline_planner.py --output artifacts/todo9/t9_17_pipeline_planner
 python tools/run_paraphrase_robustness.py --output artifacts/todo9/t9_18_paraphrase_robustness
+python tools/run_merkle_receipts.py --output artifacts/todo9/t9_19_merkle_receipts
+python tools/run_multi_host_agreement.py --output artifacts/todo9/t9_20_multi_host_agreement
+python tools/run_manifest_signing.py --output artifacts/todo9/t9_21_manifest_signing
 python tools/make_t10_reports.py
 ```
 
@@ -342,18 +380,18 @@ unsealed runs; threshold loosening on sealed runs; multi-hour sweeps.
 
 ---
 
-## 7. Sealed evidence detail (v10.0–v10.6)
-Integrity (`artifacts/todo9/todo10_integrity_gate.json`): **PASS** — 248
-sealed bundles, 634 tests passed, `organforge prove` PASS, `verify_todo9` PASS,
-7 `control_program_manifest.json` verified, expected-verdict map satisfied.
-| Metric | P0 | P1 | P2 | P3 | N1 | N2 | N3 | N4 | N5 | T7 | T6 | C1+C2 | C5 | R1 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| host / cost | SmolLM2-135M L28, 156 s | 3 hosts, 106 s | 2405× speedup | CPU+host | 82 s GPU | CPU | 56 s GPU | CPU | CPU | CPU, 6.61 s | CPU, 9.79 s | SmolLM2-135M L28, 59.5 s | SmolLM2-135M L28, 49.5 s | SmolLM2-135M L28, 50.5 s |
-| verified coverage | 0.995 | 0.995–1.000 | 1.000 | n/a | 1.000 | n/a | 1.000 | n/a | n/a | 50/50 valid | 26,472 cases | 1.000 (12 cores) | 1.000 pipelines | 0.946 overall |
-| wrong certified | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| false fires | 0/200, 0/200 | 0 | n/a | 0 certified injection | 0/200, 0/300 | n/a | 0/200, 0/200, 0/300 | n/a | n/a | 178/178 mutations rejected | 48,000/48,000 mutations rejected | 0/200, 0/200, 0/300 | 0/200, 0/300 | 0/200, 0/300 |
-| tamper | n/a | n/a | n/a | 373/373 | n/a | 3/3 | n/a | 6/6 | 5/5 | n/a | 12/12 forced abstain | 6/6 SQL write/network rejected | 60/60 receipts offline | n/a |
-| invariants | pass | HOLD: 0.5 pp spread | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass |
+## 7. Sealed evidence detail (v10.0–v10.7)
+Integrity (`artifacts/todo9/todo10_integrity_gate.json`): **PASS** — 255
+sealed bundles, 652 tests passed, `organforge prove` PASS, `verify_todo9` PASS,
+8 `control_program_manifest.json` verified, expected-verdict map satisfied.
+| Metric | P0 | P1 | P2 | P3 | N1 | N2 | N3 | N4 | N5 | T7 | T6 | C1+C2 | C5 | R1 | T2 | T1 | T3 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| host / cost | SmolLM2-135M L28, 156 s | 3 hosts, 106 s | 2405× speedup | CPU+host | 82 s GPU | CPU | 56 s GPU | CPU | CPU | CPU, 6.61 s | CPU, 9.79 s | SmolLM2-135M L28, 59.5 s | SmolLM2-135M L28, 49.5 s | SmolLM2-135M L28, 50.5 s | CPU | 3 hosts, 82.1 s GPU | CPU, 12.6 s |
+| verified coverage | 0.995 | 0.995–1.000 | 1.000 | n/a | 1.000 | n/a | 1.000 | n/a | n/a | 50/50 valid | 26,472 cases | 1.000 (12 cores) | 1.000 pipelines | 0.946 overall | n/a | 0.990 consensus | n/a |
+| wrong certified | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| false fires | 0/200, 0/200 | 0 | n/a | 0 certified injection | 0/200, 0/300 | n/a | 0/200, 0/200, 0/300 | n/a | n/a | 178/178 mutations rejected | 48,000/48,000 mutations rejected | 0/200, 0/200, 0/300 | 0/200, 0/300 | 0/200, 0/300 | n/a | 0/200, 0/200 | n/a |
+| tamper | n/a | n/a | n/a | 373/373 | n/a | 3/3 | n/a | 6/6 | 5/5 | n/a | 12/12 forced abstain | 6/6 SQL write/network rejected | 60/60 receipts offline | n/a | 11/11 Merkle | n/a | 5/5 signature cases |
+| invariants | pass | HOLD: 0.5 pp spread | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass |
 - **P0** `t9_5_cpr`: one rank-8 socket (4,616 params = 0.003419%) selects 5
   exact cores; ablation: 1/5 competing sockets admitted vs 5/5 cores.
 - **P1** `t9_6_program_portability`: same manifest digest on SmolLM2-135M (0.995),
@@ -400,55 +438,85 @@ sealed bundles, 634 tests passed, `organforge prove` PASS, `verify_todo9` PASS,
   (227/240) overall; per-template coverage held_0=1.000, held_1=0.783,
   held_2=1.000, held_3=1.000 published honestly (no OOD tuning), 0 false fires,
   50.5 s GPU.
+- **T2** `t9_19_merkle_receipts`: 24 standalone receipts across 12 cores with
+  event-bound Merkle inclusion proofs; 24/24 verify offline with no DB;
+  event-log and receipt-store Merkle roots recorded; 11/11 tamper cases
+  rejected (root/leaf/index/tree-size/proof hash/side/truncation/swap/payload
+  binding/prev hash/payload).
+- **T1** `t9_20_multi_host_agreement`: 3 frozen P1 hosts with fresh rank-8
+  sockets on 32 dev labels; 198/200 unanimous core selections, agreement
+  0.990, consensus coverage 0.990, 0 wrong certified, 2 disagreements
+  abstained (consensus receipts sealed in workspace DB); host raw coverage
+  0.995/1.000/0.995; 0 neutral/mixed false fires; BaseMut=0 and bit-identical
+  revert on all hosts; 82.1 s total GPU, 0.415 s per certified answer.
+- **T3** `t9_21_manifest_signing`: detached Ed25519 signatures through
+  `cryptography` (key id pinned); 12/12 signed serves across 12 cores;
+  valid signatures verified; wrong key, tampered digest, tampered manifest,
+  tampered signature, and tampered public key rejected; unsigned/invalid
+  serving refused under `--require-signature`; CLI sign/verify/serve checks
+  pass; 12.6 s CPU.
 **Shipped surface:** `grounding/cpr.py`, `grounding/dual_core.py`,
 `grounding/exact_cores_extra.py`, `grounding/exact_ops_cores.py`,
 `capability/control_program.py` (optional authorized pipelines),
 `capability/pipeline.py` (`execute_pipeline`, `execute_authorized_pipeline`),
-`cli/capability.py` (`serve`, `pipeline`, `plan`, `execute --derivation`),
-`runtime/service.py` (`serve_certified`), `evidence/verify.py` (standalone +
-pipeline), `evidence/receipts.py` column check, `tools/t10_common.py`,
-`tools/t11_data.py`, 14 probe runners, `make_t10_reports.py`,
+`capability/consensus.py` (`select_unanimous_core`),
+`capability/signing.py` (Ed25519 sign/verify with pinned key),
+`evidence/merkle.py` (domain-separated tree/proofs),
+`evidence/event_log.py` (event Merkle root/proof), `evidence/receipts.py`
+(Merkle anchors/proofs + read-only legacy verify), `evidence/verify.py`
+(standalone + pipeline + event/receipt Merkle),
+`runtime/service.py` (`serve_certified` signature policy + consensus metadata),
+`cli/capability.py` (`serve`, `pipeline`, `plan`, `sign`,
+`execute --derivation`, signature flags), `tools/t10_common.py`,
+`tools/t11_data.py`, 17 probe runners, `make_t10_reports.py`,
 `verify_todo10.py`, 15 tests in `tests/unit/grounding/test_todo10_cpr.py`,
 12 dual-core tests in `tests/unit/grounding/test_dual_core.py`, 2
 golden-corpus tests in `tests/unit/evidence/test_golden_receipts.py`, 10
 wave-1 tests in `tests/unit/grounding/test_todo11_wave1.py`, 2 planner tests
-in `tests/unit/capability/test_pipeline_planner.py`.
+in `tests/unit/capability/test_pipeline_planner.py`, 14 Merkle tests in
+`tests/unit/evidence/test_merkle_receipts.py`, 2 signing tests in
+`tests/unit/capability/test_manifest_signing.py`, 2 consensus tests in
+`tests/unit/capability/test_multi_host_agreement.py`.
 ---
 ## 8. Definition of done and next-session entry point
-**W1 (v10.6) is done:** C1+C2, C5, and R1 are sealed as `t9_16`–`t9_18`,
+**W2 (v10.7) is done:** T2, T1, and T3 are sealed as `t9_19`–`t9_21`,
 reported in `make_t10_reports.py`, added to `verify_todo10.py`, and covered by
-regression tests; the §5 integrity gate PASS (248 bundles, 634 tests) and no
-sealed verdict changed. W1 soundness invariants hold; W2 is unblocked.
-**Next session:** proceed with **Wave 2** in order:
-1. **T2 `t9_19_merkle_receipts`:** extend `EventLog`/receipt store with Merkle
-   root + inclusion proof; offline `organforge verify` checks proof without DB.
-2. **T1 `t9_20_multi_host_agreement`:** reuse P1 frozen hosts and
-   `serve_certified`; require unanimity before certifying, abstain on
-   disagreement; publish agreement/coverage/cost.
-3. **T3 `t9_21_manifest_signing`:** detached signature over `program_digest`
-   using an audited dependency only; reject wrong-key/tampered digest; refuse
-   unsigned when policy requires.
+regression tests; the §5 integrity gate PASS (255 bundles, 652 tests, 8
+control-program manifests) and no sealed verdict changed. W2 trust/soundness
+invariants hold; W3 is unblocked. README trust surface was updated in the
+same commit.
+**Next session:** proceed with **Wave 3** in order:
+1. **E2 `t9_22_risk_coverage`:** dev-only margin sweep over the N1 selector
+   predictor + P2 cost harness; publish risk–coverage–cost frontier; accuracy
+   on covered 1.000, 0 wrong certified, no OOD/test tuning.
+2. **E4+E5 `t9_23_serving_sla`:** measure p50/p95/p99 latency and batched
+   pipeline throughput through CLI/runtime/pipeline paths; soundness unchanged.
+3. **E1 `t9_24_measured_energy`:** NVML only if a real sensor is present;
+   otherwise keep `joules=null` with no estimates.
+4. **R2 `t9_25_noisy_selector`:** distractor/noisy prompt robustness; 0 wrong
+   certified, coverage reported honestly, abstention preferred on breach.
 Pre-register each with gates, kill rules, artifact IDs, and expected-verdict
-rows; run canonical §5 commands; update this plan in the same commit as the
-evidence. Do not start W3 before W2's soundness/trust invariants hold.
+rows; run canonical §5 commands; update this plan and README (same-commit rule
+for user-facing changes) with the evidence. Do not claim W3 metrics before
+their sealed artifacts exist.
 **Acceptance for any future revision:** soundness invariants unchanged, no
 sealed verdict altered, coverage/false-fire numbers still reported as
 economic metrics, all new evidence offline-verifiable, and the plan updated in
 the same commit as the evidence.
 ---
 ## 9. Documentation refresh plan (README.md)
-**Current state:** README.md is the v1.0 workbench specification plus TODO8/TODO9
-shipped sections; it does not yet present TODO10 as the certified control-program
-layer or unify the project's full scope, purpose, and potential in one place.
+**Current state:** README.md now opens with the "Shipped capability program
+(TODO10 v10)" section covering the portable certified control-program model,
+12 cores, pipelines, offline standalone/Merkle verification, Wave 2 trust
+surface (Merkle inclusion receipts, multi-host unanimity, Ed25519 manifest
+signing), CLI examples, sealed-evidence links, and honest boundaries; the
+prior TODO9 section is retained as a prior capability layer.
 **Refresh triggers (when README must be updated):**
-1. **Now / v10.6 (after Wave 1):** add/replace the top shipped summary with a
-   concise "Shipped capability program (TODO10 v10)" section covering the
-   portable certified control-program model (tiny selector + exact cores +
-   pipelines + receipts), 12 cores, offline verification, and links to sealed
-   evidence.
-2. **After Wave 2 (v10.7):** update the trust/audit surface for Merkle
-   inclusion receipts, multi-host unanimity, and manifest signing; update CLI
-   examples and gates.
+1. **Done (v10.7):** top shipped summary presents TODO10 v10, 12 cores,
+   offline verification, and links to sealed evidence.
+2. **Done (v10.7):** trust/audit surface updated for Merkle inclusion
+   receipts, multi-host unanimity, and manifest signing; CLI examples and
+   gates refreshed.
 3. **Before any external release/public demo, or at v10 close after Wave 3:**
    perform a full README refresh for public positioning: full scope, purpose,
    potential, architecture, quickstart, sealed-evidence table, metrics, and

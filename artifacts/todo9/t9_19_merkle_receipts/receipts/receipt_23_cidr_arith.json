@@ -1,0 +1,49 @@
+{
+  "answer": "1237940039285380274899124224",
+  "capability_id": "organforge-cpr-v10-ops12",
+  "certified": true,
+  "core": "cidr_arith",
+  "core_id": "cidr_arith",
+  "core_spec_sha256": "74f2cf7a78d368e21221c24e19765999b26946f071e9d56edbd3edbcff0f738c",
+  "derivation": "op: num_addresses\ncidr: 2001:db8::/38\nresult: 1237940039285380274899124224\nanswer: 1237940039285380274899124224",
+  "derivation_sha256": "702a5db48e3733efa462f3587295f4804045de87ba6ddb374372e896bf1affde",
+  "expected": "1237940039285380274899124224",
+  "host_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "manifest_sha256": "e11e91a65361dc472e226bce9c735f5597690365127b37c119291f1417514474",
+  "merkle": {
+    "event_hash": "52594448683a55b397ab6e115b9e2fc267907241593371d84bc3c80c9c974eab",
+    "event_seq": 24,
+    "event_type": "capability.certified_serve",
+    "format": "organforge-event-merkle-receipt-v1",
+    "leaf_hash": "ff4b9a176434386429c16c8cb23603c5fe15fc94ff08ebb37fcf163dae4d5f10",
+    "leaf_index": 23,
+    "leaf_value": "52594448683a55b397ab6e115b9e2fc267907241593371d84bc3c80c9c974eab",
+    "payload_sha256": "b7ed13a8e9633326cb3677f59949d3e4d7b3f553346aa193b0fe925c0fa1ef2d",
+    "prev_hash": "50251e1c6b77ae84b8486f576b7b7cbf7f6ff544a2c18dd1729ace19be5bc3a0",
+    "proof": [
+      {
+        "hash": "5dee8979b4892e4a693d5337eb0832b5129235c75d0a72c1347ebfa5a35f9c98",
+        "side": "left"
+      },
+      {
+        "hash": "54a1553f3f9b187cba11763ddd793016d679a5c70a0c1d4c8aa1ce5eec266114",
+        "side": "left"
+      },
+      {
+        "hash": "c12796098c697bba754cbbc0e4b2afc4a574dd511c01eb97dce3fad1c0ce241f",
+        "side": "left"
+      },
+      {
+        "hash": "cb7cb6aff14dac1697b2ce51ae59a9bf092d049630559570f58d46ba9d30653a",
+        "side": "left"
+      }
+    ],
+    "root": "0a43a6d6b2d2c70fe6dba698dbb8fc0aef5f7ec497703388b8bf0fdb2bcea9ea",
+    "tree_size": 24
+  },
+  "program_digest": "e11e91a65361dc472e226bce9c735f5597690365127b37c119291f1417514474",
+  "prompt": "cidr_arith op=num_addresses cidr=2001:db8::/38",
+  "reason": "exact_replay_certified",
+  "receipt_sha256": "d265197c3163cbd54840c4c0bcce386967fc642b8eaa3efbd41325c658d233a4",
+  "selector_token": "L"
+}

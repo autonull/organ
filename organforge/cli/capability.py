@@ -299,6 +299,9 @@ def _cmd_execute(a: argparse.Namespace) -> int:
 
 
 def _cmd_serve(a: argparse.Namespace) -> int:
+    from organforge.capability.signing import (
+        load_public_key, load_signature, verify_manifest_signature,
+    )
     from organforge.runtime.service import WorkbenchService
     from organforge.runtime.workspace import Workspace
 
@@ -310,15 +313,40 @@ def _cmd_serve(a: argparse.Namespace) -> int:
     if not core_id:
         print("capability serve: --core or --selector is required", file=sys.stderr)
         return 1
+    signature_doc = load_signature(a.signature) if a.signature else None
+    public_key = load_public_key(a.public_key) if a.public_key else None
+    if a.require_signature and signature_doc is None:
+        print("capability serve: manifest signature required by policy", file=sys.stderr)
+        return 1
+    if signature_doc is not None:
+        sig_res = verify_manifest_signature(m, signature_doc, public_key)
+        if not sig_res["verified"]:
+            print(f"capability serve: manifest signature verification failed: "
+                  f"{sig_res['reason']} checks={sig_res['checks']}", file=sys.stderr)
+            return 1
     ws_dir = Path(a.workspace or (Path(a.manifest).parent / "workspace"))
     ws_dir.mkdir(parents=True, exist_ok=True)
+    merkle_proof = None
     with Workspace(ws_dir) as workspace:
         svc = WorkbenchService(workspace=workspace)
-        receipt = svc.serve_certified(
-            program=m, core_id=core_id, prompt=a.prompt,
-            derivation=a.derivation, expected=a.expected,
-            host_fingerprint=next(iter(m.host_fingerprints.values()), ""),
-        )
+        try:
+            receipt = svc.serve_certified(
+                program=m, core_id=core_id, prompt=a.prompt,
+                derivation=a.derivation, expected=a.expected,
+                host_fingerprint=next(iter(m.host_fingerprints.values()), ""),
+                signature=signature_doc, public_key=public_key,
+                require_signature=a.require_signature,
+            )
+        except PermissionError as exc:
+            print(f"capability serve: {exc}", file=sys.stderr)
+            return 1
+        if a.receipt_json:
+            proof = svc.log.merkle_proof(int(receipt["event_id"]))
+            merkle_proof = {
+                **proof,
+                "format": "organforge-event-merkle-receipt-v1",
+                "payload_sha256": receipt["payload_sha256"],
+            }
     if a.receipt_json:
         from organforge.grounding.cpr import sha256_canonical
 
@@ -327,8 +355,11 @@ def _cmd_serve(a: argparse.Namespace) -> int:
             **{k: v for k, v in receipt.items()
                if k not in ("event_id", "receipt_sha256", "payload_sha256")},
         }
+        if merkle_proof is not None:
+            standalone["merkle"] = merkle_proof
         standalone["receipt_sha256"] = sha256_canonical(
-            {k: v for k, v in standalone.items() if k != "receipt_sha256"}
+            {k: v for k, v in standalone.items()
+             if k not in ("receipt_sha256", "merkle")}
         )
         out = Path(a.receipt_json)
         out.parent.mkdir(parents=True, exist_ok=True)
@@ -417,6 +448,10 @@ def _cmd_revert(a: argparse.Namespace) -> int:
 
 
 def _cmd_verify(a: argparse.Namespace) -> int:
+    from organforge.capability.signing import (
+        load_public_key, load_signature, verify_manifest_signature,
+    )
+
     m = _load_manifest(a.manifest)
     integrity = m.verify_integrity(a.base_dir)
     bundles: dict[str, Any] = {}
@@ -431,15 +466,55 @@ def _cmd_verify(a: argparse.Namespace) -> int:
                 bundles[key] = {"ok": True}
             except Exception as exc:  # noqa: BLE001 - report tampered/corrupt DBs
                 bundles[key] = {"ok": False, "error": str(exc)}
-    ok = integrity["ok"] and all(bundles[k]["ok"] for k in bundles)
-    print(json.dumps({
+    signature_result: dict[str, Any] | None = None
+    if a.require_signature and not a.signature:
+        signature_result = {
+            "verified": False, "reason": "signature_required_by_policy",
+            "checks": {}, "key_id": None,
+        }
+    elif a.signature:
+        doc = load_signature(a.signature)
+        pub = load_public_key(a.public_key) if a.public_key else None
+        signature_result = verify_manifest_signature(m, doc, pub)
+    ok = (
+        integrity["ok"]
+        and all(bundles[k]["ok"] for k in bundles)
+        and (signature_result is None or bool(signature_result["verified"]))
+    )
+    out = {
         "capability_id": m.program_id if isinstance(m, ControlProgramManifest)
         else m.capability_id,
         "ok": ok,
         "integrity": integrity,
         "bundles": bundles,
-    }, indent=2, sort_keys=True))
+    }
+    if signature_result is not None:
+        out["signature"] = signature_result
+    print(json.dumps(out, indent=2, sort_keys=True))
     return 0 if ok else 1
+
+
+def _cmd_sign(a: argparse.Namespace) -> int:
+    from organforge.capability.signing import (
+        load_private_key, save_signature, sign_manifest,
+    )
+
+    m = _load_manifest(a.manifest)
+    if not isinstance(m, ControlProgramManifest):
+        print("capability sign: requires a v10 control-program manifest", file=sys.stderr)
+        return 1
+    key = load_private_key(a.key_file)
+    doc = sign_manifest(m, key)
+    out = Path(a.signature_out or (Path(a.manifest).parent / "manifest_signature.json"))
+    save_signature(doc, out)
+    print(json.dumps({
+        "manifest": str(Path(a.manifest)),
+        "signature": str(out),
+        "program_digest": doc["program_digest"],
+        "algorithm": doc["algorithm"],
+        "key_id": doc["key_id"],
+    }, indent=2, sort_keys=True))
+    return 0
 
 
 def _cmd_list(a: argparse.Namespace) -> int:
@@ -503,6 +578,10 @@ def _cli_capability(argv: list[str]) -> int:
     p.add_argument("--expected")
     p.add_argument("--workspace", help="workspace directory holding db.sqlite")
     p.add_argument("--receipt-json", help="export a standalone third-party-verifiable receipt")
+    p.add_argument("--signature", help="detached manifest signature JSON to verify before serving")
+    p.add_argument("--public-key", help="pinned Ed25519 public key PEM for signature verification")
+    p.add_argument("--require-signature", action="store_true",
+                   help="refuse unsigned manifests when serving")
     p.set_defaults(fn=_cmd_serve)
     p = sub.add_parser("pipeline")
     _manifest_arg(p)
@@ -525,7 +604,16 @@ def _cli_capability(argv: list[str]) -> int:
     p = sub.add_parser("verify")
     _manifest_arg(p)
     p.add_argument("--base-dir")
+    p.add_argument("--signature", help="detached manifest signature JSON to verify")
+    p.add_argument("--public-key", help="pinned Ed25519 public key PEM")
+    p.add_argument("--require-signature", action="store_true",
+                   help="fail when no manifest signature is supplied")
     p.set_defaults(fn=_cmd_verify)
+    p = sub.add_parser("sign")
+    _manifest_arg(p)
+    p.add_argument("--key-file", required=True, help="Ed25519 private key PEM")
+    p.add_argument("--signature-out", help="detached signature JSON output path")
+    p.set_defaults(fn=_cmd_sign)
     p = sub.add_parser("list")
     p.add_argument("--root", default=str(ROOT / "artifacts" / "todo9"))
     p.add_argument("--json", action="store_true")

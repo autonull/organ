@@ -1,0 +1,45 @@
+{
+  "answer": "2026-06-19,2021-05-19",
+  "capability_id": "organforge-cpr-v10-ops12",
+  "certified": true,
+  "core": "regex_extract",
+  "core_id": "regex_extract",
+  "core_spec_sha256": "e409e93dfb4917f1f0ebf7aa55e0ba14e7a77ee196af51f22a7a2c54e607d708",
+  "derivation": "pattern: iso_date\nmatches: 2026-06-19,2021-05-19\nanswer: 2026-06-19,2021-05-19",
+  "derivation_sha256": "1f2f2fea9082f714940772de38c040b2f41d533cae817e22b55fa259dccc801a",
+  "expected": "2026-06-19,2021-05-19",
+  "host_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "manifest_sha256": "e11e91a65361dc472e226bce9c735f5597690365127b37c119291f1417514474",
+  "merkle": {
+    "event_hash": "f69ea460a974f70e59fd8ee26d1de976071ad25ab8edf56472ada441bcc1f063",
+    "event_seq": 20,
+    "event_type": "capability.certified_serve",
+    "format": "organforge-event-merkle-receipt-v1",
+    "leaf_hash": "2c2ceac063cfccf756b53b5d2465362fd17c007c2b3573623557f3cb165e8787",
+    "leaf_index": 19,
+    "leaf_value": "f69ea460a974f70e59fd8ee26d1de976071ad25ab8edf56472ada441bcc1f063",
+    "payload_sha256": "72cd28777a15a8564b0d94bd9575e52d223a6481951ad94aa2fea22e24bf40e7",
+    "prev_hash": "731cdf4e72315c7a1ecebdb881ad3e9bd064a6da48610c37282bcc5c81f84e64",
+    "proof": [
+      {
+        "hash": "9f39b5c619676ba151dd8fc91ef9d43378effa768709ea4424d7da89281906a3",
+        "side": "left"
+      },
+      {
+        "hash": "1d3200dcb46a557019757c8931bee53149f2d03a5ddcb2675b4f8a1250659b95",
+        "side": "left"
+      },
+      {
+        "hash": "cb7cb6aff14dac1697b2ce51ae59a9bf092d049630559570f58d46ba9d30653a",
+        "side": "left"
+      }
+    ],
+    "root": "fafd6a00b2840631a3e5ce45aa23e7626a7b4efebe3d94ab24b26c6a32e13c3c",
+    "tree_size": 20
+  },
+  "program_digest": "e11e91a65361dc472e226bce9c735f5597690365127b37c119291f1417514474",
+  "prompt": "regex_extract pattern=iso_date text=on 2026-06-19; on 2021-05-19; item 20001",
+  "reason": "exact_replay_certified",
+  "receipt_sha256": "8e28b56555cdae597451326130566e958c6b402a72f89d1af25fd22bb2579776",
+  "selector_token": "J"
+}

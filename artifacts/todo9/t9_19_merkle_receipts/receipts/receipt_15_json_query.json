@@ -1,0 +1,49 @@
+{
+  "answer": "757",
+  "capability_id": "organforge-cpr-v10-ops12",
+  "certified": true,
+  "core": "json_query",
+  "core_id": "json_query",
+  "core_spec_sha256": "bc7c2d77ace477691c2ace4d3456e521f8e48a247397542dccc0cfc34af56d77",
+  "derivation": "path: alpha.beta.1.gamma\nvalue: 757\nanswer: 757",
+  "derivation_sha256": "838f5eb05dd73b737b68f8431b8eab9c5dfb85abc3e2df5d4b614950293bfac7",
+  "expected": "757",
+  "host_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "manifest_sha256": "e11e91a65361dc472e226bce9c735f5597690365127b37c119291f1417514474",
+  "merkle": {
+    "event_hash": "d5266f224caee53639f6f2b6f9cfede56b8da86ed0382a873ad4b0a0e59309b3",
+    "event_seq": 16,
+    "event_type": "capability.certified_serve",
+    "format": "organforge-event-merkle-receipt-v1",
+    "leaf_hash": "7458255eb09656eb1af643e24ffe29a2d5c680c07bea4fd45127ddce0af2ba9c",
+    "leaf_index": 15,
+    "leaf_value": "d5266f224caee53639f6f2b6f9cfede56b8da86ed0382a873ad4b0a0e59309b3",
+    "payload_sha256": "1597adbc60711932c248816e6ca6a40d5478129b726850067d0168877dd70178",
+    "prev_hash": "1dc5e9752e88f57ad25b974a3126e32aa5ea108f88011c011dbbfd1d29077432",
+    "proof": [
+      {
+        "hash": "93c34624dae470b689001634c91ab7c78392335bc62df9516031012184b10711",
+        "side": "left"
+      },
+      {
+        "hash": "773d451bbea1b709f0e5bf3f91536194afd2178c9d345ea0c1091e1a036f92b3",
+        "side": "left"
+      },
+      {
+        "hash": "c1c7b4a7bc6e0ce120d8e730947ee5b5a1bf36f77cc4e206152d59f0ad527bf0",
+        "side": "left"
+      },
+      {
+        "hash": "afdfa70ebb4b4018a1cc614b7994417f7c38dae09bce2ceb7178f31465c47550",
+        "side": "left"
+      }
+    ],
+    "root": "ef0adda368d61ef07ec0673859eb65e19baa5fd86d6879fe00da09a11ef8c11e",
+    "tree_size": 16
+  },
+  "program_digest": "e11e91a65361dc472e226bce9c735f5597690365127b37c119291f1417514474",
+  "prompt": "json_query path=alpha.beta.1.gamma\njson: {\"alpha\": {\"beta\": [59, {\"gamma\": 757}]}, \"delta\": {\"epsilon\": \"green\"}}",
+  "reason": "exact_replay_certified",
+  "receipt_sha256": "7388cb5bac453935c8ac61c20053e28e57719d28ccbf4f11273cfeaaf387bc91",
+  "selector_token": "H"
+}

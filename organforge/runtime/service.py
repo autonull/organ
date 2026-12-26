@@ -34,7 +34,9 @@ from organforge.evidence.interference import (
 )
 from organforge.evidence.guided_mount import GuidedMountManager, MountProposal
 from organforge.evidence.mount import MountDecision, MountManager
-from organforge.evidence.receipts import ReceiptError, store_receipt, verify_receipts_table
+from organforge.evidence.receipts import (
+    ReceiptError, _ensure_receipts_table, store_receipt, verify_receipts_table,
+)
 from organforge.mind import AutonomyStateMachine, create_det_governance, DETViolation
 from organforge.runtime.workspace import Workspace
 from organforge.runtime.jobs import JobQueue, JobKind, JobStatus
@@ -158,6 +160,7 @@ class WorkbenchService:
             raise ValueError("WorkbenchService requires a workspace or a connection")
 
         self.log = EventLog(self._conn)
+        _ensure_receipts_table(self._conn)
         verify_receipts_table(self._conn)
 
         # In-memory model registry.
@@ -1075,17 +1078,37 @@ class WorkbenchService:
         derivation: str,
         expected: str | None = None,
         host_fingerprint: str | None = None,
+        host_fingerprints: dict[str, str] | None = None,
+        consensus: dict[str, Any] | None = None,
+        signature: dict[str, Any] | None = None,
+        public_key: Any | None = None,
+        require_signature: bool = False,
     ) -> dict[str, Any]:
         """Issue and seal a receipt-native certified answer (TODO10 N2).
 
         The receipt binds derivation hash, core spec hash, host fingerprint,
         and program digest into the live workspace event log; `organforge
-        verify <workspace.db>` checks it offline.
+        verify <workspace.db>` checks it offline. Optional T1 consensus
+        metadata and T3 detached manifest-signature policy are bound before
+        any answer is certified.
         """
         from organforge.grounding.cpr import (
             CORE_SPECS, certify_core, core_spec_digest, sha256_canonical,
         )
 
+        signature_key_id = None
+        if require_signature or signature is not None:
+            if signature is None:
+                raise PermissionError("manifest signature required by serving policy")
+            from organforge.capability.signing import verify_manifest_signature
+
+            sig_res = verify_manifest_signature(program, signature, public_key)
+            if not sig_res["verified"]:
+                raise PermissionError(
+                    "manifest signature verification failed: "
+                    f"{sig_res['reason']} checks={sig_res['checks']}"
+                )
+            signature_key_id = sig_res.get("key_id")
         if core_id not in CORE_SPECS:
             raise ValueError(f"Unknown exact core: {core_id!r}")
         cert = certify_core(core_id, prompt, derivation, expected)
@@ -1109,6 +1132,12 @@ class WorkbenchService:
             "certified": bool(cert["certified"]),
             "reason": cert["reason"],
         }
+        if host_fingerprints is not None:
+            receipt["host_fingerprints"] = dict(host_fingerprints)
+        if consensus is not None:
+            receipt["consensus"] = dict(consensus)
+        if signature_key_id is not None:
+            receipt["manifest_signature_key_id"] = signature_key_id
         receipt["payload_sha256"] = sha256_canonical(receipt)
         event_id = str(self.log.append("capability.certified_serve", receipt))
         sealed = Receipt(

@@ -30,6 +30,11 @@ from hashlib import sha256
 from typing import Any
 
 from organforge.bus.schemas import canonical
+from organforge.evidence.merkle import (
+    compute_proof_from_leaf_hashes,
+    compute_root_from_leaf_hashes,
+    hash_leaf,
+)
 
 GENESIS_HASH = "0" * 64
 
@@ -220,6 +225,41 @@ class EventLog:
             "ORDER BY seq ASC"
         ).fetchall()
         return [dict(r) for r in rows]
+
+    def merkle_leaves(self) -> list[str]:
+        """Ordered leaf hashes over the event-log hash chain."""
+        self._conn.row_factory = sqlite3.Row
+        rows = self._conn.execute(
+            "SELECT hash FROM events ORDER BY seq ASC"
+        ).fetchall()
+        return [hash_leaf(r["hash"]) for r in rows]
+
+    def merkle_root(self) -> str:
+        """Current Merkle root over all event-row hashes."""
+        return compute_root_from_leaf_hashes(self.merkle_leaves())
+
+    def merkle_proof(self, seq: int) -> dict[str, Any]:
+        """Inclusion proof for event *seq* in the event-log Merkle tree."""
+        self._conn.row_factory = sqlite3.Row
+        rows = self._conn.execute(
+            "SELECT seq, prev_hash, hash, type FROM events ORDER BY seq ASC"
+        ).fetchall()
+        if not rows:
+            raise ValueError("event log is empty")
+        for index, row in enumerate(rows):
+            if int(row["seq"]) == int(seq):
+                leaves = [hash_leaf(r["hash"]) for r in rows]
+                doc = compute_proof_from_leaf_hashes(leaves, index)
+                return {
+                    "format": "organforge-event-merkle-proof-v1",
+                    "event_seq": int(row["seq"]),
+                    "event_type": str(row["type"]),
+                    "prev_hash": str(row["prev_hash"]),
+                    "event_hash": str(row["hash"]),
+                    "leaf_value": str(row["hash"]),
+                    **doc,
+                }
+        raise KeyError(f"event seq {seq} not found")
 
     def close(self) -> None:
         self._conn.close()

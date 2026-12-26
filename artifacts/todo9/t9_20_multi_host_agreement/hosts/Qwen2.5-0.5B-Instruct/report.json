@@ -1,0 +1,33 @@
+{
+  "bus_layer": 18,
+  "controller": {
+    "b_init": "fixed",
+    "loss": 0.00018629914848133922,
+    "lr": 0.02,
+    "n_calibration": 32,
+    "params": 7176,
+    "rank": 8,
+    "scale": 10.0,
+    "steps": 300,
+    "target_mode": "first_token",
+    "trainer": "ce_e2e"
+  },
+  "d_model": 896,
+  "host": "Qwen2.5-0.5B-Instruct",
+  "host_fingerprint": "b3fc8ee06fb252f8ac31b7499404d13e938acfe8d0e3e82f55c4f2a737cc1c16",
+  "invariants": {
+    "base_mut_zero": true,
+    "bit_identical_revert": true
+  },
+  "program_digest": "3afaa0de466dff3e45a18baa35b641aa154d2f336014b9ed43fef162fa293e6f",
+  "raw": {
+    "false_fire_on_neutral": 0,
+    "n_core": 200,
+    "selector_accuracy": 0.995,
+    "selector_hits": 199,
+    "verified_coverage": 0.995,
+    "verified_covered": 199,
+    "wrong_certified_answers": 0
+  },
+  "wall_time_s": 27.942
+}

@@ -1,0 +1,45 @@
+{
+  "answer": "[[\"Liam15\",210],[\"Finn11\",155],[\"Owen10\",154],[\"Liam13\",144]]",
+  "capability_id": "organforge-cpr-v10-ops12",
+  "certified": true,
+  "core": "sql_query",
+  "core_id": "sql_query",
+  "core_spec_sha256": "a840bb6633719fc2602a98e9a983ea6e9080ee32e8b76cfa31c4bf5607320d6b",
+  "derivation": "query: SELECT name, salary FROM employees WHERE salary >= 142 ORDER BY salary DESC, name ASC\ncolumns: [\"name\",\"salary\"]\nrows: [[\"Liam15\",210],[\"Finn11\",155],[\"Owen10\",154],[\"Liam13\",144]]\nanswer: [[\"Liam15\",210],[\"Finn11\",155],[\"Owen10\",154],[\"Liam13\",144]]",
+  "derivation_sha256": "21101404c5bf01958010d0587202767ee023c82ba5d76c27d896b3280f2ac26b",
+  "expected": "[[\"Liam15\",210],[\"Finn11\",155],[\"Owen10\",154],[\"Liam13\",144]]",
+  "host_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "manifest_sha256": "e11e91a65361dc472e226bce9c735f5597690365127b37c119291f1417514474",
+  "merkle": {
+    "event_hash": "727b6340505ab8c5366fdea0b57bce2d7cc1e1137a357f5e6a0eef50217c5d06",
+    "event_seq": 22,
+    "event_type": "capability.certified_serve",
+    "format": "organforge-event-merkle-receipt-v1",
+    "leaf_hash": "50cfb2ee4d10c8dd9d26f8cb7d26661e9d2dd2ee7500602289b5620b31ba52d0",
+    "leaf_index": 21,
+    "leaf_value": "727b6340505ab8c5366fdea0b57bce2d7cc1e1137a357f5e6a0eef50217c5d06",
+    "payload_sha256": "c64b0a0bd1ad2802a6dda1a582aa04cea4248f57552660d5e491f268ebf0779c",
+    "prev_hash": "6aa63780ef28a88bc11d9e8c900c2c05b3432fb1bd37e4aead3ae94e3527ccf8",
+    "proof": [
+      {
+        "hash": "2aa79613303eb5091274bcd7185e7cc9428f4523650cf4fc2a4630c22b45a8ab",
+        "side": "left"
+      },
+      {
+        "hash": "c12796098c697bba754cbbc0e4b2afc4a574dd511c01eb97dce3fad1c0ce241f",
+        "side": "left"
+      },
+      {
+        "hash": "cb7cb6aff14dac1697b2ce51ae59a9bf092d049630559570f58d46ba9d30653a",
+        "side": "left"
+      }
+    ],
+    "root": "a519292da9cb48d6b64c422ef8285896d0dd52ae28c6cec759e2e8d0a169a83d",
+    "tree_size": 22
+  },
+  "program_digest": "e11e91a65361dc472e226bce9c735f5597690365127b37c119291f1417514474",
+  "prompt": "sql_query table=employees\nrows: [{\"dept\":\"hr\",\"id\":1,\"name\":\"Owen10\",\"salary\":154},{\"dept\":\"sales\",\"id\":2,\"name\":\"Finn11\",\"salary\":155},{\"dept\":\"sales\",\"id\":3,\"name\":\"Hugo12\",\"salary\":110},{\"dept\":\"eng\",\"id\":4,\"name\":\"Liam13\",\"salary\":144},{\"dept\":\"eng\",\"id\":5,\"name\":\"Eve14\",\"salary\":93},{\"dept\":\"eng\",\"id\":6,\"name\":\"Liam15\",\"salary\":210},{\"dept\":\"sales\",\"id\":7,\"name\":\"Cara16\",\"salary\":87}]\nquery: SELECT name, salary FROM employees WHERE salary >= 142 ORDER BY salary DESC, name ASC",
+  "reason": "exact_replay_certified",
+  "receipt_sha256": "11bbd68f151ce5adccdef2d5f5c082733ca740d1a2fcf029703f0aff2e8fe780",
+  "selector_token": "K"
+}

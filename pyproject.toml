@@ -13,6 +13,7 @@ dependencies = []
 [project.optional-dependencies]
 llama = ["llama-cpp-python>=0.2.0"]
 server = ["fastapi>=0.100.0", "uvicorn>=0.20.0"]
+signing = ["cryptography>=41.0"]
 
 [project.scripts]
 organforge = "organforge.cli.main:main"

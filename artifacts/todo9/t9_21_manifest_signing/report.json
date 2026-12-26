@@ -1,0 +1,235 @@
+{
+  "algorithm": "Ed25519",
+  "checks": {
+    "tampered_digest": {
+      "checks": {
+        "algorithm": true,
+        "format": true,
+        "key_id": true,
+        "pinned_key": true,
+        "program_digest": false,
+        "program_id": true,
+        "signature": true
+      },
+      "key_id": "17d004c0766810b93843b727f43f08e18d36314dc579cb8acabda64b7b2e637f",
+      "key_pinned": true,
+      "program_digest": "e11e91a65361dc472e226bce9c735f5597690365127b37c119291f1417514474",
+      "reason": "signature_invalid",
+      "verified": false
+    },
+    "tampered_manifest": {
+      "checks": {
+        "algorithm": true,
+        "format": true,
+        "key_id": true,
+        "pinned_key": true,
+        "program_digest": false,
+        "program_id": true,
+        "signature": false
+      },
+      "key_id": "17d004c0766810b93843b727f43f08e18d36314dc579cb8acabda64b7b2e637f",
+      "key_pinned": true,
+      "program_digest": "60f7c425cd18d42998819f0d371f0d643c7747dd1c4ffd6efdc1047c394ade17",
+      "reason": "signature_invalid",
+      "verified": false
+    },
+    "tampered_public_key": {
+      "checks": {
+        "algorithm": true,
+        "format": true,
+        "key_id": false,
+        "pinned_key": false,
+        "program_digest": true,
+        "program_id": true,
+        "signature": true
+      },
+      "key_id": null,
+      "key_pinned": true,
+      "program_digest": "e11e91a65361dc472e226bce9c735f5597690365127b37c119291f1417514474",
+      "reason": "signature_invalid",
+      "verified": false
+    },
+    "tampered_signature": {
+      "checks": {
+        "algorithm": true,
+        "format": true,
+        "key_id": true,
+        "pinned_key": true,
+        "program_digest": true,
+        "program_id": true,
+        "signature": false
+      },
+      "key_id": "17d004c0766810b93843b727f43f08e18d36314dc579cb8acabda64b7b2e637f",
+      "key_pinned": true,
+      "program_digest": "e11e91a65361dc472e226bce9c735f5597690365127b37c119291f1417514474",
+      "reason": "signature_invalid",
+      "verified": false
+    },
+    "valid": {
+      "checks": {
+        "algorithm": true,
+        "format": true,
+        "key_id": true,
+        "pinned_key": true,
+        "program_digest": true,
+        "program_id": true,
+        "signature": true
+      },
+      "key_id": "17d004c0766810b93843b727f43f08e18d36314dc579cb8acabda64b7b2e637f",
+      "key_pinned": true,
+      "program_digest": "e11e91a65361dc472e226bce9c735f5597690365127b37c119291f1417514474",
+      "reason": "signature_verified",
+      "verified": true
+    },
+    "wrong_key": {
+      "checks": {
+        "algorithm": true,
+        "format": true,
+        "key_id": true,
+        "pinned_key": false,
+        "program_digest": true,
+        "program_id": true,
+        "signature": false
+      },
+      "key_id": "29db75c69edb4516958bb203404c6ad8d0b9924d971212cbe4496467a35a377c",
+      "key_pinned": true,
+      "program_digest": "e11e91a65361dc472e226bce9c735f5597690365127b37c119291f1417514474",
+      "reason": "signature_invalid",
+      "verified": false
+    }
+  },
+  "crypto_dependency": "cryptography",
+  "format": "organforge-t10-manifest-signing-v1",
+  "invariants": {
+    "cli_serve_accepts_signed": true,
+    "cli_serve_refuses_unsigned_when_required": true,
+    "cli_sign_matches": true,
+    "cli_verify_accepts_valid_signature": true,
+    "cli_verify_refuses_missing_when_required": true,
+    "crypto_dependency_available": true,
+    "serving_refuses_unsigned_or_invalid_when_required": true,
+    "signed_serve_all_12_cores": true,
+    "tampered_digest_rejected": true,
+    "tampered_manifest_rejected": true,
+    "tampered_public_key_rejected": true,
+    "tampered_signature_rejected": true,
+    "valid_signature_verified": true,
+    "workspace_db_offline_verify": true,
+    "wrong_key_rejected": true
+  },
+  "key_id": "17d004c0766810b93843b727f43f08e18d36314dc579cb8acabda64b7b2e637f",
+  "key_pinned": true,
+  "manifest": "artifacts/todo9/t9_16_ops_cores/control_program_manifest.json",
+  "n_signed_served": 12,
+  "program_digest": "e11e91a65361dc472e226bce9c735f5597690365127b37c119291f1417514474",
+  "program_id": "organforge-cpr-v10-ops12",
+  "public_key_path": "artifacts/todo9/t9_21_manifest_signing/public_key.pem",
+  "receipt_sha256": "876e84c95472c7eea008682619e5a32f21dc59952e4e7bf12148ad3aeb3a0a70",
+  "refused": {
+    "no_receipt_written_on_refusal": true,
+    "tampered_signature": true,
+    "unsigned": true,
+    "wrong_key": true
+  },
+  "served": [
+    {
+      "certified": true,
+      "core": "z8_ledger",
+      "manifest_signature_key_id": "17d004c0766810b93843b727f43f08e18d36314dc579cb8acabda64b7b2e637f",
+      "offline_verified": true,
+      "receipt_sha256": "e564e08a71fc436d0dcd59b5a6debde82e333dbadddd1e05843facb17a8e8815",
+      "wrong_certified": false
+    },
+    {
+      "certified": true,
+      "core": "z4_kv_arith",
+      "manifest_signature_key_id": "17d004c0766810b93843b727f43f08e18d36314dc579cb8acabda64b7b2e637f",
+      "offline_verified": true,
+      "receipt_sha256": "b28322d5455b351e45d4bb77a040f6a62cfabfcd5e25878ef1488170a07a9a36",
+      "wrong_certified": false
+    },
+    {
+      "certified": true,
+      "core": "ast_boolean",
+      "manifest_signature_key_id": "17d004c0766810b93843b727f43f08e18d36314dc579cb8acabda64b7b2e637f",
+      "offline_verified": true,
+      "receipt_sha256": "ba3288217f2a951226d732fe7f79b19c5917f761e031ed8b6a919f0a10232997",
+      "wrong_certified": false
+    },
+    {
+      "certified": true,
+      "core": "bbh_boolean",
+      "manifest_signature_key_id": "17d004c0766810b93843b727f43f08e18d36314dc579cb8acabda64b7b2e637f",
+      "offline_verified": true,
+      "receipt_sha256": "27c83123096db09f3d91dcaf539d877bfb7031df22361db5f7af0f8533662ede",
+      "wrong_certified": false
+    },
+    {
+      "certified": true,
+      "core": "gsm8k_arith",
+      "manifest_signature_key_id": "17d004c0766810b93843b727f43f08e18d36314dc579cb8acabda64b7b2e637f",
+      "offline_verified": true,
+      "receipt_sha256": "59416f43430cf5bd7b22887a6818dbe6408f3ff133ddcf54a87434928b7f4049",
+      "wrong_certified": false
+    },
+    {
+      "certified": true,
+      "core": "unit_convert",
+      "manifest_signature_key_id": "17d004c0766810b93843b727f43f08e18d36314dc579cb8acabda64b7b2e637f",
+      "offline_verified": true,
+      "receipt_sha256": "d6b3dc669ff8053681564c44486e8f8c7ee70144b8a44f8dcc6fddcd120a7d87",
+      "wrong_certified": false
+    },
+    {
+      "certified": true,
+      "core": "date_arith",
+      "manifest_signature_key_id": "17d004c0766810b93843b727f43f08e18d36314dc579cb8acabda64b7b2e637f",
+      "offline_verified": true,
+      "receipt_sha256": "978a068821c6426a16f9247f7612b8fc0db16a7aa5fbfdb9cb9bb481d17a4a21",
+      "wrong_certified": false
+    },
+    {
+      "certified": true,
+      "core": "json_query",
+      "manifest_signature_key_id": "17d004c0766810b93843b727f43f08e18d36314dc579cb8acabda64b7b2e637f",
+      "offline_verified": true,
+      "receipt_sha256": "5d23acff25af933ab813b34d8fe56ebc730ad884061d70020c30ee9edb4983dc",
+      "wrong_certified": false
+    },
+    {
+      "certified": true,
+      "core": "py_ast_eval",
+      "manifest_signature_key_id": "17d004c0766810b93843b727f43f08e18d36314dc579cb8acabda64b7b2e637f",
+      "offline_verified": true,
+      "receipt_sha256": "04ae80456f0bb3f4af7814d67005dac19dbd1edcf1f4cc624f030c4601f49045",
+      "wrong_certified": false
+    },
+    {
+      "certified": true,
+      "core": "regex_extract",
+      "manifest_signature_key_id": "17d004c0766810b93843b727f43f08e18d36314dc579cb8acabda64b7b2e637f",
+      "offline_verified": true,
+      "receipt_sha256": "1eb31266581cb7696802d312cef94e272c12182f33b0b76c7e4716b03cdb2939",
+      "wrong_certified": false
+    },
+    {
+      "certified": true,
+      "core": "sql_query",
+      "manifest_signature_key_id": "17d004c0766810b93843b727f43f08e18d36314dc579cb8acabda64b7b2e637f",
+      "offline_verified": true,
+      "receipt_sha256": "e9488aac56decc4f65b57be6bf6d5feb3bf85ec133ac58e9e65c6476deb52e48",
+      "wrong_certified": false
+    },
+    {
+      "certified": true,
+      "core": "cidr_arith",
+      "manifest_signature_key_id": "17d004c0766810b93843b727f43f08e18d36314dc579cb8acabda64b7b2e637f",
+      "offline_verified": true,
+      "receipt_sha256": "91d3d57b41c21aacafb00c43b7dd22f24ec8bf36e8a28d0b2b0ea10d24926d93",
+      "wrong_certified": false
+    }
+  ],
+  "signature_path": "artifacts/todo9/t9_21_manifest_signing/manifest_signature.json",
+  "verdict": "PASS",
+  "wall_time_s": 12.594
+}

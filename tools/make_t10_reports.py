@@ -538,6 +538,120 @@ Invariants: {_table([(k, v) for k, v in d['invariants'].items()])}
     (ART / "t9_18_paraphrase_robustness.md").write_text(text, encoding="utf-8")
 
 
+def merkle_receipts_report() -> None:
+    d = _load("t9_19_merkle_receipts/report.json")
+    text = f"""# TODO10 W2 T2 — Merkle transparency receipts: {d['verdict']}
+Sealed evidence: `artifacts/todo9/t9_19_merkle_receipts/run.db`
+(receipt `{d['receipt_sha256']}`), `receipts/*.json`, `workspace/db.sqlite`,
+`per_receipt.jsonl`. Source manifest: `{d['manifest']}`
+(`program_digest={d['program_digest']}`).
+
+`EventLog` now exposes Merkle roots and inclusion proofs over event hashes;
+the receipt store persists Merkle root anchors and inclusion proofs over
+receipt digests. `organforge verify <receipt.json>` checks the embedded
+inclusion proof offline with no database. The standalone receipt binds its
+content to the workspace event payload, recomputes the event hash, and proves
+that hash is included in the sealed event-log Merkle root.
+| metric | value |
+|---|---|
+| receipts exported / cores represented | {d['n_receipts']} / {d['n_cores']} |
+| max tree size / max proof length | {d['max_tree_size']} / {d['max_proof_length']} |
+| event-log Merkle root | `{d['event_log_merkle_root']}` |
+| receipt-store Merkle root | `{d['receipt_store_merkle_root']}` |
+| all inclusion proofs verify | {d['invariants']['all_merkle_proofs_present_and_valid']} |
+| all receipts verify offline with no DB | {d['invariants']['all_offline_verified_no_db']} |
+| event-log proofs verify | {d['invariants']['event_log_merkle_proofs_verify']} |
+| workspace DB offline verify | {d['invariants']['workspace_db_offline_verify']} |
+| tamper rejection | {sum(1 for v in d['tamper'].values() if v)} / {len(d['tamper'])} |
+## Tamper suite
+{_table(list(d['tamper'].items()))}
+Invariants: {_table([(k, v) for k, v in d['invariants'].items()])}
+"""
+    (ART / "t9_19_merkle_receipts.md").write_text(text, encoding="utf-8")
+
+
+def multi_host_agreement_report() -> None:
+    d = _load("t9_20_multi_host_agreement/report.json")
+    ag, cost, ff = d["agreement"], d["cost"], d["false_fires"]
+    text = f"""# TODO10 W2 T1 — Multi-host agreement precision: {d['verdict']}
+Sealed evidence: `artifacts/todo9/t9_20_multi_host_agreement/run.db`
+(receipt `{d['receipt_sha256']}`), `workspace/db.sqlite`,
+`control_program_manifest.json`, `per_item.jsonl`, `hosts/`.
+Source manifest: `{d['manifest']}` (`program_digest={d['program_digest']}`),
+mounted unchanged on {len(d['hosts'])} frozen hosts with fresh rank-8 sockets
+trained on {d['n_calibration_per_host']} dev-only labels per host.
+A certified answer is served through `serve_certified` only when all
+{len(d['hosts'])} hosts unanimously select the same exact core; disagreement
+and insufficient hosts map to `QUIET_HOST` and certify nothing.
+| metric | value |
+|---|---|
+| hosts / min hosts for unanimity | {len(d['hosts'])} / {d['min_hosts']} |
+| core items | {d['n_core']} |
+| agreement rate (core items) | {ag['agreement_rate']} ({ag['unanimous_n']}/{d['n_core']}) |
+| disagreements / unanimous abstentions | {ag['disagreement_n']} / {ag['unanimous_abstain_n']} |
+| consensus coverage | {ag['consensus_coverage']} ({ag['certified_served']}/{d['n_core']}) |
+| wrong certified answers | {ag['wrong_certified_answers']} |
+| consensus false fires on neutral (N={d['n_neutral']}) | {ff['consensus_on_neutral']} |
+| consensus mixed false fires (N={d['n_mixed']}) | {ff['consensus_mixed']} |
+| device / total wall time | {cost['device']} / {cost['total_wall_s']} s |
+| host training+eval wall time | {cost['host_training_and_eval_wall_s']} s |
+| wall s per certified consensus answer | {cost['wall_s_per_certified_consensus_answer']} |
+## Per-host raw metrics
+| host | wall s | verified coverage | selector accuracy | false fires (neutral) | BaseMut=0 | revert |
+|---|---|---|---|---|---|---|
+""" + "\n".join(
+        f"| {h} | {d['host_reports'][h]['wall_time_s']} | "
+        f"{v['verified_coverage']:.3f} ({v['verified_covered']}/{v['n_core']}) | "
+        f"{v['selector_accuracy']:.3f} | {v['false_fire_on_neutral']} | "
+        f"{d['host_reports'][h]['invariants']['base_mut_zero']} | "
+        f"{d['host_reports'][h]['invariants']['bit_identical_revert']} |"
+        for h, v in d["per_host"].items()
+    ) + f"""
+## Policy checks
+- Synthetic disagreement: `{d['synthetic_policy_checks']['disagreement']['reason']}`
+  → `{d['synthetic_policy_checks']['disagreement']['core_id']}`.
+- Synthetic insufficient hosts: `{d['synthetic_policy_checks']['insufficient_hosts']['reason']}`
+  → `{d['synthetic_policy_checks']['insufficient_hosts']['core_id']}`.
+- Synthetic unanimous core: `{d['synthetic_policy_checks']['unanimous_core']['reason']}`
+  → `{d['synthetic_policy_checks']['unanimous_core']['core_id']}`.
+Invariants: {_table([(k, v) for k, v in d['invariants'].items()])}
+"""
+    (ART / "t9_20_multi_host_agreement.md").write_text(text, encoding="utf-8")
+
+
+def manifest_signing_report() -> None:
+    d = _load("t9_21_manifest_signing/report.json")
+    text = f"""# TODO10 W2 T3 — Manifest signing provenance: {d['verdict']}
+Sealed evidence: `artifacts/todo9/t9_21_manifest_signing/run.db`
+(receipt `{d['receipt_sha256']}`), `workspace/db.sqlite`,
+`manifest_signature.json`, `public_key.pem`.
+Source manifest: `{d['manifest']}` (`program_digest={d['program_digest']}`).
+Detached signatures use the audited `{d['crypto_dependency']}` dependency
+({d['algorithm']}); the verifier pins the public key. Serving verifies the
+signature over `program_digest` before certifying and refuses unsigned or
+invalid manifests when policy requires a signature.
+| metric | value |
+|---|---|
+| algorithm / key id | {d['algorithm']} / `{d['key_id']}` |
+| pinned public key | {d['key_pinned']} |
+| signed serve receipts across 12 cores | {d['n_signed_served']} |
+| valid signature verified | {d['invariants']['valid_signature_verified']} |
+| wrong key rejected | {d['invariants']['wrong_key_rejected']} |
+| tampered digest rejected | {d['invariants']['tampered_digest_rejected']} |
+| tampered manifest rejected | {d['invariants']['tampered_manifest_rejected']} |
+| tampered signature rejected | {d['invariants']['tampered_signature_rejected']} |
+| tampered public key rejected | {d['invariants']['tampered_public_key_rejected']} |
+| serving refuses unsigned/invalid when required | {d['invariants']['serving_refuses_unsigned_or_invalid_when_required']} |
+| CLI sign/verify/serve checks | {d['invariants']['cli_sign_matches']} / {d['invariants']['cli_verify_accepts_valid_signature']} / {d['invariants']['cli_serve_accepts_signed']} |
+| workspace DB offline verify | {d['invariants']['workspace_db_offline_verify']} |
+| wall time (CPU) | {d['wall_time_s']} s |
+## Refusal policy checks
+{_table(list(d['refused'].items()))}
+Invariants: {_table([(k, v) for k, v in d['invariants'].items()])}
+"""
+    (ART / "t9_21_manifest_signing.md").write_text(text, encoding="utf-8")
+
+
 def main() -> int:
     cpr_report()
     portability_report()
@@ -553,7 +667,10 @@ def main() -> int:
     ops_cores_report()
     pipeline_planner_report()
     paraphrase_robustness_report()
-    print("wrote t9_5_cpr.md through t9_18_paraphrase_robustness.md")
+    merkle_receipts_report()
+    multi_host_agreement_report()
+    manifest_signing_report()
+    print("wrote t9_5_cpr.md through t9_21_manifest_signing.md")
     return 0
 
 

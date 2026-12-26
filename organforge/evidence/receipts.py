@@ -1,4 +1,4 @@
-"""Receipt storage + verification (README §8.4; TODO M0-4).
+"""Receipt storage + verification (README §8.4; TODO M0-4; TODO10 W2 T2).
 
 Receipts are sealed by `Receipt.seal()` (sha256 over canonical JSON minus the
 sha256 field) and stored in the `receipts` table, linked one-to-one to an
@@ -6,12 +6,19 @@ event-log row. `payload_json` holds the receipt *without* its sha256 field
 (`Receipt.canonical()`); the `sha256` column is stored separately so that
 tampering either column is detected on re-seal comparison.
 
+The receipt store also maintains a Merkle transparency log over stored receipt
+digests: each insert appends a root anchor, and any stored receipt can produce
+an offline-verifiable inclusion proof.
+
 `verify_receipt()` re-checks:
 
 - verdict ∈ {STRONG_PASS, PASS, PARTIAL, HOLD, FAIL}
 - sha256 column matches a fresh seal over the stored fields
 - void=true requires metrics == {} (a voided receipt carries no metrics)
 - i0_report / metrics / cost are dicts
+
+`verify_receipts_table()` additionally checks verdict/manifest_hash columns and
+the latest Merkle root anchor against the receipt set.
 
 Pure stdlib, CPU, zero training deps.
 """
@@ -24,14 +31,24 @@ from datetime import datetime, timezone
 from typing import Any
 
 from organforge.bus.schemas import Receipt, canonical, validate_receipt
+from organforge.evidence.merkle import proof_for_values, root_for_values
 
-_SCHEMA = """
+_RECEIPTS_SCHEMA = """
 CREATE TABLE IF NOT EXISTS receipts (
     event_id TEXT PRIMARY KEY,
     manifest_hash TEXT NOT NULL,
     verdict TEXT NOT NULL,
     sha256 TEXT NOT NULL,
     payload_json TEXT NOT NULL,
+    ts TEXT NOT NULL
+);
+"""
+
+_ANCHORS_SCHEMA = """
+CREATE TABLE IF NOT EXISTS receipt_merkle_anchors (
+    seq INTEGER PRIMARY KEY AUTOINCREMENT,
+    tree_size INTEGER NOT NULL,
+    root TEXT NOT NULL,
     ts TEXT NOT NULL
 );
 """
@@ -43,12 +60,63 @@ class ReceiptError(Exception):
 
 
 def _ensure_receipts_table(conn: sqlite3.Connection) -> None:
-    conn.executescript(_SCHEMA)
+    conn.executescript(_RECEIPTS_SCHEMA)
+    conn.commit()
+
+
+def _ensure_anchor_table(conn: sqlite3.Connection) -> None:
+    conn.executescript(_ANCHORS_SCHEMA)
     conn.commit()
 
 
 def _now() -> str:
     return datetime.now(timezone.utc).isoformat()
+
+
+def _table_exists(conn: sqlite3.Connection, name: str) -> bool:
+    row = conn.execute(
+        "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?", (name,)
+    ).fetchone()
+    return row is not None
+
+
+def _receipt_hashes(conn: sqlite3.Connection) -> list[str]:
+    rows = conn.execute(
+        "SELECT sha256 FROM receipts ORDER BY rowid ASC"
+    ).fetchall()
+    return [str(row[0]) for row in rows]
+
+
+def receipt_merkle_leaves(conn: sqlite3.Connection) -> list[str]:
+    """Ordered stored receipt digests covered by the Merkle transparency log."""
+    if not _table_exists(conn, "receipts"):
+        return []
+    return _receipt_hashes(conn)
+
+
+def receipt_merkle_root(conn: sqlite3.Connection) -> str:
+    return root_for_values(receipt_merkle_leaves(conn))
+
+
+def receipt_inclusion_proof(conn: sqlite3.Connection, event_id: str) -> dict[str, Any]:
+    """Offline-verifiable Merkle inclusion proof for one stored receipt."""
+    if not _table_exists(conn, "receipts"):
+        raise KeyError(f"receipt event_id not found: {event_id}")
+    conn.row_factory = sqlite3.Row
+    rows = conn.execute(
+        "SELECT event_id, sha256 FROM receipts ORDER BY rowid ASC"
+    ).fetchall()
+    hashes = [str(r["sha256"]) for r in rows]
+    for index, row in enumerate(rows):
+        if str(row["event_id"]) == event_id:
+            doc = proof_for_values(hashes, index)
+            return {
+                "format": "organforge-receipt-merkle-v1",
+                "receipt_sha256": str(row["sha256"]),
+                "event_id": event_id,
+                **doc,
+            }
+    raise KeyError(f"receipt event_id not found: {event_id}")
 
 
 def store_receipt(
@@ -63,6 +131,8 @@ def store_receipt(
     own column so single-field tampering is detected on verify.
     """
     _ensure_receipts_table(conn)
+    _ensure_anchor_table(conn)
+    stamp = ts or _now()
     with conn:
         conn.execute(
             "INSERT OR REPLACE INTO receipts "
@@ -74,8 +144,15 @@ def store_receipt(
                 receipt.verdict,
                 receipt.sha256,
                 receipt.canonical(),
-                ts or _now(),
+                stamp,
             ),
+        )
+        leaves = _receipt_hashes(conn)
+        root = root_for_values(leaves)
+        conn.execute(
+            "INSERT INTO receipt_merkle_anchors (tree_size, root, ts) "
+            "VALUES (?, ?, ?)",
+            (len(leaves), root, stamp),
         )
 
 
@@ -106,8 +183,13 @@ def verify_receipt(receipt: Receipt) -> None:
 
 
 def verify_receipts_table(conn: sqlite3.Connection) -> None:
-    """Verify every receipt in the receipts table."""
-    _ensure_receipts_table(conn)
+    """Verify every receipt in the receipts table and its Merkle anchor.
+
+    Read-only: legacy bundles without a Merkle anchor table still verify, and
+    verification never mutates a sealed database file.
+    """
+    if not _table_exists(conn, "receipts"):
+        return
     conn.row_factory = sqlite3.Row
     rows = conn.execute(
         "SELECT event_id, manifest_hash, verdict, sha256, payload_json, ts "
@@ -121,6 +203,19 @@ def verify_receipts_table(conn: sqlite3.Connection) -> None:
                 "verdict/manifest_hash column altered"
             )
         verify_receipt(receipt)
+    if not _table_exists(conn, "receipt_merkle_anchors"):
+        return
+    anchors = conn.execute(
+        "SELECT tree_size, root FROM receipt_merkle_anchors ORDER BY seq DESC LIMIT 1"
+    ).fetchone()
+    if anchors is not None:
+        leaves = _receipt_hashes(conn)
+        expected_root = root_for_values(leaves)
+        if int(anchors["tree_size"]) != len(leaves) or anchors["root"] != expected_root:
+            raise ReceiptError(
+                "receipt merkle anchor mismatch: receipt set altered after anchor "
+                f"(stored tree_size={anchors['tree_size']}, current={len(leaves)})"
+            )
 
 
 def get_receipt(conn: sqlite3.Connection, event_id: str) -> Receipt | None:
@@ -128,7 +223,8 @@ def get_receipt(conn: sqlite3.Connection, event_id: str) -> Receipt | None:
 
     Returns None if not found.
     """
-    _ensure_receipts_table(conn)
+    if not _table_exists(conn, "receipts"):
+        return None
     conn.row_factory = sqlite3.Row
     row = conn.execute(
         "SELECT event_id, manifest_hash, verdict, sha256, payload_json, ts "

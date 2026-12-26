@@ -1,0 +1,37 @@
+{
+  "answer": "355.482000000",
+  "capability_id": "organforge-cpr-v10-ops12",
+  "certified": true,
+  "core": "z4_kv_arith",
+  "core_id": "z4_kv_arith",
+  "core_spec_sha256": "f9bac03355419e43a375c9b4fed8b1c0ec08d07444bb07fcd9758f546bf0cf08",
+  "derivation": "<<(10.91 * 1)=10.910000000>>;<<((10.91 * 1) * 7.30)=79.643000000>>;<<(((10.91 * 1) * 7.30) + 5.50)=85.143000000>>;<<((((10.91 * 1) * 7.30) + 5.50) + 1)=86.143000000>>;<<(((((10.91 * 1) * 7.30) + 5.50) + 1) * 4)=344.572000000>>;<<((((((10.91 * 1) * 7.30) + 5.50) + 1) * 4) + 10.91)=355.482000000>>;answer:355.482000000",
+  "derivation_sha256": "b0b1676996ec1e963f1372cf842b79a733353a043e0ac061c9d1e0159ed05ac7",
+  "expected": "355.482000000",
+  "host_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "manifest_sha256": "e11e91a65361dc472e226bce9c735f5597690365127b37c119291f1417514474",
+  "merkle": {
+    "event_hash": "5b7eb30fe6fbe804ace2a0cb304f1adc3f1adb2a3b0b8a0506811488497db610",
+    "event_seq": 3,
+    "event_type": "capability.certified_serve",
+    "format": "organforge-event-merkle-receipt-v1",
+    "leaf_hash": "4506f96c70b45ffdd7d6101fcf85f5cb20da95ffbb6da8c493714a41db100cd9",
+    "leaf_index": 2,
+    "leaf_value": "5b7eb30fe6fbe804ace2a0cb304f1adc3f1adb2a3b0b8a0506811488497db610",
+    "payload_sha256": "8e789cc844d21518fc0a37618a231181b6d9fb2fe358fe92de832f859459295f",
+    "prev_hash": "8e1fd78064dc56bae66df729ddd0be22f517e7f555a48980b82477bbef80bcfd",
+    "proof": [
+      {
+        "hash": "a8f16674b5a2ae139c41a1bd3cc5d99737583f0733cb64c9ce705c009f4440d3",
+        "side": "left"
+      }
+    ],
+    "root": "702b6d7c6df88e366b1bda9eff7c37c920d0451d9c6c617f801088db762242cf",
+    "tree_size": 3
+  },
+  "program_digest": "e11e91a65361dc472e226bce9c735f5597690365127b37c119291f1417514474",
+  "prompt": "a=10.91; b=1.48; c=7.3; d=5.5; e=3.77; f=8.3; compute=((((((a * 1) * c) + d) + 1) * 4) + a)\nDerive step by step using '<<expr=result>>' annotations. End with 'answer: <number>'.",
+  "reason": "exact_core_derivation",
+  "receipt_sha256": "83c363e846249a3d8718e19dca35b1b41ecae7422dcec3c9a1d43bbf80f88103",
+  "selector_token": "B"
+}

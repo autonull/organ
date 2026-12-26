@@ -1,0 +1,37 @@
+{
+  "answer": "True",
+  "capability_id": "organforge-cpr-v10-ops12",
+  "certified": true,
+  "core": "ast_boolean",
+  "core_id": "ast_boolean",
+  "core_spec_sha256": "930d8d4ab747a3425df2e5f2cd71fbacecd33155d8bd8e66941891d58d162ad8",
+  "derivation": "expr:((True or False) or not (((True and False) or (False and (False or False))) or not (False or True)));answer:True",
+  "derivation_sha256": "b0ae6f017033819e5a687a5c88222803cb0fd225265b418891aaa78f3b4992e7",
+  "expected": "True",
+  "host_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "manifest_sha256": "e11e91a65361dc472e226bce9c735f5597690365127b37c119291f1417514474",
+  "merkle": {
+    "event_hash": "56885389ca2e14c262b320a0cf3ee916badb0fc3a5e65b0c92628e381fdf2ec3",
+    "event_seq": 5,
+    "event_type": "capability.certified_serve",
+    "format": "organforge-event-merkle-receipt-v1",
+    "leaf_hash": "dd35259cb1e5ffe245fcbc4351ae390b9955c190d80c32c8563a352f899f6aeb",
+    "leaf_index": 4,
+    "leaf_value": "56885389ca2e14c262b320a0cf3ee916badb0fc3a5e65b0c92628e381fdf2ec3",
+    "payload_sha256": "8e330e38d3d442514b4da72beb35c20d3b20f1f0e65e57f818185bd5a074888f",
+    "prev_hash": "7aefa1d68aeb43fd3d0b56fb8bff1271988c776062ed3b8e4c69e7d092e068a2",
+    "proof": [
+      {
+        "hash": "063b812d2961c67fc018c310b27449eb3443eb3f18767cb1b3470bdb30972d64",
+        "side": "left"
+      }
+    ],
+    "root": "d089ca9ffb516f7aed3ae6057b02813aedc44727d69b6f804993332558c84cef",
+    "tree_size": 5
+  },
+  "program_digest": "e11e91a65361dc472e226bce9c735f5597690365127b37c119291f1417514474",
+  "prompt": "Evaluate the boolean expression step by step.\n((True or False) or not (((True and False) or (False and (False or False))) or not (False or True)))\nEnd with 'answer: True' or 'answer: False'.",
+  "reason": "exact_core_derivation",
+  "receipt_sha256": "689711de8fbc3f0c5e538e6edab42ff6b4f3eb2d5dcf4762da1a24179b39ec68",
+  "selector_token": "C"
+}

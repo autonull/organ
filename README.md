@@ -11,7 +11,45 @@ References
 
 ---
 
-## Shipped capability program (TODO9 v9)
+## Shipped capability program (TODO10 v10)
+The portable unit of capability is a **certified control program**: a tiny
+rank-8 zero-init socket (≤0.01% of the host) emits one selector token (`A..L`
+→ 12 exact cores, `M/N/O` → authorized two-step pipelines, `Q` →
+`QUIET_HOST`); exact cores compute and certify every answer; a host-agnostic
+`ControlProgramManifest` binds core refs, selector map, gate, verifier, and
+preregistration hash. The manifest transfers across frozen hosts — no host
+weight mutation (`BaseMut=0`), bit-identical revert.
+```bash
+organforge capability train|mount|route|execute|serve|pipeline|plan|revert|verify|list|sign --manifest <json>
+organforge capability execute --manifest <json> --prompt <text> --derivation <text>
+# verify a detached Ed25519 signature before serving (or refuse unsigned):
+organforge capability serve --manifest <json> --prompt <text> --derivation <text> \
+  --expected <ans> --workspace <dir> --signature <sig.json> --public-key <pub.pem> --require-signature
+organforge capability sign --manifest <json> --key-file <key.pem> --signature-out <sig.json>
+organforge capability verify --manifest <json> --base-dir . --signature <sig.json> --public-key <pub.pem>
+organforge verify <receipt.json>   # standalone offline receipt + Merkle proof
+```
+Sealed evidence (all offline-verifiable; gate: `artifacts/todo9/todo10_integrity_gate.json`):
+- **Trust/audit surface (Wave 2):** `t9_19_merkle_receipts.md` — Merkle
+  transparency roots + inclusion proofs (EventLog and receipt store); 24
+  receipts across 12 cores verify offline with no DB, 11/11 root/leaf/proof
+  tamper cases rejected. `t9_20_multi_host_agreement.md` — same manifest on
+  3 frozen hosts; unanimity required before `serve_certified`, 0 wrong
+  certified, 2 disagreements abstained, agreement 0.990 / consensus coverage
+  0.990, 82.1 s total / 0.415 s per certified consensus answer (BaseMut=0,
+  bit-identical revert). `t9_21_manifest_signing.md` — detached Ed25519
+  signatures via the audited `cryptography` dependency; wrong key and
+  tampered digest/manifest/signature/public key rejected; unsigned serving
+  refused when policy requires.
+- **Certified capability (Waves 0–1):** 12 exact cores, authorized pipelines,
+  golden receipt corpus, dual independent core paths, ops cores, planner, and
+  held-out paraphrase robustness in `t9_5_cpr.md`–`t9_18_paraphrase_robustness.md`.
+Honest boundaries remain explicit: P1 HOLD (0.5 pp per-host selector spread)
+is preserved; coverage and false-fire rates are reported economic metrics;
+`joules=null` (no fabricated energy claims); no host weight mutation; no
+arbitrary open-world code execution; gated research tracks stay disabled.
+
+## Prior capability layer (TODO9 v9)
 `CapabilityManifest` + `CapabilityProgram` (`organforge/capability/program.py`)
 bind a frozen host, a zero-init injected controller, an admission gate, an
 exact computation core, and sealed receipts into one reversible capability
