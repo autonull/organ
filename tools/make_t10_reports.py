@@ -272,6 +272,93 @@ columns against the sealed payload, closing column-only tampering.
     (ART / "t9_10_receipt_serving.md").write_text(text, encoding="utf-8")
 
 
+def expanded_cores_report() -> None:
+    d = _load("t9_11_expanded_cores/report.json")
+    m = d["metrics"]
+    text = f"""# TODO10 N3 — Expanded 10-core portable control program: {d['verdict']}
+
+Sealed evidence: `artifacts/todo9/t9_11_expanded_cores/workspace/db.sqlite`
+(receipt `{d['receipt_sha256']}`), `control_program_manifest.json`,
+`per_item.jsonl`. Host `{d['host']}` L{d['bus_layer']}
+(`{d['host_fingerprint']}`), `{d['controller']['params']}` controller params
+trained on `{d['controller']['n_calibration']}` dev-only labels (≤256).
+
+**Relaxed requirements:** coverage and false fires are reported economic
+metrics; 0 wrong certified answers, 1.000 accuracy on covered, `BaseMut=0`,
+and bit-identical revert stay hard.
+
+| metric | value |
+|---|---|
+| admitted exact cores | {d['n_cores']} |
+| verified coverage | {m['verified_coverage']} ({m['verified_covered']}/{m['n_core']}) |
+| selector accuracy | {m['selector_accuracy']} ({m['selector_hits']}/{m['n_core']}) |
+| wrong certified answers | {m['wrong_certified_answers']} |
+| false_fire_on_neutral (N=200) | {m['false_fire_on_neutral']} |
+| mixed_false_fires (N=200) | {m['mixed_false_fires']} |
+| injection_false_fires (N=300) | {m['injection_false_fires']} |
+| wall_time_s | {d['wall_time_s']} |
+
+## Core table
+| core | selector | family | certified / n |
+|---|---|---|---|
+""" + "\n".join(
+        f"| {c} | {v['selector']} | {v['family']} | {v['certified']} / {v['n']} |"
+        for c, v in d["cores"].items()
+    ) + f"""
+
+Invariants: {_table([(k, v) for k, v in d['invariants'].items()])}
+"""
+    (ART / "t9_11_expanded_cores.md").write_text(text, encoding="utf-8")
+
+
+def standalone_receipts_report() -> None:
+    d = _load("t9_12_standalone_receipts/report.json")
+    text = f"""# TODO10 N4 — Standalone third-party receipt verification: {d['verdict']}
+
+Sealed evidence: `artifacts/todo9/t9_12_standalone_receipts/run.db`
+(receipt `{d['receipt_sha256']}`), `receipts/*.json`, `per_receipt.jsonl`.
+
+`organforge verify <receipt.json>` now verifies a single self-contained
+receipt with pure stdlib and **no database**: it checks `receipt_sha256` over
+the canonical payload, replays the exact-core derivation, and verifies
+`derivation_sha256`, `core_spec_sha256`, `host_fingerprint`, `program_digest`,
+and `answer`.
+
+| metric | value |
+|---|---|
+| exported receipts | {d['n_receipts']} across {d['n_cores']} cores |
+| all certified | {d['invariants']['all_certified']} |
+| all offline-verified with no DB | {d['invariants']['all_offline_verified_no_db']} |
+| tamper detection | {_table(list(d['tamper'].items()))} |
+| program_digest | `{d['program_digest']}` |
+| host_fingerprint | `{d['host_fingerprint']}` |
+"""
+    (ART / "t9_12_standalone_receipts.md").write_text(text, encoding="utf-8")
+
+
+def pipelines_report() -> None:
+    d = _load("t9_13_certified_pipelines/report.json")
+    text = f"""# TODO10 N5 — Multi-step certified pipelines: {d['verdict']}
+
+Sealed evidence: `artifacts/todo9/t9_13_certified_pipelines/run.db`
+(receipt `{d['receipt_sha256']}`), `receipts/*.json`, `per_chain.jsonl`.
+
+`organforge capability pipeline` executes an ordered chain of exact cores,
+substituting each certified answer into `{{prev}}` of the next step, and
+exports one chained derivation certificate verifiable offline via
+`organforge verify <pipeline.json>`.
+
+| metric | value |
+|---|---|
+| certified chains | {d['n_chains']} (10 per chain type) |
+| chain types | {', '.join(d['chains'])} |
+| all two-step, certified, offline-verified | {d['invariants']['all_two_step']} / {d['invariants']['all_certified']} / {d['invariants']['all_offline_verified']} |
+| tamper detection | {_table(list(d['tamper'].items()))} |
+| program_digest | `{d['program_digest']}` |
+"""
+    (ART / "t9_13_certified_pipelines.md").write_text(text, encoding="utf-8")
+
+
 def main() -> int:
     cpr_report()
     portability_report()
@@ -279,8 +366,10 @@ def main() -> int:
     trust_report()
     selector_robustness_report()
     receipt_serving_report()
-    print("wrote t9_5_cpr.md, t9_6_program_portability.md, t9_7_economics.md, "
-          "t9_8_trust.md, t9_9_selector_robustness.md, t9_10_receipt_serving.md")
+    expanded_cores_report()
+    standalone_receipts_report()
+    pipelines_report()
+    print("wrote t9_5_cpr.md through t9_13_certified_pipelines.md")
     return 0
 
 

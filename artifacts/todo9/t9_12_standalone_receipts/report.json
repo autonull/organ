@@ -1,0 +1,25 @@
+{
+  "format": "organforge-t10-standalone-receipts-v1",
+  "host_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "invariants": {
+    "all_certified": true,
+    "all_exported": true,
+    "all_offline_verified_no_db": true,
+    "host_fingerprint_recorded": true,
+    "tamper_detection_100pct": true
+  },
+  "n_cores": 10,
+  "n_receipts": 20,
+  "program_digest": "3fb17420ba82c500c488e2ff72ebc6834d1781a7f24237d85eeadfa00db6e76a",
+  "program_id": "organforge-cpr-v10-expanded",
+  "receipt_sha256": "e63404981b34ea3dfe1abdea48e91bf693f7079f999ba3aa0d4155ed2fa31b37",
+  "tamper": {
+    "answer_change": true,
+    "core_spec_hash": true,
+    "derivation_hash": true,
+    "derivation_swap": true,
+    "host_fingerprint": true,
+    "prompt_swap": true
+  },
+  "verdict": "PASS"
+}

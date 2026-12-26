@@ -319,6 +319,47 @@ def _cmd_serve(a: argparse.Namespace) -> int:
             derivation=a.derivation, expected=a.expected,
             host_fingerprint=next(iter(m.host_fingerprints.values()), ""),
         )
+    if a.receipt_json:
+        from organforge.grounding.cpr import sha256_canonical
+
+        standalone = {
+            "prompt": a.prompt, "derivation": a.derivation, "expected": a.expected,
+            **{k: v for k, v in receipt.items()
+               if k not in ("event_id", "receipt_sha256", "payload_sha256")},
+        }
+        standalone["receipt_sha256"] = sha256_canonical(
+            {k: v for k, v in standalone.items() if k != "receipt_sha256"}
+        )
+        out = Path(a.receipt_json)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(standalone, indent=2, sort_keys=True) + "\n",
+                       encoding="utf-8")
+    print(json.dumps(receipt, indent=2, sort_keys=True))
+    return 0 if receipt["certified"] else 1
+
+
+def _cmd_pipeline(a: argparse.Namespace) -> int:
+    from organforge.capability.pipeline import execute_pipeline
+
+    m = _load_manifest(a.manifest)
+    if not isinstance(m, ControlProgramManifest):
+        print("capability pipeline: requires a v10 control-program manifest", file=sys.stderr)
+        return 1
+    steps = []
+    for raw in a.step:
+        core, _, template = raw.partition("|")
+        if not template:
+            print("capability pipeline: each --step must be 'core|prompt'", file=sys.stderr)
+            return 1
+        steps.append({"core": core.strip(), "prompt": template})
+    receipt = execute_pipeline(
+        program=m, steps=steps,
+        host_fingerprint=next(iter(m.host_fingerprints.values()), ""),
+    )
+    if a.receipt_json:
+        out = Path(a.receipt_json)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps(receipt, indent=2, sort_keys=True))
     return 0 if receipt["certified"] else 1
 
@@ -442,7 +483,14 @@ def _cli_capability(argv: list[str]) -> int:
     p.add_argument("--selector")
     p.add_argument("--expected")
     p.add_argument("--workspace", help="workspace directory holding db.sqlite")
+    p.add_argument("--receipt-json", help="export a standalone third-party-verifiable receipt")
     p.set_defaults(fn=_cmd_serve)
+    p = sub.add_parser("pipeline")
+    _manifest_arg(p)
+    p.add_argument("--step", action="append", required=True,
+                   help="ordered 'core|prompt' step ({prev} inserts prior answer)")
+    p.add_argument("--receipt-json", help="export a standalone chained receipt")
+    p.set_defaults(fn=_cmd_pipeline)
     p = sub.add_parser("revert")
     _manifest_arg(p)
     p.add_argument("--workspace")

@@ -1,13 +1,17 @@
 {
   "checks": {
     "artifacts": {
-      "checked": 239,
+      "checked": 243,
       "failed": 0,
       "ok": true
     },
     "control_program_manifests": {
       "ok": true,
       "results": [
+        {
+          "ok": true,
+          "path": "artifacts/todo9/t9_11_expanded_cores/control_program_manifest.json"
+        },
         {
           "ok": true,
           "path": "artifacts/todo9/t9_5_cpr/control_program_manifest.json"
@@ -30,12 +34,27 @@
     },
     "pytest": {
       "ok": true,
-      "tail": "602 passed, 89 skipped in 83.61s (0:01:23)"
+      "tail": "608 passed, 89 skipped in 168.13s (0:02:48)"
     },
     "sealed_verdicts": {
       "ok": true,
       "results": {
         "t9_10_receipt_serving/report.json": {
+          "actual": "PASS",
+          "expected": "PASS",
+          "ok": true
+        },
+        "t9_11_expanded_cores/report.json": {
+          "actual": "PASS",
+          "expected": "PASS",
+          "ok": true
+        },
+        "t9_12_standalone_receipts/report.json": {
+          "actual": "PASS",
+          "expected": "PASS",
+          "ok": true
+        },
+        "t9_13_certified_pipelines/report.json": {
           "actual": "PASS",
           "expected": "PASS",
           "ok": true

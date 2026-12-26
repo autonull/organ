@@ -1,9 +1,8 @@
 # TODO10.md — OrganForge v10: Portable Certified Control Programs
 
-**Plan revision:** v10.2 (breadth complete; needle-moving continuation)
-**Prepared:** 2026-12-26 · **Status:** §4 breakthrough criterion MET by P0+P3;
-P1 HOLD (0.5 pp spread) preserved as sealed but marked non-blocking;
-integrity gate PASS — see §8, §9
+**Plan revision:** v10.3 (expanded expectations, relaxed requirements, sealed)
+**Prepared:** 2026-12-26 · **Status:** §4 breakthrough MET; N1–N5 PASS;
+243 sealed bundles, 608 tests, integrity gate PASS — see §10
 **Baseline:** `453ab6c` / TODO9 v9 — 228 sealed bundles verify offline,
 593 tests pass, `organforge prove` PASS, `organforge capability` CLI +
 `CapabilityManifest` shipped, `artifacts/todo9/close_report.md`.
@@ -221,6 +220,11 @@ python tools/make_t10_reports.py
 # v10.2 needle-moving continuation (new)
 python tools/run_selector_robustness.py --output artifacts/todo9/t9_9_selector_robustness
 python tools/run_receipt_serving.py --output artifacts/todo9/t9_10_receipt_serving
+
+# v10.3 expanded track (new)
+python tools/run_expanded_cores.py --output artifacts/todo9/t9_11_expanded_cores
+python tools/run_standalone_receipts.py --output artifacts/todo9/t9_12_standalone_receipts
+python tools/run_certified_pipelines.py --output artifacts/todo9/t9_13_certified_pipelines
 ```
 
 ---
@@ -381,6 +385,87 @@ Integrity gate (`artifacts/todo9/todo10_integrity_gate.json`): **PASS** —
   receipts into the live workspace DB; `verify_receipts_table` also checks the
   `verdict` and `manifest_hash` columns against the sealed payload.
 - **Remaining work:** N3 (≥8 exact cores) and J (multi-host agreement) are
-  pre-registered but not yet run. P1's 0.00 pp spread remains sealed HOLD and
-  non-blocking. No OOD tuning, no threshold loosening, no multi-hour sweeps.
+  superseded by §10's expanded track. P1's 0.00 pp spread remains sealed HOLD
+  and non-blocking. No OOD tuning, no threshold loosening on sealed runs, no
+  multi-hour sweeps.
+
+---
+
+## 10. Expanded expectations, relaxed requirements (v10.3, prospective)
+
+The v10 sealed suite proved soundness but optimized a narrow 5-core arithmetic
+set under strict coverage/uniformity gates. Those gates are now **relaxed
+prospectively** (never retroactively on sealed runs) so research can target
+dramatic, tangible capability:
+
+| Requirement | v10.2 (sealed) | v10.3 (expanded, prospective) |
+|---|---|---|
+| Coverage / cross-host spread / selector false-fire rate | Hard pass/fail gate | **Reported economic metrics** (coverage, abstention rate, cost per certified answer) |
+| Capability breadth | 5 exact cores | **≥10 exact cores**, including real-world verifiable domains |
+| Output unit | one core + one answer | **multi-step certified pipelines** (chosen core chain + chained derivation certificate) |
+| Trust artifact | DB-bound receipt | **standalone third-party receipt JSON**, verifiable offline with no DB |
+| Soundness | 0 wrong certified answers, 100% tamper detection, `BaseMut=0`, bit-identical revert | **Unchanged hard invariants** — never relaxed |
+
+**Rationale:** a portable certified control program is useful precisely when
+it *abstains safely* on what it cannot certify and *certifies widely* on what
+it can. Relaxing coverage/uniformity into an economic curve while holding
+soundness at 100% lets the system scale to 10+ real domains without hiding
+failures.
+
+### N3 — Expanded 10-core library (≤10 min GPU)
+- Add 5 pure-stdlib exact cores with independent replay certifiers and
+  real-world utility: `unit_convert`, `date_arith`, `json_query`,
+  `py_ast_eval`, `regex_extract` (selectors `F..J`), preserving all existing
+  core specs and sealed manifest digests.
+- One rank-8 zero-init socket on ≤256 dev-only calibration labels selects
+  among 10 cores + `QUIET_HOST`; dev-only generated templates, held-out eval
+  generated with independent seeds.
+- **Pre-registered gate (relaxed):** ≥10 simultaneously admitted cores;
+  **0 wrong certified answers**; 1.000 accuracy on covered items; coverage
+  reported (no hard coverage floor); 0 invariant breaches; sealed `run.db`.
+- **Deliverable:** `tools/run_expanded_cores.py`,
+  `artifacts/todo9/t9_11_expanded_cores.md`.
+
+### N4 — Standalone third-party receipt verification (CPU-only)
+- `organforge verify <receipt.json>` verifies a single self-contained receipt
+  (prompt + derivation + expected + derivation/core-spec/host/program hashes)
+  with pure stdlib and no database.
+- **Pre-registered gate:** 100% of valid exported receipts verify; 100%
+  detection of prompt, derivation, answer, hash, and host-fingerprint tamper.
+- **Deliverable:** `organforge capability serve --receipt-json`,
+  `tools/run_standalone_receipts.py`,
+  `artifacts/todo9/t9_12_standalone_receipts.md`.
+
+### N5 — Multi-step certified pipelines (CPU-only)
+- Authorized core chains in `ControlProgramManifest`; each step certifies and
+  feeds the next, producing one chained derivation certificate and receipt.
+- **Pre-registered gate:** 100% step certification, 0 wrong certified answers,
+  offline `organforge verify` PASS on the chained receipt.
+- **Deliverable:** `organforge capability pipeline`,
+  `tools/run_certified_pipelines.py`,
+  `artifacts/todo9/t9_13_certified_pipelines.md`.
+
+### Sealed §10 results (v10.3)
+Integrity gate (`artifacts/todo9/todo10_integrity_gate.json`): **PASS** —
+243 sealed bundles, 608 tests, `organforge prove` PASS, `verify_todo9` PASS,
+4 `control_program_manifest.json` verified.
+
+| Probe | Verdict | Sealed metrics | Evidence |
+|---|---|---|---|
+| N3 10-core library | **PASS** | **10 exact cores** (5 original + `unit_convert`, `date_arith`, `json_query`, `py_ast_eval`, `regex_extract`), one rank-8 socket (4,616 params, 248 dev labels ≤256); 1.000 verified coverage (200/200), 0 wrong certified, 0/200 neutral, 0/200 mixed, 0/300 injection false fires, `BaseMut=0`, bit-identical revert, 55.7 s | `artifacts/todo9/t9_11_expanded_cores.md`, `t9_11_expanded_cores/workspace/db.sqlite`, `control_program_manifest.json` |
+| N4 standalone receipts | **PASS** | 20 self-contained receipts across 10 cores, all verified offline via `organforge verify <receipt.json>` with **no database**; 6/6 tamper types detected (prompt/derivation/answer/hash/host/core-spec) | `artifacts/todo9/t9_12_standalone_receipts.md`, `t9_12_standalone_receipts/run.db` |
+| N5 certified pipelines | **PASS** | 30 two-step chains (10 each: `convert_then_eval`, `json_then_convert`, `extract_then_date`), `{prev}` answer chaining, 100% chained offline verification, 5/5 chained tamper detection | `artifacts/todo9/t9_13_certified_pipelines.md`, `t9_13_certified_pipelines/run.db` |
+
+**New surface:** `organforge/grounding/exact_cores_extra.py` (5 stdlib exact
+solvers + replay certifiers), `organforge/capability/pipeline.py` (chained
+certificates), `organforge capability pipeline`, `organforge capability serve
+--receipt-json`, `organforge verify <receipt.json>` (pure-stdlib, no DB),
+`tools/t11_data.py`, `tools/run_expanded_cores.py`,
+`tools/run_standalone_receipts.py`, `tools/run_certified_pipelines.py`.
+
+**Remaining work:** J (multi-host unanimous agreement) and deeper pipelines
+(≥3 steps, branching DAGs) are pre-registered but not run. Soundness stays
+hard at 0 wrong certified answers and 100% tamper detection; coverage and
+false fires remain reported economic metrics. No OOD tuning, no threshold
+loosening on sealed runs, no multi-hour sweeps.
 

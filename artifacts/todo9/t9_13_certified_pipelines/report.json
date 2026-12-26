@@ -1,0 +1,28 @@
+{
+  "chains": [
+    "convert_then_eval",
+    "json_then_convert",
+    "extract_then_date"
+  ],
+  "format": "organforge-t10-certified-pipelines-v1",
+  "invariants": {
+    "all_certified": true,
+    "all_exported": true,
+    "all_offline_verified": true,
+    "all_two_step": true,
+    "n_chains": true,
+    "tamper_detection_100pct": true
+  },
+  "n_chains": 30,
+  "program_digest": "3fb17420ba82c500c488e2ff72ebc6834d1781a7f24237d85eeadfa00db6e76a",
+  "program_id": "organforge-cpr-v10-expanded",
+  "receipt_sha256": "e1d00dc5b5435db7865e164e3b51aff1d2fa87f377015f37e82d6200ef05b18b",
+  "tamper": {
+    "program_digest": true,
+    "receipt_sha256": true,
+    "step_answer_change": true,
+    "step_core_spec_hash": true,
+    "step_derivation_swap": true
+  },
+  "verdict": "PASS"
+}

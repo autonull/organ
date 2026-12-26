@@ -157,3 +157,54 @@ def test_receipt_native_serving(tmp_path):
     from organforge.evidence.verify import verify_bundle
 
     verify_bundle(str(tmp_path / "ws" / "db.sqlite"))
+
+
+@pytest.mark.parametrize("core,prompt", [
+    ("unit_convert", "unit_convert value=12 from=km to=mi"),
+    ("date_arith", "date_arith start=2024-02-28 op=add_days value=3"),
+    ("json_query", 'json_query path=alpha.beta\njson: {"alpha": {"beta": 7}}'),
+    ("py_ast_eval", "py_ast_eval expr=(13 + 4) // 2"),
+    ("regex_extract", "regex_extract pattern=iso_date text=on 2025-03-01 at noon"),
+])
+def test_extra_exact_cores_certify_and_reject_tamper(core, prompt):
+    from organforge.grounding.exact_cores_extra import certify as certify_extra
+    from organforge.grounding.exact_cores_extra import solve
+
+    res = solve(core, prompt)
+    assert res["solved"] is True
+    assert certify_extra(core, prompt, res["derivation"], res["answer"])["certified"] is True
+    assert certify_extra(core, prompt, "answer: 999999", "999999")["certified"] is False
+    from organforge.grounding.cpr import certify_core
+
+    assert certify_core(core, prompt, res["derivation"], res["answer"])["certified"] is True
+
+
+def test_standalone_receipt_and_pipeline_verification(tmp_path):
+    from organforge.capability.pipeline import execute_pipeline, verify_pipeline_receipt
+    from organforge.evidence.verify import verify_standalone_receipt
+
+    prereg = ROOT / "artifacts" / "todo9" / "preregistration.md"
+    program = new_control_program(
+        program_id="test-pipeline", core_refs=list(CORE_SPECS),
+        prereg_sha256=__import__("hashlib").sha256(prereg.read_bytes()).hexdigest(),
+    )
+    program.host_fingerprints = {"SmolLM2-135M-Instruct": "fp-test"}
+    rec = execute_pipeline(
+        program=program,
+        steps=[
+            {"core": "unit_convert", "prompt": "unit_convert value=10 from=km to=mi"},
+            {"core": "py_ast_eval", "prompt": "py_ast_eval expr=({prev}) * 2 + 1"},
+        ],
+    )
+    assert rec["certified"] is True and len(rec["steps"]) == 2
+    assert verify_pipeline_receipt(rec)["verified"] is True
+    path = tmp_path / "pipeline.json"
+    path.write_text(json.dumps(rec, sort_keys=True), encoding="utf-8")
+    assert verify_standalone_receipt(path)["verified"] is True
+    bad = copy.deepcopy(rec)
+    bad["steps"][0]["answer"] = "999999"
+    bad_path = tmp_path / "bad.json"
+    bad_path.write_text(json.dumps(bad, sort_keys=True), encoding="utf-8")
+    assert verify_pipeline_receipt(bad)["verified"] is False
+    with pytest.raises(Exception):
+        verify_standalone_receipt(bad_path)

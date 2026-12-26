@@ -14,6 +14,9 @@ import re
 from typing import Any
 
 from organforge.grounding.exact_core_solver import solve_boolean_expression, verify_gsm8k_derivation
+from organforge.grounding.exact_cores_extra import (
+    SOLVERS as EXTRA_SOLVERS, certify as certify_extra,
+)
 from organforge.grounding.t9_verifier import certify as certify_curriculum
 
 ABSTAIN_TOKEN = "Q"
@@ -55,6 +58,41 @@ CORE_SPECS: dict[str, dict[str, Any]] = {
         "verifier_ref": "organforge.grounding.exact_core_solver.verify_gsm8k_derivation",
         "derivation_format": "gold_worked_solution",
         "requires_gold_answer": True,
+    },
+    "unit_convert": {
+        "selector": "F",
+        "family": "exact_unit_conversion",
+        "verifier_ref": "organforge.grounding.exact_cores_extra.certify",
+        "derivation_format": "factor_replay",
+        "requires_gold_answer": False,
+    },
+    "date_arith": {
+        "selector": "G",
+        "family": "exact_datetime_arithmetic",
+        "verifier_ref": "organforge.grounding.exact_cores_extra.certify",
+        "derivation_format": "datetime_replay",
+        "requires_gold_answer": False,
+    },
+    "json_query": {
+        "selector": "H",
+        "family": "exact_json_path",
+        "verifier_ref": "organforge.grounding.exact_cores_extra.certify",
+        "derivation_format": "path_replay",
+        "requires_gold_answer": False,
+    },
+    "py_ast_eval": {
+        "selector": "I",
+        "family": "dual_arithmetic_eval",
+        "verifier_ref": "organforge.grounding.exact_cores_extra.certify",
+        "derivation_format": "ast_fraction_replay",
+        "requires_gold_answer": False,
+    },
+    "regex_extract": {
+        "selector": "J",
+        "family": "exact_regex_table",
+        "verifier_ref": "organforge.grounding.exact_cores_extra.certify",
+        "derivation_format": "pattern_replay",
+        "requires_gold_answer": False,
     },
 }
 
@@ -99,6 +137,11 @@ def exact_answer(core_id: str, prompt: str, *, derivation: str | None = None,
         if not res["solved"]:
             raise ValueError(f"BBH exact core failed: {res['reason']}")
         return res["answer"]
+    if core_id in EXTRA_SOLVERS:
+        res = EXTRA_SOLVERS[core_id](prompt)
+        if not res["solved"]:
+            raise ValueError(f"Extra exact core failed: {res['reason']}")
+        return res["answer"]
     raise ValueError(f"Unknown exact core: {core_id!r}")
 
 
@@ -112,6 +155,8 @@ def exact_derivation(core_id: str, prompt: str, *, derivation: str | None = None
     if core_id == "bbh_boolean":
         res = solve_boolean_expression(prompt)
         return res["derivation"]
+    if core_id in EXTRA_SOLVERS:
+        return EXTRA_SOLVERS[core_id](prompt)["derivation"]
     from organforge.grounding.t9_verifier import COMPACT_VERIFIERS, VERIFIERS
 
     assert core_id in VERIFIERS
@@ -181,6 +226,10 @@ def certify_core(
         cert = verify_gsm8k_derivation(derivation, str(expected))
         ok = bool(cert["certified"] and cert["answer"] == str(expected))
         reason = cert["reason"] if not ok else "gold_derivation_certified"
+    elif core_id in EXTRA_SOLVERS:
+        cert = certify_extra(core_id, prompt, derivation, str(expected))
+        ok = bool(cert["certified"])
+        reason = cert["reason"]
     else:
         return {**base, "reason": "unknown_core"}
     return {
