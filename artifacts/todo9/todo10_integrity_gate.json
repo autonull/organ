@@ -1,7 +1,7 @@
 {
   "checks": {
     "artifacts": {
-      "checked": 255,
+      "checked": 261,
       "failed": 0,
       "ok": true
     },
@@ -30,6 +30,14 @@
         },
         {
           "ok": true,
+          "path": "artifacts/todo9/t9_22_risk_coverage/control_program_manifest.json"
+        },
+        {
+          "ok": true,
+          "path": "artifacts/todo9/t9_25_noisy_selector/control_program_manifest.json"
+        },
+        {
+          "ok": true,
           "path": "artifacts/todo9/t9_5_cpr/control_program_manifest.json"
         },
         {
@@ -50,7 +58,7 @@
     },
     "pytest": {
       "ok": true,
-      "tail": "652 passed, 89 skipped in 80.06s (0:01:20)"
+      "tail": "657 passed, 89 skipped in 81.05s (0:01:21)"
     },
     "sealed_verdicts": {
       "ok": true,
@@ -111,6 +119,26 @@
           "ok": true
         },
         "t9_21_manifest_signing/report.json": {
+          "actual": "PASS",
+          "expected": "PASS",
+          "ok": true
+        },
+        "t9_22_risk_coverage/report.json": {
+          "actual": "PASS",
+          "expected": "PASS",
+          "ok": true
+        },
+        "t9_23_serving_sla/report.json": {
+          "actual": "PASS",
+          "expected": "PASS",
+          "ok": true
+        },
+        "t9_24_measured_energy/report.json": {
+          "actual": "PASS",
+          "expected": "PASS",
+          "ok": true
+        },
+        "t9_25_noisy_selector/report.json": {
           "actual": "PASS",
           "expected": "PASS",
           "ok": true

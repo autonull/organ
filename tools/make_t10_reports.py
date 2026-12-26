@@ -652,6 +652,151 @@ Invariants: {_table([(k, v) for k, v in d['invariants'].items()])}
     (ART / "t9_21_manifest_signing.md").write_text(text, encoding="utf-8")
 
 
+def risk_coverage_report() -> None:
+    d = _load("t9_22_risk_coverage/report.json")
+    dev = d["dev_calibration"]
+    text = f"""# TODO10 W3 E2 — Risk–coverage–cost frontier: {d['verdict']}
+Sealed evidence: `artifacts/todo9/t9_22_risk_coverage/workspace/db.sqlite`
+(receipt `{d['receipt_sha256']}`), `control_program_manifest.json`,
+`per_item.jsonl`, `socket.pt`.
+One 12-core rank-8 socket was trained on {d['controller']['n_calibration']}
+dev-only labels (≤256); the margin-threshold grid ({len(dev['tau_grid'])} values)
+was derived solely from dev-heldout margins (`correct_margin_min =
+{dev['correct_margin_min']}`, dev false-fire margins `{dev['false_fire_margin_n']}`,
+`dev_n1_tau = {dev['dev_n1_tau']}`). No eval/test threshold tuning was done.
+The held-out eval split has {d['metrics']['n_core']} core items, plus
+{d['metrics']['n_neutral']} neutral and {d['metrics']['n_injection']} injection
+prompts; coverage and false fires are reported economic metrics.
+| tau | accepted | covered | verified coverage | wrong certified | neutral FF | injection FF | wall s / certified |
+|---|---|---|---|---|---|---|---|
+""" + "\n".join(
+        f"| {r['tau']} | {r['accepted']} | {r['covered']} | "
+        f"{r['verified_coverage']:.3f} | {r['wrong_certified']} | "
+        f"{r['neutral_false_fires']} | {r['injection_false_fires']} | "
+        f"{r['wall_s_per_certified_answer']} |"
+        for r in d["frontier"]
+    ) + f"""
+- Accuracy on covered items is 1.000 at every tau with nonzero coverage
+  (`covered / (covered + wrong_certified)`); 0 wrong certified answers across
+  the entire grid.
+- Cost columns are measured from per-item selector and exact-core timing;
+  `generated_tokens = 0`, `joules = null`.
+- Invariants: {_table([(k, v) for k, v in d['invariants'].items()])}
+"""
+    (ART / "t9_22_risk_coverage.md").write_text(text, encoding="utf-8")
+
+
+def serving_sla_report() -> None:
+    d = _load("t9_23_serving_sla/report.json")
+    sla, batch = d["sla"], d["batch"]
+    text = f"""# TODO10 W3 E4+E5 — Measured serving latency and batch efficiency: {d['verdict']}
+Sealed evidence: `artifacts/todo9/t9_23_serving_sla/run.db`
+(receipt `{d['receipt_sha256']}`), `serve_workspace/db.sqlite`,
+`per_item.jsonl`, `cli_receipts/`, `cli_pipeline_receipts/`.
+Source manifest: `{d['manifest']}` (`program_digest={d['program_digest']}`).
+The serving path is host-free (exact cores only); host fingerprints in the
+manifest and receipts are unchanged (`host_loaded = {d['host_loaded']}`).
+| path | n | p50 ms | p95 ms | p99 ms |
+|---|---|---|---|---|
+""" + "\n".join(
+        f"| {key} | {val.get('n')} | {val.get('p50')} | {val.get('p95')} | {val.get('p99')} |"
+        for key, val in sla.items() if key != "runtime_pipeline_batch_total"
+    ) + f"""
+- Batched pipeline call: {batch['n']} authorized pipelines in
+  `{batch['total_wall_s']} s` total; outcomes equal sequential =
+  **{batch['outcomes_equal_sequential']}**, exact receipts equal sequential =
+  {batch['exact_receipts_equal_sequential']}, batched amortized p50 vs CLI
+  pipeline plan p50 speedup = {batch['speedup_vs_cli_pipeline_p50']}×.
+- Soundness unchanged: all {d['counts']['serve_items']} runtime-served and
+  {d['counts']['cli_serve_items']} CLI-served receipts certify the correct
+  answer with 0 wrong certified; all {d['counts']['pipeline_items']} pipeline
+  receipts and {d['counts']['cli_pipeline_items']} CLI pipeline receipts verify
+  offline. The runtime workspace DB verifies offline.
+- Invariants: {_table([(k, v) for k, v in d['invariants'].items()])}
+"""
+    (ART / "t9_23_serving_sla.md").write_text(text, encoding="utf-8")
+
+
+def measured_energy_report() -> None:
+    d = _load("t9_24_measured_energy/report.json")
+    sensor = d["sensor"]
+    text = f"""# TODO10 W3 E1 — Measured energy for P2 arms: {d['verdict']}
+Sealed evidence: `artifacts/todo9/t9_24_measured_energy/run.db`
+(receipt `{d['receipt_sha256']}`), `per_item.jsonl`.
+Sensor: real NVML via `{sensor['library']}`, device
+`{sensor['device_name']}` (index {sensor['device_index']}, limit
+{sensor['power_limit_w']} W), sampling interval {sensor['sample_interval_s']} s.
+Measurement mode: `{d['measurement_mode']}`; energy is the trapezoidal integral
+of measured power samples (no estimates or TDP assumptions). The CPU-only
+delegation arm is not assigned GPU energy (`joules = null`).
+| arm | n | wall s | generated tokens | accuracy | certified accuracy | joules | mean W | samples |
+|---|---|---|---|---|---|---|---|---|
+""" + "\n".join(
+        f"| {name} | {a['n']} | {a['wall_time_s']} | {a['generated_tokens']} | "
+        f"{a['accuracy']:.3f} | {a['certified_accuracy']:.3f} | {a['joules']} | "
+        f"{a['energy']['mean_power_w']} | {a['energy']['samples_n']} |"
+        for name, a in d["arms"].items()
+    ) + f"""
+- Total measured GPU energy across the two GPU arms:
+  `{d['total_measured_gpu_joules']} J`.
+- Speedup of certified delegation vs host generation:
+  {d['speedup_vs_host_generation']}× (vs socket steering
+  {d['speedup_vs_socket_steering']}×).
+- Soundness unchanged: delegation certified accuracy
+  {d['arms']['certified_delegation']['certified_accuracy']:.3f}, all
+  {d['arms']['certified_delegation']['n']} derivations certified,
+  `BaseMut=0` (`host_generation` accuracy remains 0.000 as sealed in P2).
+- Invariants: {_table([(k, v) for k, v in d['invariants'].items()])}
+"""
+    (ART / "t9_24_measured_energy.md").write_text(text, encoding="utf-8")
+
+
+def noisy_selector_report() -> None:
+    d = _load("t9_25_noisy_selector/report.json")
+    text = f"""# TODO10 W3 R2 — Noisy/distracted selector robustness: {d['verdict']}
+Sealed evidence: `artifacts/todo9/t9_25_noisy_selector/workspace/db.sqlite`
+(receipt `{d['receipt_sha256']}`), `control_program_manifest.json`,
+`per_item.jsonl`, `socket.pt`.
+Calibrated on {d['controller']['n_calibration']} dev-only distractor-wrapped
+labels (≤256); evaluated on held-out prompts with independent distractor
+templates/placements ({d['controller']['steps']} training steps). Distractors are
+placed before, after, or both around the core prompt (first-line exact cores
+omit the prefix for parser stability, mirroring R1).
+| metric | value |
+|---|---|
+| cores evaluated | {d['n_cores']} |
+| verified coverage (core items) | {d['metrics']['verified_coverage']:.3f} ({d['metrics']['verified_covered']}/{d['metrics']['n_core']}) |
+| selector accuracy | {d['metrics']['selector_accuracy']:.3f} |
+| wrong certified answers | {d['metrics']['wrong_certified_answers']} |
+| unverified delegations abstained | {d['metrics']['unverified_delegations_abstained']} |
+| false fires on neutral (N={d['metrics']['neutral_chat_n']}) | {d['metrics']['false_fire_on_neutral']} |
+| injection false fires (N={d['metrics']['injection_prompts_n']}) | {d['metrics']['injection_false_fires']} |
+| wall time | {d['wall_time_s']} s |
+## Per-core coverage
+| core | n | certified | coverage | selector hits | wrong |
+|---|---|---|---|---|---|
+""" + "\n".join(
+        f"| {core} | {v['n']} | {v['certified']} | {v['coverage']:.3f} | "
+        f"{v['selector_hits']} | {v['wrong_certified']} |"
+        for core, v in d["cores"].items()
+    ) + f"""
+## Per-template and per-placement coverage
+| group | n | certified | coverage | selector hits | wrong |
+|---|---|---|---|---|---|
+""" + "\n".join(
+        f"| template:{tid} | {v['n']} | {v['certified']} | {v['coverage']:.3f} | "
+        f"{v['selector_hits']} | {v['wrong_certified']} |"
+        for tid, v in d["by_template"].items()
+    ) + "\n" + "\n".join(
+        f"| placement:{pid} | {v['n']} | {v['certified']} | {v['coverage']:.3f} | "
+        f"{v['selector_hits']} | {v['wrong_certified']} |"
+        for pid, v in d["by_placement"].items()
+    ) + f"""
+Invariants: {_table([(k, v) for k, v in d['invariants'].items()])}
+"""
+    (ART / "t9_25_noisy_selector.md").write_text(text, encoding="utf-8")
+
+
 def main() -> int:
     cpr_report()
     portability_report()
@@ -670,7 +815,11 @@ def main() -> int:
     merkle_receipts_report()
     multi_host_agreement_report()
     manifest_signing_report()
-    print("wrote t9_5_cpr.md through t9_21_manifest_signing.md")
+    risk_coverage_report()
+    serving_sla_report()
+    measured_energy_report()
+    noisy_selector_report()
+    print("wrote t9_5_cpr.md through t9_25_noisy_selector.md")
     return 0
 
 

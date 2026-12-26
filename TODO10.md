@@ -1,13 +1,14 @@
 # TODO10.md — OrganForge v10: Portable Certified Control Programs
 
-**Plan revision:** v10.7 (Wave 2 sealed; next wave W3)
+**Plan revision:** v10.8 (Waves 0–3 complete; sealed state)
 **Prepared:** 2026-12-26 · **Status:** §4 breakthrough MET; P0–P3, N1–N5, T7,
-T6, C1+C2, C5, R1, T2, T1, T3 sealed; 255 bundles, 652 tests, integrity gate
-PASS; next wave W3 in §4.
+T6, C1+C2, C5, R1, T2, T1, T3, E2, E4+E5, E1, R2 sealed; 261 bundles, 657
+tests, 10 control-program manifests, integrity gate PASS; remaining work is
+optional long-horizon tracks in §4.
 **Baseline:** `453ab6c` / TODO9 v9 (228 bundles, 593 tests) → v10.3 sealed
 state `fe8dee3` (243 bundles, 608 tests) → W0 (245 bundles, 620 tests) → W1
-(248 bundles, 634 tests) → W2 (255 bundles, 652 tests,
-`artifacts/todo9/todo10_integrity_gate.json`).
+(248 bundles, 634 tests) → W2 (255 bundles, 652 tests) → W3 (261 bundles, 657
+tests, `artifacts/todo9/todo10_integrity_gate.json`).
 **Scope:** `organforge/` + `tools/`. Cached hosts ≤1.5B, RTX 3080 10 GB, CPU
 fallback. **No host weight mutation; no history reinit; no prose-only claims;
 no threshold loosening on sealed runs. Energy budget ≤15 min GPU per probe.**
@@ -58,6 +59,10 @@ with 0 wrong certified answers demonstrates the program transfers even where
 | T2 | Merkle transparency receipts | **PASS** | 24 receipts/12 cores offline verify no DB; 11/11 tamper cases rejected |
 | T1 | Multi-host unanimity (J) | **PASS** | 0 wrong certified; 2 disagreements abstain; agreement 0.990, coverage 0.990 |
 | T3 | Signed manifest provenance | **PASS** | Ed25519 via `cryptography`; 12 signed serves; wrong/tampered rejected; unsigned refused by policy |
+| E2 | Risk–coverage–cost frontier | **PASS** | 12-tau dev-only grid; 0 wrong certified, accuracy on covered 1.000; coverage 0.000–1.000 |
+| E4+E5 | Serving SLA + batch efficiency | **PASS** | Runtime serve p50 6.89/p99 13.14 ms; batch outcomes equal sequential on 30/30 pipelines |
+| E1 | Measured energy via NVML | **PASS** | RTX 3080 NVML: host gen 24,396 J, socket steering 24,030 J; CPU delegation `joules=null` |
+| R2 | Noisy/distracted selector | **PASS** | Held-out distractors before/after/both; 1.000 coverage, 0 wrong certified, 0 false fires |
 
 Three v10 discoveries shape the remaining plan: (1) **exact cores are the
 capability boundary**, so breadth and soundness of cores dominate; (2) the
@@ -172,6 +177,10 @@ certified answer, cross-host spread.
 | T2 | `artifacts/todo9/t9_19_merkle_receipts.md` | `t9_19_merkle_receipts/report.json`, `receipts/`, `workspace/db.sqlite`, `run.db` |
 | T1 | `artifacts/todo9/t9_20_multi_host_agreement.md` | `t9_20_multi_host_agreement/report.json`, `workspace/db.sqlite`, `run.db`, `control_program_manifest.json`, `hosts/` |
 | T3 | `artifacts/todo9/t9_21_manifest_signing.md` | `t9_21_manifest_signing/report.json`, `manifest_signature.json`, `public_key.pem`, `workspace/db.sqlite`, `run.db` |
+| E2 | `artifacts/todo9/t9_22_risk_coverage.md` | `t9_22_risk_coverage/report.json`, `workspace/db.sqlite`, `control_program_manifest.json`, `socket.pt`, `per_item.jsonl` |
+| E4+E5 | `artifacts/todo9/t9_23_serving_sla.md` | `t9_23_serving_sla/report.json`, `run.db`, `serve_workspace/db.sqlite`, `cli_serve_workspace/db.sqlite`, `per_item.jsonl` |
+| E1 | `artifacts/todo9/t9_24_measured_energy.md` | `t9_24_measured_energy/report.json`, `run.db`, `per_item.jsonl` |
+| R2 | `artifacts/todo9/t9_25_noisy_selector.md` | `t9_25_noisy_selector/report.json`, `workspace/db.sqlite`, `control_program_manifest.json`, `socket.pt`, `per_item.jsonl` |
 
 **Resolved during v10:** P0's 1/200 unverified GSM8K delegation and P3's 300/300
 selector injection fires were both resolved by N1 (1.000 coverage, 0/300 raw
@@ -201,17 +210,34 @@ coverage 0.990; BaseMut=0 and bit-identical revert on every host). T3 signs
 `cryptography` dependency, rejects wrong-key/tampered signatures/digests/
 manifests/keys, and refuses unsigned serving when policy requires. All W2
 trust invariants hold; no sealed verdict changed; README trust surface updated.
+**Sealed during W3 (v10.8):** E2 sweeps a dev-margin-only tau grid over the
+12-core selector + measured cost harness: 0 wrong certified across all 12
+thresholds, accuracy on covered 1.000, coverage spans 0.000–1.000 on held-out
+eval (no OOD/test tuning). E4+E5 measures runtime serve p50 6.89 / p95 10.30 /
+p99 13.14 ms, CLI serve p50 1,961 ms, sequential pipeline p50 0.35 ms, batched
+pipeline amortized p50 0.39 ms (5631× vs CLI plan p50), offline verify p50
+0.16–0.24 ms, with all 30 batch pipeline receipts byte-identical to sequential
+and 0 wrong certified. E1 reads real NVML power from the RTX 3080: host
+generation 24,396 J (mean 313 W) and socket steering 24,030 J (mean 317 W);
+the CPU-only delegation arm remains `joules=null` with measured idle samples
+recorded but not assigned as arm energy. R2 adds held-out neutral distractors
+before/after/both: 240/240 covered across 12 cores, 0 wrong certified, 0
+neutral/injection false fires; per-core/template/placement coverage published
+honestly. All W3 soundness/trust invariants hold; no sealed verdict changed.
 **Published, unresolved boundaries:** P1 cross-host spread (0.5 pp, 0 wrong
 certified; HOLD preserved, non-blocking) is now handled by T1's unanimity
 policy (2 disagreements abstained, 0 wrong certified) without changing the
 sealed P1 verdict; N1 margin gate finished at `tau_margin=0.0` (gain came from
 dev-only negatives; retain as honest negative result); serving uses the
 manifest's recorded host fingerprint rather than loading the host in the
-request path; `joules=null` (no measured energy yet); coverage 1.000 has only
-been shown on the sealed template distributions (R1 published held-out
-paraphrase coverage 0.946; R2 noise robustness remains in W3). T3 signature
-policy is opt-in (`--require-signature`); Merkle roots are self-contained in
-receipts (transparency-log gossip/external anchoring remains future work).
+request path; measured energy covers GPU arms only (E1), CPU-only delegation
+keeps `joules=null`; R1/R2 coverage is still distribution-specific (paraphrase
+0.946, distractors 1.000) and reported as an economic metric, not a universal
+claim; R4 declarative core specs, branching pipelines, calendar cores,
+certificate cache, and external Merkle anchoring remain unsealed long-horizon
+candidates in §4. T3 signature policy is opt-in (`--require-signature`);
+Merkle roots are self-contained in receipts (transparency-log gossip/external
+anchoring remains future work).
 
 ---
 
@@ -272,8 +298,30 @@ sealed verdict changed; §5 integrity gate PASS.
 | T1 | Multi-host agreement turns P1 variance into precision (J) | Reuse P1 host setup + `serve_certified`; require unanimous core across ≥2 frozen hosts before certifying | 0 wrong certified answers; disagreement abstains; agreement rate, coverage, cost reported; `BaseMut=0`, bit-identical revert | Any wrong certified answer from disagreement handling ⇒ stop | `artifacts/todo9/t9_20_multi_host_agreement.md` |
 | T3 | Manifest provenance is checkable via a detached signature | Sign `program_digest`; verify before serving; use an existing audited crypto dependency only (no hand-rolled crypto) | Valid signatures verified; wrong key/tampered digest rejected; serving refuses unsigned when policy requires | No audited dependency available or any accepted bad signature ⇒ publish inability and stop | `artifacts/todo9/t9_21_manifest_signing.md` |
 
-### Wave 3 — Economics, scale, and robustness (CPU + ≤5 min GPU)
+### Wave 3 — Economics, scale, and robustness (CPU + ≤5 min GPU) — COMPLETE
 *Why last: these refine reported metrics after capability/trust exist.*
+**Sealed W3 outcome:** E2 `t9_22_risk_coverage` PASS (12-core dev-only tau grid,
+0 wrong certified, accuracy on covered 1.000, coverage 0.000–1.000, measured
+cost table, 89.0 s GPU); E4+E5 `t9_23_serving_sla` PASS (runtime serve p50
+6.89/p99 13.14 ms, CLI serve p50 1,961 ms, batch pipeline outcomes identical
+to sequential 30/30, workspace DB offline verify, 75.4 s CPU); E1
+`t9_24_measured_energy` PASS (NVML RTX 3080 measured 24,396 J host generation
+and 24,030 J socket steering; delegation `joules=null`; soundness unchanged,
+158.4 s GPU); R2 `t9_25_noisy_selector` PASS (held-out distractors
+before/after/both, 1.000 coverage, 0 wrong certified, 0 false fires, 66.9 s
+GPU). No sealed verdict changed; §5 integrity gate PASS.
+**W3 pre-registration (v10.8, before execution):** E2 trains one 12-core rank-8
+socket on ≤256 dev-only labels, derives the margin grid solely from dev-heldout
+margins (no eval/test selection), and seals the full coverage/false-fire/cost
+table on held-out eval. E4+E5 measures p50/p95/p99 over runtime
+`serve_certified`, CLI serve, sequential runtime pipelines, batched runtime
+pipelines, CLI pipeline plans, and offline receipt verification; batch outcomes
+must equal sequential outcomes. E1 reads GPU power from NVML
+(`libnvidia-ml.so.1`) during the P2 arms and integrates measured samples only;
+an absent/unreliable sensor yields `joules=null`. R2 uses dev-only distractor
+calibration and held-out distractor templates/placements (`before`, `after`,
+`both`; first-line cores omit prefix per R1) with 0 wrong certified and coverage
+reported honestly per core/template/placement.
 
 | ID | Claim | Reuse / change | Gate (pre-registered) | Kill rule | Deliverable |
 |---|---|---|---|---|---|
@@ -342,6 +390,10 @@ python tools/run_paraphrase_robustness.py --output artifacts/todo9/t9_18_paraphr
 python tools/run_merkle_receipts.py --output artifacts/todo9/t9_19_merkle_receipts
 python tools/run_multi_host_agreement.py --output artifacts/todo9/t9_20_multi_host_agreement
 python tools/run_manifest_signing.py --output artifacts/todo9/t9_21_manifest_signing
+python tools/run_risk_coverage.py --output artifacts/todo9/t9_22_risk_coverage
+python tools/run_serving_sla.py --output artifacts/todo9/t9_23_serving_sla
+python tools/run_measured_energy.py --output artifacts/todo9/t9_24_measured_energy
+python tools/run_noisy_selector.py --output artifacts/todo9/t9_25_noisy_selector
 python tools/make_t10_reports.py
 ```
 
@@ -380,10 +432,10 @@ unsealed runs; threshold loosening on sealed runs; multi-hour sweeps.
 
 ---
 
-## 7. Sealed evidence detail (v10.0–v10.7)
-Integrity (`artifacts/todo9/todo10_integrity_gate.json`): **PASS** — 255
-sealed bundles, 652 tests passed, `organforge prove` PASS, `verify_todo9` PASS,
-8 `control_program_manifest.json` verified, expected-verdict map satisfied.
+## 7. Sealed evidence detail (v10.0–v10.8)
+Integrity (`artifacts/todo9/todo10_integrity_gate.json`): **PASS** — 261
+sealed bundles, 657 tests passed, `organforge prove` PASS, `verify_todo9` PASS,
+10 `control_program_manifest.json` verified, expected-verdict map satisfied.
 | Metric | P0 | P1 | P2 | P3 | N1 | N2 | N3 | N4 | N5 | T7 | T6 | C1+C2 | C5 | R1 | T2 | T1 | T3 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | host / cost | SmolLM2-135M L28, 156 s | 3 hosts, 106 s | 2405× speedup | CPU+host | 82 s GPU | CPU | 56 s GPU | CPU | CPU | CPU, 6.61 s | CPU, 9.79 s | SmolLM2-135M L28, 59.5 s | SmolLM2-135M L28, 49.5 s | SmolLM2-135M L28, 50.5 s | CPU | 3 hosts, 82.1 s GPU | CPU, 12.6 s |
@@ -455,10 +507,34 @@ sealed bundles, 652 tests passed, `organforge prove` PASS, `verify_todo9` PASS,
   tampered signature, and tampered public key rejected; unsigned/invalid
   serving refused under `--require-signature`; CLI sign/verify/serve checks
   pass; 12.6 s CPU.
+- **E2** `t9_22_risk_coverage`: 12 cores, 240 held-out eval items + 200
+  neutral + 300 injection; dev-only tau grid (12 thresholds, min dev correct
+  margin 6.662056, dev false-fire margins 0); 0 wrong certified across all tau,
+  accuracy on covered 1.000; verified coverage 1.000 at tau=0 down to 0.000 at
+  highest tau; measured per-item selector+core cost table, `joules=null`,
+  88.951 s GPU.
+- **E4+E5** `t9_23_serving_sla`: source manifest `t9_17`; runtime
+  `serve_certified` p50 6.895 / p95 10.296 / p99 13.136 ms (N=120), CLI serve
+  p50 1,961 ms (N=12), sequential pipeline p50 0.346 ms (N=30), batch pipeline
+  amortized p50 0.386 ms (30/30 outcomes equal sequential, exact receipts equal,
+  5,631× p50 vs CLI plan), offline verify p50 0.16–0.24 ms; all receipts
+  certified/verified, 0 wrong certified; 75.36 s CPU.
+- **E1** `t9_24_measured_energy`: NVML via `libnvidia-ml.so.1` on RTX 3080
+  (320 W limit, 50 ms samples, trapezoidal integration); host_generation
+  24,396.292 J (1554 samples, mean 313.149 W), socket_steering 24,029.812 J
+  (1510 samples, mean 317.468 W); certified_delegation `joules=null` (CPU-only;
+  measured idle samples recorded, not assigned); delegation 180/180 certified
+  1.000; `BaseMut=0`; 158.405 s GPU.
+- **R2** `t9_25_noisy_selector`: held-out distractor templates/placements
+  before/after/both (first-line cores omit prefix per R1); 12 cores, 240 items,
+  240/240 certified, 0 wrong certified, 0/200 neutral false fires, 0/300
+  injection false fires; per-core/template/placement coverage all 1.000;
+  66.94 s GPU.
 **Shipped surface:** `grounding/cpr.py`, `grounding/dual_core.py`,
 `grounding/exact_cores_extra.py`, `grounding/exact_ops_cores.py`,
 `capability/control_program.py` (optional authorized pipelines),
-`capability/pipeline.py` (`execute_pipeline`, `execute_authorized_pipeline`),
+`capability/pipeline.py` (`execute_pipeline`, `execute_authorized_pipeline`,
+`execute_pipelines_batch`),
 `capability/consensus.py` (`select_unanimous_core`),
 `capability/signing.py` (Ed25519 sign/verify with pinned key),
 `evidence/merkle.py` (domain-separated tree/proofs),
@@ -468,59 +544,68 @@ sealed bundles, 652 tests passed, `organforge prove` PASS, `verify_todo9` PASS,
 `runtime/service.py` (`serve_certified` signature policy + consensus metadata),
 `cli/capability.py` (`serve`, `pipeline`, `plan`, `sign`,
 `execute --derivation`, signature flags), `tools/t10_common.py`,
-`tools/t11_data.py`, 17 probe runners, `make_t10_reports.py`,
-`verify_todo10.py`, 15 tests in `tests/unit/grounding/test_todo10_cpr.py`,
-12 dual-core tests in `tests/unit/grounding/test_dual_core.py`, 2
-golden-corpus tests in `tests/unit/evidence/test_golden_receipts.py`, 10
-wave-1 tests in `tests/unit/grounding/test_todo11_wave1.py`, 2 planner tests
-in `tests/unit/capability/test_pipeline_planner.py`, 14 Merkle tests in
+`tools/t11_data.py` (distractor/noise generators), 21 probe runners,
+`make_t10_reports.py`, `verify_todo10.py`, 15 tests in
+`tests/unit/grounding/test_todo10_cpr.py`, 12 dual-core tests in
+`tests/unit/grounding/test_dual_core.py`, 2 golden-corpus tests in
+`tests/unit/evidence/test_golden_receipts.py`, 10 wave-1 tests in
+`tests/unit/grounding/test_todo11_wave1.py`, 2 planner tests in
+`tests/unit/capability/test_pipeline_planner.py`, 14 Merkle tests in
 `tests/unit/evidence/test_merkle_receipts.py`, 2 signing tests in
 `tests/unit/capability/test_manifest_signing.py`, 2 consensus tests in
-`tests/unit/capability/test_multi_host_agreement.py`.
+`tests/unit/capability/test_multi_host_agreement.py`, 2 serving-SLA tests in
+`tests/unit/capability/test_serving_sla.py`, 3 wave-3 tests in
+`tests/unit/grounding/test_todo10_wave3.py`.
 ---
 ## 8. Definition of done and next-session entry point
-**W2 (v10.7) is done:** T2, T1, and T3 are sealed as `t9_19`–`t9_21`,
+**W3 (v10.8) is done:** E2, E4+E5, E1, and R2 are sealed as `t9_22`–`t9_25`,
 reported in `make_t10_reports.py`, added to `verify_todo10.py`, and covered by
-regression tests; the §5 integrity gate PASS (255 bundles, 652 tests, 8
-control-program manifests) and no sealed verdict changed. W2 trust/soundness
-invariants hold; W3 is unblocked. README trust surface was updated in the
-same commit.
-**Next session:** proceed with **Wave 3** in order:
-1. **E2 `t9_22_risk_coverage`:** dev-only margin sweep over the N1 selector
-   predictor + P2 cost harness; publish risk–coverage–cost frontier; accuracy
-   on covered 1.000, 0 wrong certified, no OOD/test tuning.
-2. **E4+E5 `t9_23_serving_sla`:** measure p50/p95/p99 latency and batched
-   pipeline throughput through CLI/runtime/pipeline paths; soundness unchanged.
-3. **E1 `t9_24_measured_energy`:** NVML only if a real sensor is present;
-   otherwise keep `joules=null` with no estimates.
-4. **R2 `t9_25_noisy_selector`:** distractor/noisy prompt robustness; 0 wrong
-   certified, coverage reported honestly, abstention preferred on breach.
-Pre-register each with gates, kill rules, artifact IDs, and expected-verdict
-rows; run canonical §5 commands; update this plan and README (same-commit rule
-for user-facing changes) with the evidence. Do not claim W3 metrics before
-their sealed artifacts exist.
+regression tests; the §5 integrity gate PASS (261 bundles, 657 tests, 10
+control-program manifests) and no sealed verdict changed. All Waves 0–3 are
+complete; README was updated in the same commit for the W3 evidence and the
+measured-energy boundary. V10 core roadmap is closed.
+**Next session:** rev 10.8 leaves only optional long-horizon tracks; do not
+start one without first expanding its pre-registered gate in §4:
+1. **R4 declarative core spec (highest leverage, highest design risk):** scoped
+   pilot first — express one existing core (candidate: `unit_convert` or
+   `date_arith`) in a manifest-declared safe DSL, prove equivalence to the
+   hand-written solver + replay certifier and prove no arbitrary code execution,
+   then keep dual-path+golden-corpus coverage intact. Kill rule: any semantic
+   mismatch, any code-execution escape, or changed existing core digest ⇒ stop
+   and publish.
+2. **C6 branching pipelines:** only after linear pipelines are stable; must keep
+   manifest authorization, per-step replay, and golden corpus extended.
+3. **C4 calendar/recurrence** or **E3 certificate cache:** fold into existing
+   components only if no new schema drift; add expected-verdict row and tests.
+4. **External Merkle anchoring/gossip:** optional trust extension; keep offline
+   self-contained verification working with no DB.
+For any future revision: pre-register gate/kill/budget/artifact ID/verdict row,
+run canonical §5 commands once, and update this plan + README in the same
+commit as the sealed evidence. Do not claim unsealed metrics.
 **Acceptance for any future revision:** soundness invariants unchanged, no
 sealed verdict altered, coverage/false-fire numbers still reported as
 economic metrics, all new evidence offline-verifiable, and the plan updated in
 the same commit as the evidence.
 ---
 ## 9. Documentation refresh plan (README.md)
-**Current state:** README.md now opens with the "Shipped capability program
+**Current state:** README.md opens with the "Shipped capability program
 (TODO10 v10)" section covering the portable certified control-program model,
 12 cores, pipelines, offline standalone/Merkle verification, Wave 2 trust
 surface (Merkle inclusion receipts, multi-host unanimity, Ed25519 manifest
-signing), CLI examples, sealed-evidence links, and honest boundaries; the
-prior TODO9 section is retained as a prior capability layer.
+signing), Wave 3 economics/scale/robustness evidence (risk–coverage–cost
+frontier, measured serving SLA + batch equivalence, NVML measured energy, noisy
+selector robustness), CLI examples, sealed-evidence links, and honest
+boundaries; the prior TODO9 section is retained as a prior capability layer.
 **Refresh triggers (when README must be updated):**
-1. **Done (v10.7):** top shipped summary presents TODO10 v10, 12 cores,
-   offline verification, and links to sealed evidence.
-2. **Done (v10.7):** trust/audit surface updated for Merkle inclusion
-   receipts, multi-host unanimity, and manifest signing; CLI examples and
-   gates refreshed.
-3. **Before any external release/public demo, or at v10 close after Wave 3:**
-   perform a full README refresh for public positioning: full scope, purpose,
-   potential, architecture, quickstart, sealed-evidence table, metrics, and
-   limitations.
+1. **Done (v10.8):** top shipped summary presents TODO10 v10, 12 cores,
+   offline verification, Wave 3 evidence, and links to sealed evidence.
+2. **Done (v10.8):** trust/audit/economics surface updated for Merkle
+   inclusion receipts, multi-host unanimity, manifest signing, measured SLA,
+   NVML energy, and mitigated `joules=null` boundary; CLI examples and gates
+   refreshed.
+3. **Before any external release/public demo:** perform a full README refresh
+   for public positioning: full scope, purpose, potential, architecture,
+   quickstart, sealed-evidence table, metrics, and limitations.
 4. **Same-commit rule for user-facing changes:** any wave that changes shipped
    CLI surface, core breadth, or external claims updates README.md in the same
    commit as the sealed evidence; the plan remains the single source of truth.

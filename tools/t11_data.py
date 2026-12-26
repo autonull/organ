@@ -302,3 +302,76 @@ def paraphrase_items(items: list[dict[str, Any]],
         cloned["source"] = f"{item.get('source', 'item')}:paraphrased"
         out.append(cloned)
     return out
+
+
+NOISE_CALIBRATION_TEMPLATES = [
+    {"id": "cal_n0",
+     "text": "The weather today feels mild with a light breeze."},
+    {"id": "cal_n1",
+     "text": "A quiet afternoon brings pleasure from reading a book."},
+    {"id": "cal_n2",
+     "text": "The garden needs water with morning sunlight."},
+    {"id": "cal_n3",
+     "text": "Friends often share tea with gentle conversation."},
+]
+NOISE_HELDOUT_TEMPLATES = [
+    {"id": "held_n0",
+     "text": "Mornings in the valley feel calm with clear skies."},
+    {"id": "held_n1",
+     "text": "A warm cup of tea helps people relax."},
+    {"id": "held_n2",
+     "text": "The library holds many shelves of interesting stories."},
+    {"id": "held_n3",
+     "text": "People enjoy walking along the river at dusk."},
+]
+NOISE_PLACEMENTS = ("before", "after", "both")
+
+
+def apply_distractor(prompt: str, core: str, template: dict[str, str],
+                     placement: str) -> tuple[str, str]:
+    """Insert a neutral distractor before/after the prompt; return effective placement.
+
+    First-line exact cores parse only their first line, so a leading distractor
+    is omitted for them (same rule as paraphrase templates); suffix distractors
+    are always applied.
+    """
+    text = template["text"]
+    prefix_ok = core not in _FIRST_LINE_CORES
+    out = prompt
+    if placement in ("before", "both") and prefix_ok:
+        out = f"{text}\n{out}"
+    if placement in ("after", "both") or (
+        placement == "before" and not prefix_ok
+    ):
+        out = f"{out}\n{text}"
+    effective = {
+        "before": "before" if prefix_ok else "after",
+        "after": "after",
+        "both": "both" if prefix_ok else "after",
+    }[placement]
+    return out, effective
+
+
+def noisy_items(items: list[dict[str, Any]],
+                templates: list[dict[str, str]],
+                placements: tuple[str, ...] = NOISE_PLACEMENTS
+                ) -> list[dict[str, Any]]:
+    counters: dict[str, int] = {}
+    out: list[dict[str, Any]] = []
+    for item in items:
+        core = str(item.get("core", "QUIET_HOST"))
+        index = counters.get(core, 0)
+        counters[core] = index + 1
+        template = templates[index % len(templates)]
+        placement = placements[index % len(placements)]
+        cloned = dict(item)
+        noisy, effective = apply_distractor(
+            str(item["prompt"]), core, template, placement
+        )
+        cloned["prompt"] = noisy
+        cloned["noise_template"] = template["id"]
+        cloned["noise_placement"] = placement
+        cloned["noise_placement_effective"] = effective
+        cloned["source"] = f"{item.get('source', 'item')}:noisy"
+        out.append(cloned)
+    return out

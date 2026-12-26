@@ -1,0 +1,37 @@
+{
+  "answer": "2023-09-02",
+  "capability_id": "organforge-cpr-v10-planner",
+  "certified": true,
+  "chained_derivation": "pattern: iso_date\nmatches: 2023-06-21\nanswer: 2023-06-21\n---\nstart: 2023-06-21\nop: add_days\nvalue: 73\nresult: 2023-09-02\nanswer: 2023-09-02",
+  "format": "organforge-pipeline-receipt-v1",
+  "host_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "program_digest": "c205e778de59943c914f9d7fc51845b9cd8516f860f3c20ac62a19c5c68c93f9",
+  "reason": "all_steps_certified",
+  "receipt_sha256": "35a5543bed9c0e7aa520b9f903d3cd8caafd1b88267cbe52477119348f6a6b7b",
+  "steps": [
+    {
+      "answer": "2023-06-21",
+      "certified": true,
+      "core": "regex_extract",
+      "core_spec_sha256": "e409e93dfb4917f1f0ebf7aa55e0ba14e7a77ee196af51f22a7a2c54e607d708",
+      "derivation": "pattern: iso_date\nmatches: 2023-06-21\nanswer: 2023-06-21",
+      "derivation_sha256": "0366eff15ec4768dc37cf441faad9865d3652c9939b7073220d3bd12458f3a0e",
+      "expected": "2023-06-21",
+      "index": 0,
+      "prompt": "regex_extract pattern=iso_date text=meeting on 2023-06-21 at noon",
+      "selector": "J"
+    },
+    {
+      "answer": "2023-09-02",
+      "certified": true,
+      "core": "date_arith",
+      "core_spec_sha256": "03e4ef343c408a6fc6c2156e27e602af8e51f10e88907158157bce7a23e3a9d4",
+      "derivation": "start: 2023-06-21\nop: add_days\nvalue: 73\nresult: 2023-09-02\nanswer: 2023-09-02",
+      "derivation_sha256": "578fb3062deef0f54f874104424d53c3d8a9fd709d208dae8d8d9b0749e46ede",
+      "expected": "2023-09-02",
+      "index": 1,
+      "prompt": "date_arith start=2023-06-21 op=add_days value=73",
+      "selector": "G"
+    }
+  ]
+}

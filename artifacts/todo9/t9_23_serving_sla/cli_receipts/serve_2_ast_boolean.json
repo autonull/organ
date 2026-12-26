@@ -1,0 +1,37 @@
+{
+  "answer": "False",
+  "capability_id": "organforge-cpr-v10-planner",
+  "certified": true,
+  "core": "ast_boolean",
+  "core_id": "ast_boolean",
+  "core_spec_sha256": "930d8d4ab747a3425df2e5f2cd71fbacecd33155d8bd8e66941891d58d162ad8",
+  "derivation": "expr:((not ((False or True) and True) and (((True and True) or (False or True)) or not (True and False))) and not (False or not (False or True)));answer:False",
+  "derivation_sha256": "3f619559fd33bf9ed1bdbaa0477b9821e52becace9067dd682dc49185e502ba8",
+  "expected": "False",
+  "host_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "manifest_sha256": "c205e778de59943c914f9d7fc51845b9cd8516f860f3c20ac62a19c5c68c93f9",
+  "merkle": {
+    "event_hash": "dd2883285107d3fc2db9141256cf11b6c3a19cd2e4b28f3232da36e0f41514bd",
+    "event_seq": 3,
+    "event_type": "capability.certified_serve",
+    "format": "organforge-event-merkle-receipt-v1",
+    "leaf_hash": "8d958e5643e346c4357bfa12ab9c6d7a06f02037f08828d0dfc04523f633745b",
+    "leaf_index": 2,
+    "leaf_value": "dd2883285107d3fc2db9141256cf11b6c3a19cd2e4b28f3232da36e0f41514bd",
+    "payload_sha256": "05ff8c3abcb64b884eed5220a2fec5081040318fe32271c285d1b6d9dc81c1e4",
+    "prev_hash": "9797559b2b9507af85113effbd0e0c8fbd9c497e0afbf0fc660c2e23bbca92b9",
+    "proof": [
+      {
+        "hash": "2eeb10858f37c4a6b587a5cb98e9d0375fc02b1e488b31cb9d0793bd96dd61af",
+        "side": "left"
+      }
+    ],
+    "root": "cc7c7d9c2c6f09346e52195e89bcf84a6ead427b7dfa5908db496e10dcf3a7f3",
+    "tree_size": 3
+  },
+  "program_digest": "c205e778de59943c914f9d7fc51845b9cd8516f860f3c20ac62a19c5c68c93f9",
+  "prompt": "Evaluate the boolean expression step by step.\n((not ((False or True) and True) and (((True and True) or (False or True)) or not (True and False))) and not (False or not (False or True)))\nEnd with 'answer: True' or 'answer: False'.",
+  "reason": "exact_core_derivation",
+  "receipt_sha256": "d54bb09d032e0c4a3450d0f4b9b5654b49b1342b32c77843dcfd572dd8afde73",
+  "selector_token": "C"
+}

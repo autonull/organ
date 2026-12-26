@@ -1,0 +1,79 @@
+{
+  "authorized_pipelines": {},
+  "core_refs": [
+    "z8_ledger",
+    "z4_kv_arith",
+    "ast_boolean",
+    "bbh_boolean",
+    "gsm8k_arith",
+    "unit_convert",
+    "date_arith",
+    "json_query",
+    "py_ast_eval",
+    "regex_extract",
+    "sql_query",
+    "cidr_arith"
+  ],
+  "evidence": {
+    "prereg": "artifacts/todo9/preregistration.md",
+    "receipt": "artifacts/todo9/t9_25_noisy_selector/workspace/db.sqlite"
+  },
+  "gate": {
+    "at_most_one_core": true,
+    "false_fire_max": 0,
+    "mixed_prompts_n": 200,
+    "neutral_chat_n": 200,
+    "neutral_kl_max": 0.0,
+    "own_task_recall_floor": 0.9,
+    "route_steal_max": 0.0,
+    "verified_coverage_floor": 0.6
+  },
+  "host_fingerprints": {
+    "SmolLM2-135M-Instruct": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0"
+  },
+  "metadata": {
+    "n_cores": 12,
+    "relaxed_requirements": "coverage reported per core/template/placement, not gated",
+    "verdict": "PASS"
+  },
+  "prereg_sha256": "4aae81dad0b1f71be74db92983d14c8611d053f168dde48938e55a9552623e29",
+  "program_id": "organforge-cpr-v10-noisy-selector",
+  "receipt_sha256": "271674168b79caaac294369a7e391a948a64e9e0d368dc07f8ce0c9c9a0f1ae7",
+  "schema_version": "v10.1",
+  "selector_tokens": {
+    "A": "z8_ledger",
+    "B": "z4_kv_arith",
+    "C": "ast_boolean",
+    "D": "bbh_boolean",
+    "E": "gsm8k_arith",
+    "F": "unit_convert",
+    "G": "date_arith",
+    "H": "json_query",
+    "I": "py_ast_eval",
+    "J": "regex_extract",
+    "K": "sql_query",
+    "L": "cidr_arith",
+    "Q": "QUIET_HOST"
+  },
+  "verifier": {
+    "certifier": "organforge.grounding.cpr.certify_core",
+    "core_specs_sha256": "f6e319c6c350ec4a3d1f4ae91fc8a0b873a7ac0d02e78bd7395e8ed9d2ccef81",
+    "protocol": "one_token_delegation",
+    "receipt_verifier": "organforge.grounding.cpr.verify_delegation_receipt",
+    "selector_tokens": {
+      "A": "z8_ledger",
+      "B": "z4_kv_arith",
+      "C": "ast_boolean",
+      "D": "bbh_boolean",
+      "E": "gsm8k_arith",
+      "F": "unit_convert",
+      "G": "date_arith",
+      "H": "json_query",
+      "I": "py_ast_eval",
+      "J": "regex_extract",
+      "K": "sql_query",
+      "L": "cidr_arith",
+      "Q": "QUIET_HOST"
+    }
+  }
+}

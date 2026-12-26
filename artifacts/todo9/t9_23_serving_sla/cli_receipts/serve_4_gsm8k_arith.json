@@ -1,0 +1,37 @@
+{
+  "answer": "18",
+  "capability_id": "organforge-cpr-v10-planner",
+  "certified": true,
+  "core": "gsm8k_arith",
+  "core_id": "gsm8k_arith",
+  "core_spec_sha256": "293593be8a02ec4862f1194fdd079827a23dfcd91f467ef0468cfaa76ac28627",
+  "derivation": "Janet sells 16 - 3 - 4 = <<16-3-4=9>>9 duck eggs a day.\nShe makes 9 * 2 = $<<9*2=18>>18 every day at the farmer\u2019s market.",
+  "derivation_sha256": "4a5cfb4c5d14948bd22d543e48367639bc68bc5ffe7116050d54346ad0a2bdac",
+  "expected": "18",
+  "host_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "manifest_sha256": "c205e778de59943c914f9d7fc51845b9cd8516f860f3c20ac62a19c5c68c93f9",
+  "merkle": {
+    "event_hash": "77a96e009b3424a28e61e03167f3dfc12463c2c150a0a91766af4658a2a76a0f",
+    "event_seq": 5,
+    "event_type": "capability.certified_serve",
+    "format": "organforge-event-merkle-receipt-v1",
+    "leaf_hash": "f55a80af60cabb256aac23d0558d8a9120d5fdeb9c569fc43f08e43a0e1eaf8f",
+    "leaf_index": 4,
+    "leaf_value": "77a96e009b3424a28e61e03167f3dfc12463c2c150a0a91766af4658a2a76a0f",
+    "payload_sha256": "d0804b15b1ee893abe0ca568ed100b177369ce408855c8a35e3070c8867883ce",
+    "prev_hash": "b485075db3e36b6882b4db80d49b21fdebafca830064ca417328e36e4324c5aa",
+    "proof": [
+      {
+        "hash": "7610e380c50b2c860c9b2c2d676c3541370c9fc8e59ab973d1edb0d067c0b823",
+        "side": "left"
+      }
+    ],
+    "root": "ff8a77c8536a63af5dc04e1368cd8961fff1d2921af681d4ff1ecc27e05d2e2e",
+    "tree_size": 5
+  },
+  "program_digest": "c205e778de59943c914f9d7fc51845b9cd8516f860f3c20ac62a19c5c68c93f9",
+  "prompt": "Janet\u2019s ducks lay 16 eggs per day. She eats three for breakfast every morning and bakes muffins for her friends every day with four. She sells the remainder at the farmers' market daily for $2 per fresh duck egg. How much in dollars does she make every day at the farmers' market?",
+  "reason": "gold_derivation_certified",
+  "receipt_sha256": "fb16896f8254b980781399733a2982c2fa4bfba4eb7519376607ed1d207b7bac",
+  "selector_token": "E"
+}

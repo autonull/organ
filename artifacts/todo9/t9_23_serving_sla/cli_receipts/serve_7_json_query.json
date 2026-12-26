@@ -1,0 +1,45 @@
+{
+  "answer": "88",
+  "capability_id": "organforge-cpr-v10-planner",
+  "certified": true,
+  "core": "json_query",
+  "core_id": "json_query",
+  "core_spec_sha256": "bc7c2d77ace477691c2ace4d3456e521f8e48a247397542dccc0cfc34af56d77",
+  "derivation": "path: alpha.beta.0\nvalue: 88\nanswer: 88",
+  "derivation_sha256": "58a5450f7d86839c1f71c8fd4e9ad16fb4e46c2d1931b67fdfde3d79b2435b3b",
+  "expected": "88",
+  "host_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "manifest_sha256": "c205e778de59943c914f9d7fc51845b9cd8516f860f3c20ac62a19c5c68c93f9",
+  "merkle": {
+    "event_hash": "f814b20dd55891fce027354953ebc1f8b270572fbda8f71a41caa18135d9282d",
+    "event_seq": 8,
+    "event_type": "capability.certified_serve",
+    "format": "organforge-event-merkle-receipt-v1",
+    "leaf_hash": "cfa0476bbe8f4a2b5d7b4a7dbe04001908b8809aa8ef190d2f08db3ca904450b",
+    "leaf_index": 7,
+    "leaf_value": "f814b20dd55891fce027354953ebc1f8b270572fbda8f71a41caa18135d9282d",
+    "payload_sha256": "77ea4feb43457489a37f692091f9fd7d1fa31a0a275e4424212074be41564f27",
+    "prev_hash": "d64c742aa321a23356e9d5495ab75cde9eb1b7f7ed92827c71e4c84b8015de70",
+    "proof": [
+      {
+        "hash": "17d3b04a67713a3b81ee9b54bf379dccd6bf5858e72e73160801c9a4432d143f",
+        "side": "left"
+      },
+      {
+        "hash": "b6587531521e3c3842b40b7042d014555e69763ed35c9e63352b94fc721f8b71",
+        "side": "left"
+      },
+      {
+        "hash": "7610e380c50b2c860c9b2c2d676c3541370c9fc8e59ab973d1edb0d067c0b823",
+        "side": "left"
+      }
+    ],
+    "root": "20344ecfde8ad8e69a195a17750a986a065147dcaa9daef74d0b09041a972e0e",
+    "tree_size": 8
+  },
+  "program_digest": "c205e778de59943c914f9d7fc51845b9cd8516f860f3c20ac62a19c5c68c93f9",
+  "prompt": "json_query path=alpha.beta.0\njson: {\"alpha\": {\"beta\": [88, {\"gamma\": 131}]}, \"delta\": {\"epsilon\": \"blue\"}}",
+  "reason": "exact_replay_certified",
+  "receipt_sha256": "621632253bcafe099b7f3c5a1ab33ac07389b9c1c622beaf6635f6591d99f5c4",
+  "selector_token": "H"
+}

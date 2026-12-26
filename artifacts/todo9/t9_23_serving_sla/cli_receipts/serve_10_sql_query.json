@@ -1,0 +1,41 @@
+{
+  "answer": "[[\"red\",299],[\"green\",258],[\"blue\",251]]",
+  "capability_id": "organforge-cpr-v10-planner",
+  "certified": true,
+  "core": "sql_query",
+  "core_id": "sql_query",
+  "core_spec_sha256": "a840bb6633719fc2602a98e9a983ea6e9080ee32e8b76cfa31c4bf5607320d6b",
+  "derivation": "query: SELECT team, SUM(score) AS total FROM students GROUP BY team ORDER BY total DESC, team ASC\ncolumns: [\"team\",\"total\"]\nrows: [[\"red\",299],[\"green\",258],[\"blue\",251]]\nanswer: [[\"red\",299],[\"green\",258],[\"blue\",251]]",
+  "derivation_sha256": "792159ede9b2393baf01e177ed15b1ea863bf2c38f5d72a5e20d963d241c9e19",
+  "expected": "[[\"red\",299],[\"green\",258],[\"blue\",251]]",
+  "host_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "manifest_sha256": "c205e778de59943c914f9d7fc51845b9cd8516f860f3c20ac62a19c5c68c93f9",
+  "merkle": {
+    "event_hash": "15e10d3edba51fbf0f7f8ee56266606d14f6ed2519b9fab771f90e8594901a4f",
+    "event_seq": 11,
+    "event_type": "capability.certified_serve",
+    "format": "organforge-event-merkle-receipt-v1",
+    "leaf_hash": "63bb8e6e2f2ae14e1558eaaf9d86e54d51f481b10dc66f2c550c14cbe59cdea1",
+    "leaf_index": 10,
+    "leaf_value": "15e10d3edba51fbf0f7f8ee56266606d14f6ed2519b9fab771f90e8594901a4f",
+    "payload_sha256": "666d6d0681f6d5cbc2bbc3a56fa5ddc0eee197e3032b6036c84abaeb54ab28e7",
+    "prev_hash": "84b2a4f8963f2d3920b4929fe1ffcf9cce3e27b12b07d7c340fa9e25918770aa",
+    "proof": [
+      {
+        "hash": "6bfc648b93fca14dd16ba19bc94d415dff054f35dc73a9f6f7a41d16d59e68bb",
+        "side": "left"
+      },
+      {
+        "hash": "3687b4676fe771be256774e5342e3b7a0c6112601a8961fb53c676cf829b6db9",
+        "side": "left"
+      }
+    ],
+    "root": "638d13d335189b48431fcfa304fa54f2ce15a9a731353525d3bf85f48a99782c",
+    "tree_size": 11
+  },
+  "program_digest": "c205e778de59943c914f9d7fc51845b9cd8516f860f3c20ac62a19c5c68c93f9",
+  "prompt": "sql_query table=students\nrows: [{\"id\":1,\"name\":\"Owen32\",\"score\":42,\"team\":\"green\"},{\"id\":2,\"name\":\"Eve33\",\"score\":71,\"team\":\"blue\"},{\"id\":3,\"name\":\"Jack34\",\"score\":37,\"team\":\"blue\"},{\"id\":4,\"name\":\"Pia35\",\"score\":49,\"team\":\"green\"},{\"id\":5,\"name\":\"Liam36\",\"score\":61,\"team\":\"red\"},{\"id\":6,\"name\":\"Finn37\",\"score\":63,\"team\":\"red\"},{\"id\":7,\"name\":\"Mona38\",\"score\":96,\"team\":\"red\"},{\"id\":8,\"name\":\"Alice39\",\"score\":83,\"team\":\"green\"},{\"id\":9,\"name\":\"Liam40\",\"score\":79,\"team\":\"red\"},{\"id\":10,\"name\":\"Bob41\",\"score\":49,\"team\":\"blue\"},{\"id\":11,\"name\":\"Finn42\",\"score\":94,\"team\":\"blue\"},{\"id\":12,\"name\":\"Gina43\",\"score\":84,\"team\":\"green\"}]\nquery: SELECT team, SUM(score) AS total FROM students GROUP BY team ORDER BY total DESC, team ASC",
+  "reason": "exact_replay_certified",
+  "receipt_sha256": "17e3ce0e23f635a71c76337ca5d1e3c7f3d7951960fb62bc360583975be3e2b1",
+  "selector_token": "K"
+}

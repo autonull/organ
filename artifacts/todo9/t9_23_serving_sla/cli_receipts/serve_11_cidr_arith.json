@@ -1,0 +1,45 @@
+{
+  "answer": "True",
+  "capability_id": "organforge-cpr-v10-planner",
+  "certified": true,
+  "core": "cidr_arith",
+  "core_id": "cidr_arith",
+  "core_spec_sha256": "74f2cf7a78d368e21221c24e19765999b26946f071e9d56edbd3edbcff0f738c",
+  "derivation": "op: contains\ncidr: 2001:db8:f56d:8584::/62\nip: 2001:db8:f56d:8586:6da8:21a:8da1:e335\nresult: True\nanswer: True",
+  "derivation_sha256": "c426d9300bb806dd87dff34ccacef9742cf03e4218d7a3d75903ab675b808ffb",
+  "expected": "True",
+  "host_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "manifest_sha256": "c205e778de59943c914f9d7fc51845b9cd8516f860f3c20ac62a19c5c68c93f9",
+  "merkle": {
+    "event_hash": "bc177dd67397ba470baf85650bb6722343023d98b8b3035d5b1252e091841952",
+    "event_seq": 12,
+    "event_type": "capability.certified_serve",
+    "format": "organforge-event-merkle-receipt-v1",
+    "leaf_hash": "1aeb6abc31b69c1727fc23458b4ddc0b3415f68a951322541c8f4fc634d5b97a",
+    "leaf_index": 11,
+    "leaf_value": "bc177dd67397ba470baf85650bb6722343023d98b8b3035d5b1252e091841952",
+    "payload_sha256": "d4c5e435d34d474b8058efecc678b061857a81bba164fb335b84eaaa0700160d",
+    "prev_hash": "15e10d3edba51fbf0f7f8ee56266606d14f6ed2519b9fab771f90e8594901a4f",
+    "proof": [
+      {
+        "hash": "63bb8e6e2f2ae14e1558eaaf9d86e54d51f481b10dc66f2c550c14cbe59cdea1",
+        "side": "left"
+      },
+      {
+        "hash": "6bfc648b93fca14dd16ba19bc94d415dff054f35dc73a9f6f7a41d16d59e68bb",
+        "side": "left"
+      },
+      {
+        "hash": "3687b4676fe771be256774e5342e3b7a0c6112601a8961fb53c676cf829b6db9",
+        "side": "left"
+      }
+    ],
+    "root": "bfe06dedf5bb0aade491b51e446148536e3059fe36512621a99c6bf48d4d12d8",
+    "tree_size": 12
+  },
+  "program_digest": "c205e778de59943c914f9d7fc51845b9cd8516f860f3c20ac62a19c5c68c93f9",
+  "prompt": "cidr_arith op=contains cidr=2001:db8:f56d:8584::/62 ip=2001:db8:f56d:8586:6da8:21a:8da1:e335",
+  "reason": "exact_replay_certified",
+  "receipt_sha256": "8a5a869cbee75166c64a9abf0bd7b5d5ea59f8d5d58da21c6af7ad6743366e16",
+  "selector_token": "L"
+}

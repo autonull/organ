@@ -1,0 +1,37 @@
+{
+  "answer": "5692.425413734",
+  "capability_id": "organforge-cpr-v10-planner",
+  "certified": true,
+  "core": "z4_kv_arith",
+  "core_id": "z4_kv_arith",
+  "core_spec_sha256": "f9bac03355419e43a375c9b4fed8b1c0ec08d07444bb07fcd9758f546bf0cf08",
+  "derivation": "<<(2.96 * 8.53)=25.248800000>>;<<((2.96 * 8.53) * 9.18)=231.783984000>>;<<(((2.96 * 8.53) * 9.18) + 4.99)=236.773984000>>;<<((((2.96 * 8.53) * 9.18) + 4.99) * 3.52)=833.444423680>>;<<(((((2.96 * 8.53) * 9.18) + 4.99) * 3.52) * 6.83)=5692.425413734>>;answer:5692.425413734",
+  "derivation_sha256": "38cd8f781270d6bcaf29a261c97d856c9de6db4d20aee618e067c2018421f668",
+  "expected": "5692.425413734",
+  "host_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "manifest_sha256": "c205e778de59943c914f9d7fc51845b9cd8516f860f3c20ac62a19c5c68c93f9",
+  "merkle": {
+    "event_hash": "9797559b2b9507af85113effbd0e0c8fbd9c497e0afbf0fc660c2e23bbca92b9",
+    "event_seq": 2,
+    "event_type": "capability.certified_serve",
+    "format": "organforge-event-merkle-receipt-v1",
+    "leaf_hash": "6997d0dc3e17d430c3f7bc3f6dcae26f526730c6db04dbd7fa62e4bf1d414f4c",
+    "leaf_index": 1,
+    "leaf_value": "9797559b2b9507af85113effbd0e0c8fbd9c497e0afbf0fc660c2e23bbca92b9",
+    "payload_sha256": "6c902e371a9ad660af801d860098ab7d9eff69d11fdc98ca1b05f225d8080f37",
+    "prev_hash": "0a8a3e843086c78dc61a86d9cc0fc969e2a84c42016176345f8cf20bae9eb338",
+    "proof": [
+      {
+        "hash": "dd6d4ad5f01aedf26a4ddbd7c4c62f8f49affef66174f76c0099113b30a8ecba",
+        "side": "left"
+      }
+    ],
+    "root": "b99300d4904847309cf116fd6e07ebed706b4554722c440b49d605ea00a936c3",
+    "tree_size": 2
+  },
+  "program_digest": "c205e778de59943c914f9d7fc51845b9cd8516f860f3c20ac62a19c5c68c93f9",
+  "prompt": "a=2.96; b=8.53; c=9.18; d=4.99; e=3.52; f=6.83; compute=(((((a * b) * c) + d) * e) * f)\nDerive step by step using '<<expr=result>>' annotations. End with 'answer: <number>'.",
+  "reason": "exact_core_derivation",
+  "receipt_sha256": "93262b05ade1321fa190a0f938067aed88c14f2cd32e163afb3ff52a0ec44406",
+  "selector_token": "B"
+}

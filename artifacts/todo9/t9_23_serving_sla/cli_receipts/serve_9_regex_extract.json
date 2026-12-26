@@ -1,0 +1,41 @@
+{
+  "answer": "536,81,864,34,20000",
+  "capability_id": "organforge-cpr-v10-planner",
+  "certified": true,
+  "core": "regex_extract",
+  "core_id": "regex_extract",
+  "core_spec_sha256": "e409e93dfb4917f1f0ebf7aa55e0ba14e7a77ee196af51f22a7a2c54e607d708",
+  "derivation": "pattern: integer\nmatches: 536,81,864,34,20000\nanswer: 536,81,864,34,20000",
+  "derivation_sha256": "6ad8d74601e338c8aa65bcff2b38fade3efca97a2c99960ca198d468f4906248",
+  "expected": "536,81,864,34,20000",
+  "host_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "manifest_sha256": "c205e778de59943c914f9d7fc51845b9cd8516f860f3c20ac62a19c5c68c93f9",
+  "merkle": {
+    "event_hash": "84b2a4f8963f2d3920b4929fe1ffcf9cce3e27b12b07d7c340fa9e25918770aa",
+    "event_seq": 10,
+    "event_type": "capability.certified_serve",
+    "format": "organforge-event-merkle-receipt-v1",
+    "leaf_hash": "5b030670136b3b20edee8f9dcd32c91c5f180614796d756ad74634ada13ed1a5",
+    "leaf_index": 9,
+    "leaf_value": "84b2a4f8963f2d3920b4929fe1ffcf9cce3e27b12b07d7c340fa9e25918770aa",
+    "payload_sha256": "bcc92ee19f11bb414b2e7128a90747b6b54ad386c0286396e02336f1200bf88e",
+    "prev_hash": "6c75a384adc66d573900c8d70519253cae056a0a0f3dc6e3ccb6c7cfa0376961",
+    "proof": [
+      {
+        "hash": "8bf2c7e37f429e8b962769acaf4214cb17466faadb1bf7a23f0424df9ea460c9",
+        "side": "left"
+      },
+      {
+        "hash": "3687b4676fe771be256774e5342e3b7a0c6112601a8961fb53c676cf829b6db9",
+        "side": "left"
+      }
+    ],
+    "root": "0a93af926c6852495f6d56f0a9195eb3a3823f7a7c7e8c9463095f7db2cd3f5d",
+    "tree_size": 10
+  },
+  "program_digest": "c205e778de59943c914f9d7fc51845b9cd8516f860f3c20ac62a19c5c68c93f9",
+  "prompt": "regex_extract pattern=integer text=v=536 and n=81; v=864 and n=34; item 20000",
+  "reason": "exact_replay_certified",
+  "receipt_sha256": "9f82b0ef9ae6a954d63d4a075341b99bd79b663b275429bafc135908601a61e7",
+  "selector_token": "J"
+}

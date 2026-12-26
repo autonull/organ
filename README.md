@@ -30,6 +30,17 @@ organforge capability verify --manifest <json> --base-dir . --signature <sig.jso
 organforge verify <receipt.json>   # standalone offline receipt + Merkle proof
 ```
 Sealed evidence (all offline-verifiable; gate: `artifacts/todo9/todo10_integrity_gate.json`):
+- **Economics, scale, robustness (Wave 3):** `t9_22_risk_coverage.md` —
+  dev-only margin sweep over 12 cores: 0 wrong certified across all 12
+  thresholds, accuracy on covered 1.000, published coverage/cost frontier
+  (no OOD/test tuning). `t9_23_serving_sla.md` — runtime serve p50 6.89 /
+  p99 13.14 ms, CLI serve p50 1,961 ms, batched pipeline amortized p50
+  0.39 ms with 30/30 outcomes identical to sequential and all receipts offline
+  verified. `t9_24_measured_energy.md` — real NVML readings on RTX 3080:
+  24,396 J host generation and 24,030 J socket steering; CPU-only delegation
+  keeps `joules=null`; soundness unchanged. `t9_25_noisy_selector.md` —
+  held-out distractors before/after/both: 1.000 coverage, 0 wrong certified,
+  0 false fires.
 - **Trust/audit surface (Wave 2):** `t9_19_merkle_receipts.md` — Merkle
   transparency roots + inclusion proofs (EventLog and receipt store); 24
   receipts across 12 cores verify offline with no DB, 11/11 root/leaf/proof
@@ -45,9 +56,13 @@ Sealed evidence (all offline-verifiable; gate: `artifacts/todo9/todo10_integrity
   golden receipt corpus, dual independent core paths, ops cores, planner, and
   held-out paraphrase robustness in `t9_5_cpr.md`–`t9_18_paraphrase_robustness.md`.
 Honest boundaries remain explicit: P1 HOLD (0.5 pp per-host selector spread)
-is preserved; coverage and false-fire rates are reported economic metrics;
-`joules=null` (no fabricated energy claims); no host weight mutation; no
-arbitrary open-world code execution; gated research tracks stay disabled.
+is preserved; coverage and false-fire rates are reported economic metrics
+(paraphrase 0.946, distractors 1.000 on sealed distributions only); measured
+energy covers NVML-observed GPU arms only, with no fabricated estimates and
+`joules=null` for CPU-only delegation; no host weight mutation; no arbitrary
+open-world code execution; long-horizon tracks (declarative cores, branching
+pipelines, external Merkle anchoring) remain unsealed; gated research tracks
+stay disabled.
 
 ## Prior capability layer (TODO9 v9)
 `CapabilityManifest` + `CapabilityProgram` (`organforge/capability/program.py`)

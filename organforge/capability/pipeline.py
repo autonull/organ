@@ -266,9 +266,37 @@ def execute_authorized_pipeline(
     return execute_pipeline(program=program, steps=steps, host_fingerprint=hfp)
 
 
+def execute_pipelines_batch(
+    *,
+    program: Any,
+    requests: list[dict[str, Any]],
+    host_fingerprint: str | None = None,
+) -> dict[str, Any]:
+    """Execute multiple authorized pipeline requests in one call.
+
+    Every request keeps the same selector authorization path as
+    `execute_authorized_pipeline`; batch execution never changes a receipt.
+    """
+    receipts = [
+        execute_authorized_pipeline(
+            program=program,
+            selector_token=str(req["selector"]),
+            prompt=str(req["prompt"]),
+            host_fingerprint=host_fingerprint,
+        )
+        for req in requests
+    ]
+    return {
+        "format": "organforge-pipeline-batch-v1",
+        "n": len(receipts),
+        "certified": bool(receipts) and all(r["certified"] for r in receipts),
+        "receipts": receipts,
+    }
+
+
 __all__ = [
     "DEFAULT_AUTHORIZED_PIPELINES", "authorized_pipelines",
-    "execute_authorized_pipeline", "execute_pipeline", "parse_pipeline_prompt",
-    "pipeline_prompt", "render_pipeline_steps", "render_pipeline_template",
-    "verify_pipeline_receipt",
+    "execute_authorized_pipeline", "execute_pipeline", "execute_pipelines_batch",
+    "parse_pipeline_prompt", "pipeline_prompt", "render_pipeline_steps",
+    "render_pipeline_template", "verify_pipeline_receipt",
 ]
