@@ -277,11 +277,12 @@ def zero_socket(d_model: int, rank: int, seed: int, device: str) -> TorchSocket:
     return socket
 
 
-def selector_token_ids(adapter) -> dict[str, int]:
+def selector_token_ids(adapter, extra_tokens: list[str] | None = None) -> dict[str, int]:
     """Single-token IDs for the protocol selector vocabulary on this host."""
     from organforge.grounding.cpr import ABSTAIN_TOKEN, CORE_SPECS
 
-    tokens = {ABSTAIN_TOKEN, *(s["selector"] for s in CORE_SPECS.values())}
+    tokens = {ABSTAIN_TOKEN, *(s["selector"] for s in CORE_SPECS.values()),
+              *(extra_tokens or [])}
     out = {}
     for tok in sorted(tokens):
         ids = adapter._encode_ids(tok, use_chat_template=False)

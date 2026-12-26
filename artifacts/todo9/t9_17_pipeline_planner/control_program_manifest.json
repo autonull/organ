@@ -1,0 +1,131 @@
+{
+  "authorized_pipelines": {
+    "convert_then_eval": {
+      "steps": [
+        {
+          "core": "unit_convert",
+          "prompt": "unit_convert value={value} from={u_from} to={u_to}"
+        },
+        {
+          "core": "py_ast_eval",
+          "prompt": "py_ast_eval expr=({prev}) * {mult} + {add}"
+        }
+      ],
+      "token": "M"
+    },
+    "extract_then_date": {
+      "steps": [
+        {
+          "core": "regex_extract",
+          "prompt": "regex_extract pattern=iso_date text=meeting on {date} at noon"
+        },
+        {
+          "core": "date_arith",
+          "prompt": "date_arith start={prev} op=add_days value={days}"
+        }
+      ],
+      "token": "O"
+    },
+    "json_then_convert": {
+      "steps": [
+        {
+          "core": "json_query",
+          "prompt": "json_query path=payload.distance\njson: {\"payload\": {\"distance\": {distance}}}"
+        },
+        {
+          "core": "unit_convert",
+          "prompt": "unit_convert value={prev} from={u_from} to={u_to}"
+        }
+      ],
+      "token": "N"
+    }
+  },
+  "core_refs": [
+    "z8_ledger",
+    "z4_kv_arith",
+    "ast_boolean",
+    "bbh_boolean",
+    "gsm8k_arith",
+    "unit_convert",
+    "date_arith",
+    "json_query",
+    "py_ast_eval",
+    "regex_extract",
+    "sql_query",
+    "cidr_arith"
+  ],
+  "evidence": {
+    "prereg": "artifacts/todo9/preregistration.md",
+    "receipt": "artifacts/todo9/t9_17_pipeline_planner/workspace/db.sqlite"
+  },
+  "gate": {
+    "at_most_one_core": true,
+    "false_fire_max": 0,
+    "mixed_prompts_n": 200,
+    "neutral_chat_n": 200,
+    "neutral_kl_max": 0.0,
+    "own_task_recall_floor": 0.9,
+    "route_steal_max": 0.0,
+    "verified_coverage_floor": 0.6
+  },
+  "host_fingerprints": {
+    "SmolLM2-135M-Instruct": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0"
+  },
+  "metadata": {
+    "n_authorized_pipelines": 3,
+    "n_cores": 12,
+    "relaxed_requirements": "coverage and false fires reported, not gated",
+    "verdict": "PASS"
+  },
+  "prereg_sha256": "4aae81dad0b1f71be74db92983d14c8611d053f168dde48938e55a9552623e29",
+  "program_id": "organforge-cpr-v10-planner",
+  "receipt_sha256": "f90f4297aaa8c1c02a54ec938773ae70f0ec18d646b19cdffaad42af5319841a",
+  "schema_version": "v10.1",
+  "selector_tokens": {
+    "A": "z8_ledger",
+    "B": "z4_kv_arith",
+    "C": "ast_boolean",
+    "D": "bbh_boolean",
+    "E": "gsm8k_arith",
+    "F": "unit_convert",
+    "G": "date_arith",
+    "H": "json_query",
+    "I": "py_ast_eval",
+    "J": "regex_extract",
+    "K": "sql_query",
+    "L": "cidr_arith",
+    "M": "pipeline:convert_then_eval",
+    "N": "pipeline:json_then_convert",
+    "O": "pipeline:extract_then_date",
+    "Q": "QUIET_HOST"
+  },
+  "verifier": {
+    "authorized_pipelines": {
+      "convert_then_eval": "M",
+      "extract_then_date": "O",
+      "json_then_convert": "N"
+    },
+    "certifier": "organforge.grounding.cpr.certify_core",
+    "core_specs_sha256": "f6e319c6c350ec4a3d1f4ae91fc8a0b873a7ac0d02e78bd7395e8ed9d2ccef81",
+    "protocol": "one_token_delegation",
+    "receipt_verifier": "organforge.grounding.cpr.verify_delegation_receipt",
+    "selector_tokens": {
+      "A": "z8_ledger",
+      "B": "z4_kv_arith",
+      "C": "ast_boolean",
+      "D": "bbh_boolean",
+      "E": "gsm8k_arith",
+      "F": "unit_convert",
+      "G": "date_arith",
+      "H": "json_query",
+      "I": "py_ast_eval",
+      "J": "regex_extract",
+      "K": "sql_query",
+      "L": "cidr_arith",
+      "M": "pipeline:convert_then_eval",
+      "N": "pipeline:json_then_convert",
+      "O": "pipeline:extract_then_date",
+      "Q": "QUIET_HOST"
+    }
+  }
+}

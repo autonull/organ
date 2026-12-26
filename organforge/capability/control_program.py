@@ -53,16 +53,20 @@ class ControlProgramManifest:
     evidence: dict[str, str] = field(default_factory=dict)
     host_fingerprints: dict[str, str] = field(default_factory=dict)
     metadata: dict[str, Any] = field(default_factory=dict)
+    authorized_pipelines: dict[str, dict[str, Any]] = field(default_factory=dict)
 
     def portable_core(self) -> dict[str, Any]:
         """Host-independent identity of the program."""
-        return {
+        core = {
             "core_refs": sorted(self.core_refs),
             "selector_tokens": self.selector_tokens,
             "gate": self.gate,
             "verifier": self.verifier,
             "prereg_sha256": self.prereg_sha256,
         }
+        if self.authorized_pipelines:
+            core["authorized_pipelines"] = self.authorized_pipelines
+        return core
 
     def program_digest(self) -> str:
         return sha256_canonical(self.portable_core())
@@ -105,6 +109,7 @@ class ControlProgramManifest:
             evidence=dict(raw.get("evidence") or {}),
             host_fingerprints=dict(raw.get("host_fingerprints") or {}),
             metadata=dict(raw.get("metadata") or {}),
+            authorized_pipelines=dict(raw.get("authorized_pipelines") or {}),
         )
 
     @classmethod
@@ -141,7 +146,17 @@ class ControlProgramManifest:
             details[f"evidence:{key}"] = actual
         expected_map = {s["selector"]: c for c, s in CORE_SPECS.items() if c in self.core_refs}
         expected_map[ABSTAIN_TOKEN] = ABSTAIN_CORE
+        for chain_id, spec in self.authorized_pipelines.items():
+            token = spec.get("token")
+            if token:
+                expected_map[str(token)] = f"pipeline:{chain_id}"
         checks["selector_map"] = (self.selector_tokens == expected_map)
+        checks["authorized_pipelines"] = all(
+            bool(spec.get("token"))
+            and bool(spec.get("steps"))
+            and all(step.get("core") in self.core_refs for step in spec.get("steps", []))
+            for spec in self.authorized_pipelines.values()
+        )
         checks["core_specs"] = (self.verifier.get("core_specs_sha256") == core_specs_digest(self.core_refs))
         checks["core_refs_nonempty"] = len(self.core_refs) >= 4
         checks["gate_frozen"] = all(self.gate.get(k) == v for k, v in DEFAULT_GATE.items())
@@ -157,25 +172,36 @@ class ControlProgramManifest:
 
 
 def new_control_program(*, program_id: str, core_refs: list[str],
-                        prereg_sha256: str) -> ControlProgramManifest:
+                        prereg_sha256: str,
+                        authorized_pipelines: dict[str, dict[str, Any]] | None = None
+                        ) -> ControlProgramManifest:
+    pipelines = dict(authorized_pipelines or {})
     selector_tokens = {
         CORE_SPECS[c]["selector"]: c for c in core_refs
     }
+    for chain_id, spec in pipelines.items():
+        selector_tokens[str(spec["token"])] = f"pipeline:{chain_id}"
     selector_tokens[ABSTAIN_TOKEN] = ABSTAIN_CORE
+    verifier: dict[str, Any] = {
+        "protocol": "one_token_delegation",
+        "selector_tokens": selector_tokens,
+        "certifier": "organforge.grounding.cpr.certify_core",
+        "receipt_verifier": "organforge.grounding.cpr.verify_delegation_receipt",
+        "core_specs_sha256": core_specs_digest(core_refs),
+    }
+    if pipelines:
+        verifier["authorized_pipelines"] = {
+            chain_id: spec["token"] for chain_id, spec in pipelines.items()
+        }
     return ControlProgramManifest(
         program_id=program_id,
         core_refs=list(core_refs),
         selector_tokens=selector_tokens,
         gate=dict(DEFAULT_GATE),
-        verifier={
-            "protocol": "one_token_delegation",
-            "selector_tokens": selector_tokens,
-            "certifier": "organforge.grounding.cpr.certify_core",
-            "receipt_verifier": "organforge.grounding.cpr.verify_delegation_receipt",
-            "core_specs_sha256": core_specs_digest(core_refs),
-        },
+        verifier=verifier,
         prereg_sha256=prereg_sha256,
         receipt_sha256="0" * 64,
+        authorized_pipelines=pipelines,
     )
 
 

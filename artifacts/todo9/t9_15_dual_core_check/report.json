@@ -24,6 +24,18 @@
       "mutation_attempts": 4000,
       "mutation_rejected": 4000
     },
+    "cidr_arith": {
+      "eval": 20,
+      "eval_cert_failures": 0,
+      "eval_certified": 20,
+      "eval_dual_disagreements": 0,
+      "generated": 2000,
+      "generated_cert_failures": 0,
+      "generated_certified": 2000,
+      "generated_dual_disagreements": 0,
+      "mutation_attempts": 4000,
+      "mutation_rejected": 4000
+    },
     "date_arith": {
       "eval": 12,
       "eval_cert_failures": 0,
@@ -84,6 +96,18 @@
       "mutation_attempts": 4000,
       "mutation_rejected": 4000
     },
+    "sql_query": {
+      "eval": 20,
+      "eval_cert_failures": 0,
+      "eval_certified": 20,
+      "eval_dual_disagreements": 0,
+      "generated": 2000,
+      "generated_cert_failures": 0,
+      "generated_certified": 2000,
+      "generated_dual_disagreements": 0,
+      "mutation_attempts": 4000,
+      "mutation_rejected": 4000
+    },
     "unit_convert": {
       "eval": 22,
       "eval_cert_failures": 0,
@@ -125,15 +149,16 @@
   "format": "organforge-t10-dual-core-check-v1",
   "invariants": {
     "2000_generated_per_core": true,
-    "all_10_cores_covered": true,
+    "all_cores_covered": true,
     "all_eval_and_generated_certified": true,
     "all_forced_disagreements_abstain": true,
     "mutation_rejection_100pct": true,
     "no_failures": true,
     "zero_dual_disagreements": true
   },
+  "n_cores": 12,
   "n_per_core_generated": 2000,
-  "receipt_sha256": "c426e58355ecf59ec347bf9a4d90257609986ca2d3a95fb6408f2a30601d19e1",
+  "receipt_sha256": "506eafdabf39734be95dc5ef70f2de33df22db156f9fd6302b785456f872c745",
   "synthetic_forced_disagreement": {
     "ast_boolean": {
       "abstained": true,
@@ -141,6 +166,11 @@
       "reason": "dual_core_disagreement"
     },
     "bbh_boolean": {
+      "abstained": true,
+      "certified": false,
+      "reason": "dual_core_disagreement"
+    },
+    "cidr_arith": {
       "abstained": true,
       "certified": false,
       "reason": "dual_core_disagreement"
@@ -170,6 +200,11 @@
       "certified": false,
       "reason": "dual_core_disagreement"
     },
+    "sql_query": {
+      "abstained": true,
+      "certified": false,
+      "reason": "dual_core_disagreement"
+    },
     "unit_convert": {
       "abstained": true,
       "certified": false,
@@ -189,11 +224,11 @@
   "totals": {
     "cert_failures": 0,
     "dual_disagreements": 0,
-    "eval": 2432,
-    "generated": 20000,
-    "mutation_attempts": 40000,
-    "mutation_rejected": 40000
+    "eval": 2472,
+    "generated": 24000,
+    "mutation_attempts": 48000,
+    "mutation_rejected": 48000
   },
   "verdict": "PASS",
-  "wall_time_s": 6.373889
+  "wall_time_s": 9.791214
 }

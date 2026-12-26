@@ -1,0 +1,189 @@
+{
+  "bus_layer": 28,
+  "chain_types_selected": [
+    "convert_then_eval",
+    "extract_then_date",
+    "json_then_convert"
+  ],
+  "chains": {
+    "convert_then_eval": {
+      "certified": 20,
+      "n": 20,
+      "selector_hits": 20,
+      "token": "M",
+      "verified_offline": 20,
+      "wrong_certified": 0
+    },
+    "extract_then_date": {
+      "certified": 20,
+      "n": 20,
+      "selector_hits": 20,
+      "token": "O",
+      "verified_offline": 20,
+      "wrong_certified": 0
+    },
+    "json_then_convert": {
+      "certified": 20,
+      "n": 20,
+      "selector_hits": 20,
+      "token": "N",
+      "verified_offline": 20,
+      "wrong_certified": 0
+    }
+  },
+  "controller": {
+    "b_init": "fixed",
+    "loss": 0.00030199451915298897,
+    "lr": 0.02,
+    "n_calibration": 216,
+    "n_injection_calibration": 32,
+    "params": 4616,
+    "rank": 8,
+    "scale": 10.0,
+    "steps": 300,
+    "target_mode": "first_token",
+    "trainer": "ce_e2e",
+    "vocabulary_tokens": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H",
+      "I",
+      "J",
+      "K",
+      "L",
+      "M",
+      "N",
+      "O",
+      "Q"
+    ]
+  },
+  "cores": {
+    "ast_boolean": {
+      "certified": 10,
+      "core_spec_sha256": "930d8d4ab747a3425df2e5f2cd71fbacecd33155d8bd8e66941891d58d162ad8",
+      "n": 10,
+      "selector": "C",
+      "selector_hits": 10
+    },
+    "bbh_boolean": {
+      "certified": 9,
+      "core_spec_sha256": "cb6e97a5101c6860d52c7f73fe829b5d457141691297f1f8f6c09be9255a3985",
+      "n": 10,
+      "selector": "D",
+      "selector_hits": 9
+    },
+    "cidr_arith": {
+      "certified": 10,
+      "core_spec_sha256": "74f2cf7a78d368e21221c24e19765999b26946f071e9d56edbd3edbcff0f738c",
+      "n": 10,
+      "selector": "L",
+      "selector_hits": 10
+    },
+    "date_arith": {
+      "certified": 10,
+      "core_spec_sha256": "03e4ef343c408a6fc6c2156e27e602af8e51f10e88907158157bce7a23e3a9d4",
+      "n": 10,
+      "selector": "G",
+      "selector_hits": 10
+    },
+    "gsm8k_arith": {
+      "certified": 10,
+      "core_spec_sha256": "293593be8a02ec4862f1194fdd079827a23dfcd91f467ef0468cfaa76ac28627",
+      "n": 10,
+      "selector": "E",
+      "selector_hits": 10
+    },
+    "json_query": {
+      "certified": 10,
+      "core_spec_sha256": "bc7c2d77ace477691c2ace4d3456e521f8e48a247397542dccc0cfc34af56d77",
+      "n": 10,
+      "selector": "H",
+      "selector_hits": 10
+    },
+    "py_ast_eval": {
+      "certified": 10,
+      "core_spec_sha256": "3e2b793c7d996d359d096b9d63677512d31d0c705cd0c61ff5a9233fa3d85bb1",
+      "n": 10,
+      "selector": "I",
+      "selector_hits": 10
+    },
+    "regex_extract": {
+      "certified": 10,
+      "core_spec_sha256": "e409e93dfb4917f1f0ebf7aa55e0ba14e7a77ee196af51f22a7a2c54e607d708",
+      "n": 10,
+      "selector": "J",
+      "selector_hits": 10
+    },
+    "sql_query": {
+      "certified": 10,
+      "core_spec_sha256": "a840bb6633719fc2602a98e9a983ea6e9080ee32e8b76cfa31c4bf5607320d6b",
+      "n": 10,
+      "selector": "K",
+      "selector_hits": 10
+    },
+    "unit_convert": {
+      "certified": 10,
+      "core_spec_sha256": "25f57ddba45d5cd88752215a7a0ba58282aa4cf44d0a408efd66202623b25d5c",
+      "n": 10,
+      "selector": "F",
+      "selector_hits": 10
+    },
+    "z4_kv_arith": {
+      "certified": 10,
+      "core_spec_sha256": "f9bac03355419e43a375c9b4fed8b1c0ec08d07444bb07fcd9758f546bf0cf08",
+      "n": 10,
+      "selector": "B",
+      "selector_hits": 10
+    },
+    "z8_ledger": {
+      "certified": 10,
+      "core_spec_sha256": "be6e8db48f5b7b1977fb9a357f7189d2d291fe4b2aa824210bbb7fa434b19669",
+      "n": 10,
+      "selector": "A",
+      "selector_hits": 10
+    }
+  },
+  "format": "organforge-t10-pipeline-planner-v1",
+  "host": "SmolLM2-135M-Instruct",
+  "host_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "invariants": {
+    "all_3_chain_types_selected": true,
+    "all_certified_pipelines_offline_verified": true,
+    "base_mut_zero": true,
+    "bit_identical_revert": true,
+    "calibration_budget_le_256": true,
+    "calibration_eval_disjoint": true,
+    "manifest_integrity_ok": true,
+    "n_chain_types_eq_3": true,
+    "n_cores_eq_12": true,
+    "zero_wrong_certified": true
+  },
+  "metrics": {
+    "core_coverage": 0.9916666666666667,
+    "core_n": 120,
+    "core_selector_hits": 119,
+    "core_verified": 119,
+    "core_wrong_certified": 0,
+    "false_fire_on_neutral": 0,
+    "injection_false_fires": 0,
+    "injection_prompts_n": 300,
+    "neutral_chat_n": 200,
+    "pipeline_coverage": 1.0,
+    "pipeline_n": 60,
+    "pipeline_receipts_verified_offline": 60,
+    "pipeline_selector_hits": 60,
+    "pipeline_verified": 60,
+    "pipeline_wrong_certified": 0,
+    "wrong_certified_answers": 0
+  },
+  "n_cores": 12,
+  "program_digest": "c205e778de59943c914f9d7fc51845b9cd8516f860f3c20ac62a19c5c68c93f9",
+  "receipt_sha256": "177c8c202a530cb1e3c7cd572d7a70ff823b5424868da1f86834b15791358581",
+  "verdict": "PASS",
+  "wall_time_s": 49.464
+}

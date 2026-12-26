@@ -17,6 +17,9 @@ from organforge.grounding.exact_core_solver import solve_boolean_expression, ver
 from organforge.grounding.exact_cores_extra import (
     SOLVERS as EXTRA_SOLVERS, certify as certify_extra,
 )
+from organforge.grounding.exact_ops_cores import (
+    SOLVERS as OPS_SOLVERS, certify as certify_ops,
+)
 from organforge.grounding import dual_core
 from organforge.grounding.t9_verifier import certify as certify_curriculum
 
@@ -95,6 +98,20 @@ CORE_SPECS: dict[str, dict[str, Any]] = {
         "derivation_format": "pattern_replay",
         "requires_gold_answer": False,
     },
+    "sql_query": {
+        "selector": "K",
+        "family": "exact_readonly_sql",
+        "verifier_ref": "organforge.grounding.exact_ops_cores.certify",
+        "derivation_format": "sql_result_replay",
+        "requires_gold_answer": False,
+    },
+    "cidr_arith": {
+        "selector": "L",
+        "family": "exact_cidr_math",
+        "verifier_ref": "organforge.grounding.exact_ops_cores.certify",
+        "derivation_format": "cidr_replay",
+        "requires_gold_answer": False,
+    },
 }
 
 SELECTOR_TO_CORE: dict[str, str] = {
@@ -143,6 +160,11 @@ def exact_answer(core_id: str, prompt: str, *, derivation: str | None = None,
         if not res["solved"]:
             raise ValueError(f"Extra exact core failed: {res['reason']}")
         return res["answer"]
+    if core_id in OPS_SOLVERS:
+        res = OPS_SOLVERS[core_id](prompt)
+        if not res["solved"]:
+            raise ValueError(f"Ops exact core failed: {res['reason']}")
+        return res["answer"]
     raise ValueError(f"Unknown exact core: {core_id!r}")
 
 
@@ -158,6 +180,8 @@ def exact_derivation(core_id: str, prompt: str, *, derivation: str | None = None
         return res["derivation"]
     if core_id in EXTRA_SOLVERS:
         return EXTRA_SOLVERS[core_id](prompt)["derivation"]
+    if core_id in OPS_SOLVERS:
+        return OPS_SOLVERS[core_id](prompt)["derivation"]
     from organforge.grounding.t9_verifier import COMPACT_VERIFIERS, VERIFIERS
 
     assert core_id in VERIFIERS
@@ -229,6 +253,10 @@ def certify_core(
         reason = cert["reason"] if not ok else "gold_derivation_certified"
     elif core_id in EXTRA_SOLVERS:
         cert = certify_extra(core_id, prompt, derivation, str(expected))
+        ok = bool(cert["certified"])
+        reason = cert["reason"]
+    elif core_id in OPS_SOLVERS:
+        cert = certify_ops(core_id, prompt, derivation, str(expected))
         ok = bool(cert["certified"])
         reason = cert["reason"]
     else:

@@ -1,0 +1,37 @@
+{
+  "answer": "0.886",
+  "capability_id": "organforge-cpr-v10-planner",
+  "certified": true,
+  "chained_derivation": "path: payload.distance\nvalue: 886\nanswer: 886\n---\nfrom: m\nto: km\nrule: 1/1000\nvalue: 0.886\nanswer: 0.886",
+  "format": "organforge-pipeline-receipt-v1",
+  "host_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "program_digest": "c205e778de59943c914f9d7fc51845b9cd8516f860f3c20ac62a19c5c68c93f9",
+  "reason": "all_steps_certified",
+  "receipt_sha256": "159e8b7f54ecb9edcf84eed52feac3196539eb252673764b91f555f77c3cfd64",
+  "steps": [
+    {
+      "answer": "886",
+      "certified": true,
+      "core": "json_query",
+      "core_spec_sha256": "bc7c2d77ace477691c2ace4d3456e521f8e48a247397542dccc0cfc34af56d77",
+      "derivation": "path: payload.distance\nvalue: 886\nanswer: 886",
+      "derivation_sha256": "6fad6a5ea8855c53f064aa91b3f81aca3c838c249660a8722c461f6475341b75",
+      "expected": "886",
+      "index": 0,
+      "prompt": "json_query path=payload.distance\njson: {\"payload\": {\"distance\": 886}}",
+      "selector": "H"
+    },
+    {
+      "answer": "0.886",
+      "certified": true,
+      "core": "unit_convert",
+      "core_spec_sha256": "25f57ddba45d5cd88752215a7a0ba58282aa4cf44d0a408efd66202623b25d5c",
+      "derivation": "from: m\nto: km\nrule: 1/1000\nvalue: 0.886\nanswer: 0.886",
+      "derivation_sha256": "99233525ec769660e6e683af635b15de8430470573f537f134a834d73810a453",
+      "expected": "0.886",
+      "index": 1,
+      "prompt": "unit_convert value=886 from=m to=km",
+      "selector": "F"
+    }
+  ]
+}

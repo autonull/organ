@@ -364,6 +364,25 @@ def _cmd_pipeline(a: argparse.Namespace) -> int:
     return 0 if receipt["certified"] else 1
 
 
+def _cmd_plan(a: argparse.Namespace) -> int:
+    from organforge.capability.pipeline import execute_authorized_pipeline
+    m = _load_manifest(a.manifest)
+    if not isinstance(m, ControlProgramManifest):
+        print("capability plan: requires a v10 control-program manifest", file=sys.stderr)
+        return 1
+    receipt = execute_authorized_pipeline(
+        program=m, selector_token=a.selector, prompt=a.prompt,
+        host_fingerprint=next(iter(m.host_fingerprints.values()), ""),
+    )
+    if a.receipt_json:
+        out = Path(a.receipt_json)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n",
+                       encoding="utf-8")
+    print(json.dumps(receipt, indent=2, sort_keys=True))
+    return 0 if receipt["certified"] else 1
+
+
 def _cmd_revert(a: argparse.Namespace) -> int:
     m = _load_manifest(a.manifest)
     db = a.workspace or m.evidence.get("receipt") or m.evidence.get("workspace")
@@ -491,6 +510,14 @@ def _cli_capability(argv: list[str]) -> int:
                    help="ordered 'core|prompt' step ({prev} inserts prior answer)")
     p.add_argument("--receipt-json", help="export a standalone chained receipt")
     p.set_defaults(fn=_cmd_pipeline)
+    p = sub.add_parser("plan")
+    _manifest_arg(p)
+    p.add_argument("--selector", required=True,
+                   help="pipeline selector token from the manifest")
+    p.add_argument("--prompt", required=True,
+                   help="'pipeline <chain_id> field=value ...' prompt")
+    p.add_argument("--receipt-json", help="export a standalone chained receipt")
+    p.set_defaults(fn=_cmd_plan)
     p = sub.add_parser("revert")
     _manifest_arg(p)
     p.add_argument("--workspace")

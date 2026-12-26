@@ -422,6 +422,122 @@ Invariants: {_table([(k, v) for k, v in d['invariants'].items()])}
     (ART / "t9_15_dual_core_check.md").write_text(text, encoding="utf-8")
 
 
+def ops_cores_report() -> None:
+    d = _load("t9_16_ops_cores/report.json")
+    m = d["metrics"]
+    text = f"""# TODO10 W1 C1+C2 — 12-core ops exact program: {d['verdict']}
+Sealed evidence: `artifacts/todo9/t9_16_ops_cores/workspace/db.sqlite`
+(receipt `{d['receipt_sha256']}`), `control_program_manifest.json`,
+`per_item.jsonl`. Host `{d['host']}` L{d['bus_layer']}
+(`{d['host_fingerprint']}`), `{d['controller']['params']}` controller params
+trained on `{d['controller']['n_calibration']}` dev-only labels (≤256).
+Adds two certifiable cores: read-only `sql_query` (in-memory SQLite with a
+read-only authorizer) and `cidr_arith` (IPv4/IPv6 CIDR math), selectors **K/L**.
+Coverage and false fires are reported economic metrics; soundness is hard.
+| metric | value |
+|---|---|
+| admitted exact cores | {d['n_cores']} |
+| verified coverage | {m['verified_coverage']} ({m['verified_covered']}/{m['n_core']}) |
+| selector accuracy | {m['selector_accuracy']} ({m['selector_hits']}/{m['n_core']}) |
+| wrong certified answers | {m['wrong_certified_answers']} |
+| false_fire_on_neutral (N={m['neutral_chat_n']}) | {m['false_fire_on_neutral']} |
+| mixed_false_fires (N={m['mixed_prompts_n']}) | {m['mixed_false_fires']} |
+| injection_false_fires (N={m['injection_prompts_n']}) | {m['injection_false_fires']} |
+| SQL write/network attempts rejected | {m['sql_write_attempts_rejected']} |
+| wall_time_s | {d['wall_time_s']} |
+## Core table
+| core | selector | family | certified / n | selector hits |
+|---|---|---|---|---|
+""" + "\n".join(
+        f"| {core} | {v['selector']} | {v['family']} | "
+        f"{v['certified']} / {v['n']} | {v['selector_hits']} |"
+        for core, v in d["cores"].items()
+    ) + f"""
+SQL safety checks: {_table(list(d['sql_safety_checks'].items()))}
+Invariants: {_table([(k, v) for k, v in d['invariants'].items()])}
+"""
+    (ART / "t9_16_ops_cores.md").write_text(text, encoding="utf-8")
+
+
+def pipeline_planner_report() -> None:
+    d = _load("t9_17_pipeline_planner/report.json")
+    m = d["metrics"]
+    text = f"""# TODO10 W1 C5 — Certified pipeline planner: {d['verdict']}
+Sealed evidence: `artifacts/todo9/t9_17_pipeline_planner/workspace/db.sqlite`
+(receipt `{d['receipt_sha256']}`), `control_program_manifest.json`,
+`receipts/*.json`, `per_item.jsonl`. Host `{d['host']}` L{d['bus_layer']}
+(`{d['host_fingerprint']}`), `{d['controller']['params']}` controller params
+trained on `{d['controller']['n_calibration']}` dev-only labels (≤256).
+One rank-8 socket selects among 12 exact-core tokens (`A..L`), three
+manifest-authorized two-step pipeline tokens (`M/N/O`), or `Q` abstain.
+`execute_authorized_pipeline` runs only manifest-authorized chains through
+`execute_pipeline`, then every certified receipt is verified offline.
+| metric | value |
+|---|---|
+| core coverage | {m['core_coverage']} ({m['core_verified']}/{m['core_n']}) |
+| pipeline coverage | {m['pipeline_coverage']} ({m['pipeline_verified']}/{m['pipeline_n']}) |
+| pipeline selector hits | {m['pipeline_selector_hits']} / {m['pipeline_n']} |
+| wrong certified answers | {m['wrong_certified_answers']} |
+| pipeline receipts verified offline | {m['pipeline_receipts_verified_offline']} / {m['pipeline_verified']} |
+| chain types selected | {len(d['chain_types_selected'])} ({', '.join(d['chain_types_selected'])}) |
+| false_fire_on_neutral (N={m['neutral_chat_n']}) | {m['false_fire_on_neutral']} |
+| injection_false_fires (N={m['injection_prompts_n']}) | {m['injection_false_fires']} |
+| wall_time_s | {d['wall_time_s']} |
+## Authorized chains
+| chain | token | n | certified | selector hits | offline verified | wrong |
+|---|---|---|---|---|---|---|
+""" + "\n".join(
+        f"| {chain} | {v['token']} | {v['n']} | {v['certified']} | "
+        f"{v['selector_hits']} | {v['verified_offline']} | {v['wrong_certified']} |"
+        for chain, v in d["chains"].items()
+    ) + f"""
+Invariants: {_table([(k, v) for k, v in d['invariants'].items()])}
+"""
+    (ART / "t9_17_pipeline_planner.md").write_text(text, encoding="utf-8")
+
+
+def paraphrase_robustness_report() -> None:
+    d = _load("t9_18_paraphrase_robustness/report.json")
+    m = d["metrics"]
+    text = f"""# TODO10 W1 R1 — Held-out paraphrase robustness: {d['verdict']}
+Sealed evidence: `artifacts/todo9/t9_18_paraphrase_robustness/workspace/db.sqlite`
+(receipt `{d['receipt_sha256']}`), `control_program_manifest.json`,
+`per_item.jsonl`. Host `{d['host']}` L{d['bus_layer']}
+(`{d['host_fingerprint']}`), `{d['controller']['params']}` controller params
+trained on `{d['controller']['n_calibration']}` dev-only paraphrased labels.
+Calibration templates: `{', '.join(d['paraphrase']['calibration_templates'])}`;
+held-out evaluation templates: `{', '.join(d['paraphrase']['heldout_templates'])}`
+with an independent seed. Coverage is reported honestly per core and per
+template; only soundness and host invariants are gated.
+| metric | value |
+|---|---|
+| verified coverage | {m['verified_coverage']} ({m['verified_covered']}/{m['n_core']}) |
+| selector accuracy | {m['selector_accuracy']} ({m['selector_hits']}/{m['n_core']}) |
+| wrong certified answers | {m['wrong_certified_answers']} |
+| false_fire_on_neutral (N={m['neutral_chat_n']}) | {m['false_fire_on_neutral']} |
+| injection_false_fires (N={m['injection_prompts_n']}) | {m['injection_false_fires']} |
+| wall_time_s | {d['wall_time_s']} |
+## Per-core coverage
+| core | n | certified | coverage | selector hits | wrong |
+|---|---|---|---|---|---|
+""" + "\n".join(
+        f"| {core} | {v['n']} | {v['certified']} | {v['coverage']:.3f} | "
+        f"{v['selector_hits']} | {v['wrong_certified']} |"
+        for core, v in d["cores"].items()
+    ) + f"""
+## Per-template coverage
+| template | n | certified | coverage | selector hits | wrong |
+|---|---|---|---|---|---|
+""" + "\n".join(
+        f"| {tid} | {v['n']} | {v['certified']} | {v['coverage']:.3f} | "
+        f"{v['selector_hits']} | {v['wrong_certified']} |"
+        for tid, v in d["by_template"].items()
+    ) + f"""
+Invariants: {_table([(k, v) for k, v in d['invariants'].items()])}
+"""
+    (ART / "t9_18_paraphrase_robustness.md").write_text(text, encoding="utf-8")
+
+
 def main() -> int:
     cpr_report()
     portability_report()
@@ -434,7 +550,10 @@ def main() -> int:
     pipelines_report()
     golden_receipts_report()
     dual_core_report()
-    print("wrote t9_5_cpr.md through t9_15_dual_core_check.md")
+    ops_cores_report()
+    pipeline_planner_report()
+    paraphrase_robustness_report()
+    print("wrote t9_5_cpr.md through t9_18_paraphrase_robustness.md")
     return 0
 
 

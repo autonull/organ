@@ -1,0 +1,37 @@
+{
+  "answer": "26.277777",
+  "capability_id": "organforge-cpr-v10-planner",
+  "certified": true,
+  "chained_derivation": "from: in\nto: yd\nrule: 0.0254/0.9144\nvalue: 1.611111\nanswer: 1.611111\n---\nexpr: (1.611111) * 7 + 15\nast_eval: 26.277777\nexact_eval: 26.277777\nanswer: 26.277777",
+  "format": "organforge-pipeline-receipt-v1",
+  "host_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "program_digest": "c205e778de59943c914f9d7fc51845b9cd8516f860f3c20ac62a19c5c68c93f9",
+  "reason": "all_steps_certified",
+  "receipt_sha256": "d95aa09ba394994f1bb504c5a168d1f5454e105d081988625fcc33e4ec26bde9",
+  "steps": [
+    {
+      "answer": "1.611111",
+      "certified": true,
+      "core": "unit_convert",
+      "core_spec_sha256": "25f57ddba45d5cd88752215a7a0ba58282aa4cf44d0a408efd66202623b25d5c",
+      "derivation": "from: in\nto: yd\nrule: 0.0254/0.9144\nvalue: 1.611111\nanswer: 1.611111",
+      "derivation_sha256": "7a3f8fd73eb81c26e38fa0dad9c85ff24d8b348c5b5f32ec09b56bf3fa1aa737",
+      "expected": "1.611111",
+      "index": 0,
+      "prompt": "unit_convert value=58 from=in to=yd",
+      "selector": "F"
+    },
+    {
+      "answer": "26.277777",
+      "certified": true,
+      "core": "py_ast_eval",
+      "core_spec_sha256": "3e2b793c7d996d359d096b9d63677512d31d0c705cd0c61ff5a9233fa3d85bb1",
+      "derivation": "expr: (1.611111) * 7 + 15\nast_eval: 26.277777\nexact_eval: 26.277777\nanswer: 26.277777",
+      "derivation_sha256": "f54945aad29b4679eb51bfe85f75d1e1df1755a0f024d92975f317354a06f963",
+      "expected": "26.277777",
+      "index": 1,
+      "prompt": "py_ast_eval expr=(1.611111) * 7 + 15",
+      "selector": "I"
+    }
+  ]
+}

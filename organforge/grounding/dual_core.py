@@ -450,6 +450,327 @@ def _dual_regex_extract(prompt: str) -> str:
     return ",".join(matches) if matches else "NONE"
 
 
+def _split_top_level(text: str, separator: str = ",") -> list[str]:
+    parts: list[str] = []
+    depth = 0
+    quoted = False
+    start = 0
+    for index, char in enumerate(text):
+        if char == "'":
+            quoted = not quoted
+        elif not quoted and char == "(":
+            depth += 1
+        elif not quoted and char == ")":
+            depth -= 1
+        elif not quoted and depth == 0 and char == separator:
+            parts.append(text[start:index].strip())
+            start = index + 1
+    parts.append(text[start:].strip())
+    return [part for part in parts if part]
+
+
+def _sql_literal(text: str) -> Any:
+    stripped = text.strip()
+    if len(stripped) >= 2 and stripped[0] == stripped[-1] == "'":
+        return stripped[1:-1]
+    if re.fullmatch(r"-?\d+", stripped):
+        return int(stripped)
+    if re.fullmatch(r"-?\d+\.\d+", stripped):
+        return float(stripped)
+    raise ValueError(f"unsupported literal: {text!r}")
+
+
+def _like_match(value: Any, pattern: str) -> bool:
+    regex = "^" + re.escape(str(value)).replace("%", ".*") + "$"
+    return re.fullmatch(regex, str(pattern)) is not None
+
+
+def _dual_sql_query(prompt: str) -> str:
+    lines = [line.strip() for line in prompt.splitlines() if line.strip()]
+    first = lines[0]
+    table_m = re.search(r"(?<![A-Za-z_])table=([A-Za-z_][A-Za-z0-9_]*)", first)
+    if not table_m:
+        raise ValueError("missing table")
+    rows_raw = next((ln[len("rows:"):].strip() for ln in lines[1:]
+                     if ln.startswith("rows:")), "")
+    query = next((ln[len("query:"):].strip() for ln in lines[1:]
+                  if ln.startswith("query:")), "")
+    if not rows_raw or not query or ";" in query:
+        raise ValueError("invalid SQL prompt")
+    rows = json.loads(rows_raw)
+    if not isinstance(rows, list) or not rows:
+        raise ValueError("no table rows")
+    m = re.match(
+        r"(?is)^\s*SELECT\s+(?P<select>.+?)\s+FROM\s+"
+        r"(?P<table>[A-Za-z_][A-Za-z0-9_]*)"
+        r"(?:\s+WHERE\s+(?P<where>.+?))?"
+        r"(?:\s+GROUP\s+BY\s+(?P<group>[A-Za-z_][A-Za-z0-9_]*))?"
+        r"(?:\s+ORDER\s+BY\s+(?P<order>.+?))?"
+        r"(?:\s+LIMIT\s+(?P<limit>\d+))?\s*$",
+        query,
+    )
+    if not m or m.group("table") != table_m.group(1):
+        raise ValueError("unsupported SQL query")
+    select_items: list[dict[str, Any]] = []
+    for raw_item in _split_top_level(m.group("select")):
+        agg = re.fullmatch(
+            r"(?i)(COUNT|SUM|MIN|MAX|AVG)\(\s*(\*|[A-Za-z_][A-Za-z0-9_]*)\s*\)"
+            r"(?:\s+AS\s+([A-Za-z_][A-Za-z0-9_]*))?",
+            raw_item,
+        )
+        if agg:
+            select_items.append({
+                "kind": "agg", "func": agg.group(1).upper(), "column": agg.group(2),
+                "alias": agg.group(3) or f"{agg.group(1).lower()}({agg.group(2)})",
+            })
+            continue
+        col = re.fullmatch(
+            r"(?i)([A-Za-z_][A-Za-z0-9_]*)(?:\s+AS\s+([A-Za-z_][A-Za-z0-9_]*))?",
+            raw_item,
+        )
+        if not col:
+            raise ValueError(f"unsupported select item: {raw_item!r}")
+        select_items.append({
+            "kind": "col", "column": col.group(1), "alias": col.group(2) or col.group(1),
+        })
+
+    filtered = list(rows)
+    where = m.group("where")
+    if where:
+        cond = re.fullmatch(
+            r"(?is)([A-Za-z_][A-Za-z0-9_]*)\s*(>=|<=|!=|<>|=|>|<|LIKE)\s*(.+)",
+            where.strip(),
+        )
+        if not cond:
+            raise ValueError(f"unsupported WHERE: {where!r}")
+        column, op, raw_value = cond.group(1), cond.group(2).upper(), cond.group(3)
+        value = _sql_literal(raw_value)
+
+        def keep(row: dict[str, Any]) -> bool:
+            actual = row[column]
+            if op == "LIKE":
+                return _like_match(value, str(actual))
+            if op == "=":
+                return actual == value
+            if op in ("!=", "<>"):
+                return actual != value
+            if op == ">=":
+                return actual >= value
+            if op == "<=":
+                return actual <= value
+            if op == ">":
+                return actual > value
+            return actual < value
+
+        filtered = [row for row in filtered if keep(row)]
+
+    group_column = m.group("group")
+    has_agg = any(item["kind"] == "agg" for item in select_items)
+    grouped: list[list[dict[str, Any]]]
+    if group_column:
+        buckets: dict[Any, list[dict[str, Any]]] = {}
+        for row in filtered:
+            buckets.setdefault(row[group_column], []).append(row)
+        grouped = [buckets[key] for key in sorted(buckets)]
+    elif has_agg:
+        grouped = [filtered]
+    else:
+        grouped = None
+
+    def aggregate(func: str, column: str, group: list[dict[str, Any]]) -> Any:
+        if func == "COUNT":
+            return len(group) if column == "*" else sum(
+                1 for row in group if row.get(column) is not None
+            )
+        values = [row[column] for row in group if row.get(column) is not None]
+        if not values:
+            return None
+        if func == "SUM":
+            return sum(values)
+        if func == "MIN":
+            return min(values)
+        if func == "MAX":
+            return max(values)
+        return sum(values) / len(values)
+
+    result_pairs: list[tuple[list[Any], dict[str, Any]]] = []
+    if grouped is None:
+        for row in filtered:
+            payload = [row[item["column"]] for item in select_items]
+            named = {item["alias"]: row[item["column"]] for item in select_items}
+            named.update({item["column"]: row[item["column"]] for item in select_items})
+            result_pairs.append((payload, named))
+    else:
+        for group in grouped:
+            if group_column and not group:
+                continue
+            payload: list[Any] = []
+            named: dict[str, Any] = {}
+            for item in select_items:
+                if item["kind"] == "agg":
+                    value = aggregate(item["func"], item["column"], group)
+                else:
+                    value = group[0][item["column"]]
+                payload.append(value)
+                named[item["alias"]] = value
+                named.setdefault(item["column"], value)
+            result_pairs.append((payload, named))
+
+    order = m.group("order")
+    if order:
+        terms = []
+        for raw_term in _split_top_level(order):
+            term = re.fullmatch(
+                r"(?i)([A-Za-z_][A-Za-z0-9_]*)(?:\s+(ASC|DESC))?", raw_term
+            )
+            if not term:
+                raise ValueError(f"unsupported ORDER BY term: {raw_term!r}")
+            terms.append((term.group(1), (term.group(2) or "ASC").upper() == "DESC"))
+        for column, descending in reversed(terms):
+            result_pairs.sort(
+                key=lambda pair: (pair[1][column] is None, pair[1][column]),
+                reverse=descending,
+            )
+    limit = m.group("limit")
+    if limit is not None:
+        result_pairs = result_pairs[:int(limit)]
+    return json.dumps([payload for payload, _ in result_pairs],
+                      separators=(",", ":"), ensure_ascii=False)
+
+
+def _dual_ip_parse(text: str) -> tuple[int, int]:
+    if "." in text and ":" not in text:
+        octets = text.split(".")
+        if len(octets) != 4 or any(not re.fullmatch(r"\d{1,3}", part) for part in octets):
+            raise ValueError("invalid IPv4 address")
+        values = [int(part) for part in octets]
+        if any(value < 0 or value > 255 for value in values):
+            raise ValueError("IPv4 octet out of range")
+        number = 0
+        for value in values:
+            number = (number << 8) | value
+        return 4, number
+    if ":" in text and "." not in text and "%" not in text:
+        if text.count("::") > 1:
+            raise ValueError("invalid IPv6 address")
+        if "::" in text:
+            left, right = text.split("::")
+            left_groups = left.split(":") if left else []
+            right_groups = right.split(":") if right else []
+            if len(left_groups) + len(right_groups) > 7:
+                raise ValueError("invalid IPv6 compression")
+            groups = (left_groups + ["0"] * (8 - len(left_groups) - len(right_groups))
+                      + right_groups)
+        else:
+            groups = text.split(":")
+            if len(groups) != 8:
+                raise ValueError("IPv6 must have eight groups")
+        number = 0
+        for group in groups:
+            if not re.fullmatch(r"[0-9a-fA-F]{1,4}", group):
+                raise ValueError("invalid IPv6 group")
+            number = (number << 16) | int(group, 16)
+        return 6, number
+    raise ValueError("invalid IP address")
+
+
+def _dual_ip_format(version: int, value: int) -> str:
+    if version == 4:
+        return ".".join(str((value >> shift) & 255) for shift in (24, 16, 8, 0))
+    if version != 6 or value < 0 or value >= 2 ** 128:
+        raise ValueError("invalid IPv6 integer")
+    groups = [(value >> shift) & 0xFFFF for shift in range(112, -1, -16)]
+    best_start, best_len = -1, 0
+    current_start, current_len = -1, 0
+    for index, group in enumerate(groups):
+        if group == 0:
+            if current_len == 0:
+                current_start = index
+            current_len += 1
+            if current_len > best_len:
+                best_start, best_len = current_start, current_len
+        else:
+            current_len = 0
+    if best_len < 2:
+        return ":".join(f"{group:x}" for group in groups)
+    left = ":".join(f"{group:x}" for group in groups[:best_start])
+    right = ":".join(f"{group:x}" for group in groups[best_start + best_len:])
+    if not left and not right:
+        return "::"
+    if not left:
+        return "::" + right
+    if not right:
+        return left + "::"
+    return left + "::" + right
+
+
+def _dual_parse_cidr(text: str, *, with_prefix: bool) -> tuple[int, int, int] | tuple[int, int]:
+    if with_prefix:
+        if "/" not in text:
+            raise ValueError("missing CIDR prefix")
+        address_text, prefix_text = text.split("/", 1)
+        version, address = _dual_ip_parse(address_text)
+        prefix = int(prefix_text)
+        bits = 32 if version == 4 else 128
+        if prefix < 0 or prefix > bits:
+            raise ValueError("prefix out of range")
+        return version, address, prefix
+    return _dual_ip_parse(text)
+
+
+def _network_bounds(version: int, address: int, prefix: int) -> tuple[int, int, int]:
+    bits = 32 if version == 4 else 128
+    host_bits = bits - prefix
+    mask = ((1 << bits) - 1) ^ ((1 << host_bits) - 1)
+    network = address & mask
+    broadcast = network | ((1 << host_bits) - 1)
+    return network, broadcast, bits
+
+
+def _dual_cidr_arith(prompt: str) -> str:
+    first = prompt.splitlines()[0]
+    fields = dict(re.findall(r"([A-Za-z_]+)=([^\s;]+)", first))
+    op = fields.get("op", "")
+    if op in ("network", "broadcast", "prefix", "num_addresses"):
+        version, address, prefix = _dual_parse_cidr(fields["cidr"], with_prefix=True)
+        network, broadcast, bits = _network_bounds(version, address, prefix)
+        if op == "network":
+            return _dual_ip_format(version, network)
+        if op == "broadcast":
+            return _dual_ip_format(version, broadcast)
+        if op == "prefix":
+            return str(prefix)
+        return str(1 << (bits - prefix))
+    if op == "contains":
+        cidr_version, cidr_address, prefix = _dual_parse_cidr(
+            fields["cidr"], with_prefix=True
+        )
+        ip_version, ip_address = _dual_parse_cidr(fields["ip"], with_prefix=False)
+        if ip_version != cidr_version:
+            return "False"
+        network, broadcast, _ = _network_bounds(cidr_version, cidr_address, prefix)
+        return str(network <= ip_address <= broadcast)
+    if op == "overlaps":
+        a_version, a_address, a_prefix = _dual_parse_cidr(fields["a"], with_prefix=True)
+        b_version, b_address, b_prefix = _dual_parse_cidr(fields["b"], with_prefix=True)
+        if a_version != b_version:
+            return "False"
+        a_net, a_bc, _ = _network_bounds(a_version, a_address, a_prefix)
+        b_net, b_bc, _ = _network_bounds(b_version, b_address, b_prefix)
+        return str(a_net <= b_bc and b_net <= a_bc)
+    if op == "ip_to_int":
+        _, address = _dual_parse_cidr(fields["ip"], with_prefix=False)
+        return str(address)
+    if op == "int_to_ip":
+        value = int(fields["value"])
+        version = int(fields.get("version", "4"))
+        return _dual_ip_format(version, value)
+    if op == "ip_version":
+        version, _ = _dual_parse_cidr(fields["ip"], with_prefix=False)
+        return str(version)
+    raise ValueError(f"unknown op: {op}")
+
+
 _DUAL_PATHS = {
     "z8_ledger": _dual_z8_ledger,
     "z4_kv_arith": _dual_z4_kv_arith,
@@ -461,6 +782,8 @@ _DUAL_PATHS = {
     "json_query": _dual_json_query,
     "py_ast_eval": _dual_py_ast_eval,
     "regex_extract": _dual_regex_extract,
+    "sql_query": _dual_sql_query,
+    "cidr_arith": _dual_cidr_arith,
 }
 
 

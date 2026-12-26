@@ -123,6 +123,7 @@ def main(argv: list[str] | None = None) -> int:
 
     singles = [json.loads(path.read_text(encoding="utf-8")) for path in single_files]
     pipelines = [json.loads(path.read_text(encoding="utf-8")) for path in pipeline_files]
+    required_cores = sorted({receipt["core_id"] for receipt in singles})
 
     entries: list[dict[str, Any]] = []
     mutation_types_single: set[str] = set()
@@ -180,7 +181,7 @@ def main(argv: list[str] | None = None) -> int:
 
     manifest = {
         "format": "organforge-golden-receipt-corpus-v1",
-        "cores": sorted(CORE_SPECS),
+        "cores": required_cores,
         "chains": EXPECTED_CHAINS,
         "mutation_types_single": sorted(mutation_types_single),
         "mutation_types_pipeline": sorted(mutation_types_pipeline),
@@ -229,7 +230,9 @@ def main(argv: list[str] | None = None) -> int:
     invariants = {
         "all_valid_verified": valid_ok == manifest["n_valid"],
         "all_mutated_rejected": mutated_rejected == manifest["n_mutated"],
-        "all_10_cores_represented": represented_cores == sorted(CORE_SPECS),
+        "all_10_cores_represented": (
+            len(required_cores) == 10 and represented_cores == required_cores
+        ),
         "all_3_chains_represented": represented_chains == sorted(EXPECTED_CHAINS),
         "cli_verify_ok": cli_valid_ok,
         "cli_mutation_rejected": cli_mutated_rejected,

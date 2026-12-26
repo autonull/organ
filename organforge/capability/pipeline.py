@@ -8,11 +8,44 @@ offline without a database.
 
 from __future__ import annotations
 
+import copy
+import re
 from typing import Any
 
 from organforge.grounding.cpr import (
     CORE_SPECS, certify_core, exact_answer, exact_derivation, sha256_canonical,
 )
+
+DEFAULT_AUTHORIZED_PIPELINES: dict[str, dict[str, Any]] = {
+    "convert_then_eval": {
+        "token": "M",
+        "steps": [
+            {"core": "unit_convert",
+             "prompt": "unit_convert value={value} from={u_from} to={u_to}"},
+            {"core": "py_ast_eval",
+             "prompt": "py_ast_eval expr=({prev}) * {mult} + {add}"},
+        ],
+    },
+    "json_then_convert": {
+        "token": "N",
+        "steps": [
+            {"core": "json_query",
+             "prompt": 'json_query path=payload.distance\njson: '
+                       '{"payload": {"distance": {distance}}}'},
+            {"core": "unit_convert",
+             "prompt": "unit_convert value={prev} from={u_from} to={u_to}"},
+        ],
+    },
+    "extract_then_date": {
+        "token": "O",
+        "steps": [
+            {"core": "regex_extract",
+             "prompt": "regex_extract pattern=iso_date text=meeting on {date} at noon"},
+            {"core": "date_arith",
+             "prompt": "date_arith start={prev} op=add_days value={days}"},
+        ],
+    },
+}
 
 
 def execute_pipeline(
@@ -137,4 +170,105 @@ def verify_pipeline_receipt(receipt: dict[str, Any]) -> dict[str, Any]:
             "checks": checks}
 
 
-__all__ = ["execute_pipeline", "verify_pipeline_receipt"]
+def authorized_pipelines(pipelines: dict[str, dict[str, Any]] | None = None
+                         ) -> dict[str, dict[str, Any]]:
+    return copy.deepcopy(
+        DEFAULT_AUTHORIZED_PIPELINES if pipelines is None else pipelines
+    )
+
+
+def pipeline_prompt(chain_id: str, fields: dict[str, Any]) -> str:
+    parts = " ".join(f"{key}={fields[key]}" for key in sorted(fields))
+    return f"pipeline {chain_id} {parts}".rstrip()
+
+
+def parse_pipeline_prompt(prompt: str) -> tuple[str, dict[str, str]]:
+    first = prompt.splitlines()[0].strip() if prompt.strip() else ""
+    m = re.match(r"pipeline\s+([A-Za-z_][A-Za-z0-9_]*)(?:\s+(.*))?$", first)
+    if not m:
+        raise ValueError("prompt must start with 'pipeline <chain_id> ...'")
+    fields = dict(re.findall(r"([A-Za-z_][A-Za-z0-9_]*)=([^\s;]+)",
+                             m.group(2) or ""))
+    return m.group(1), fields
+
+
+def render_pipeline_template(template: str, fields: dict[str, Any]) -> str:
+    def replace(match: re.Match[str]) -> str:
+        name = match.group(1)
+        if name == "prev":
+            return "{prev}"
+        if name not in fields:
+            raise KeyError(name)
+        return str(fields[name])
+
+    return re.sub(r"\{([A-Za-z_][A-Za-z0-9_]*)\}", replace, template)
+
+
+def render_pipeline_steps(chain_id: str, fields: dict[str, Any], *,
+                          pipelines: dict[str, dict[str, Any]] | None = None
+                          ) -> list[dict[str, str]]:
+    plans = DEFAULT_AUTHORIZED_PIPELINES if pipelines is None else pipelines
+    if chain_id not in plans:
+        raise KeyError(f"unknown pipeline: {chain_id}")
+    return [
+        {"core": str(step["core"]),
+         "prompt": render_pipeline_template(str(step["prompt"]), fields)}
+        for step in plans[chain_id]["steps"]
+    ]
+
+
+def execute_authorized_pipeline(
+    *,
+    program: Any,
+    selector_token: str,
+    prompt: str,
+    host_fingerprint: str | None = None,
+) -> dict[str, Any]:
+    """Select and execute only a manifest-authorized two-step pipeline."""
+    pdig = program.program_digest() if hasattr(program, "program_digest") else ""
+    hfp = host_fingerprint or (
+        next(iter(program.host_fingerprints.values()), "")
+        if hasattr(program, "host_fingerprints") else ""
+    )
+    selector_map = getattr(program, "selector_tokens", {}) or {}
+    target = str(selector_map.get(selector_token, ""))
+    if not target.startswith("pipeline:"):
+        return _failed(program, pdig, hfp, [],
+                       f"selection_not_pipeline:{selector_token}")
+    chain_id = target.split(":", 1)[1]
+    plans = getattr(program, "authorized_pipelines", {}) or {}
+    if chain_id not in plans:
+        return _failed(program, pdig, hfp, [], f"pipeline_not_authorized:{chain_id}")
+    spec = plans[chain_id]
+    if spec.get("token") != selector_token:
+        return _failed(program, pdig, hfp, [], "pipeline_token_mismatch")
+    try:
+        declared, fields = parse_pipeline_prompt(prompt)
+    except ValueError:
+        return _failed(program, pdig, hfp, [], "invalid_pipeline_prompt")
+    if declared != chain_id:
+        return _failed(program, pdig, hfp, [], f"pipeline_chain_mismatch:{declared}")
+    core_refs = set(getattr(program, "core_refs", []) or [])
+    steps: list[dict[str, str]] = []
+    for step in spec.get("steps", []):
+        core_id = str(step.get("core", ""))
+        if core_id not in core_refs or core_id not in CORE_SPECS:
+            return _failed(program, pdig, hfp, [],
+                           f"pipeline_core_unauthorized:{core_id}")
+        try:
+            rendered = render_pipeline_template(str(step["prompt"]), fields)
+        except KeyError as exc:
+            return _failed(program, pdig, hfp, [],
+                           f"pipeline_missing_field:{exc.args[0]}")
+        steps.append({"core": core_id, "prompt": rendered})
+    if not steps:
+        return _failed(program, pdig, hfp, [], "pipeline_has_no_steps")
+    return execute_pipeline(program=program, steps=steps, host_fingerprint=hfp)
+
+
+__all__ = [
+    "DEFAULT_AUTHORIZED_PIPELINES", "authorized_pipelines",
+    "execute_authorized_pipeline", "execute_pipeline", "parse_pipeline_prompt",
+    "pipeline_prompt", "render_pipeline_steps", "render_pipeline_template",
+    "verify_pipeline_receipt",
+]

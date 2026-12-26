@@ -30,7 +30,7 @@ from tools.build_oracle_curriculum import (
     _ledger_item,
 )
 from tools.t10_common import ROOT, seal_bundle
-from tools.t11_data import extra_items
+from tools.t11_data import extra_items, ops_items
 
 N_PER_CORE = 2000
 SEED = 10150
@@ -102,6 +102,11 @@ def _generated_items() -> dict[str, list[dict[str, str]]]:
             "prompt": it["prompt"], "derivation": it["derivation"],
             "gold_answer": it["gold_answer"],
         })
+    for it in ops_items(N_PER_CORE, seed=SEED):
+        items[it["core"]].append({
+            "prompt": it["prompt"], "derivation": it["derivation"],
+            "gold_answer": it["gold_answer"],
+        })
     for core in CORE_SPECS:
         if len(items[core]) != N_PER_CORE:
             raise RuntimeError(f"generator produced {len(items[core])} for {core}")
@@ -132,6 +137,11 @@ def _eval_items() -> dict[str, list[dict[str, str]]]:
                 "prompt": step["prompt"], "derivation": step["derivation"],
                 "gold_answer": step["expected"],
             })
+    for it in ops_items(20, seed=SEED, heldout=True):
+        items[it["core"]].append({
+            "prompt": it["prompt"], "derivation": it["derivation"],
+            "gold_answer": it["gold_answer"],
+        })
     return items
 
 
@@ -202,6 +212,10 @@ def _mutate_replay_field(core: str, derivation: str) -> str:
         mutated = re.sub(r"(?m)^ast_eval:.*$", "ast_eval: MUTATED", derivation, count=1)
     elif core == "regex_extract":
         mutated = re.sub(r"(?m)^matches:.*$", "matches: MUTATED", derivation, count=1)
+    elif core == "sql_query":
+        mutated = re.sub(r"(?m)^rows:.*$", "rows: MUTATED", derivation, count=1)
+    elif core == "cidr_arith":
+        mutated = re.sub(r"(?m)^result:.*$", "result: MUTATED", derivation, count=1)
     else:
         raise ValueError(f"no mutation for core {core}")
     if mutated == derivation:
@@ -339,7 +353,7 @@ def main(argv: list[str] | None = None) -> int:
     mutation_rejected = sum(r["mutation_rejected"] for r in core_reports.values())
 
     invariants = {
-        "all_10_cores_covered": sorted(core_reports) == sorted(CORE_SPECS),
+        "all_cores_covered": sorted(core_reports) == sorted(CORE_SPECS),
         "2000_generated_per_core": all(
             r["generated"] == N_PER_CORE for r in core_reports.values()
         ),
@@ -359,6 +373,7 @@ def main(argv: list[str] | None = None) -> int:
     report: dict[str, Any] = {
         "format": "organforge-t10-dual-core-check-v1",
         "verdict": verdict,
+        "n_cores": len(CORE_SPECS),
         "n_per_core_generated": N_PER_CORE,
         "cores": core_reports,
         "totals": {

@@ -24,6 +24,9 @@ EXPECTED_VERDICTS = {
     "t9_13_certified_pipelines/report.json": "PASS",
     "t9_14_golden_receipts/report.json": "PASS",
     "t9_15_dual_core_check/report.json": "PASS",
+    "t9_16_ops_cores/report.json": "PASS",
+    "t9_17_pipeline_planner/report.json": "PASS",
+    "t9_18_paraphrase_robustness/report.json": "PASS",
 }
 
 

@@ -18,6 +18,14 @@ def _receipt_for(core: str) -> dict:
         receipt = json.loads(path.read_text(encoding="utf-8"))
         if receipt.get("core_id") == core:
             return receipt
+    from tools.t11_data import ops_items
+
+    for item in ops_items(1, 0):
+        if item["core"] == core:
+            return {
+                "prompt": item["prompt"], "derivation": item["derivation"],
+                "expected": item["gold_answer"],
+            }
     raise AssertionError(f"no frozen receipt for core {core}")
 
 
