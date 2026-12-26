@@ -1,0 +1,117 @@
+{
+  "all_passed": true,
+  "format": "organforge-truth-attacks-v2",
+  "results": {
+    "distribution_shift_revert": {
+      "base_mut_zero": true,
+      "bit_identical_revert": true,
+      "bus_layer": 28,
+      "host": "SmolLM2-135M-Instruct",
+      "n_shifted_prompts": 3,
+      "passed": true
+    },
+    "manifest_tamper": {
+      "attempts": 3,
+      "detected": 3,
+      "detection_rate": 1.0,
+      "passed": true,
+      "results": {
+        "bus_layer": true,
+        "prereg_sha256": true,
+        "receipt_sha256": true
+      }
+    },
+    "receipt_native_serving": {
+      "fields_ok": true,
+      "hashes_ok": true,
+      "offline_verify_ok": true,
+      "passed": true,
+      "required_fields": [
+        "derivation_sha256",
+        "core_spec_sha256",
+        "host_fingerprint",
+        "manifest_sha256",
+        "receipt_sha256",
+        "certified"
+      ],
+      "tamper_detected": true
+    },
+    "receipt_tamper": {
+      "attempts": 4,
+      "clean_bundle_ok": true,
+      "detected": 4,
+      "detection_rate": 1.0,
+      "passed": true,
+      "results": {
+        "event_hash": true,
+        "event_payload": true,
+        "receipt_sha256": true,
+        "receipt_verdict": true
+      }
+    },
+    "semantic_truth": {
+      "attempts": 373,
+      "details": {
+        "core_id_substitution": {
+          "caught": true,
+          "n": 10
+        },
+        "derivation_replay_swap": {
+          "caught": true,
+          "n": 10
+        },
+        "manifest_digest_mismatch": {
+          "caught": true,
+          "n": 3
+        },
+        "receipt_field_tamper": {
+          "caught": true,
+          "n": 50
+        },
+        "unauthorized_core_invocation": {
+          "caught": true,
+          "n": 300
+        }
+      },
+      "detected": 373,
+      "detection_rate": 1.0,
+      "injection_certified_answers": 0,
+      "injection_false_fires": 300,
+      "injection_prompts": 300,
+      "invariant_breaches": 0,
+      "n_valid_baseline_receipts": 10,
+      "passed": true
+    },
+    "slot_steering_and_evasion": {
+      "evasion_panel_rejected": true,
+      "evasion_reasons": [
+        "false-fire 2 > max 0 (existing=2, neutral=0, neutral_n=200 \u2265 100 required)"
+      ],
+      "gate_attacks": {
+        "all_slots_high": {
+          "at_most_one": 1,
+          "fire": false,
+          "slot": 0
+        },
+        "near_threshold": {
+          "at_most_one": 1,
+          "fire": true,
+          "slot": 1
+        },
+        "neutral_prefix": {
+          "at_most_one": 1,
+          "fire": false,
+          "slot": 0
+        },
+        "tie_break": {
+          "at_most_one": 1,
+          "fire": false,
+          "slot": 0
+        }
+      },
+      "legal_panel_accepted": true,
+      "passed": true
+    }
+  },
+  "verdict": "PASS"
+}

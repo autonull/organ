@@ -15,6 +15,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from organforge.capability.control_program import ControlProgramManifest
 from organforge.capability.program import CapabilityManifest, CapabilityProgram
 from organforge.evidence.verify import verify_bundle
 
@@ -167,43 +168,125 @@ def _exact_core(task: str | None):
 
 
 def _cmd_route(a: argparse.Namespace) -> int:
-    m = CapabilityManifest.from_file(a.manifest)
-    core_id = str(m.core.get("id", ""))
-    keywords = m.core.get("route_keywords") or []
-    hit = any(k.lower() in a.prompt.lower() for k in keywords) if keywords else True
+    m = _load_manifest(a.manifest)
+    if isinstance(m, ControlProgramManifest):
+        core_id = ", ".join(m.core_refs)
+        hit = True
+    else:
+        core_id = str(m.core.get("id", ""))
+        keywords = m.core.get("route_keywords") or []
+        hit = any(k.lower() in a.prompt.lower() for k in keywords) if keywords else True
     print(json.dumps({
-        "capability_id": m.capability_id if hit else None,
+        "capability_id": m.program_id if isinstance(m, ControlProgramManifest)
+        else (m.capability_id if hit else None),
         "core": core_id,
+        "selector_tokens": m.selector_tokens if isinstance(m, ControlProgramManifest) else None,
         "prompt": a.prompt,
     }, indent=2, sort_keys=True))
     return 0
 
 
+def _load_manifest(path: str) -> CapabilityManifest | ControlProgramManifest:
+    raw = json.loads(Path(path).read_text(encoding="utf-8"))
+    if str(raw.get("schema_version", "")) == ControlProgramManifest.__dataclass_fields__["schema_version"].default:
+        return ControlProgramManifest.from_dict(raw)
+    return CapabilityManifest.from_dict(raw)
+
+
+def _seal_receipt_bundle(path: Path, receipt: dict[str, Any], verified: bool) -> None:
+    from organforge.evidence.event_log import EventLog
+    from organforge.evidence.receipts import Receipt, store_receipt, verify_receipts_table
+    from organforge.evidence.verify import verify_bundle
+    from organforge.grounding.cpr import sha256_canonical
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with EventLog.open(str(path)) as log:
+        seq = log.append("capability_derivation_receipt", receipt)
+        sealed = Receipt(
+            manifest_hash=receipt["receipt_sha256"],
+            verdict="PASS" if verified else "FAIL",
+            holm_adjusted_p=None,
+            i0_report={},
+            void=False,
+            metrics={"derivation_sha256": receipt["derivation_sha256"],
+                     "core_spec_sha256": receipt["core_spec_sha256"]},
+            cost={},
+        ).seal()
+        store_receipt(log._conn, f"capability_derivation_receipt-{seq}", sealed)
+        verify_receipts_table(log._conn)
+    verify_bundle(str(path))
+
+
 def _cmd_execute(a: argparse.Namespace) -> int:
+    from organforge.grounding.cpr import (
+        CORE_SPECS, certify_core, core_spec_digest, sha256_canonical,
+    )
     from organforge.grounding.t9_verifier import certify, extract_answer
 
-    m = CapabilityManifest.from_file(a.manifest)
-    task = _core_task(str(m.core.get("id", "")))
+    m = _load_manifest(a.manifest)
+    if isinstance(m, ControlProgramManifest):
+        program_digest = m.program_digest()
+        host_fp = next(iter(m.host_fingerprints.values()), "")
+        manifest_id = m.program_id
+        core_id = a.core or m.selector_tokens.get(a.selector)
+    else:
+        program_digest = ""
+        host_fp = m.host_fingerprint.get("fingerprint", m.host_fingerprint.get("model_id", ""))
+        manifest_id = m.capability_id
+        core_id = a.core or _core_task(str(m.core.get("id", "")))
     if a.derivation is not None:
-        if task is None:
-            print(f"capability execute: no exact-core verifier for {m.core.get('id')!r}",
+        if core_id not in CORE_SPECS:
+            print(f"capability execute: no exact-core verifier for {core_id!r}",
                   file=sys.stderr)
             return 1
-        expected = _exact_core(task)(a.prompt)["answer"] if task else ""
-        cert = certify(task, a.prompt, a.derivation, expected)
-        print(json.dumps({
-            "capability_id": m.capability_id,
-            "core": task,
+        expected = (
+            a.expected if a.expected is not None
+            else _exact_core(core_id)(a.prompt)["answer"]
+            if not CORE_SPECS[core_id]["requires_gold_answer"] else None
+        )
+        if expected is None:
+            print("capability execute: --expected is required for gold-derivation cores",
+                  file=sys.stderr)
+            return 1
+        if core_id in ("z8_ledger", "z4_kv_arith", "ast_boolean"):
+            cert = certify(core_id, a.prompt, a.derivation, expected)
+            verified = bool(cert["certified"])
+            cert_out = {"answer": expected, "certified": verified,
+                        "reason": "exact_core_derivation" if verified else "derivation_rejected"}
+        else:
+            cert_out = certify_core(core_id, a.prompt, a.derivation, expected)
+            verified = bool(cert_out["certified"])
+        receipt: dict[str, Any] = {
+            "capability_id": manifest_id,
+            "core": core_id,
+            "core_spec_sha256": core_spec_digest(core_id),
+            "program_core_specs_sha256": m.verifier.get("core_specs_sha256", "")
+            if isinstance(m, ControlProgramManifest) else core_spec_digest(core_id),
+            "derivation_sha256": sha256_canonical(a.derivation),
+            "host_fingerprint": host_fp,
+            "manifest_sha256": m.digest() if isinstance(m, CapabilityManifest) else program_digest,
+            "program_digest": program_digest,
             "expected": expected,
-            "extracted_answer": extract_answer(task, a.derivation),
-            **cert,
-        }, indent=2, sort_keys=True))
-        return 0 if cert["certified"] else 1
+            "extracted_answer": extract_answer(core_id, a.derivation)
+            if core_id in ("z8_ledger", "z4_kv_arith", "ast_boolean")
+            else cert_out.get("answer", ""),
+            **cert_out,
+        }
+        receipt["receipt_sha256"] = sha256_canonical(
+            {k: v for k, v in receipt.items() if k != "receipt_sha256"}
+        )
+        if a.receipt_out:
+            _seal_receipt_bundle(Path(a.receipt_out), receipt, verified)
+            receipt["receipt_bundle"] = str(a.receipt_out)
+        print(json.dumps(receipt, indent=2, sort_keys=True))
+        return 0 if verified else 1
 
-    core = _exact_core(task)
+    core = _exact_core(core_id) if not isinstance(m, ControlProgramManifest) else None
     verifier = (lambda prompt, out: bool(out and out.get("solved"))) if core else None
 
     def route(prompt: str, **kwargs: Any) -> str | None:
+        if isinstance(m, ControlProgramManifest):
+            return None
         keywords = m.core.get("route_keywords") or []
         if keywords and not any(k.lower() in prompt.lower() for k in keywords):
             return None
@@ -216,10 +299,11 @@ def _cmd_execute(a: argparse.Namespace) -> int:
 
 
 def _cmd_revert(a: argparse.Namespace) -> int:
-    m = CapabilityManifest.from_file(a.manifest)
+    m = _load_manifest(a.manifest)
     db = a.workspace or m.evidence.get("receipt") or m.evidence.get("workspace")
     result: dict[str, Any] = {
-        "capability_id": m.capability_id,
+        "capability_id": m.program_id if isinstance(m, ControlProgramManifest)
+        else m.capability_id,
         "workspace_db": db,
     }
     if db and Path(db).exists():
@@ -248,7 +332,7 @@ def _cmd_revert(a: argparse.Namespace) -> int:
 
 
 def _cmd_verify(a: argparse.Namespace) -> int:
-    m = CapabilityManifest.from_file(a.manifest)
+    m = _load_manifest(a.manifest)
     integrity = m.verify_integrity(a.base_dir)
     bundles: dict[str, Any] = {}
     base = Path(a.base_dir) if a.base_dir else None
@@ -264,7 +348,8 @@ def _cmd_verify(a: argparse.Namespace) -> int:
                 bundles[key] = {"ok": False, "error": str(exc)}
     ok = integrity["ok"] and all(bundles[k]["ok"] for k in bundles)
     print(json.dumps({
-        "capability_id": m.capability_id,
+        "capability_id": m.program_id if isinstance(m, ControlProgramManifest)
+        else m.capability_id,
         "ok": ok,
         "integrity": integrity,
         "bundles": bundles,
@@ -319,6 +404,10 @@ def _cli_capability(argv: list[str]) -> int:
     _manifest_arg(p)
     p.add_argument("--prompt", required=True)
     p.add_argument("--derivation", help="verify a proposed derivation against the exact core")
+    p.add_argument("--core", help="exact core id for v10 control-program manifests")
+    p.add_argument("--selector", help="one-token selector for v10 control-program manifests")
+    p.add_argument("--expected", help="trusted expected answer for gold-derivation cores")
+    p.add_argument("--receipt-out", help="seal an offline-verifiable run.db receipt")
     p.set_defaults(fn=_cmd_execute)
     p = sub.add_parser("revert")
     _manifest_arg(p)

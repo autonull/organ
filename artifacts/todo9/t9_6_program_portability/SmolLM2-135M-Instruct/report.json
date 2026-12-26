@@ -1,0 +1,68 @@
+{
+  "accuracy_on_covered": 1.0,
+  "bus_layer": 28,
+  "by_core": {
+    "ast_boolean": {
+      "certified_accuracy": 1.0,
+      "covered": 40,
+      "n": 40,
+      "selector_hits": 40
+    },
+    "bbh_boolean": {
+      "certified_accuracy": 1.0,
+      "covered": 40,
+      "n": 40,
+      "selector_hits": 40
+    },
+    "gsm8k_arith": {
+      "certified_accuracy": 0.975,
+      "covered": 39,
+      "n": 40,
+      "selector_hits": 39
+    },
+    "z4_kv_arith": {
+      "certified_accuracy": 1.0,
+      "covered": 40,
+      "n": 40,
+      "selector_hits": 40
+    },
+    "z8_ledger": {
+      "certified_accuracy": 1.0,
+      "covered": 40,
+      "n": 40,
+      "selector_hits": 40
+    }
+  },
+  "controller": {
+    "b_init": "fixed",
+    "loss": 0.00023373955627903342,
+    "lr": 0.02,
+    "rank": 8,
+    "scale": 10.0,
+    "steps": 300,
+    "target_mode": "first_token",
+    "trainer": "ce_e2e"
+  },
+  "d_model": 576,
+  "false_fire_on_neutral": 0,
+  "format": "organforge-t10-portability-host-v1",
+  "host": "SmolLM2-135M-Instruct",
+  "host_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "invariants": {
+    "base_mut_zero": true,
+    "bit_identical_revert": true,
+    "zero_false_fires": true,
+    "zero_wrong_certified": true
+  },
+  "mixed_false_fires": 0,
+  "n_calibration": 32,
+  "n_core": 200,
+  "program_digest": "3afaa0de466dff3e45a18baa35b641aa154d2f336014b9ed43fef162fa293e6f",
+  "receipt_sha256": "19c6afa8d7495253818572053f7115e1998a033dd07bf2fc7ec051d37ff90e55",
+  "selector_hits": 199,
+  "unverified_delegations": 1,
+  "verified_coverage": 0.995,
+  "verified_covered": 199,
+  "wall_time_s": 31.197,
+  "wrong_certified_answers": 0
+}

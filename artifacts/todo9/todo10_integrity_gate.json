@@ -1,0 +1,61 @@
+{
+  "checks": {
+    "artifacts": {
+      "checked": 235,
+      "failed": 0,
+      "ok": true
+    },
+    "control_program_manifests": {
+      "ok": true,
+      "results": [
+        {
+          "ok": true,
+          "path": "artifacts/todo9/t9_5_cpr/control_program_manifest.json"
+        },
+        {
+          "ok": true,
+          "path": "artifacts/todo9/t9_6_program_portability/control_program_manifest.json"
+        }
+      ]
+    },
+    "defect_check": {
+      "ok": true
+    },
+    "prove": {
+      "ok": true
+    },
+    "pytest": {
+      "ok": true,
+      "tail": "600 passed, 89 skipped in 216.03s (0:03:36)"
+    },
+    "sealed_verdicts": {
+      "ok": true,
+      "results": {
+        "t9_5_cpr/report.json": {
+          "actual": "PASS",
+          "expected": "PASS",
+          "ok": true
+        },
+        "t9_6_program_portability/summary.json": {
+          "actual": "HOLD",
+          "expected": "HOLD",
+          "ok": true
+        },
+        "t9_7_economics/report.json": {
+          "actual": "PASS",
+          "expected": "PASS",
+          "ok": true
+        },
+        "t9_8_trust/report.json": {
+          "actual": "PASS",
+          "expected": "PASS",
+          "ok": true
+        }
+      }
+    },
+    "verify_todo9": {
+      "ok": true
+    }
+  },
+  "overall": "PASS"
+}

@@ -1,0 +1,66 @@
+{
+  "arms": {
+    "certified_delegation": {
+      "accuracy": 1.0,
+      "certified": 180,
+      "certified_accuracy": 1.0,
+      "correct": 180,
+      "derivation_tokens": 21599,
+      "generated_tokens": 0,
+      "host_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+      "joules": null,
+      "n": 180,
+      "tokens_per_certified_answer": 0.0,
+      "wall_s_per_certified_answer": 0.000181,
+      "wall_time_s": 0.032563
+    },
+    "host_generation": {
+      "accuracy": 0.0,
+      "certified": 0,
+      "certified_accuracy": 0.0,
+      "correct": 0,
+      "generated_tokens": 16866,
+      "joules": null,
+      "n": 180,
+      "tokens_per_certified_answer": null,
+      "wall_s_per_certified_answer": null,
+      "wall_time_s": 78.312826
+    },
+    "socket_steering": {
+      "accuracy": 0.13333333333333333,
+      "certified": 13,
+      "certified_accuracy": 0.07222222222222222,
+      "controller_params_per_task": 27648,
+      "correct": 24,
+      "generated_tokens": 17279,
+      "joules": null,
+      "n": 180,
+      "sealed_socket_paths": {
+        "ast_boolean": "artifacts/todo9/t9_1_hybrid_bool/ast_boolean/socket.pt",
+        "z4_kv_arith": "artifacts/todo9/t9_1_hybrid/z4_kv_arith/socket.pt",
+        "z8_ledger": "artifacts/todo9/t9_1_hybrid/z8_ledger/socket.pt"
+      },
+      "tokens_per_certified_answer": 1329.154,
+      "wall_s_per_certified_answer": 6.105641,
+      "wall_time_s": 79.373329
+    }
+  },
+  "bus_layer": 28,
+  "format": "organforge-t10-economics-v1",
+  "host": "SmolLM2-135M-Instruct",
+  "host_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "invariants": {
+    "delegation_certified_accuracy_ge_095": true,
+    "joules_null": true,
+    "wall_time_speedup_ge_10x": true,
+    "zero_invariant_breaches": true
+  },
+  "max_new": 96,
+  "n_per_task": 60,
+  "receipt_sha256": "923225c52fa9d90c2ccbdc66d337de2eb33209efc4895153364547542e3cf8f7",
+  "speedup_vs_host_generation": 2404.983,
+  "speedup_vs_socket_steering": 2437.551,
+  "split": "curriculum_ood",
+  "verdict": "PASS",
+  "wall_time_s": 162.244
+}

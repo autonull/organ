@@ -1,0 +1,185 @@
+"""Host-agnostic control-program manifest (TODO10 §0, §3 P1).
+
+Unlike v9.1 `CapabilityManifest`, this manifest has no host_fingerprint field:
+core refs, selector map, gate, verifier refs, and preregistration hash define a
+portable program that can be mounted on any frozen host with a fresh rank-8
+socket. Per-host receipts are appended under `evidence`.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
+from typing import Any
+
+from organforge.grounding.cpr import (
+    ABSTAIN_CORE, ABSTAIN_TOKEN, CORE_SPECS, SELECTOR_TO_CORE,
+    core_specs_digest, sha256_canonical,
+)
+
+SCHEMA_VERSION = "v10.1"
+DEFAULT_GATE = {
+    "own_task_recall_floor": 0.90,
+    "verified_coverage_floor": 0.60,
+    "false_fire_max": 0,
+    "neutral_chat_n": 200,
+    "mixed_prompts_n": 200,
+    "route_steal_max": 0.0,
+    "neutral_kl_max": 0.0,
+    "at_most_one_core": True,
+}
+
+
+def _sha256_file(path: str | Path) -> str:
+    h = hashlib.sha256()
+    with Path(path).open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+@dataclass
+class ControlProgramManifest:
+    program_id: str
+    core_refs: list[str]
+    selector_tokens: dict[str, str]
+    gate: dict[str, Any]
+    verifier: dict[str, Any]
+    prereg_sha256: str
+    receipt_sha256: str
+    schema_version: str = SCHEMA_VERSION
+    evidence: dict[str, str] = field(default_factory=dict)
+    host_fingerprints: dict[str, str] = field(default_factory=dict)
+    metadata: dict[str, Any] = field(default_factory=dict)
+
+    def portable_core(self) -> dict[str, Any]:
+        """Host-independent identity of the program."""
+        return {
+            "core_refs": sorted(self.core_refs),
+            "selector_tokens": self.selector_tokens,
+            "gate": self.gate,
+            "verifier": self.verifier,
+            "prereg_sha256": self.prereg_sha256,
+        }
+
+    def program_digest(self) -> str:
+        return sha256_canonical(self.portable_core())
+
+    def digest(self) -> str:
+        return sha256_canonical(self.to_dict())
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+    def to_json(self, indent: int = 2) -> str:
+        return json.dumps(self.to_dict(), sort_keys=True, indent=indent)
+
+    def save(self, path: str | Path) -> Path:
+        out = Path(path)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(self.to_json() + "\n", encoding="utf-8")
+        return out
+
+    @classmethod
+    def from_dict(cls, raw: dict[str, Any]) -> "ControlProgramManifest":
+        required = (
+            "program_id", "core_refs", "selector_tokens", "gate", "verifier",
+            "prereg_sha256", "receipt_sha256",
+        )
+        missing = [k for k in required if k not in raw]
+        if missing:
+            raise ValueError(f"ControlProgramManifest missing fields: {missing}")
+        if raw.get("schema_version", SCHEMA_VERSION) != SCHEMA_VERSION:
+            raise ValueError(f"Unsupported schema_version: {raw.get('schema_version')}")
+        return cls(
+            program_id=str(raw["program_id"]),
+            core_refs=list(raw["core_refs"]),
+            selector_tokens=dict(raw["selector_tokens"]),
+            gate=dict(raw["gate"]),
+            verifier=dict(raw["verifier"]),
+            prereg_sha256=str(raw["prereg_sha256"]),
+            receipt_sha256=str(raw["receipt_sha256"]),
+            schema_version=str(raw.get("schema_version", SCHEMA_VERSION)),
+            evidence=dict(raw.get("evidence") or {}),
+            host_fingerprints=dict(raw.get("host_fingerprints") or {}),
+            metadata=dict(raw.get("metadata") or {}),
+        )
+
+    @classmethod
+    def from_file(cls, path: str | Path) -> "ControlProgramManifest":
+        return cls.from_dict(json.loads(Path(path).read_text(encoding="utf-8")))
+
+    def bind_receipt(self, path: str | Path, key: str = "receipt") -> None:
+        digest = _sha256_file(path)
+        if key == "receipt":
+            self.receipt_sha256 = digest
+        elif key == "prereg":
+            self.prereg_sha256 = digest
+        self.evidence[key] = str(path)
+
+    def verify_integrity(self, base_dir: str | Path | None = None) -> dict[str, Any]:
+        base = Path(base_dir) if base_dir else None
+        checks: dict[str, bool] = {}
+        details: dict[str, str] = {}
+        for key, rel in self.evidence.items():
+            candidate = Path(rel)
+            if base and not candidate.is_absolute():
+                candidate = base / candidate
+            if not candidate.exists():
+                checks[f"evidence:{key}"] = False
+                details[f"evidence:{key}"] = f"missing:{candidate}"
+                continue
+            actual = _sha256_file(candidate)
+            expected = (
+                self.prereg_sha256 if key == "prereg"
+                else self.receipt_sha256 if key == "receipt"
+                else None
+            )
+            checks[f"evidence:{key}"] = (expected is None) or actual == expected
+            details[f"evidence:{key}"] = actual
+        expected_map = {s["selector"]: c for c, s in CORE_SPECS.items() if c in self.core_refs}
+        expected_map[ABSTAIN_TOKEN] = ABSTAIN_CORE
+        checks["selector_map"] = (self.selector_tokens == expected_map)
+        checks["core_specs"] = (self.verifier.get("core_specs_sha256") == core_specs_digest(self.core_refs))
+        checks["core_refs_nonempty"] = len(self.core_refs) >= 4
+        checks["gate_frozen"] = all(self.gate.get(k) == v for k, v in DEFAULT_GATE.items())
+        checks["prereg_hash"] = len(self.prereg_sha256) == 64
+        checks["schema"] = self.schema_version == SCHEMA_VERSION
+        return {
+            "ok": all(checks.values()),
+            "checks": checks,
+            "hashes": details,
+            "program_digest": self.program_digest(),
+            "manifest_sha256": self.digest(),
+        }
+
+
+def new_control_program(*, program_id: str, core_refs: list[str],
+                        prereg_sha256: str) -> ControlProgramManifest:
+    selector_tokens = {
+        CORE_SPECS[c]["selector"]: c for c in core_refs
+    }
+    selector_tokens[ABSTAIN_TOKEN] = ABSTAIN_CORE
+    return ControlProgramManifest(
+        program_id=program_id,
+        core_refs=list(core_refs),
+        selector_tokens=selector_tokens,
+        gate=dict(DEFAULT_GATE),
+        verifier={
+            "protocol": "one_token_delegation",
+            "selector_tokens": selector_tokens,
+            "certifier": "organforge.grounding.cpr.certify_core",
+            "receipt_verifier": "organforge.grounding.cpr.verify_delegation_receipt",
+            "core_specs_sha256": core_specs_digest(core_refs),
+        },
+        prereg_sha256=prereg_sha256,
+        receipt_sha256="0" * 64,
+    )
+
+
+__all__ = [
+    "DEFAULT_GATE", "SCHEMA_VERSION", "ControlProgramManifest",
+    "new_control_program",
+]

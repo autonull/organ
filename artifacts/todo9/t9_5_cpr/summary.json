@@ -1,0 +1,36 @@
+{
+  "coverage": {
+    "accuracy_on_covered": 1.0,
+    "n_core": 200,
+    "selector_hits": 199,
+    "unverified_delegations": 1,
+    "verified_coverage": 0.995,
+    "verified_covered": 199,
+    "wrong_certified_answers": 0
+  },
+  "false_fires": {
+    "false_fire_on_neutral": 0,
+    "mixed_core_misroutes": 0,
+    "mixed_false_fires": 0,
+    "mixed_neutral_false_fires": 0,
+    "mixed_prompts_n": 200,
+    "mixed_wrong_certified": 0,
+    "neutral_chat_n": 200,
+    "route_steal_max_drop": 0.0
+  },
+  "invariants": {
+    "ablation_decisive": true,
+    "at_most_one_core": true,
+    "base_mut_zero": true,
+    "bit_identical_revert": true,
+    "interference_panel_accepted": true,
+    "oracle_level_covered": true,
+    "route_steal_zero": true,
+    "verified_coverage_gate": true,
+    "zero_false_fires": true
+  },
+  "manifest": "/home/me/organ/artifacts/todo9/t9_5_cpr/control_program_manifest.json",
+  "program_digest": "3afaa0de466dff3e45a18baa35b641aa154d2f336014b9ed43fef162fa293e6f",
+  "verdict": "PASS",
+  "workspace_db": "/home/me/organ/artifacts/todo9/t9_5_cpr/workspace/db.sqlite"
+}

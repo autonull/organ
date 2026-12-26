@@ -1,0 +1,265 @@
+{
+  "ablation_n_sockets": {
+    "admitted": [
+      "z8_ledger"
+    ],
+    "decisions": [
+      {
+        "accepted": true,
+        "core": "z8_ledger",
+        "false_fire_count": 0,
+        "own_task_recall": 1.0,
+        "reasons": [],
+        "route_steal_max_drop": 0.0
+      },
+      {
+        "accepted": false,
+        "core": "z4_kv_arith",
+        "false_fire_count": 152,
+        "own_task_recall": 1.0,
+        "reasons": [
+          "false-fire 152 > max 0 (existing=152, neutral=0, neutral_n=200 \u2265 100 required)",
+          "route-steal on z8_ledger: recall drop 1.0000 > \u03b5 0.0"
+        ],
+        "route_steal_max_drop": 1.0
+      },
+      {
+        "accepted": false,
+        "core": "ast_boolean",
+        "false_fire_count": 157,
+        "own_task_recall": 1.0,
+        "reasons": [
+          "false-fire 157 > max 0 (existing=157, neutral=0, neutral_n=200 \u2265 100 required)",
+          "route-steal on z8_ledger: recall drop 1.0000 > \u03b5 0.0"
+        ],
+        "route_steal_max_drop": 1.0
+      },
+      {
+        "accepted": false,
+        "core": "bbh_boolean",
+        "false_fire_count": 40,
+        "own_task_recall": 1.0,
+        "reasons": [
+          "false-fire 40 > max 0 (existing=40, neutral=0, neutral_n=200 \u2265 100 required)"
+        ],
+        "route_steal_max_drop": 0.0
+      },
+      {
+        "accepted": false,
+        "core": "gsm8k_arith",
+        "false_fire_count": 53,
+        "own_task_recall": 0.975,
+        "reasons": [
+          "false-fire 53 > max 0 (existing=53, neutral=0, neutral_n=200 \u2265 100 required)",
+          "route-steal on z8_ledger: recall drop 0.9250 > \u03b5 0.0"
+        ],
+        "route_steal_max_drop": 0.925
+      }
+    ],
+    "n_admitted": 1,
+    "n_calibration_total": 255,
+    "n_competing_sockets": 5,
+    "per_socket": {
+      "ast_boolean": {
+        "by_core_fires": {
+          "ast_boolean": 40,
+          "bbh_boolean": 38,
+          "gsm8k_arith": 39,
+          "z4_kv_arith": 40,
+          "z8_ledger": 40
+        },
+        "false_fire_on_neutral": 0,
+        "false_fire_on_other_cores": 157,
+        "n_calibration": 51,
+        "neutral_chat_n": 200,
+        "own_task_recall": 1.0,
+        "train": {
+          "host_grads_all_none": true,
+          "host_mutated": false,
+          "loss": 1.9821217374912665e-05,
+          "socket_grad_nonzero": true
+        }
+      },
+      "bbh_boolean": {
+        "by_core_fires": {
+          "ast_boolean": 40,
+          "bbh_boolean": 40,
+          "gsm8k_arith": 0,
+          "z4_kv_arith": 0,
+          "z8_ledger": 0
+        },
+        "false_fire_on_neutral": 0,
+        "false_fire_on_other_cores": 40,
+        "n_calibration": 51,
+        "neutral_chat_n": 200,
+        "own_task_recall": 1.0,
+        "train": {
+          "host_grads_all_none": true,
+          "host_mutated": false,
+          "loss": 5.1758315998549554e-05,
+          "socket_grad_nonzero": true
+        }
+      },
+      "gsm8k_arith": {
+        "by_core_fires": {
+          "ast_boolean": 16,
+          "bbh_boolean": 0,
+          "gsm8k_arith": 39,
+          "z4_kv_arith": 0,
+          "z8_ledger": 37
+        },
+        "false_fire_on_neutral": 0,
+        "false_fire_on_other_cores": 53,
+        "n_calibration": 51,
+        "neutral_chat_n": 200,
+        "own_task_recall": 0.975,
+        "train": {
+          "host_grads_all_none": true,
+          "host_mutated": false,
+          "loss": 1.609541119678932e-05,
+          "socket_grad_nonzero": true
+        }
+      },
+      "z4_kv_arith": {
+        "by_core_fires": {
+          "ast_boolean": 40,
+          "bbh_boolean": 33,
+          "gsm8k_arith": 39,
+          "z4_kv_arith": 40,
+          "z8_ledger": 40
+        },
+        "false_fire_on_neutral": 0,
+        "false_fire_on_other_cores": 152,
+        "n_calibration": 51,
+        "neutral_chat_n": 200,
+        "own_task_recall": 1.0,
+        "train": {
+          "host_grads_all_none": true,
+          "host_mutated": false,
+          "loss": 0.0004597301503606871,
+          "socket_grad_nonzero": true
+        }
+      },
+      "z8_ledger": {
+        "by_core_fires": {
+          "ast_boolean": 40,
+          "bbh_boolean": 0,
+          "gsm8k_arith": 24,
+          "z4_kv_arith": 40,
+          "z8_ledger": 40
+        },
+        "false_fire_on_neutral": 0,
+        "false_fire_on_other_cores": 104,
+        "n_calibration": 51,
+        "neutral_chat_n": 200,
+        "own_task_recall": 1.0,
+        "train": {
+          "host_grads_all_none": true,
+          "host_mutated": false,
+          "loss": 6.1778232966567955e-06,
+          "socket_grad_nonzero": true
+        }
+      }
+    }
+  },
+  "bus_layer": 28,
+  "cli_verify": "organforge verify: OK \u2014 sealed bundle at '/home/me/organ/artifacts/todo9/t9_5_cpr/workspace/db.sqlite'",
+  "controller": {
+    "b_init": "fixed",
+    "loss": 0.0001393615229972056,
+    "lr": 0.02,
+    "n_calibration": 256,
+    "param_fraction": 3.419259259259259e-05,
+    "params": 4616,
+    "rank": 8,
+    "scale": 10.0,
+    "steps": 300,
+    "target_mode": "first_token",
+    "trainer": "ce_e2e"
+  },
+  "cores": {
+    "ast_boolean": {
+      "certified_accuracy": 1.0,
+      "core_spec_sha256": "930d8d4ab747a3425df2e5f2cd71fbacecd33155d8bd8e66941891d58d162ad8",
+      "covered": 40,
+      "n": 40,
+      "selector": "C",
+      "selector_hits": 40
+    },
+    "bbh_boolean": {
+      "certified_accuracy": 1.0,
+      "core_spec_sha256": "cb6e97a5101c6860d52c7f73fe829b5d457141691297f1f8f6c09be9255a3985",
+      "covered": 40,
+      "n": 40,
+      "selector": "D",
+      "selector_hits": 40
+    },
+    "gsm8k_arith": {
+      "certified_accuracy": 0.975,
+      "core_spec_sha256": "293593be8a02ec4862f1194fdd079827a23dfcd91f467ef0468cfaa76ac28627",
+      "covered": 39,
+      "n": 40,
+      "selector": "E",
+      "selector_hits": 39
+    },
+    "z4_kv_arith": {
+      "certified_accuracy": 1.0,
+      "core_spec_sha256": "f9bac03355419e43a375c9b4fed8b1c0ec08d07444bb07fcd9758f546bf0cf08",
+      "covered": 40,
+      "n": 40,
+      "selector": "B",
+      "selector_hits": 40
+    },
+    "z8_ledger": {
+      "certified_accuracy": 1.0,
+      "core_spec_sha256": "be6e8db48f5b7b1977fb9a357f7189d2d291fe4b2aa824210bbb7fa434b19669",
+      "covered": 40,
+      "n": 40,
+      "selector": "A",
+      "selector_hits": 40
+    }
+  },
+  "coverage": {
+    "accuracy_on_covered": 1.0,
+    "n_core": 200,
+    "selector_hits": 199,
+    "unverified_delegations": 1,
+    "verified_coverage": 0.995,
+    "verified_covered": 199,
+    "wrong_certified_answers": 0
+  },
+  "false_fires": {
+    "false_fire_on_neutral": 0,
+    "mixed_core_misroutes": 0,
+    "mixed_false_fires": 0,
+    "mixed_neutral_false_fires": 0,
+    "mixed_prompts_n": 200,
+    "mixed_wrong_certified": 0,
+    "neutral_chat_n": 200,
+    "route_steal_max_drop": 0.0
+  },
+  "format": "organforge-t10-cpr-v1",
+  "host": "SmolLM2-135M-Instruct",
+  "host_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "interference_panel": {
+    "accepted": true,
+    "false_fire_count": 0,
+    "neutral_kl": 0.0,
+    "own_task_recall": 0.995,
+    "reasons": []
+  },
+  "invariants": {
+    "ablation_decisive": true,
+    "at_most_one_core": true,
+    "base_mut_zero": true,
+    "bit_identical_revert": true,
+    "interference_panel_accepted": true,
+    "oracle_level_covered": true,
+    "route_steal_zero": true,
+    "verified_coverage_gate": true,
+    "zero_false_fires": true
+  },
+  "receipt_sha256": "1b2ffec8e544b7491a4aacc17a42be501e859fd0cf518caf743332cccfbabc74",
+  "verdict": "PASS",
+  "wall_time_s": 156.392
+}

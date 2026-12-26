@@ -1,7 +1,8 @@
 # TODO10.md — OrganForge v10: Portable Certified Control Programs
 
-**Plan revision:** v10 (draft, perspective-shifted)
-**Prepared:** 2026-12-26 · **Status:** ready for breadth-first execution
+**Plan revision:** v10.1 (breadth-first execution complete)
+**Prepared:** 2026-12-26 · **Status:** P0/P2/P3 PASS, P1 HOLD (0.5 pp spread);
+integrity gate PASS; breakthrough criterion NOT yet met — see §8
 **Baseline:** `453ab6c` / TODO9 v9 — 228 sealed bundles verify offline,
 593 tests pass, `organforge prove` PASS, `organforge capability` CLI +
 `CapabilityManifest` shipped, `artifacts/todo9/close_report.md`.
@@ -194,6 +195,7 @@ python tools/verify_artifacts.py
 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -q
 python -m organforge.experiments.defect_check
 python tools/verify_todo9.py
+python tools/verify_todo10.py
 
 # Capability-program surface (v9, reused)
 organforge capability train|mount|route|execute|revert|verify|list --manifest <json>
@@ -204,6 +206,7 @@ python tools/run_cpr.py --output artifacts/todo9/t9_5_cpr
 python tools/run_program_portability.py --output artifacts/todo9/t9_6_program_portability
 python tools/run_certified_economics.py --output artifacts/todo9/t9_7_economics
 python tools/run_truth_attacks.py --output artifacts/todo9/t9_8_trust
+python tools/make_t10_reports.py
 ```
 
 ---
@@ -232,3 +235,61 @@ python tools/run_truth_attacks.py --output artifacts/todo9/t9_8_trust
 - Exact cores and verifiers are CPU-only; run them without GPU allocation.
 - Prefer `<10 min` probes with explicit `timeout` wrappers; never launch
   multi-hour sweeps. If a probe needs more than 15 min GPU, it is misdesigned.
+
+---
+
+## 8. Execution progress (sealed, 2026-12-26)
+
+All four breadth probes ran once with frozen thresholds, no OOD tuning, no
+threshold loosening, `BaseMut=0`, bit-identical revert, and offline-sealed
+`run.db` / workspace `db.sqlite`. Integrity gate:
+`artifacts/todo9/todo10_integrity_gate.json` = **PASS**
+(235 sealed bundles, 600 tests passed, `organforge prove` PASS,
+`tools/verify_todo9.py` PASS, 2 `control_program_manifest.json` verified).
+
+| Probe | Verdict | Sealed metrics | Evidence |
+|---|---|---|---|
+| P0 CPR | **PASS** | 0.995 verified coverage (199/200), 1.00 accuracy on covered, 0 wrong certified answers, 0/200 neutral false fires, 0/200 mixed false fires, 0 route steal; 5/5 exact cores via one rank-8 socket (4,616 params, 0.003419%) vs **1/5** competing sockets admitted by the same `InterferencePanel` | `artifacts/todo9/t9_5_cpr.md`, `t9_5_cpr/workspace/db.sqlite`, `t9_5_cpr/control_program_manifest.json` |
+| P1 Portability | **HOLD** | same manifest digest verified on 3 hosts, 0 false fires, 0 wrong certified, `BaseMut=0`, bit-identical revert; **certified accuracy spread = 0.5 pp** (SmolLM2-360M 1.000, SmolLM2-135M-Instruct 0.995, Qwen2.5-0.5B-Instruct 0.995) ⇒ gate 0.00 pp fails | `artifacts/todo9/t9_6_program_portability.md`, `t9_6_program_portability/run.db` |
+| P2 Economics | **PASS** | delegation 1.000 certified accuracy, 0.0326 s / 180 items vs 78.31 s host generation (**2,405×** faster) and 79.37 s socket steering (2,438×), 0 generated tokens, `joules=null` | `artifacts/todo9/t9_7_economics.md`, `t9_7_economics/run.db` |
+| P3 Trust | **PASS** | 373/373 semantic attacks detected (replay swap, core substitution, receipt tamper, manifest digest mismatch, 300 prompt-injection invocations with 0 certified answers); receipt-native `execute --derivation` round-trip offline verified | `artifacts/todo9/t9_8_trust.md`, `t9_8_trust/run.db` |
+
+### What shipped (new surface)
+- `organforge/grounding/cpr.py`: 5 host-agnostic exact-core specs (`z8_ledger`,
+  `z4_kv_arith`, `ast_boolean`, `bbh_boolean`, `gsm8k_arith`), one-token selector
+  map (`A..E`, `Q`=`QUIET_HOST`), `certify_core`, `verify_delegation_receipt`.
+- `organforge/capability/control_program.py`: `ControlProgramManifest` (v10.1,
+  no `host_fingerprint` field), frozen gate, `program_digest`, integrity checks.
+- `organforge/cli/capability.py`: v10.1 manifests on `train|route|execute|
+  revert|verify`; `execute --derivation` now emits `derivation_sha256`,
+  `core_spec_sha256`, `host_fingerprint`, `manifest_sha256`, `program_digest`,
+  `receipt_sha256` and optionally seals a `--receipt-out` bundle for offline
+  `organforge verify`. `CapabilityManifest.verify_integrity` now checks
+  `bus_layer` against the host fingerprint.
+- Runners: `tools/run_cpr.py`, `tools/run_program_portability.py`,
+  `tools/run_certified_economics.py`, `tools/run_truth_attacks.py` (v2),
+  `tools/t10_common.py`, `tools/make_t10_reports.py`, `tools/verify_todo10.py`.
+- Tests: `tests/unit/grounding/test_todo10_cpr.py` (7 tests).
+
+### Boundaries and remaining work
+1. **Breakthrough criterion (§4) is not met:** item 2 (≥0.95 certified accuracy
+   on unseen-depth splits) and item 3 (decisive ablation) pass, but P1's
+   cross-host spread gate fails at 0.5 pp. No breakthrough is claimed.
+2. **P0 1 unverified delegation:** one GSM8K test prompt routed to `B`
+   (`z4_kv_arith`); the routed core verifier rejected it and abstained. Raw
+   selector accuracy is 0.995, reported in `t9_5_cpr.md`; no OOD tuning was
+   applied to remove it.
+3. **P3 controller boundary:** prompt injection fooled the tiny selector on
+   300/300 crafted injection strings, but the verifier rejected 100% of
+   unauthorized core invocations (0 certified answers). Hardening the selector
+   itself (not the verifier) remains open.
+4. **P1 next step (requires new preregistration, not a threshold change):**
+   either expand the per-host calibration budget beyond 32 labels or add a
+   dev-only selector confidence margin / abstention calibration, then re-run
+   all 3 hosts with a fresh pre-registered spread gate. Design J (multi-host
+   agreement ensemble) remains deferred until P1 passes. Design I
+   (consistency-gated self-distillation) remains deferred.
+5. **No depth expansion** was invested: breadth checkpoints were run first and
+   P1 hit its kill rule, so §4's "invest only in the strongest sealed signal"
+   stops further depth spend for now.
+

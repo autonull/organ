@@ -129,6 +129,11 @@ class CapabilityManifest:
             )
             checks[key] = (expected is None) or (actual == expected)
             details[key] = actual
+        fp = self.host_fingerprint or {}
+        if "bus_layer" in fp:
+            checks["bus_layer_matches_host_fingerprint"] = (
+                self.bus_layer == fp["bus_layer"]
+            )
         checks["schema"] = True
         return {
             "ok": all(checks.values()),
