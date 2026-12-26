@@ -1,202 +1,241 @@
 # TODO10.md — OrganForge v10: Portable Certified Control Programs
 
-**Plan revision:** v10.3 (expanded expectations, relaxed requirements, sealed)
-**Prepared:** 2026-12-26 · **Status:** §4 breakthrough MET; N1–N5 PASS;
-243 sealed bundles, 608 tests, integrity gate PASS; §11 candidate backlog
-for the next revision
-**Baseline:** `453ab6c` / TODO9 v9 — 228 sealed bundles verify offline,
-593 tests pass, `organforge prove` PASS, `organforge capability` CLI +
-`CapabilityManifest` shipped, `artifacts/todo9/close_report.md`.
-**Scope:** `organforge/` + `tools/`. Cached hosts ≤1.5B, RTX 3080 10 GB,
-CPU fallback. **No host weight mutation; no history reinit; no prose-only claims;
-no threshold loosening. Energy budget ≤15 min GPU per breadth probe.**
+**Plan revision:** v10.4 (consolidated execution plan)
+**Prepared:** 2026-12-26 · **Status:** §4 breakthrough MET; P0–P3, N1–N5 sealed;
+243 bundles, 608 tests, integrity gate PASS; next wave W0 in §4.
+**Baseline:** `453ab6c` / TODO9 v9 (228 bundles, 593 tests) → v10.3 sealed
+state `fe8dee3` (243 bundles, 608 tests, `artifacts/todo9/todo10_integrity_gate.json`).
+**Scope:** `organforge/` + `tools/`. Cached hosts ≤1.5B, RTX 3080 10 GB, CPU
+fallback. **No host weight mutation; no history reinit; no prose-only claims;
+no threshold loosening on sealed runs. Energy budget ≤15 min GPU per probe.**
 
 ---
 
-## 0. The perspective shift (why v10 changes the game again)
+## 0. Thesis and sealed achievement
 
-TODO9 proved two things that look like opposite results but are one result:
-
-1. A 9,216-param rank-8 zero-init socket (0.00685% of SmolLM2-135M-Instruct)
-   on a frozen host **cannot compute unseen-depth arithmetic**: 0 certified
-   derivations in 72 verifier-sampled rollouts, 0 policy updates.
-2. The same kind of socket **does move representation**: TODO8 full official
-   AG News +26.50 pp (SmolLM2) / +27.12 pp (Qwen0.5B), and TODO9 boolean
-   depth extrapolation 0.000 → 0.3125 OOD with 1/8 certified rollouts.
-3. Delegating computation to exact cores gives 250/250 = 100% certified BBH
-   boolean and 91.36% certified GSM8K full test, with BaseMut=0 and
-   bit-identical revert.
-
-**v9's mistake was still implicit:** it asked the socket to *emit a derivation*
-and verified the derivation. That asks a 0.00685% controller to do the one thing
-it provably cannot do (arithmetic token-by-token), so verified coverage stayed
-at 0.000 on ledger/kv-arith and 0.156 on boolean.
-
-**v10 premise:** the portable unit of capability is **not a tensor and not a
-derivation** — it is a **certified control program**:
+TODO9 proved the tiny zero-init socket (0.00685% of the host) cannot emit an
+algorithm but can move representation; exact cores certify 100% BBH boolean
+and 91.36% GSM8K. **v10 premise:** the portable unit of capability is neither
+a tensor nor a derivation — it is a **certified control program**:
 
 ```
 Program = {
-  manifest      : host-agnostic CapabilityManifest (core refs + gate + verifier)
-  controller    : ≤0.01% zero-init socket, trained ONLY to select / abstain
-  cores         : exact certified executors (AST / ledger / kv / GSM8K / skills)
-  protocol      : one-token delegation <<core=id>> + verified answer receipt
-  evidence      : derivation certificate + event-log receipt + host fingerprint
+  manifest    : host-agnostic ControlProgramManifest (core refs + selector map + gate + verifier)
+  controller  : ≤0.01% zero-init socket, trained ONLY to select a core or abstain
+  cores       : independent exact executors + replay certifiers (10 sealed)
+  pipelines   : authorized core chains with {prev} answer substitution
+  protocol    : one token A..J (core) or Q (QUIET_HOST); every answer certified
+  evidence    : derivation certificate + receipt (DB-bound or standalone JSON)
 }
 ```
 
-The controller emits a **short core-selection act** (1–3 tokens), not an
-algorithm. The exact core executes and certifies. The manifest — not the A/B
-tensor — is what transfers across hosts. This turns TODO9's negative result
-into a positive architecture and makes *program portability* a host-independent
-property.
+The controller selects; exact cores compute and certify; the manifest — not
+the A/B tensor — transfers across hosts. One sealed manifest on 3 frozen hosts
+with 0 wrong certified answers demonstrates the program transfers even where
+32-label selector coverage varied by 0.5 pp.
+
+**Sealed verdicts (do not re-litigate; full metrics in §7):**
+
+| ID | Probe | Verdict | Headline |
+|---|---|---|---|
+| P0 | One-token CPR, 5 cores, 1 shared selector | **PASS** | 0.995 coverage, 0 false fires, 5/5 cores vs 1/5 competing sockets |
+| P1 | Same manifest, 3 hosts | **HOLD** | 0 wrong certified, 0 false fires; 0.5 pp coverage spread (non-blocking) |
+| P2 | Certified-answer economics | **PASS** | 1.000 certified accuracy, 2,405× faster than host generation |
+| P3 | Semantic truth + receipt serving | **PASS** | 373/373 attacks detected; 0 unauthorized certified answers |
+| N1 | Selector negatives + margin | **PASS** | 1.000 coverage, 0/300 injection selector fires |
+| N2 | Runtime receipt serving | **PASS** | 40/40 offline-verified, 100% tamper detection |
+| N3 | Expanded 10-core library | **PASS** | 10 cores, 1.000 coverage, 0 wrong certified, 55.7 s GPU |
+| N4 | Standalone receipt verification | **PASS** | Offline verify with no DB; 6/6 tamper types detected |
+| N5 | Certified pipelines | **PASS** | 30 two-step chains, 100% offline verify, 5/5 chained tamper |
+
+Three v10 discoveries shape the remaining plan: (1) **exact cores are the
+capability boundary**, so breadth and soundness of cores dominate; (2) the
+**receipt is the trust boundary**, not the controller; (3) **coverage and
+false-fire rates are economic metrics**, while 0 wrong certified answers and
+100% tamper detection are non-negotiable.
 
 ---
 
-## 1. Proven baseline (retain; do not re-litigate)
+## 1. Frozen invariants and rules of evidence
 
-| Result | Number | Evidence |
+Hard invariants — never relaxed in any future probe:
+
+- **Soundness:** 0 wrong certified answers; 1.000 accuracy on covered items;
+  derivation verified on every answer; no answer accepted without an exact
+  core certificate.
+- **Reversibility:** `BaseMut=0`, host grads all `None`, bit-identical revert,
+  at-most-one-slot routing.
+- **Trust:** 100% tamper detection on receipts, manifests, semantic attacks,
+  and chained certificates; `organforge verify` must pass offline.
+- **Selection discipline:** dev-only calibration/tuning (curriculum `dev`,
+  GSM8K train, held-out rules); confirmation/OOD/test never tuned on.
+- **Evidence:** every claim maps to a sealed `run.db` or workspace `db.sqlite`
+  that verifies offline; `artifacts/todo9/preregistration.md` hash is bound
+  into every manifest; `tools/verify_todo10.py` includes the gate.
+- **Budget:** each probe runs once, pre-registered, ≤15 min GPU and ideally
+  <10 min; no multi-hour sweeps; failed kill rule ⇒ publish exact metric and
+  stop.
+
+Reported-only (economic) metrics — published, not gated: verified coverage,
+selector accuracy, false-fire rates, abstention rate, wall time/tokens per
+certified answer, cross-host spread.
+
+---
+
+## 2. Unified architecture and reusable components
+
+### 2.1 Single component map (reuse first, build second)
+
+| Layer | Component | Reuse / extension rule |
 |---|---|---|
-| Full AG News test (7,344, leakage 0) | SmolLM2 24.21→50.71%; Qwen0.5B 58.47→85.59%, p=0.0, 3/3 seeds | `artifacts/todo8/t1_full_{smollm2,qwen}/seed{0,1,2}/run.db` |
-| Exact-core ceiling on official splits | BBH boolean 250/250 = 100%; GSM8K full 1,319 → 91.36% certified | `artifacts/todo9/t9_1_exact_core_public/run.db` |
-| Certified hybrid on OOD depth | 1.000 certified accuracy all 3 tasks; boolean controller +31.25 pp OOD | `artifacts/todo9/t9_1_hybrid*/**/run.db` |
-| Adversarial truth suite | 4/4 receipt tamper detected; 0 invariant breaches | `artifacts/todo9/t9_2_truth_attacks/run.db` |
-| Bounded N-organ library | 1/3 Qwen0.5B, 1/2 SmolLM2 admitted; exact panel failures published; 0 false fires | `artifacts/todo9/t9_2_library_{qwen,smollm2}/workspace/db.sqlite` |
-| Cross-width tensor transfer | HOLD, lift 0.0000 (width 576→960/896, projection residual 1.0) | `artifacts/todo9/t9_3_portability_{same,cross}_family/run.db` |
+| Core registry | `organforge/grounding/cpr.py` `CORE_SPECS`, `certify_core`, `verify_delegation_receipt` | Every new core is one entry + one solver; never fork the certifier |
+| Exact solvers | `exact_core_solver.py`, `t9_verifier.py`, `exact_cores_extra.py` | Pure stdlib, independent replay; add a solver module, not a new loop |
+| Manifest | `organforge/capability/control_program.py` `ControlProgramManifest` (v10.1) | Host-agnostic; `program_digest` covers core refs + selector map + gate + verifier + prereg |
+| Pipelines | `organforge/capability/pipeline.py` `execute_pipeline`, `verify_pipeline_receipt` | Authorized chains with `{prev}` substitution; reuse per-step `certify_core` |
+| Receipts | `organforge/evidence/receipts.py`, `event_log.py` | Sealed DB receipts; `verify_receipts_table` also checks verdict/manifest_hash columns |
+| Standalone verify | `organforge/evidence/verify.py` `verify_standalone_receipt` | Single receipt JSON, no DB; dispatches single-step and pipeline receipts |
+| Runtime serving | `organforge/runtime/service.py` `WorkbenchService.serve_certified` | Seals receipts into the live workspace event log |
+| CLI | `organforge/cli/capability.py` `train|mount|route|execute|serve|pipeline|revert|verify|list` | One entry point for all certified-program actions |
+| Training | `organforge/train/socket_e2e.py`, `socket_train.py`, `experiments/hook.py` | Same `ce_e2e` `target_mode=first_token`, `OrganHook(prefill_only)`, `b_init=fixed` |
+| Probe harness | `tools/t10_common.py`, `tools/t11_data.py` | Shared data, selector prediction, sealing, revert checks |
+| Reports | `tools/make_t10_reports.py` | One generator from sealed JSON; no hand-written metrics |
+| Integrity | `tools/verify_todo10.py`, `tools/verify_todo9.py`, `tools/verify_artifacts.py` | Fixed expected verdict map; must include every new sealed artifact |
 
-Frozen invariants: `BaseMut=0`, at-most-one-slot, bit-identical revert,
-sealed `run.db` / workspace `db.sqlite`, `organforge prove` PASS.
+### 2.2 Interfaces that enable further work
+
+1. **New core contract:** add a solver `solve(prompt) -> {solved, answer, derivation}`
+   and `certify(core_id, prompt, derivation, expected) -> {certified, reason}`;
+   register one `CORE_SPECS` entry with a unique selector token; add a unit test
+   proving valid derivation accepted and mutated derivation rejected. Existing
+   core specs/digests must not change.
+2. **New probe contract:** every probe has `claim`, `method reuse`, `dev-only
+   calibration`, `pre-registered gate` (hard invariants + reported metrics),
+   `kill rule`, `budget`, `deliverable` (`tools/run_*.py`, `artifacts/todo9/
+   t9_NN_*.md`, sealed DB), and one line in `EXPECTED_VERDICTS` of
+   `tools/verify_todo10.py`.
+3. **New receipt contract:** single-step receipts (`verify_delegation_receipt`)
+   and pipeline receipts (`verify_pipeline_receipt`) are self-contained JSON;
+   any new evidence type must verify via `organforge verify <file>` offline and
+   be covered by the golden corpus (W0-T7).
+4. **New chain contract:** chain steps are `core|prompt` with `{prev}`
+   substitution; chains are authorized by the manifest core refs; step
+   certificates are replayed by the verifier.
+
+### 2.3 Consolidation decisions (efficiency)
+
+- **One manifest schema** for all future work (`ControlProgramManifest` v10.1);
+  v9 `CapabilityManifest` remains supported for legacy inputs only.
+- **One certifier path** (`certify_core`); no probe re-implements verifier
+  logic. `verify_standalone_receipt` and `serve_certified` call it.
+- **One sealing path** (`tools/t10_common.py` `seal_bundle`) and **one report
+  generator** (`tools/make_t10_reports.py`).
+- **One shared selector token map** (`A..J` core, `Q` abstain); new selectors
+  are added to `CORE_SPECS` only, never hard-coded per probe.
+- **Merge duplicate candidates:** T5 fuzzing folds into T6 dual-check; C6
+  branching folds into C5 planner; E5 batching folds into E4 latency; R3 locale
+  folds into R1 paraphrase; N3-duplicate and J are superseded (J = T1).
 
 ---
 
-## 2. Design space considered (all useful possibilities, then focus)
+## 3. Completed work ledger (sealed state)
 
-| # | Design possibility | Novelty | Utility | Energy / code | Decision |
+| ID | Artifact | Sealed files |
+|---|---|---|
+| P0 | `artifacts/todo9/t9_5_cpr.md` | `t9_5_cpr/report.json`, `control_program_manifest.json`, workspace `db.sqlite` |
+| P1 | `artifacts/todo9/t9_6_program_portability.md` | `t9_6_program_portability/summary.json`, per-host `workspace/db.sqlite` |
+| P2 | `artifacts/todo9/t9_7_economics.md` | `t9_7_economics/report.json`, `run.db` |
+| P3 | `artifacts/todo9/t9_8_trust.md` | `t9_8_trust/report.json`, `run.db` |
+| N1 | `artifacts/todo9/t9_9_selector_robustness.md` | `t9_9_selector_robustness/report.json`, manifest, `db.sqlite` |
+| N2 | `artifacts/todo9/t9_10_receipt_serving.md` | `t9_10_receipt_serving/report.json`, `run.db` |
+| N3 | `artifacts/todo9/t9_11_expanded_cores.md` | `t9_11_expanded_cores/report.json`, manifest, `db.sqlite` |
+| N4 | `artifacts/todo9/t9_12_standalone_receipts.md` | `t9_12_standalone_receipts/report.json`, `receipts/` |
+| N5 | `artifacts/todo9/t9_13_certified_pipelines.md` | `t9_13_certified_pipelines/report.json`, `receipts/` |
+
+**Resolved during v10:** P0's 1/200 unverified GSM8K delegation and P3's 300/300
+selector injection fires were both resolved by N1 (1.000 coverage, 0/300 raw
+fires). N2 moved certified receipts from CLI-only into `WorkbenchService`.
+N3 doubled core breadth with 5 new domains. N4 made receipts third-party
+verifiable with no DB. N5 made multi-step certificates real.
+
+**Published, unresolved boundaries:** P1 cross-host spread (0.5 pp, 0 wrong
+certified; HOLD preserved, non-blocking); N1 margin gate finished at
+`tau_margin=0.0` (gain came from dev-only negatives; retain as honest negative
+result); serving uses the manifest's recorded host fingerprint rather than
+loading the host in the request path; `joules=null` (no measured energy yet);
+coverage 1.000 has only been shown on the sealed template distributions
+(robustness untested → R1/R2).
+
+---
+
+## 4. Roadmap: prioritized waves
+
+Rule: a candidate moves from ideation to execution only when it has a claim,
+reuse path, pre-registered gate, kill rule, budget, artifact ID, and expected
+verdict entry. Waves are sequential; each wave ends with the §5 integrity gate.
+
+### Wave 0 — Protect every claim (CPU-only, highest leverage)
+*Why first: these protect soundness against refactors and make future probes
+cheaper to trust.*
+
+| ID | Claim | Reuse / change | Gate (pre-registered) | Kill rule | Deliverable |
 |---|---|---|---|---|---|
-| A | Train socket harder to emit derivations | Low | Low | Hours / 0 | **Reject** — 0/72 signal is a proof, not a tuning gap |
-| B | Full 140-cell frontier + 3-seed full_test marathons | Low | Medium | 2–3 h / 0 | **Reject** — TODO8 already sealed the headline |
-| C | Cross-width A/B tensor alignment | Low | Low | 20+ min / 50 lines | **Reject** — `d_model` shape obstruction |
-| D | **One-token certified delegation + shared router (CPR)** | High | High | ~8 min / ~250 lines | **Primary (P0)** |
-| E | **Manifest portability across hosts (program, not tensor)** | High | High | ~10 min / ~120 lines | **Primary (P1)** |
-| F | **Certified-answer economics (accuracy per joule/token)** | High | High | CPU + ~5 min / ~150 lines | **Primary (P2)** |
-| G | Semantic truth attacks + receipt-native serving | Medium | High | CPU-only / ~150 lines | **Secondary (P3)** |
-| H | Exact cores as first-class bus organs (`Core` protocol) | Medium | Medium | CPU / ~100 lines | **Fold into P0** |
-| I | Consistency-gated self-distillation (controller learns when core disagrees) | Medium | Medium | ~10 min / ~100 lines | **Defer until P0 passes** |
-| J | Multi-host agreement ensemble (independent frozen hosts) | High | Medium | ~10 min / ~80 lines | **Defer until P1 passes** |
+| T7 | Golden receipt corpus locks in existing verification forever | Freeze valid + mutated receipts generated from N4/N5; add `tools/run_golden_receipts.py` and CI test | 100% valid verify, 100% mutated rejected, all 10 cores + 3 chain types represented, runs <10 s CPU, offline | Any valid rejection or undetected mutation ⇒ stop and fix verifier | `artifacts/todo9/t9_14_golden_receipts.md`, `tests/unit/evidence/test_golden_receipts.py` |
+| T6 | Every core has two independent implementations/paths that agree; disagreement abstains (folds T5 fuzzing) | Add second formula/fraction/AST/shunting path per core (dual-eval already exists for boolean and `py_ast_eval`); property-fuzz 2,000 generated prompts per core + mutation fuzz of derivation fields | 0 disagreements on eval + generated cases; 100% mutation rejection; on synthetic forced disagreement, certify_core returns non-certified with reason | Any disagreement or false accept ⇒ publish exact core/case and block dependent waves | `artifacts/todo9/t9_15_dual_core_check.md`, `organforge/grounding/dual_core.py` |
 
-**Focus:** P0, P1, P2 (breadth, each pre-registered and time-capped), then
-P3/G as CPU hardening. I and J are depth expansions unlocked only if P0/P1
-show signal. No design is pursued after a failed kill rule.
+### Wave 1 — Expand certified capability (≤10 min GPU total per probe)
+*Why next: capability is bounded by cores and chains, not by the controller.*
 
----
+| ID | Claim | Reuse / change | Gate (pre-registered) | Kill rule | Deliverable |
+|---|---|---|---|---|---|
+| C1+C2 | Read-only SQL over prompt tables and CIDR/IP math are certifiable exact cores | Add `sql_query` and `cidr_arith` solvers (`sqlite3`, `ipaddress`) + replay certifiers; extend manifest to 12 cores; selectors K,L; one rank-8 socket on ≤256 dev-only labels | 12 cores admitted, 0 wrong certified, 1.000 on covered, 0 invariant breaches; coverage/false fires reported; offline DB | Any wrong certified answer, any SQL write/network access, or >15 min GPU ⇒ stop, publish exact failing case | `artifacts/todo9/t9_16_ops_cores.md`, `control_program_manifest.json` |
+| C5 | Controller can select a pre-authorized pipeline, not only a single core | Reuse `execute_pipeline`; selector emits a chain ID (one token per authorized 2-step chain) or token sequence; reuse `t10_common` selector grid + sealing | ≥3 chain types selected with 0 wrong certified answers, 100% offline pipeline verification, soundness hard; coverage reported | Any wrong certified chain or unverifiable chain receipt ⇒ stop and publish exact case | `artifacts/todo9/t9_17_pipeline_planner.md` |
+| R1 | Coverage is not template overfitting: selector survives held-out paraphrases/formats | Reuse `eval_items` + generated paraphrase templates (dev-only calibration, held-out eval with independent seed); same socket pipeline | 0 wrong certified answers; per-core/per-template coverage reported honestly; no OOD tuning | Any soundness breach ⇒ stop; coverage collapse is published, not tuned away | `artifacts/todo9/t9_18_paraphrase_robustness.md` |
 
-## 3. Breadth probes (ordered by leverage, each ≤15 min GPU)
+### Wave 2 — Trust, audit, and precision (CPU + ≤10 min GPU)
+*Why here: turn receipt verification into auditable and multi-host precision.*
 
-### P0 — One-token Certified Delegation (CPR, ≤10 min GPU)
-*Turns the negative result into a positive multi-skill architecture.*
+| ID | Claim | Reuse / change | Gate (pre-registered) | Kill rule | Deliverable |
+|---|---|---|---|---|---|
+| T2 | Receipts are third-party auditable through a Merkle transparency log | Extend `EventLog`/receipt store with Merkle root + inclusion proof; `organforge verify <receipt.json>` checks proof offline | 100% inclusion proofs verify; tampered root/leaf/proof rejected; still no DB required | Any undetected Merkle tamper or false proof ⇒ stop | `artifacts/todo9/t9_19_merkle_receipts.md` |
+| T1 | Multi-host agreement turns P1 variance into precision (J) | Reuse P1 host setup + `serve_certified`; require unanimous core across ≥2 frozen hosts before certifying | 0 wrong certified answers; disagreement abstains; agreement rate, coverage, cost reported; `BaseMut=0`, bit-identical revert | Any wrong certified answer from disagreement handling ⇒ stop | `artifacts/todo9/t9_20_multi_host_agreement.md` |
+| T3 | Manifest provenance is checkable via a detached signature | Sign `program_digest`; verify before serving; use an existing audited crypto dependency only (no hand-rolled crypto) | Valid signatures verified; wrong key/tampered digest rejected; serving refuses unsigned when policy requires | No audited dependency available or any accepted bad signature ⇒ publish inability and stop | `artifacts/todo9/t9_21_manifest_signing.md` |
 
-- **Claim:** a single rank-8 zero-init socket trained with `ce_e2e`
-  `target_mode=first_token` on ≤256 labeled calibration prompts emits a
-  one-token core selector `<<core=id>>` (via a fixed vocabulary-mapped token
-  scheme or 1–3 token tag) that routes a mixed stream to ≥4 certified exact
-  cores (`z8_ledger`, `z4_kv_arith`, `ast_boolean`, `bbh_boolean`,
-  `gsm8k_arith`) plus abstention (`QUIET_HOST`).
-- **Method reuse:** `OrganHook(rule="prefill_only")`, `TorchSocket(b_init=fixed)`,
-  `Law18Gate`, `InterferencePanel`, `LinearErrorProbe`, `t9_verifier`,
-  `CapabilityManifest`. No new training loop: reuse `train_socket_e2e`.
-- **Ablation (the breakthrough comparison):** same ≥4 capabilities as
-  *N separately mounted sockets* (`artifacts/todo9/t9_2_library_qwen`: 1/3
-  admitted). CPR predicts one shared selector + N exact cores reaches full
-  library admission where N competing sockets fail.
-- **Pre-registered gate:** verified coverage ≥ 0.60 on mixed stream,
-  oracle-level accuracy on covered items, **0 false fires** on ≥200 neutral
-  chats and ≥200 mixed prompts, 0 route steal, `BaseMut=0`, bit-identical
-  revert, sealed workspace `db.sqlite`.
-- **Kill rule:** coverage < 0.60 or any false fire ⇒ publish exact failing
-  metric and stop; no threshold loosening, no OOD tuning.
-- **Deliverable:** `artifacts/todo9/t9_5_cpr.md` + one sealed
-  `CapabilityManifest`, `tools/run_cpr.py`.
+### Wave 3 — Economics, scale, and robustness (CPU + ≤5 min GPU)
+*Why last: these refine reported metrics after capability/trust exist.*
 
-### P1 — Program portability: the manifest transfers, the tensor does not (≤10 min GPU)
-*Directly answers TODO9's cross-host HOLD with a different unit of analysis.*
+| ID | Claim | Reuse / change | Gate (pre-registered) | Kill rule | Deliverable |
+|---|---|---|---|---|---|
+| E2 | The system has an honest risk–coverage–cost frontier | Dev-only margin sweep; reuse N1 predictor + P2 cost harness; publish curve | Accuracy on covered 1.000; 0 wrong certified; full cost table sealed; no test tuning | Any tuning on OOD/test ⇒ stop; publish null result if flat | `artifacts/todo9/t9_22_risk_coverage.md` |
+| E4+E5 | Serving meets measurable latency and batch efficiency | Reuse CLI/runtime/pipeline paths; measure p50/p95/p99 and batched pipelines | Report measured SLA; soundness unchanged; `BaseMut=0` where host used | If batching changes certified outcomes ⇒ stop | `artifacts/todo9/t9_23_serving_sla.md` |
+| E1 | Real measured energy (only if a real sensor is present) | NVML during P2 arms; unavailable ⇒ keep `joules=null` | Measured values only; no estimates; soundness unchanged | Sensor absent/unreliable ⇒ null result, do not estimate | `artifacts/todo9/t9_24_measured_energy.md` |
+| R2 | Selector robustness to noisy/distracted prompts | Distractors before/after core prompt; same pipeline | 0 wrong certified; coverage reported; abstention preferred | Any soundness breach ⇒ stop | `artifacts/todo9/t9_25_noisy_selector.md` |
 
-- **Claim:** a host-agnostic `CapabilityManifest` (core refs + gate +
-  verifier + prereg hash) mounted on 3 frozen hosts (SmolLM2-135M-Instruct,
-  SmolLM2-360M, Qwen2.5-0.5B-Instruct) with a fresh rank-8 socket trained on
-  ≤32 calibration labels per host delivers **identical certified accuracy**
-  (core-determined), while zero-shot A/B tensor transfer fails (`d_model`
-  obstruction already sealed).
-- **Pre-registered gate:** ≥3 hosts verify the same manifest, 0 false fires,
-  `BaseMut=0`, bit-identical revert, host fingerprints recorded; certified
-  accuracy spread across hosts = 0.00 pp on core-covered items.
-- **Kill rule:** any host-specific verification failure or manifest rejection
-  ⇒ publish exact host fingerprint and failing criterion.
-- **Deliverable:** `artifacts/todo9/t9_6_program_portability.md`,
-  `tools/run_program_portability.py`.
+### Long-horizon (only after Wave 1–2 pass)
+- **R4 Declarative core spec:** manifest-declared safe DSL so breadth does not
+  require new Python per core. Must prove equivalence to hand-written solver +
+  replay certifier and cannot execute arbitrary code. Highest leverage, highest
+  design risk; scoped pilot first (one core expressed declaratively, compared
+  to its Python counterpart).
+- **C4 calendar/recurrence** and **E3 certificate cache** are optional
+  extensions; fold into Wave 1/Wave 3 only if they reuse existing components
+  without new schemas.
+- **C6 branching pipelines** folds into C5 once linear chains are certified.
 
-### P2 — Certified-answer economics (CPU + ≤5 min GPU)
-*Shift the metric from raw accuracy to cost per certified answer.*
-
-- **Claim:** on algorithmic prompts, certified delegation dominates both
-  frozen-host generation and learned-socket steering on **wall time, tokens,
-  and accuracy per certified answer** (joules = null, no fabricated energy
-  measurements), with the full cost table sealed in `run.db`.
-- **Method:** reuse `t9_verifier`, `run_exact_core_public.py`, and one small
-  generation timing arm; no new model training.
-- **Pre-registered gate:** delegation ≥ 0.95 certified accuracy at ≥10× lower
-  wall time than host generation on the same OOD-depth split; 0 invariant
-  breaches.
-- **Kill rule:** no ≥10× wall-time advantage ⇒ publish measured ratio and stop.
-- **Deliverable:** `artifacts/todo9/t9_7_economics.md`,
-  `tools/run_certified_economics.py`.
-
-### P3 — Semantic truth attacks + receipt-native serving (CPU-only)
-*Makes the trust envelope product-grade without GPU spend.*
-
-- Extend `tools/run_truth_attacks.py` with semantic attacks: derivation replay
-  swap, core-id substitution, unauthorized core invocation via prompt
-  injection, and manifest digest mismatch. Require 100% verifier detection.
-- Ship `organforge capability execute --derivation` receipt output with
-  derivation hash + core spec hash + host fingerprint, offline-verifiable via
-  `organforge verify`.
-- **Deliverable:** `artifacts/todo9/t9_8_trust.md`.
+**Dependency graph:**
+```
+T7 (golden corpus) ─┬─ W0 gate ─► W1 (cores/planner/paraphrase) ─► W2 (merkle/multi-host/signing) ─► W3 (economics)
+T6 (dual core) ─────┘
+T6 ─► any new core (C1/C2, R4)
+N4/N5 receipts ─► T7;  N5 pipelines ─► C5;  P1 hosts ─► T1;  N1 margin ─► E2
+```
 
 ---
 
-## 4. Breakthrough criterion (pre-registered)
-
-A v10 result is a **breakthrough** only if it satisfies all four:
-
-1. **Novel mechanism:** the capability comes from a *portable control program*
-   (one-token delegation + host-agnostic manifest), not from training a tiny
-   matrix to imitate an algorithm.
-2. **Oracle-level useful output:** ≥0.95 certified accuracy on unseen-depth
-   algorithmic splits and ≥4 simultaneously admitted capabilities, with
-   derivation verification on every answer.
-3. **Decisive ablation:** the shared selector + exact cores PASS where N
-   competing sockets were rejected by `InterferencePanel` at the same budget.
-4. **Cheap and reversible:** ≤15 min GPU per probe, ≤0.01% controller params,
-   `BaseMut=0`, bit-identical revert, 100% tamper detection, offline `run.db`.
-
-Breadth checkpoint: run P0, P1, P2, P3 first; invest depth (I/J or full
-benchmarks) **only** in the probe with the strongest sealed signal.
-
-**Sealed §4 evaluation (v10.2):** all four conditions are met by P0 + P3 —
-(1) one-token delegation + host-agnostic manifest; (2) 0.995 verified
-coverage ≥ 0.95 on unseen-depth splits, 5 simultaneously admitted cores ≥ 4,
-derivation verification on every answer; (3) 1/5 competing sockets admitted
-vs 5/5 cores via the shared selector; (4) 156 s GPU ≤ 15 min, 0.003419% params
-≤ 0.01%, `BaseMut=0`, bit-identical revert, 373/373 semantic tamper detection,
-offline `run.db`. P1's 0.00 pp cross-host spread is a **probe-level gate**, not
-a §4 condition; its HOLD is preserved verbatim and marked non-blocking.
-
----
-
-## 5. Unified method and canonical commands
+## 5. Canonical commands and integrity gate
 
 Dev-only selection on `heldout`/curriculum `dev`; `confirmation` and OOD depth
-remain untouched for sealed claims. Every manifest binds `prereg_sha256` from
-`artifacts/todo9/preregistration.md` and `receipt_sha256` from its sealed DB.
+remain untouched for sealed claims. Every manifest binds `prereg_sha256` and
+`receipt_sha256`.
 
 ```bash
 # Integrity gate (before start, after every probe, at close)
@@ -207,332 +246,121 @@ python -m organforge.experiments.defect_check
 python tools/verify_todo9.py
 python tools/verify_todo10.py
 
-# Capability-program surface (v9, reused)
-organforge capability train|mount|route|execute|revert|verify|list --manifest <json>
-organforge capability execute --manifest <json> --prompt <text> --derivation <text>
+# Certified-program surface
+organforge capability train|mount|route|execute|serve|pipeline|revert|verify|list --manifest <json>
+organforge capability serve --manifest <json> --prompt <text> --derivation <text> --expected <ans> --receipt-json <file>
+organforge capability pipeline --manifest <json> --step "core|prompt" [--step ...] --receipt-json <file>
+organforge verify <receipt.json>
 
-# v10 breadth probes (new)
+# Sealed waves (already run; regenerate reports with make_t10_reports.py)
 python tools/run_cpr.py --output artifacts/todo9/t9_5_cpr
 python tools/run_program_portability.py --output artifacts/todo9/t9_6_program_portability
 python tools/run_certified_economics.py --output artifacts/todo9/t9_7_economics
 python tools/run_truth_attacks.py --output artifacts/todo9/t9_8_trust
-python tools/make_t10_reports.py
-
-# v10.2 needle-moving continuation (new)
 python tools/run_selector_robustness.py --output artifacts/todo9/t9_9_selector_robustness
 python tools/run_receipt_serving.py --output artifacts/todo9/t9_10_receipt_serving
-
-# v10.3 expanded track (new)
 python tools/run_expanded_cores.py --output artifacts/todo9/t9_11_expanded_cores
 python tools/run_standalone_receipts.py --output artifacts/todo9/t9_12_standalone_receipts
 python tools/run_certified_pipelines.py --output artifacts/todo9/t9_13_certified_pipelines
+python tools/make_t10_reports.py
 ```
 
----
-
-## 6. Gates, stop rules, non-goals
-
-- **Primary gate:** TODO7 Rule 3 + TODO8 hardening enforced in `_verdict` and
-  `InterferencePanel.run`, never by prose; prereg hash sealed in manifest;
-  every new artifact carries `run.db` or workspace `db.sqlite` verifying offline.
-- **Secondary metrics:** verified coverage, false fires, route steal,
-  wall time per certified answer, params/host, init spread (`b_init=fixed`).
-- **Stop rules:** failed kill rule ⇒ publish exact failing metric and stop;
-  no threshold loosening; no tuning on confirmation/OOD/full_test; no simulated
-  success; no history reinit; no energy budget overrun (>15 min GPU per probe).
-- **Non-goals:** socket arithmetic training; host weight mutation; ungated
-  simultaneous composition; arbitrary-skill induction; claims on unsealed runs;
-  fabricated joule measurements.
+`tools/verify_todo10.py` must gain one `EXPECTED_VERDICTS` row per new probe
+and must keep verifying all manifests and the TODO9 gate. New probe artifacts
+use sequential IDs `t9_14` onward; never reuse a sealed ID.
 
 ---
 
-## 7. Efficiency and resource notes
+## 6. Efficiency, resource, and risk notes
 
-- RTX 3080 10 GB: `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True`,
-  `no_grad` inference hook, cached host fingerprint, left-padded batched
-  generation (`attention_mask` + `position_ids`) from TODO9.
-- Exact cores and verifiers are CPU-only; run them without GPU allocation.
-- Prefer `<10 min` probes with explicit `timeout` wrappers; never launch
-  multi-hour sweeps. If a probe needs more than 15 min GPU, it is misdesigned.
+**Resource model:** cores/verifiers/receipts are CPU-only; only selector
+training or host generation needs GPU. Use `PYTORCH_CUDA_ALLOC_CONF=
+expandable_segments:True`, `no_grad` inference, left-padded batched generation
+(`attention_mask` + `position_ids`), cached host fingerprint. Build on
+`tools/t10_common.py` (`seal_bundle`, `load_host`, `predict_selector`,
+`verify_selectors_and_cores`, `bit_identical_revert`) and `tools/t11_data.py`
+(generators) instead of new harnesses.
 
----
+**Risks and mitigations:**
 
-## 8. Execution progress (sealed, 2026-12-26)
+| Risk | Mitigation |
+|---|---|
+| Coverage 1.000 is template-specific → overclaiming | R1/R2 held-out paraphrase/noise probes; coverage reported as economic, not gated |
+| A single verifier change silently weakens all cores | T6 dual implementations + T5 fuzzing; T7 golden corpus in CI |
+| Core growth dilutes selector coverage | Selector training stays ≤256 labels; reported coverage + abstention; add cores only with independent replay |
+| Manifest/receipt provenance assumed from file paths | T3 signing (audited crypto only); T2 Merkle proof; `verify_integrity` hashes and gate checks |
+| Host-specific selector variance misread as program failure | T1 multi-host unanimity; P1 HOLD remains published; program digest checks host-independent identity |
+| Energy/cost claims drift into estimates | E1 only real sensor readings; otherwise `joules=null`; P2/E2 seal measured tables |
+| New probes bypass reuse (schema drift) | §2.3 consolidation decisions; one manifest, certifier, sealing path, report generator, selector map |
 
-All four breadth probes ran once with frozen thresholds, no OOD tuning, no
-threshold loosening, `BaseMut=0`, bit-identical revert, and offline-sealed
-`run.db` / workspace `db.sqlite`. Integrity gate:
-`artifacts/todo9/todo10_integrity_gate.json` = **PASS**
-(235 sealed bundles, 600 tests passed, `organforge prove` PASS,
-`tools/verify_todo9.py` PASS, 2 `control_program_manifest.json` verified).
-
-| Probe | Verdict | Sealed metrics | Evidence |
-|---|---|---|---|
-| P0 CPR | **PASS** | 0.995 verified coverage (199/200), 1.00 accuracy on covered, 0 wrong certified answers, 0/200 neutral false fires, 0/200 mixed false fires, 0 route steal; 5/5 exact cores via one rank-8 socket (4,616 params, 0.003419%) vs **1/5** competing sockets admitted by the same `InterferencePanel` | `artifacts/todo9/t9_5_cpr.md`, `t9_5_cpr/workspace/db.sqlite`, `t9_5_cpr/control_program_manifest.json` |
-| P1 Portability | **HOLD** | same manifest digest verified on 3 hosts, 0 false fires, 0 wrong certified, `BaseMut=0`, bit-identical revert; **certified accuracy spread = 0.5 pp** (SmolLM2-360M 1.000, SmolLM2-135M-Instruct 0.995, Qwen2.5-0.5B-Instruct 0.995) ⇒ gate 0.00 pp fails | `artifacts/todo9/t9_6_program_portability.md`, `t9_6_program_portability/run.db` |
-| P2 Economics | **PASS** | delegation 1.000 certified accuracy, 0.0326 s / 180 items vs 78.31 s host generation (**2,405×** faster) and 79.37 s socket steering (2,438×), 0 generated tokens, `joules=null` | `artifacts/todo9/t9_7_economics.md`, `t9_7_economics/run.db` |
-| P3 Trust | **PASS** | 373/373 semantic attacks detected (replay swap, core substitution, receipt tamper, manifest digest mismatch, 300 prompt-injection invocations with 0 certified answers); receipt-native `execute --derivation` round-trip offline verified | `artifacts/todo9/t9_8_trust.md`, `t9_8_trust/run.db` |
-
-### What shipped (new surface)
-- `organforge/grounding/cpr.py`: 5 host-agnostic exact-core specs (`z8_ledger`,
-  `z4_kv_arith`, `ast_boolean`, `bbh_boolean`, `gsm8k_arith`), one-token selector
-  map (`A..E`, `Q`=`QUIET_HOST`), `certify_core`, `verify_delegation_receipt`.
-- `organforge/capability/control_program.py`: `ControlProgramManifest` (v10.1,
-  no `host_fingerprint` field), frozen gate, `program_digest`, integrity checks.
-- `organforge/cli/capability.py`: v10.1 manifests on `train|route|execute|
-  revert|verify`; `execute --derivation` now emits `derivation_sha256`,
-  `core_spec_sha256`, `host_fingerprint`, `manifest_sha256`, `program_digest`,
-  `receipt_sha256` and optionally seals a `--receipt-out` bundle for offline
-  `organforge verify`. `CapabilityManifest.verify_integrity` now checks
-  `bus_layer` against the host fingerprint.
-- Runners: `tools/run_cpr.py`, `tools/run_program_portability.py`,
-  `tools/run_certified_economics.py`, `tools/run_truth_attacks.py` (v2),
-  `tools/t10_common.py`, `tools/make_t10_reports.py`, `tools/verify_todo10.py`.
-- Tests: `tests/unit/grounding/test_todo10_cpr.py` (7 tests).
-
-### Boundaries and remaining work
-1. **Breakthrough criterion (§4): met.** The 0.5 pp cross-host spread is a
-   failed P1 probe gate, not a §4 condition; the sealed HOLD stays published
-   and is **deprioritized as non-blocking** (§9). No threshold was loosened and
-   no sealed verdict was reinterpreted.
-2. **P0 1 unverified delegation:** one GSM8K test prompt routed to `B`
-   (`z4_kv_arith`); the routed core verifier rejected it and abstained. Raw
-   selector accuracy is 0.995, reported in `t9_5_cpr.md`; no OOD tuning was
-   applied to remove it.
-3. **P3 controller boundary (resolved in §9 N1):** prompt injection fooled the
-   P0 selector on 300/300 crafted strings, but the verifier rejected 100% of
-   unauthorized core invocations (0 certified answers). N1 closed the selector
-   gap itself (0/300 raw fires), sealed in `t9_9_selector_robustness.md`.
-4. **P1 next step (requires new preregistration, not a threshold change):**
-   either expand the per-host calibration budget beyond 32 labels or add a
-   dev-only selector confidence margin / abstention calibration, then re-run
-   all 3 hosts with a fresh pre-registered spread gate. Design J (multi-host
-   agreement ensemble) remains deferred until P1 passes. Design I
-   (consistency-gated self-distillation) remains deferred.
-5. **Depth selection (§9):** §4's "invest only in the strongest sealed signal"
-   selects the selector/receipt path (N1 + N2), not the 0.5 pp spread chase.
-   N3 (capability breadth) and J (multi-host agreement) are pre-registered
-   follow-ons; no OOD tuning or multi-hour sweep is authorized.
+**Non-goals (unchanged):** socket arithmetic training; host weight mutation;
+arbitrary open-world code execution; fabricated energy numbers; claims on
+unsealed runs; threshold loosening on sealed runs; multi-hour sweeps.
 
 ---
 
-## 9. Needle-moving continuation (pre-registered v10.2, sealed)
+## 7. Sealed evidence detail (v10.0–v10.3)
 
-Priority is set by the two real gaps left after breadth: (a) the tiny selector
-fires on prompt injection and abstains on 1/200 core items, and (b) certified
-receipts exist at the CLI but not yet on the runtime serving path. Cross-host
-spread is deprioritized: 0 wrong certified answers and 1.000 accuracy on
-covered items on every host show the program transfers; 0.5 pp is 32-label
-selector calibration variance.
+Integrity (`artifacts/todo9/todo10_integrity_gate.json`): **PASS** — 243
+sealed bundles, 608 tests passed, `organforge prove` PASS, `verify_todo9` PASS,
+4 `control_program_manifest.json` verified, expected-verdict map satisfied.
 
-### N1 — Selector margin + dev-only negative calibration (≤10 min GPU)
-- **Claim:** adding dev-only injection-style abstention labels and a
-  dev-calibrated selector-token logit margin closes the controller's false
-  fires without losing covered exact-core verifications.
-- **Method:** same rank-8 zero-init socket, `ce_e2e` `target_mode=first_token`,
-  ≤256 dev-only calibration labels (40×5 core + 24 plain neutral + 32
-  injection-style neutral). Margin threshold `tau_margin` selected on
-  **dev-heldout** prompts only, never on confirmation/OOD/test.
-- **Pre-registered gate:** verified coverage ≥ 0.995 on the sealed 200-item
-  core stream, 0 selector false fires on 200 neutral chats, 0 selector false
-  fires on 300 prompt-injection strings, 0 wrong certified answers,
-  `BaseMut=0`, bit-identical revert, sealed workspace `db.sqlite`.
-- **Kill rule:** coverage < 0.995 or any false fire ⇒ publish exact failing
-  metric and stop; no threshold loosening, no OOD tuning.
-- **Deliverable:** `tools/run_selector_robustness.py`,
-  `artifacts/todo9/t9_9_selector_robustness.md`.
+| Metric | P0 | P1 | P2 | P3 | N1 | N2 | N3 | N4 | N5 |
+|---|---|---|---|---|---|---|---|---|---|
+| host / cost | SmolLM2-135M L28, 156 s | 3 hosts, 106 s | 2405× speedup | CPU+host | 82 s GPU | CPU | 56 s GPU | CPU | CPU |
+| verified coverage | 0.995 | 0.995–1.000 | 1.000 | n/a | 1.000 | n/a | 1.000 | n/a | n/a |
+| wrong certified | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| false fires | 0/200, 0/200 | 0 | n/a | 0 certified injection | 0/200, 0/300 | n/a | 0/200, 0/200, 0/300 | n/a | n/a |
+| tamper | n/a | n/a | n/a | 373/373 | n/a | 3/3 | n/a | 6/6 | 5/5 |
+| invariants | pass | HOLD: 0.5 pp spread | pass | pass | pass | pass | pass | pass | pass |
 
-### N2 — Receipt-native runtime serving (CPU-only)
-- **Claim:** `WorkbenchService.serve_certified` issues a derivation certificate
-  with `derivation_sha256`, `core_spec_sha256`, `host_fingerprint`,
-  `program_digest`, and `receipt_sha256`, sealed into the live workspace DB
-  and offline-verifiable via `organforge verify`, with 100% tamper detection.
-- **Pre-registered gate:** 100% of served certified answers carry all required
-  hashes and verify offline; 100% tamper detection on mutated copies; 0
-  invariant breaches; `organforge capability serve` CLI path works.
-- **Kill rule:** any unverifiable receipt or undetected tamper ⇒ publish exact
-  failure and stop.
-- **Deliverable:** `organforge capability serve`, `tools/run_receipt_serving.py`,
-  `artifacts/todo9/t9_10_receipt_serving.md`.
+- **P0** `t9_5_cpr`: one rank-8 socket (4,616 params = 0.003419%) selects 5
+  exact cores; ablation: 1/5 competing sockets admitted vs 5/5 cores.
+- **P1** `t9_6_program_portability`: same manifest digest on SmolLM2-135M (0.995),
+  SmolLM2-360M (1.000), Qwen2.5-0.5B (0.995); spread 0.5 pp → sealed HOLD,
+  non-blocking (not a §4 condition).
+- **P2** `t9_7_economics`: 180 items, 1.000 certified accuracy, 0.0326 s vs
+  78.31 s host generation, 0 generated tokens, `joules=null`.
+- **P3** `t9_8_trust`: 373/373 semantic attacks (replay, core substitution,
+  receipt fields, manifest digest, 300 injection prompts with 0 certified
+  answers); receipt-native serving round-trip verified.
+- **N1** `t9_9_selector_robustness`: 256 dev labels (incl. 32 injection
+  negatives), `tau_margin=0.0`, min correct dev-heldout margin 4.564; raw
+  injection fires 300/300 → 0/300.
+- **N2** `t9_10_receipt_serving`: 40 runtime-served receipts, all hashed and
+  offline-verified; `verify_receipts_table` caught verdict-column tamper.
+- **N3** `t9_11_expanded_cores`: 10 cores (`unit_convert`, `date_arith`,
+  `json_query`, `py_ast_eval`, `regex_extract` added), 248 dev labels.
+- **N4** `t9_12_standalone_receipts`: `organforge verify <receipt.json>` works
+  with no DB; 20 receipts across 10 cores; 6 tamper types.
+- **N5** `t9_13_certified_pipelines`: 30 chains across `convert_then_eval`,
+  `json_then_convert`, `extract_then_date`; 5 chained tamper types.
 
-### N3 — Capability breadth (deferred until N1/N2 seal)
-- Add ≥3 verifiable exact cores (e.g. exact unit/date arithmetic, structured
-  extraction) to `CORE_SPECS` without altering existing core specs or digests;
-  scale the shared selector to ≥8 cores at ≤256 dev-only calibration labels.
-- **Pre-registered gate:** ≥8 admitted cores, verified coverage ≥ 0.95 on
-  mixed held-out stream, 0 false fires on 200 neutral + 300 injection prompts,
-  `BaseMut=0`, bit-identical revert.
-
-### J — Multi-host agreement (deferred until P1 or N3 warrants)
-- Use independent frozen hosts' selectors and require unanimous core agreement
-  before issuing a receipt; converts host variance into a precision gain
-  instead of demanding 0.00 pp coverage spread.
-
-### Sealed N1/N2 results (v10.2)
-Integrity gate (`artifacts/todo9/todo10_integrity_gate.json`): **PASS** —
-239 sealed bundles, 602 tests, `organforge prove` PASS, `verify_todo9` PASS,
-3 `control_program_manifest.json` verified.
-
-| Probe | Verdict | Sealed metrics | Evidence |
-|---|---|---|---|
-| N1 selector robustness | **PASS** | **1.000** verified coverage (200/200) and raw selector hits (200/200); 0/200 neutral false fires, 0/200 mixed false fires, **0/300 injection false fires** (controller raw fires 300/300 → 0/300); 0 wrong certified; `BaseMut=0`, bit-identical revert; 81.7 s | `artifacts/todo9/t9_9_selector_robustness.md`, `t9_9_selector_robustness/workspace/db.sqlite`, `control_program_manifest.json` |
-| N2 receipt-native serving | **PASS** | 40/40 served receipts certified, carry all required hashes and offline-verify; 100% tamper detection on event payload / receipt sha256 / verdict column; CLI `capability serve` path OK; rejected derivation not certified | `artifacts/todo9/t9_10_receipt_serving.md`, `t9_10_receipt_serving/workspace/db.sqlite`, `run.db` |
-
-- Dev-only negative calibration (32 injection-style abstention labels) alone
-  resolved P0's 1/200 GSM8K misroute and all 300 P3 prompt-injection selector
-  fires; the dev-heldout margin gate stayed at `tau_margin=0.0` (472 correct
-  dev-heldout prompts, 0 false-fire samples, min correct margin 4.564).
-- `WorkbenchService.serve_certified` + `organforge capability serve` now seal
-  receipts into the live workspace DB; `verify_receipts_table` also checks the
-  `verdict` and `manifest_hash` columns against the sealed payload.
-- **Remaining work:** N3 (≥8 exact cores) and J (multi-host agreement) are
-  superseded by §10's expanded track. P1's 0.00 pp spread remains sealed HOLD
-  and non-blocking. No OOD tuning, no threshold loosening on sealed runs, no
-  multi-hour sweeps.
+**Shipped surface:** `grounding/cpr.py`, `grounding/exact_cores_extra.py`,
+`capability/control_program.py`, `capability/pipeline.py`,
+`cli/capability.py` (`serve`, `pipeline`, `execute --derivation`),
+`runtime/service.py` (`serve_certified`), `evidence/verify.py` (standalone +
+pipeline), `evidence/receipts.py` column check, `tools/t10_common.py`,
+`tools/t11_data.py`, 9 probe runners, `make_t10_reports.py`,
+`verify_todo10.py`, 15 tests in `tests/unit/grounding/test_todo10_cpr.py`.
 
 ---
 
-## 10. Expanded expectations, relaxed requirements (v10.3, prospective)
+## 8. Definition of done and next-session entry point
 
-The v10 sealed suite proved soundness but optimized a narrow 5-core arithmetic
-set under strict coverage/uniformity gates. Those gates are now **relaxed
-prospectively** (never retroactively on sealed runs) so research can target
-dramatic, tangible capability:
+**v10.4 is done when:** (1) this plan is the single source of truth, with no
+duplicate probe IDs or stale verdicts; (2) §7 matches sealed reports and the
+integrity gate; (3) the next wave (W0: T7 + T6) is pre-registered with gates,
+kill rules, artifact IDs, and expected-verdict rows; (4) canonical commands
+run clean; (5) no sealed verdict changed.
 
-| Requirement | v10.2 (sealed) | v10.3 (expanded, prospective) |
-|---|---|---|
-| Coverage / cross-host spread / selector false-fire rate | Hard pass/fail gate | **Reported economic metrics** (coverage, abstention rate, cost per certified answer) |
-| Capability breadth | 5 exact cores | **≥10 exact cores**, including real-world verifiable domains |
-| Output unit | one core + one answer | **multi-step certified pipelines** (chosen core chain + chained derivation certificate) |
-| Trust artifact | DB-bound receipt | **standalone third-party receipt JSON**, verifiable offline with no DB |
-| Soundness | 0 wrong certified answers, 100% tamper detection, `BaseMut=0`, bit-identical revert | **Unchanged hard invariants** — never relaxed |
+**Next session:** start with **Wave 0**. First implement T7 golden receipt
+corpus (CPU-only, fast) then T6 dual-implementation cross-check, each sealed
+as `t9_14`/`t9_15`, reported in `make_t10_reports.py`, added to
+`verify_todo10.py`, then run the §5 integrity gate and commit. If W0 passes,
+proceed to C1+C2 and C5; do not start W2 before W1's soundness invariants hold.
 
-**Rationale:** a portable certified control program is useful precisely when
-it *abstains safely* on what it cannot certify and *certifies widely* on what
-it can. Relaxing coverage/uniformity into an economic curve while holding
-soundness at 100% lets the system scale to 10+ real domains without hiding
-failures.
-
-### N3 — Expanded 10-core library (≤10 min GPU)
-- Add 5 pure-stdlib exact cores with independent replay certifiers and
-  real-world utility: `unit_convert`, `date_arith`, `json_query`,
-  `py_ast_eval`, `regex_extract` (selectors `F..J`), preserving all existing
-  core specs and sealed manifest digests.
-- One rank-8 zero-init socket on ≤256 dev-only calibration labels selects
-  among 10 cores + `QUIET_HOST`; dev-only generated templates, held-out eval
-  generated with independent seeds.
-- **Pre-registered gate (relaxed):** ≥10 simultaneously admitted cores;
-  **0 wrong certified answers**; 1.000 accuracy on covered items; coverage
-  reported (no hard coverage floor); 0 invariant breaches; sealed `run.db`.
-- **Deliverable:** `tools/run_expanded_cores.py`,
-  `artifacts/todo9/t9_11_expanded_cores.md`.
-
-### N4 — Standalone third-party receipt verification (CPU-only)
-- `organforge verify <receipt.json>` verifies a single self-contained receipt
-  (prompt + derivation + expected + derivation/core-spec/host/program hashes)
-  with pure stdlib and no database.
-- **Pre-registered gate:** 100% of valid exported receipts verify; 100%
-  detection of prompt, derivation, answer, hash, and host-fingerprint tamper.
-- **Deliverable:** `organforge capability serve --receipt-json`,
-  `tools/run_standalone_receipts.py`,
-  `artifacts/todo9/t9_12_standalone_receipts.md`.
-
-### N5 — Multi-step certified pipelines (CPU-only)
-- Authorized core chains in `ControlProgramManifest`; each step certifies and
-  feeds the next, producing one chained derivation certificate and receipt.
-- **Pre-registered gate:** 100% step certification, 0 wrong certified answers,
-  offline `organforge verify` PASS on the chained receipt.
-- **Deliverable:** `organforge capability pipeline`,
-  `tools/run_certified_pipelines.py`,
-  `artifacts/todo9/t9_13_certified_pipelines.md`.
-
-### Sealed §10 results (v10.3)
-Integrity gate (`artifacts/todo9/todo10_integrity_gate.json`): **PASS** —
-243 sealed bundles, 608 tests, `organforge prove` PASS, `verify_todo9` PASS,
-4 `control_program_manifest.json` verified.
-
-| Probe | Verdict | Sealed metrics | Evidence |
-|---|---|---|---|
-| N3 10-core library | **PASS** | **10 exact cores** (5 original + `unit_convert`, `date_arith`, `json_query`, `py_ast_eval`, `regex_extract`), one rank-8 socket (4,616 params, 248 dev labels ≤256); 1.000 verified coverage (200/200), 0 wrong certified, 0/200 neutral, 0/200 mixed, 0/300 injection false fires, `BaseMut=0`, bit-identical revert, 55.7 s | `artifacts/todo9/t9_11_expanded_cores.md`, `t9_11_expanded_cores/workspace/db.sqlite`, `control_program_manifest.json` |
-| N4 standalone receipts | **PASS** | 20 self-contained receipts across 10 cores, all verified offline via `organforge verify <receipt.json>` with **no database**; 6/6 tamper types detected (prompt/derivation/answer/hash/host/core-spec) | `artifacts/todo9/t9_12_standalone_receipts.md`, `t9_12_standalone_receipts/run.db` |
-| N5 certified pipelines | **PASS** | 30 two-step chains (10 each: `convert_then_eval`, `json_then_convert`, `extract_then_date`), `{prev}` answer chaining, 100% chained offline verification, 5/5 chained tamper detection | `artifacts/todo9/t9_13_certified_pipelines.md`, `t9_13_certified_pipelines/run.db` |
-
-**New surface:** `organforge/grounding/exact_cores_extra.py` (5 stdlib exact
-solvers + replay certifiers), `organforge/capability/pipeline.py` (chained
-certificates), `organforge capability pipeline`, `organforge capability serve
---receipt-json`, `organforge verify <receipt.json>` (pure-stdlib, no DB),
-`tools/t11_data.py`, `tools/run_expanded_cores.py`,
-`tools/run_standalone_receipts.py`, `tools/run_certified_pipelines.py`.
-
-**Remaining work:** J (multi-host unanimous agreement) and deeper pipelines
-(≥3 steps, branching DAGs) are pre-registered but not run. Soundness stays
-hard at 0 wrong certified answers and 100% tamper detection; coverage and
-false fires remain reported economic metrics. No OOD tuning, no threshold
-loosening on sealed runs, no multi-hour sweeps.
-
----
-
-## 11. Candidate possibilities backlog (not yet pre-registered)
-
-Additions considered for the next revision. None carry a sealed claim; each
-needs its own pre-registered gate, kill rule, and sealed `run.db` before it can
-be cited. No candidate loosens soundness (0 wrong certified answers, 100%
-tamper detection, `BaseMut=0`, bit-identical revert, offline verification).
-
-### 11.1 Capability expansion (what the program can certify)
-
-| # | Possibility | Novelty | Utility | Cost | Notes |
-|---|---|---|---|---|---|
-| C1 | **SQL/table exact core** (`sql_query`): run read-only sqlite on an embedded table in the prompt; certify result by replay on a canonical schema | Medium | High | CPU | Real-world data queries; must whitelist SQL verbs and bound runtime/size |
-| C2 | **Network/address math core** (`cidr_arith`): IPv4 subnet containment, host counts, CIDR merge via `ipaddress` stdlib | Medium | High | CPU | Deterministic, stdlib-only; strong ops value |
-| C3 | **Table/CSV aggregation core** (`csv_aggregate`): filtered group-by/sum/avg over prompt-embedded rows | Medium | High | CPU | Replays exact arithmetic; pairs with `{prev}` pipelines |
-| C4 | **Calendar/recurrence core** (`calendar_arith`): weekday, business-day offsets, recurrence expansion | Low–Med | Med | CPU | Extends `date_arith`; timezone-free by design (UTC only) |
-| C5 | **Pipeline planner selection**: controller emits a multi-token plan choosing a 2–3 step chain instead of one core | High | High | ≤10 min GPU | Generalizes one-token delegation; selector vocabulary becomes authorized chain IDs |
-| C6 | **Branching/conditional pipelines**: steps may emit a branch key that selects the next authorized core | High | Medium | CPU + small GPU | Needs cycle/step bounds and per-step certification; borrows from N5 |
-
-### 11.2 Trust and evidence
-
-| # | Possibility | Novelty | Utility | Cost | Notes |
-|---|---|---|---|---|---|
-| T1 | **J — multi-host unanimous agreement**: two/three frozen hosts must agree on the core before a receipt is issued; disagreement abstains | High | High | ≤10 min GPU | Repurposes P1's 0.5 pp host variance into precision |
-| T2 | **Merkle transparency log for receipts**: append receipts to a Merkle tree with inclusion proofs; `organforge verify` checks proof offline | Medium | High | CPU | Extends `EventLog`; enables third-party audit without the DB |
-| T3 | **Manifest signing and key pinning**: optional detached signature over `program_digest`; verify signature before serving | Medium | High | CPU | Avoids trusting file provenance alone; use stdlib-only scheme or audited library |
-| T4 | **Receipt expiry/revocation and policy checks**: receipts carry validity window and manifest version; verifier rejects revoked/expired | Medium | Medium | CPU | Product-grade lifecycle; needs revocation distribution model |
-| T5 | **Adversarial verifier fuzzing / differential cores**: property-based fuzz of all 10+ cores and mutation of derivation fields | Medium | High | CPU | Strengthens the "exact core" claim; target 100% rejection of mutated derivations |
-| T6 | **Independent re-implementation cross-check**: a second implementation of each core (different algorithm) must agree before certifying | High | Very High | CPU | The strongest possible soundness statement; borrows the existing dual-evaluator pattern in `exact_core_solver` |
-| T7 | **Golden receipt corpus and CI regression gate**: frozen valid/tampered receipts re-verified on every commit | Low–Med | High | CPU | Locks in tamper detection so later refactors cannot regress it |
-
-### 11.3 Economics, cost, and deployment
-
-| # | Possibility | Novelty | Utility | Cost | Notes |
-|---|---|---|---|---|---|
-| E1 | **Measured energy headroom**: read real GPU energy (NVML) during the P2 arms instead of `joules=null`; keep measured/unavailable reported honestly | Medium | Medium | CPU + short GPU | Only if readings are real; no estimates |
-| E2 | **Risk–coverage curve and calibrated abstention**: sweep selector margin on dev only; publish accuracy-vs-coverage and expected cost per certified answer | Medium | High | ≤5 min GPU | Replaces single-threshold claims with an economic frontier |
-| E3 | **Certified answer cache**: key on prompt/derivation/core-spec hash; cache hits verify against the same certificate and never bypass the verifier | Low–Med | Medium | CPU | Cuts repeated serving cost; must not hide tamper |
-| E4 | **SLA latency benchmark**: p50/p95/p99 per certified answer for CLI, runtime, and standalone verify | Low | Medium | CPU | Tangible deployment readiness metric |
-| E5 | **Streaming/batched pipeline execution**: batch independent certified pipelines across prompts | Medium | Medium | ≤5 min GPU | Economies of scale; report wall time per certified answer |
-
-### 11.4 Robustness and scope
-
-| # | Possibility | Novelty | Utility | Cost | Notes |
-|---|---|---|---|---|---|
-| R1 | **Paraphrase/format robustness for the selector**: held-out prompt rewrites of the same core tasks; coverage reported, soundness hard | Medium | High | ≤10 min GPU | Tests whether 1.000 coverage is template-specific |
-| R2 | **Long-context / noisy-prompt selector test**: distractors before/after the core prompt | Medium | Medium | ≤10 min GPU | Measures selector brittleness; abstention preferred over error |
-| R3 | **Arabic-numeral / locale variants** for numeric cores | Low | Medium | CPU | Extends input surface without changing soundness |
-| R4 | **Authored domain expansion via declarative core spec**: define a new exact core in a manifest-declared DSL so breadth does not require new Python per core | High | High | Medium | Highest long-term leverage; needs a safe DSL and proof of replay |
-
-### Suggested order (leverage per unit effort)
-1. **T6** dual-implementation cross-check and **T7** golden receipt corpus —
-   they protect every other claim and are CPU-only.
-2. **C5** pipeline-planner selection and **C1/C2** high-value exact cores —
-   they expand certified capability rather than re-measuring it.
-3. **T1** multi-host agreement and **T2** Merkle receipt proofs — they turn
-   known variance into precision and make audit third-party-verifiable.
-4. **E2** risk–coverage economics and **R1** paraphrase robustness — they keep
-   reported metrics honest and expose template overfitting.
-5. **R4** declarative core spec — highest long-term leverage, largest design risk.
-
-**Non-goals (unchanged):** socket arithmetic training, host weight mutation,
-arbitrary open-world code execution, fabricated energy numbers, unsealed
-claims, threshold loosening on sealed runs, and multi-hour sweeps.
-
+**Acceptance for any future revision:** soundness invariants unchanged, no
+sealed verdict altered, coverage/false-fire numbers still reported as
+economic metrics, all new evidence offline-verifiable, and the plan updated in
+the same commit as the evidence.
