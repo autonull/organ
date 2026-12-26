@@ -1,0 +1,125 @@
+{
+  "format": "organforge-public-slices-v1",
+  "split_sizes_requested": {
+    "confirmation": 128,
+    "dev": 128,
+    "fresh_ood": 128,
+    "train": 512
+  },
+  "targets": {
+    "agnews": {
+      "file": "agnews.json",
+      "leakage_free": true,
+      "sha256": "10a5da2621c081cd300d6ee43a7767e2deeecbe4ead84015ad2f0aebb7201c10",
+      "source": "ag_news",
+      "split_hashes": {
+        "confirmation": "bc580184d0cb9cd5ebf62ffa441b55fe87daecbf0e03292f0c4324afe26b288d",
+        "dev": "7196ea0ba5a340c5523d5dbe4cb426605671aeac9032757d5962cfd9ec160e90",
+        "fresh_ood": "daee3671c89e361ab84e2b255aed148675f095b55473f2371e204e724ee5d664",
+        "full_test": "448aaaa39726fa539c0b5a86eb34024b306760ae063a8e27cce0fa7dabe764fc",
+        "train": "bd0fa6b6e26b0461f075c34dbe5bef6e270d553e9a218b47862e510ecb97145f"
+      },
+      "split_sizes": {
+        "confirmation": 128,
+        "dev": 128,
+        "fresh_ood": 128,
+        "full_test": 7344,
+        "train": 512
+      }
+    },
+    "bbh_boolean": {
+      "file": "bbh_boolean.json",
+      "leakage_free": true,
+      "sha256": "2b5923dea0481dc19f932020be988458caffdf03aa20189efd212cf3cb5d9f92",
+      "source": "lukaemon/bbh:boolean_expressions",
+      "split_hashes": {
+        "confirmation": "4b0f4dd0ee08fc515ecc9ae49efe59d9d44d2f3a8f554b4f69b63eb7c352e187",
+        "dev": "dfd63a52134ee2e316bc416a6c9233ef47bb0fa46117813e09fee6a433685f6e",
+        "fresh_ood": "aa4dec508fa673e238000345e998c40ef3913d893cc0d4f67ced506922b2be4f",
+        "train": "74e0e1c12bee9b737f081969b6069210a4acf23dbe1a34c29710b664fd7619b6"
+      },
+      "split_sizes": {
+        "confirmation": 64,
+        "dev": 64,
+        "fresh_ood": 58,
+        "train": 64
+      }
+    },
+    "dbpedia": {
+      "file": "dbpedia.json",
+      "leakage_free": true,
+      "sha256": "bef7792620cb4c4f7b65c9ce14dba3d96dd75df3793b346ede7369c6b4441a86",
+      "source": "dbpedia_14",
+      "split_hashes": {
+        "confirmation": "638e3b05fc73c9ecf9451db107100f6b60451f1cfcbc904c0e95a5abc0cc3269",
+        "dev": "2f67d9256e9de727bc07e9cc3927490e73d346becf43db5997786c95a50dad38",
+        "fresh_ood": "3e48c8d3e800fbdebf4a294e6212b258073f7009072fbba9bfd41f1b4a73b9bc",
+        "train": "46e4badc229e7681d8817e2b786f26da18333bed769b0fdba8816a69131cbf65"
+      },
+      "split_sizes": {
+        "confirmation": 128,
+        "dev": 128,
+        "fresh_ood": 128,
+        "train": 512
+      }
+    },
+    "gsm8k_single_token": {
+      "file": "gsm8k_single_token.json",
+      "leakage_free": true,
+      "sha256": "5b7b5b77a637871f2624a4f1ba63450f9c62e41995e600a0054a491accfb564f",
+      "source": "openai/gsm8k:main",
+      "split_hashes": {
+        "confirmation": "f4c8e401cd3c4f5d35c3ef1895542a5cb17db22fdf8f620b928dd405e173517d",
+        "dev": "968c5f96d8bc1096dafab24b60135550b6bdbd3606569cc2cb5d800ddb288866",
+        "fresh_ood": "35145245dfda1d2df3a4c61429e55de1a37454d67e595a597ab51f2dd774323a",
+        "train": "523a2fdda33a8913e469b391b0661cbfc835e541965289fafa9697d2414e5493"
+      },
+      "split_sizes": {
+        "confirmation": 64,
+        "dev": 64,
+        "fresh_ood": 64,
+        "train": 64
+      }
+    },
+    "sst2": {
+      "file": "sst2.json",
+      "leakage_free": true,
+      "sha256": "2a5e522f74ab5432bcd7c98d54e8b2016247aa2e4284e80961901941ce2b06df",
+      "source": "stanfordnlp/sst2",
+      "split_hashes": {
+        "confirmation": "8b0cc48895c935bf7b3a63c651ebabdf709455bc42e073af07eaa22c8f7ac6b4",
+        "dev": "45e3136dce5f7058cb8a9feb44617e82ffd8f6a31efc8191f1f7afedeb933dfa",
+        "fresh_ood": "efc200a48f19d905711de78dde53b5c67a3b54523afd5a88d96b292f87e7711b",
+        "full_validation": "6b51fe753d1de8de5e744754fd6edfa77ea7d91414850c6b5a1939e699397956",
+        "train": "e7d1423ec7c9911aced40fd1c9a6c90f434d01663aef578d725a3747701acb4d"
+      },
+      "split_sizes": {
+        "confirmation": 128,
+        "dev": 128,
+        "fresh_ood": 128,
+        "full_validation": 872,
+        "train": 512
+      }
+    },
+    "trec": {
+      "file": "trec.json",
+      "leakage_free": true,
+      "sha256": "1f516243f570b0d828ec5014ba88cd288debe90e88445c0ca2d21716091b1195",
+      "source": "CogComp/trec:coarse_label",
+      "split_hashes": {
+        "confirmation": "c97c74d57fdf56976ecc81f3da2196fe3d3d7959e0b465c1b8bba59a77e171f8",
+        "dev": "e34f5e5c3b21bb5f9be3001e35bcb4cc9b701c1c68cfcd10789b0d373d9922ce",
+        "fresh_ood": "f92330632692e02fd67f2220eec1ab70019ef22d4388c37cab2c3c2768e6b955",
+        "full_test": "ecf8e2a20d9b35486c3416a0b340abc777ef4cd8128ce102cd7a2a23e1829375",
+        "train": "5e4722950bf368175791e47ed3186b883e3c25e05b9f606c8fc35de29b04cdf2"
+      },
+      "split_sizes": {
+        "confirmation": 128,
+        "dev": 128,
+        "fresh_ood": 128,
+        "full_test": 113,
+        "train": 512
+      }
+    }
+  }
+}

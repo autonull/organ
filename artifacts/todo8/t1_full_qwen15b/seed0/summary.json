@@ -1,0 +1,164 @@
+{
+  "accuracy": {
+    "base": 0.8255718954248366,
+    "null": 0.8255718954248366,
+    "organ": 0.8871187363834423,
+    "sham": 0.19321895424836602
+  },
+  "conditions": [
+    "base",
+    "organ",
+    "sham",
+    "null"
+  ],
+  "error_probe": null,
+  "eval_split": "full_test",
+  "gate_margin": null,
+  "injection": {
+    "base": {
+      "eligible_requests": 7344,
+      "expected_injections": 0,
+      "forward_calls": 0,
+      "injections": 0,
+      "ok": true,
+      "requests": 0,
+      "skipped_calls": 0
+    },
+    "null": {
+      "eligible_requests": 7344,
+      "expected_injections": 7344,
+      "forward_calls": 14688,
+      "injections": 7344,
+      "ok": true,
+      "requests": 7344,
+      "skipped_calls": 7344
+    },
+    "organ": {
+      "eligible_requests": 7344,
+      "expected_injections": 7344,
+      "forward_calls": 14688,
+      "injections": 7344,
+      "ok": true,
+      "requests": 7344,
+      "skipped_calls": 7344
+    },
+    "sham": {
+      "eligible_requests": 7344,
+      "expected_injections": 7344,
+      "forward_calls": 14688,
+      "injections": 7344,
+      "ok": true,
+      "requests": 7344,
+      "skipped_calls": 7344
+    }
+  },
+  "invariants": {
+    "base_mut_zero": true,
+    "gradient_isolation": true,
+    "injection_count": true,
+    "zero_init_noop": true
+  },
+  "invariants_ok": true,
+  "lift": {
+    "null": 0.0,
+    "organ": 0.06154684095860574,
+    "sham": -0.6323529411764706
+  },
+  "manifest_hash": "6bafb1799a6e33d71edc9c9d3b6274efa76f6f185f87db2d3597257105e08185",
+  "matched_lora": null,
+  "model_id": "Qwen2.5-1.5B-Instruct",
+  "n_eval_items": 7344,
+  "n_train_candidates": 512,
+  "n_train_items": 512,
+  "paired_stats": {
+    "null": {
+      "accuracy_diff": 0.0,
+      "alpha": 0.01,
+      "base_accuracy": 0.825572,
+      "discordant_base_right_treatment_wrong": 0,
+      "discordant_base_wrong_treatment_right": 0,
+      "mcnemar_exact_p": 1.0,
+      "n": 7344,
+      "net_corrected_items": 0,
+      "significant": false,
+      "treatment_accuracy": 0.825572
+    },
+    "organ": {
+      "accuracy_diff": 0.061547,
+      "alpha": 0.01,
+      "base_accuracy": 0.825572,
+      "discordant_base_right_treatment_wrong": 254,
+      "discordant_base_wrong_treatment_right": 706,
+      "mcnemar_exact_p": 0.0,
+      "n": 7344,
+      "net_corrected_items": 452,
+      "significant": true,
+      "treatment_accuracy": 0.887119
+    },
+    "sham": {
+      "accuracy_diff": -0.632353,
+      "alpha": 0.01,
+      "base_accuracy": 0.825572,
+      "discordant_base_right_treatment_wrong": 4865,
+      "discordant_base_wrong_treatment_right": 221,
+      "mcnemar_exact_p": 0.0,
+      "n": 7344,
+      "net_corrected_items": -4644,
+      "significant": false,
+      "treatment_accuracy": 0.193219
+    }
+  },
+  "preregistration": {
+    "path": "artifacts/todo8/t1_prereg_addendum_qwen15b.md",
+    "sha256": "244f4ae38ef71c3d08559b28d5046f66d6a5cbbfd0cd6e69e19de678b2f35a86"
+  },
+  "purpose": "confirmation",
+  "receipt_event_id": "experiment-1",
+  "receipt_sha256": "3b6414eaa838ed1b545d0a748d04c010b55e0ab2a542a75410f2314197deacc0",
+  "receipt_verified": true,
+  "seeds": {
+    "dataset_order_seed": 0,
+    "generation_seed": 0,
+    "model_init_seed": 0,
+    "sham_seed": 1,
+    "socket_init_seed": 0
+  },
+  "skill_id": "hf_public_agnews_instruct",
+  "subset_accuracy": {
+    "base": {
+      "base_right_n": 6063,
+      "base_right_subset": 1.0,
+      "base_wrong_n": 1281,
+      "base_wrong_subset": 0.0
+    },
+    "null": {
+      "base_right_n": 6063,
+      "base_right_subset": 1.0,
+      "base_wrong_n": 1281,
+      "base_wrong_subset": 0.0
+    },
+    "organ": {
+      "base_right_n": 6063,
+      "base_right_subset": 0.9581065479135742,
+      "base_wrong_n": 1281,
+      "base_wrong_subset": 0.5511319281811085
+    },
+    "sham": {
+      "base_right_n": 6063,
+      "base_right_subset": 0.1975919511792842,
+      "base_wrong_n": 1281,
+      "base_wrong_subset": 0.1725214676034348
+    }
+  },
+  "train_filter": "all",
+  "train_result": {
+    "host_grads_all_none": true,
+    "host_mutated": false,
+    "loss": 0.11771078407764435,
+    "socket_grad_nonzero": true,
+    "steps": 300
+  },
+  "trainer": "ce_e2e",
+  "verdict": "HOLD",
+  "wall_time_s": 2515.5586481530045
+}

@@ -1,0 +1,14 @@
+{
+  "bus_layer": 28,
+  "dev_n_fires": 62,
+  "dev_right_preserved_at_threshold": 1.0,
+  "dev_wrong_recall_at_threshold": 1.0,
+  "model_id": "SmolLM2-135M-Instruct",
+  "n_base_wrong": 62,
+  "n_dev_items": 128,
+  "probe_path": "artifacts/todo8/probes/smollm2_sst2/probe.json",
+  "skill_id": "hf_public_sst2_instruct",
+  "split": "dev",
+  "threshold": 3.0625360012054443,
+  "wall_time_s": 21.371042728424072
+}

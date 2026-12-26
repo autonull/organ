@@ -1,0 +1,39 @@
+{
+  "format": "organforge-impact-bundle-v1",
+  "hosts": {
+    "Qwen2.5-0.5B-Instruct": {
+      "base": 0.59375,
+      "bus_layer": 18,
+      "fingerprint": "b3fc8ee06fb252f8ac31b7499404d13e938acfe8d0e3e82f55c4f2a737cc1c16",
+      "lift": 0.240234375,
+      "organ": 0.833984375
+    },
+    "SmolLM2-135M-Instruct": {
+      "base": 0.265625,
+      "bus_layer": 28,
+      "fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+      "lift": 0.28125,
+      "organ": 0.546875
+    }
+  },
+  "impact": "IMPACT.md",
+  "preregistration": "artifacts/todo8/t1_preregistration.md",
+  "results": "RESULTS.md",
+  "skill": {
+    "agnews_file_sha256": "10a5da2621c081cd300d6ee43a7767e2deeecbe4ead84015ad2f0aebb7201c10",
+    "agnews_split_hashes": {
+      "confirmation": "bc580184d0cb9cd5ebf62ffa441b55fe87daecbf0e03292f0c4324afe26b288d",
+      "dev": "7196ea0ba5a340c5523d5dbe4cb426605671aeac9032757d5962cfd9ec160e90",
+      "fresh_ood": "daee3671c89e361ab84e2b255aed148675f095b55473f2371e204e724ee5d664",
+      "full_test": "448aaaa39726fa539c0b5a86eb34024b306760ae063a8e27cce0fa7dabe764fc",
+      "train": "bd0fa6b6e26b0461f075c34dbe5bef6e270d553e9a218b47862e510ecb97145f"
+    },
+    "id": "hf_public_agnews_instruct",
+    "leakage_free": true,
+    "slice_manifest": "organforge/skills/public_data/manifest.json"
+  },
+  "workspaces": {
+    "Qwen2.5-0.5B-Instruct": "artifacts/todo8/impact_bundle/workspace_qwen2.5.db",
+    "SmolLM2-135M-Instruct": "artifacts/todo8/impact_bundle/workspace_smollm2.db"
+  }
+}

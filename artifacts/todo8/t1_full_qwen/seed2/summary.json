@@ -1,0 +1,243 @@
+{
+  "accuracy": {
+    "base": 0.5846949891067538,
+    "matched_lora": 0.008306100217864924,
+    "null": 0.5846949891067538,
+    "organ": 0.8559368191721133,
+    "prompt_only": 0.36968954248366015,
+    "sham": 0.2562636165577342
+  },
+  "conditions": [
+    "base",
+    "organ",
+    "sham",
+    "null",
+    "prompt_only",
+    "matched_lora"
+  ],
+  "error_probe": null,
+  "eval_split": "full_test",
+  "gate_margin": null,
+  "injection": {
+    "base": {
+      "eligible_requests": 7344,
+      "expected_injections": 0,
+      "forward_calls": 0,
+      "injections": 0,
+      "ok": true,
+      "requests": 0,
+      "skipped_calls": 0
+    },
+    "matched_lora": {
+      "eligible_requests": 0,
+      "expected_injections": 0,
+      "forward_calls": 0,
+      "injections": 0,
+      "ok": true,
+      "requests": 0,
+      "skipped_calls": 0
+    },
+    "null": {
+      "eligible_requests": 7344,
+      "expected_injections": 7344,
+      "forward_calls": 14688,
+      "injections": 7344,
+      "ok": true,
+      "requests": 7344,
+      "skipped_calls": 7344
+    },
+    "organ": {
+      "eligible_requests": 7344,
+      "expected_injections": 7344,
+      "forward_calls": 14688,
+      "injections": 7344,
+      "ok": true,
+      "requests": 7344,
+      "skipped_calls": 7344
+    },
+    "prompt_only": {
+      "eligible_requests": 0,
+      "expected_injections": 0,
+      "forward_calls": 0,
+      "injections": 0,
+      "ok": true,
+      "requests": 0,
+      "skipped_calls": 0
+    },
+    "sham": {
+      "eligible_requests": 7344,
+      "expected_injections": 7344,
+      "forward_calls": 14688,
+      "injections": 7344,
+      "ok": true,
+      "requests": 7344,
+      "skipped_calls": 7344
+    }
+  },
+  "invariants": {
+    "base_mut_zero": true,
+    "gradient_isolation": true,
+    "injection_count": true,
+    "matched_lora_base_mut_zero": true,
+    "matched_lora_gradient_isolation": true,
+    "zero_init_noop": true
+  },
+  "invariants_ok": true,
+  "lift": {
+    "matched_lora": -0.5763888888888888,
+    "null": 0.0,
+    "organ": 0.2712418300653595,
+    "prompt_only": -0.21500544662309362,
+    "sham": -0.32843137254901955
+  },
+  "manifest_hash": "f9b9f858a890a39d592dc13d201df7826ce49f8754f314be87d7e4a89fe79115",
+  "matched_lora": {
+    "alpha": 16.0,
+    "base_mutated": false,
+    "host_grads_all_none": true,
+    "host_params": 494032768,
+    "lora_grad_nonzero": true,
+    "loss": 0.11520312540233135,
+    "lr": 0.002,
+    "rank": 8,
+    "steps": 300,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ],
+    "trainable_params": 1081344
+  },
+  "model_id": "Qwen2.5-0.5B-Instruct",
+  "n_eval_items": 7344,
+  "n_train_candidates": 512,
+  "n_train_items": 512,
+  "paired_stats": {
+    "matched_lora": {
+      "accuracy_diff": -0.576389,
+      "alpha": 0.01,
+      "base_accuracy": 0.584695,
+      "discordant_base_right_treatment_wrong": 4240,
+      "discordant_base_wrong_treatment_right": 7,
+      "mcnemar_exact_p": 0.0,
+      "n": 7344,
+      "net_corrected_items": -4233,
+      "significant": false,
+      "treatment_accuracy": 0.008306
+    },
+    "null": {
+      "accuracy_diff": 0.0,
+      "alpha": 0.01,
+      "base_accuracy": 0.584695,
+      "discordant_base_right_treatment_wrong": 0,
+      "discordant_base_wrong_treatment_right": 0,
+      "mcnemar_exact_p": 1.0,
+      "n": 7344,
+      "net_corrected_items": 0,
+      "significant": false,
+      "treatment_accuracy": 0.584695
+    },
+    "organ": {
+      "accuracy_diff": 0.271242,
+      "alpha": 0.01,
+      "base_accuracy": 0.584695,
+      "discordant_base_right_treatment_wrong": 219,
+      "discordant_base_wrong_treatment_right": 2211,
+      "mcnemar_exact_p": 0.0,
+      "n": 7344,
+      "net_corrected_items": 1992,
+      "significant": true,
+      "treatment_accuracy": 0.855937
+    },
+    "prompt_only": {
+      "accuracy_diff": -0.215005,
+      "alpha": 0.01,
+      "base_accuracy": 0.584695,
+      "discordant_base_right_treatment_wrong": 2741,
+      "discordant_base_wrong_treatment_right": 1162,
+      "mcnemar_exact_p": 0.0,
+      "n": 7344,
+      "net_corrected_items": -1579,
+      "significant": false,
+      "treatment_accuracy": 0.36969
+    },
+    "sham": {
+      "accuracy_diff": -0.328431,
+      "alpha": 0.01,
+      "base_accuracy": 0.584695,
+      "discordant_base_right_treatment_wrong": 2572,
+      "discordant_base_wrong_treatment_right": 160,
+      "mcnemar_exact_p": 0.0,
+      "n": 7344,
+      "net_corrected_items": -2412,
+      "significant": false,
+      "treatment_accuracy": 0.256264
+    }
+  },
+  "preregistration": {
+    "path": "artifacts/todo8/t1_preregistration.md",
+    "sha256": "9e1d3069a77eb4b8c9184be485594428ebb7f9870cff1d9d45d4c9381edff54f"
+  },
+  "purpose": "confirmation",
+  "receipt_event_id": "experiment-1",
+  "receipt_sha256": "3ef4920eb76dd8a09a0e89d717215145a1b68e6a0788d0cf552efd27181de5b7",
+  "receipt_verified": true,
+  "seeds": {
+    "dataset_order_seed": 2,
+    "generation_seed": 2,
+    "model_init_seed": 2,
+    "sham_seed": 3,
+    "socket_init_seed": 2
+  },
+  "skill_id": "hf_public_agnews_instruct",
+  "subset_accuracy": {
+    "base": {
+      "base_right_n": 4294,
+      "base_right_subset": 1.0,
+      "base_wrong_n": 3050,
+      "base_wrong_subset": 0.0
+    },
+    "matched_lora": {
+      "base_right_n": 4294,
+      "base_right_subset": 0.012575687005123428,
+      "base_wrong_n": 3050,
+      "base_wrong_subset": 0.0022950819672131148
+    },
+    "null": {
+      "base_right_n": 4294,
+      "base_right_subset": 1.0,
+      "base_wrong_n": 3050,
+      "base_wrong_subset": 0.0
+    },
+    "organ": {
+      "base_right_n": 4294,
+      "base_right_subset": 0.9489986027014439,
+      "base_wrong_n": 3050,
+      "base_wrong_subset": 0.7249180327868853
+    },
+    "prompt_only": {
+      "base_right_n": 4294,
+      "base_right_subset": 0.3616674429436423,
+      "base_wrong_n": 3050,
+      "base_wrong_subset": 0.38098360655737706
+    },
+    "sham": {
+      "base_right_n": 4294,
+      "base_right_subset": 0.4010246856078249,
+      "base_wrong_n": 3050,
+      "base_wrong_subset": 0.05245901639344262
+    }
+  },
+  "train_filter": "all",
+  "train_result": {
+    "host_grads_all_none": true,
+    "host_mutated": false,
+    "loss": 0.3175062332302332,
+    "socket_grad_nonzero": true,
+    "steps": 300
+  },
+  "trainer": "ce_e2e",
+  "verdict": "PASS",
+  "wall_time_s": 472.6329808990122
+}

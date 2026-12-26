@@ -32,7 +32,7 @@ def extract_last_hidden_features(
                 torch.tensor([ids], dtype=torch.long),
                 layer_override=layer,
             )
-        rows.append(hidden[0, len(ids) - 1, :].to(torch.float32))
+        rows.append(hidden[0, len(ids) - 1, :].detach().to(torch.float32).cpu())
     if not rows:
         return torch.empty((0, 0), dtype=torch.float32)
     return torch.stack(rows)
@@ -52,9 +52,10 @@ class LinearErrorProbe:
     lr: float = 0.1
 
     def score(self, features: torch.Tensor) -> torch.Tensor:
-        mean = torch.tensor(self.mean, dtype=torch.float32)
-        std = torch.tensor(self.std, dtype=torch.float32)
-        weights = torch.tensor(self.weights, dtype=torch.float32)
+        device = features.device
+        mean = torch.tensor(self.mean, dtype=torch.float32, device=device)
+        std = torch.tensor(self.std, dtype=torch.float32, device=device)
+        weights = torch.tensor(self.weights, dtype=torch.float32, device=device)
         x = (features.to(torch.float32) - mean) / std
         return x @ weights + self.bias
 
@@ -86,7 +87,7 @@ def train_linear_error_probe(
     seed: int = 0,
 ) -> LinearErrorProbe:
     """Train a deterministic full-batch logistic probe with L2 penalty."""
-    x_raw = features.detach().to(torch.float32)
+    x_raw = features.detach().to(torch.float32).cpu()
     y = torch.tensor(labels, dtype=torch.float32)
     if x_raw.ndim != 2 or x_raw.shape[0] != y.shape[0]:
         raise ValueError("features and labels must agree on n samples")

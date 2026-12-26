@@ -1,0 +1,161 @@
+{
+  "accuracy": {
+    "base": 0.5,
+    "null": 0.5,
+    "organ": 0.588302752293578,
+    "sham": 0.4954128440366973
+  },
+  "conditions": [
+    "base",
+    "organ",
+    "sham",
+    "null"
+  ],
+  "error_probe": null,
+  "eval_split": "full_validation",
+  "gate_margin": null,
+  "injection": {
+    "base": {
+      "eligible_requests": 872,
+      "expected_injections": 0,
+      "forward_calls": 0,
+      "injections": 0,
+      "ok": true,
+      "requests": 0,
+      "skipped_calls": 0
+    },
+    "null": {
+      "eligible_requests": 872,
+      "expected_injections": 872,
+      "forward_calls": 1744,
+      "injections": 872,
+      "ok": true,
+      "requests": 872,
+      "skipped_calls": 872
+    },
+    "organ": {
+      "eligible_requests": 872,
+      "expected_injections": 872,
+      "forward_calls": 1744,
+      "injections": 872,
+      "ok": true,
+      "requests": 872,
+      "skipped_calls": 872
+    },
+    "sham": {
+      "eligible_requests": 872,
+      "expected_injections": 872,
+      "forward_calls": 1744,
+      "injections": 872,
+      "ok": true,
+      "requests": 872,
+      "skipped_calls": 872
+    }
+  },
+  "invariants": {
+    "base_mut_zero": true,
+    "gradient_isolation": true,
+    "injection_count": true,
+    "zero_init_noop": true
+  },
+  "invariants_ok": true,
+  "lift": {
+    "null": 0.0,
+    "organ": 0.08830275229357798,
+    "sham": -0.004587155963302725
+  },
+  "manifest_hash": "7aa4578194a6cc99b21f6e273d77b1b99375998847387bea54ff113cfae31142",
+  "matched_lora": null,
+  "model_id": "SmolLM2-135M-Instruct",
+  "n_eval_items": 872,
+  "n_train_candidates": 512,
+  "n_train_items": 512,
+  "paired_stats": {
+    "null": {
+      "accuracy_diff": 0.0,
+      "alpha": 0.05,
+      "base_accuracy": 0.5,
+      "discordant_base_right_treatment_wrong": 0,
+      "discordant_base_wrong_treatment_right": 0,
+      "mcnemar_exact_p": 1.0,
+      "n": 872,
+      "net_corrected_items": 0,
+      "significant": false,
+      "treatment_accuracy": 0.5
+    },
+    "organ": {
+      "accuracy_diff": 0.088303,
+      "alpha": 0.05,
+      "base_accuracy": 0.5,
+      "discordant_base_right_treatment_wrong": 195,
+      "discordant_base_wrong_treatment_right": 272,
+      "mcnemar_exact_p": 0.000425,
+      "n": 872,
+      "net_corrected_items": 77,
+      "significant": true,
+      "treatment_accuracy": 0.588303
+    },
+    "sham": {
+      "accuracy_diff": -0.004587,
+      "alpha": 0.05,
+      "base_accuracy": 0.5,
+      "discordant_base_right_treatment_wrong": 34,
+      "discordant_base_wrong_treatment_right": 30,
+      "mcnemar_exact_p": 0.707981,
+      "n": 872,
+      "net_corrected_items": -4,
+      "significant": false,
+      "treatment_accuracy": 0.495413
+    }
+  },
+  "preregistration": null,
+  "purpose": "exploratory",
+  "receipt_event_id": "experiment-1",
+  "receipt_sha256": "03f9f3248c3240206ce17d8351bcc8e2c97dced30d81a854627a9eb598317ef4",
+  "receipt_verified": true,
+  "seeds": {
+    "dataset_order_seed": 0,
+    "generation_seed": 0,
+    "model_init_seed": 0,
+    "sham_seed": 1,
+    "socket_init_seed": 0
+  },
+  "skill_id": "hf_public_sst2_instruct",
+  "subset_accuracy": {
+    "base": {
+      "base_right_n": 436,
+      "base_right_subset": 1.0,
+      "base_wrong_n": 436,
+      "base_wrong_subset": 0.0
+    },
+    "null": {
+      "base_right_n": 436,
+      "base_right_subset": 1.0,
+      "base_wrong_n": 436,
+      "base_wrong_subset": 0.0
+    },
+    "organ": {
+      "base_right_n": 436,
+      "base_right_subset": 0.5527522935779816,
+      "base_wrong_n": 436,
+      "base_wrong_subset": 0.6238532110091743
+    },
+    "sham": {
+      "base_right_n": 436,
+      "base_right_subset": 0.9220183486238532,
+      "base_wrong_n": 436,
+      "base_wrong_subset": 0.06880733944954129
+    }
+  },
+  "train_filter": "all",
+  "train_result": {
+    "host_grads_all_none": true,
+    "host_mutated": false,
+    "loss": 0.6474925503134727,
+    "socket_grad_nonzero": true,
+    "steps": 300
+  },
+  "trainer": "ce_e2e",
+  "verdict": "HOLD",
+  "wall_time_s": 259.9952383270138
+}

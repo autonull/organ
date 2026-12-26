@@ -8,3 +8,8 @@ used for new results. Use the canonical runner instead:
 python -m organforge.experiments.defect_check
 python tools/run_experiment.py --help
 ```
+
+TODO8 §2 archive (after T2 replaced their function by `tools/run_experiment.py`
+and `tools/run_service_impact.py`): `explore_*.py`, `run_gated_service_demo.py`,
+`probe_public_e2e.py`. Sealed artifacts from those scripts remain intact and
+verify offline.

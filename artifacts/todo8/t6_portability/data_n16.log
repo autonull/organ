@@ -1,0 +1,161 @@
+{
+  "accuracy": {
+    "base": 0.2578125,
+    "null": 0.2578125,
+    "organ": 0.6015625,
+    "sham": 0.203125
+  },
+  "conditions": [
+    "base",
+    "organ",
+    "sham",
+    "null"
+  ],
+  "error_probe": null,
+  "eval_split": "heldout",
+  "gate_margin": null,
+  "injection": {
+    "base": {
+      "eligible_requests": 128,
+      "expected_injections": 0,
+      "forward_calls": 0,
+      "injections": 0,
+      "ok": true,
+      "requests": 0,
+      "skipped_calls": 0
+    },
+    "null": {
+      "eligible_requests": 128,
+      "expected_injections": 128,
+      "forward_calls": 256,
+      "injections": 128,
+      "ok": true,
+      "requests": 128,
+      "skipped_calls": 128
+    },
+    "organ": {
+      "eligible_requests": 128,
+      "expected_injections": 128,
+      "forward_calls": 256,
+      "injections": 128,
+      "ok": true,
+      "requests": 128,
+      "skipped_calls": 128
+    },
+    "sham": {
+      "eligible_requests": 128,
+      "expected_injections": 128,
+      "forward_calls": 256,
+      "injections": 128,
+      "ok": true,
+      "requests": 128,
+      "skipped_calls": 128
+    }
+  },
+  "invariants": {
+    "base_mut_zero": true,
+    "gradient_isolation": true,
+    "injection_count": true,
+    "zero_init_noop": true
+  },
+  "invariants_ok": true,
+  "lift": {
+    "null": 0.0,
+    "organ": 0.34375,
+    "sham": -0.0546875
+  },
+  "manifest_hash": "807c78cb642dbf6fdb748f928b4409d74f6d43bb23f03dab41f02ff1a146ed63",
+  "matched_lora": null,
+  "model_id": "SmolLM2-135M-Instruct",
+  "n_eval_items": 128,
+  "n_train_candidates": 512,
+  "n_train_items": 16,
+  "paired_stats": {
+    "null": {
+      "accuracy_diff": 0.0,
+      "alpha": 0.05,
+      "base_accuracy": 0.257812,
+      "discordant_base_right_treatment_wrong": 0,
+      "discordant_base_wrong_treatment_right": 0,
+      "mcnemar_exact_p": 1.0,
+      "n": 128,
+      "net_corrected_items": 0,
+      "significant": false,
+      "treatment_accuracy": 0.257812
+    },
+    "organ": {
+      "accuracy_diff": 0.34375,
+      "alpha": 0.05,
+      "base_accuracy": 0.257812,
+      "discordant_base_right_treatment_wrong": 19,
+      "discordant_base_wrong_treatment_right": 63,
+      "mcnemar_exact_p": 1e-06,
+      "n": 128,
+      "net_corrected_items": 44,
+      "significant": true,
+      "treatment_accuracy": 0.601562
+    },
+    "sham": {
+      "accuracy_diff": -0.054688,
+      "alpha": 0.05,
+      "base_accuracy": 0.257812,
+      "discordant_base_right_treatment_wrong": 16,
+      "discordant_base_wrong_treatment_right": 9,
+      "mcnemar_exact_p": 0.229523,
+      "n": 128,
+      "net_corrected_items": -7,
+      "significant": false,
+      "treatment_accuracy": 0.203125
+    }
+  },
+  "preregistration": null,
+  "purpose": "exploratory",
+  "receipt_event_id": "experiment-1",
+  "receipt_sha256": "8adf9f2c2adb6556628b3c2103171b1443f440407b21442b7ba9484eadc7d8d1",
+  "receipt_verified": true,
+  "seeds": {
+    "dataset_order_seed": 0,
+    "generation_seed": 0,
+    "model_init_seed": 0,
+    "sham_seed": 1,
+    "socket_init_seed": 0
+  },
+  "skill_id": "hf_public_agnews_instruct",
+  "subset_accuracy": {
+    "base": {
+      "base_right_n": 33,
+      "base_right_subset": 1.0,
+      "base_wrong_n": 95,
+      "base_wrong_subset": 0.0
+    },
+    "null": {
+      "base_right_n": 33,
+      "base_right_subset": 1.0,
+      "base_wrong_n": 95,
+      "base_wrong_subset": 0.0
+    },
+    "organ": {
+      "base_right_n": 33,
+      "base_right_subset": 0.42424242424242425,
+      "base_wrong_n": 95,
+      "base_wrong_subset": 0.6631578947368421
+    },
+    "sham": {
+      "base_right_n": 33,
+      "base_right_subset": 0.5151515151515151,
+      "base_wrong_n": 95,
+      "base_wrong_subset": 0.09473684210526316
+    }
+  },
+  "train_filter": "all",
+  "train_result": {
+    "host_grads_all_none": true,
+    "host_mutated": false,
+    "loss": 0.029351765289902687,
+    "socket_grad_nonzero": true,
+    "steps": 300
+  },
+  "trainer": "ce_e2e",
+  "verdict": "HOLD",
+  "wall_time_s": 43.58353452500887
+}

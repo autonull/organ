@@ -1,0 +1,49 @@
+{
+  "base_accuracy": 0.59375,
+  "base_right_subset": 0.59375,
+  "cli_verify": "organforge verify: OK \u2014 sealed bundle at 'artifacts/todo8/t2_service/qwen2.5_gpu/workspace/db.sqlite'",
+  "format": "organforge-service-impact-v1",
+  "gated_fires": 512,
+  "invariants": {
+    "base_mut_zero": true,
+    "bit_identical_revert": true,
+    "gate_threshold_matches_routing": true,
+    "gradient_isolation": true,
+    "revert_ok": true,
+    "zero_init_noop": true
+  },
+  "lift": 0.240234375,
+  "manifest_hash": "305ad2d1fc6980d7",
+  "n_eval_items": 512,
+  "organ_accuracy": 0.833984375,
+  "paired": {
+    "accuracy_diff": 0.240234,
+    "alpha": 0.01,
+    "base_accuracy": 0.59375,
+    "discordant_base_right_treatment_wrong": 19,
+    "discordant_base_wrong_treatment_right": 142,
+    "mcnemar_exact_p": 0.0,
+    "n": 512,
+    "net_corrected_items": 123,
+    "significant": true,
+    "treatment_accuracy": 0.833984
+  },
+  "receipt_verified": true,
+  "train": {
+    "canonical": true,
+    "host_grads_all_none": true,
+    "host_mutated": false,
+    "loss": 0.31750624999403954,
+    "organ_id": "service-agnews",
+    "prototype_width": 896,
+    "skill_id": "hf_public_agnews_instruct",
+    "socket_grad_nonzero": true,
+    "status": "done",
+    "steps": 300,
+    "trainer": "ce_e2e",
+    "zero_init_noop": true
+  },
+  "verdict": "PASS",
+  "wall_time_s": 329.4960627555847,
+  "workspace_db": "artifacts/todo8/t2_service/qwen2.5_gpu/workspace/db.sqlite"
+}

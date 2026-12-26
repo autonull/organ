@@ -1,0 +1,1106 @@
+{
+  "answer_format": {
+    "adaptation": "prompt instructions disclose answer labels/letters",
+    "format": "single-letter A=World B=Sports C=Business D=Sci/Tech"
+  },
+  "config": {
+    "b_init": "fixed",
+    "bus_layer": 18,
+    "conditions": [
+      "base",
+      "organ",
+      "sham",
+      "null"
+    ],
+    "device": "cuda",
+    "effect_floor": 0.1,
+    "error_probe_path": "artifacts/todo8/probes/qwen_agnews/probe.json",
+    "error_probe_threshold": 3.2617619037628174,
+    "eval_batch_size": 1,
+    "eval_split": "fresh_ood",
+    "gate_margin": null,
+    "inference_delta_scale": 10.0,
+    "injection_rule": "prefill_only",
+    "lr": 0.02,
+    "max_eval_items": null,
+    "max_new": 2,
+    "max_train_items": 512,
+    "mcnemar_alpha": 0.01,
+    "model_id": "Qwen2.5-0.5B-Instruct",
+    "model_path": "/home/me/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+    "parse_completion_only": true,
+    "prereg_path": "artifacts/todo8/t1_preregistration.md",
+    "purpose": "confirmation",
+    "rank": 8,
+    "replicate_from": null,
+    "right_zero_weight": 0.0,
+    "seeds": {
+      "dataset_order_seed": 0,
+      "generation_seed": 0,
+      "model_init_seed": 0,
+      "sham_seed": 1,
+      "socket_init_seed": 0
+    },
+    "skill_id": "hf_public_agnews_instruct",
+    "target_mode": "prefill",
+    "train_delta_scale": 2.0,
+    "train_filter": "all",
+    "train_steps": 300,
+    "trainer": "ce_e2e",
+    "use_chat_template": true
+  },
+  "error_probe": {
+    "path": "artifacts/todo8/probes/qwen_agnews/probe.json",
+    "sha256": "ace28103118b5a4bc4349393428f62075e904cd75254c77708daec6aa94c7a97",
+    "threshold": 3.2617619037628174
+  },
+  "eval_split": "fresh_ood",
+  "format": "organforge-experiment-v1",
+  "injection_rule": "prefill_only",
+  "items": [
+    {
+      "hash": "6d632d3bab55c2c90c8ffb23b7379cb61f09702331007149d1b02b506b5dcda7",
+      "id": "agnews-fresh_ood-0048"
+    },
+    {
+      "hash": "7968c69e33e642b7bdde3d1a83561b3cde3f2a6be6800bc4207d74a5c9139ac2",
+      "id": "agnews-fresh_ood-0043"
+    },
+    {
+      "hash": "663083f3a9f79b896507d4bfbf9e04e65dd978f91ea55f18b37b6dc8c1137dfa",
+      "id": "agnews-fresh_ood-0108"
+    },
+    {
+      "hash": "8f1f8c16d4d2186ff3eac0d9c3f81d18c02dc75c2e29ae2336b6845be19cf397",
+      "id": "agnews-fresh_ood-0072"
+    },
+    {
+      "hash": "40178f07c1e0a27ee09827103c2823dec0159e24478d425f4da8832ecf91c44e",
+      "id": "agnews-fresh_ood-0029"
+    },
+    {
+      "hash": "72d987377c7412897e3ede49e52dbd9707ac90a8f3d4f7a75bd4528c1d91c0a4",
+      "id": "agnews-fresh_ood-0014"
+    },
+    {
+      "hash": "5620fbdb473838b0515a25f517563cd8bdbf5106b450cf2f8062f79c54902dc9",
+      "id": "agnews-fresh_ood-0054"
+    },
+    {
+      "hash": "c2fb7a075cdf0a0043d13b41cba73d95d6e930bed4296e7618e737006917462d",
+      "id": "agnews-fresh_ood-0023"
+    },
+    {
+      "hash": "32cb83e4c45089332f248d08fe5fb571a08cc048c73d969b7f2058bcd6b98a32",
+      "id": "agnews-fresh_ood-0124"
+    },
+    {
+      "hash": "fbf3fd094fc29aa0ff3ead70fa18048457670059dafd0cbc06774cafbb4dc8b9",
+      "id": "agnews-fresh_ood-0094"
+    },
+    {
+      "hash": "32c517c057d8ee9fbfe2d5c8da389447c283d8b2ce64917ad1988783eaab56ee",
+      "id": "agnews-fresh_ood-0010"
+    },
+    {
+      "hash": "a838754e9563986967723cc33e4bbf95d6a88434a5e560b25ec94299ba4e74f4",
+      "id": "agnews-fresh_ood-0044"
+    },
+    {
+      "hash": "c3fd85c15a69b112f85ec9ede727e5449b4d909ceeeb6afb89db71f2b760db0f",
+      "id": "agnews-fresh_ood-0003"
+    },
+    {
+      "hash": "6573a07f314a502fde7775f5b82ec694e6bdf6158826dc54045540f48c97009f",
+      "id": "agnews-fresh_ood-0049"
+    },
+    {
+      "hash": "dd6c0411cd1f15178179d26863429d33ce627e4422efa06326e535dd3e19cfc8",
+      "id": "agnews-fresh_ood-0083"
+    },
+    {
+      "hash": "6862421e5e9346a04f7837a34881c36de9c3baaeb586ea9a970e6caa79d21318",
+      "id": "agnews-fresh_ood-0111"
+    },
+    {
+      "hash": "f2b6b6d506357a67b463544d910e693defdeef6fe9937c8873c8dae35e32f2e3",
+      "id": "agnews-fresh_ood-0016"
+    },
+    {
+      "hash": "b4e6a180e4975841aeb1f3197bf5c6501c73bbe9665b4a28de86676900db598d",
+      "id": "agnews-fresh_ood-0095"
+    },
+    {
+      "hash": "5d9508fccfdb6ac52b147a66dc0174f1c770acab35431c1b988cc5d1a92fd53c",
+      "id": "agnews-fresh_ood-0107"
+    },
+    {
+      "hash": "f0dcf114700bb4309f632a8ec8076f68bda3043b51d9898b3d295c7be8f7d9e8",
+      "id": "agnews-fresh_ood-0101"
+    },
+    {
+      "hash": "a83ba3f0365ec9923b8e96f2a74e2333413a57d7a69ef9bdb19f3bb28f332dec",
+      "id": "agnews-fresh_ood-0110"
+    },
+    {
+      "hash": "7711f888dc61d62240d0ba1ebaa5695cdb1c6f3cc119f8851ffdab43802f8625",
+      "id": "agnews-fresh_ood-0022"
+    },
+    {
+      "hash": "895abd750f4bd3f81a73d6ec1003bc021cba45144871ec8aaf74f6f093134f4f",
+      "id": "agnews-fresh_ood-0004"
+    },
+    {
+      "hash": "ce9dcfc8dd3d6f0f6c21950f3ae4a5bdac3fb88de5674ac8288e61dbfb4f8f31",
+      "id": "agnews-fresh_ood-0126"
+    },
+    {
+      "hash": "eb1ce8d378c88f3cb8c8efd07854bad8b5601b7b2d65a47e9bc9c9300b6ea4d2",
+      "id": "agnews-fresh_ood-0025"
+    },
+    {
+      "hash": "1e9baf90cfb830620679b865417d74b546a8d36c1f6483e5466f7dd7e725f3c9",
+      "id": "agnews-fresh_ood-0002"
+    },
+    {
+      "hash": "ff83ba27195ea4faa9c54d271a444f569047375f2648b1386c0a198efa5826ed",
+      "id": "agnews-fresh_ood-0076"
+    },
+    {
+      "hash": "65345b4ca7ece8b49cc68956f730bd496439425e0ba569d07e67418a9b3ceff5",
+      "id": "agnews-fresh_ood-0067"
+    },
+    {
+      "hash": "dfa7b011aa0f1d1fe30c9ac1f67e815cf0ff88b1f27b8b11ddc3bedef4de12cd",
+      "id": "agnews-fresh_ood-0046"
+    },
+    {
+      "hash": "fab3a462df2ad00447016c7b864e903fa12e4db097b5b8aa26d2a2645b079690",
+      "id": "agnews-fresh_ood-0052"
+    },
+    {
+      "hash": "2617e9da97ceb850467362008a55d55fd180e1efa1e784e78216ed89d26e8c68",
+      "id": "agnews-fresh_ood-0075"
+    },
+    {
+      "hash": "a6a554f634242965f6e8b65e18cc39621ad4f38137796d98852c85f990f7e37a",
+      "id": "agnews-fresh_ood-0085"
+    },
+    {
+      "hash": "da3e103139a341b597ef8acc239ecd8019a7454764a8e90a2f4aac926389d1e3",
+      "id": "agnews-fresh_ood-0089"
+    },
+    {
+      "hash": "31d97ccd259b1c9d7399e61dd8491f6bdcba35abc6933d365dc3307e054288b2",
+      "id": "agnews-fresh_ood-0112"
+    },
+    {
+      "hash": "8c161f5b3a41584b28c739fb72bf8db2bba682389ed56066291db656ad2dba68",
+      "id": "agnews-fresh_ood-0086"
+    },
+    {
+      "hash": "1c7ab4be99727dd9ff9e83a92c5665612196f4222515d43d0fa063776149010a",
+      "id": "agnews-fresh_ood-0015"
+    },
+    {
+      "hash": "16133369aca719d26aab9e0dc3e408a9995ffeda34576373c0490a259dac65e7",
+      "id": "agnews-fresh_ood-0057"
+    },
+    {
+      "hash": "02c17d215c4f42c5eb6a5ab87f29c270ad20c02f8bc2e1987a077a0b4f93432a",
+      "id": "agnews-fresh_ood-0104"
+    },
+    {
+      "hash": "80322a9cda373051bf254cc38157136de56f58608ad348472ae74f3a63fc03ee",
+      "id": "agnews-fresh_ood-0058"
+    },
+    {
+      "hash": "617e01d507b4f39cd856aceb192a8ffe25044bd5a45316f2a6e6a02ab5dc3b9f",
+      "id": "agnews-fresh_ood-0091"
+    },
+    {
+      "hash": "ead6708acfb5f5063f65d9998b1a4c0a2933ba82064ce26aeabe9be548f8600a",
+      "id": "agnews-fresh_ood-0050"
+    },
+    {
+      "hash": "b48b834e0637dad361980202042bdd3a66eafc052f7cdb5ec9f2988283e32999",
+      "id": "agnews-fresh_ood-0037"
+    },
+    {
+      "hash": "3e2fb935700818a60322fa0ded14c72f9f04c489eea64f0fc7b4fbd0696a32ba",
+      "id": "agnews-fresh_ood-0047"
+    },
+    {
+      "hash": "e4865d4ea4419aeb3eb4a865369c0a9c311dbc8e9584013ba6faf90b2b33c6b8",
+      "id": "agnews-fresh_ood-0115"
+    },
+    {
+      "hash": "13b95b1e0c3e4aa82989dcd0957306e886d37668980dbedfc6ba977085d45ca7",
+      "id": "agnews-fresh_ood-0013"
+    },
+    {
+      "hash": "81afd7197856fb1765ec214df3f5dc211c2618220f805a61e6d446c6902ee49d",
+      "id": "agnews-fresh_ood-0084"
+    },
+    {
+      "hash": "f4f0eaebe38b78a4572d44f20f4bc8b94bb5a3c54f6113e1c851d25b2b9f6a94",
+      "id": "agnews-fresh_ood-0021"
+    },
+    {
+      "hash": "537f9d3363197e1bf9f9b95c621d8fbd7e74cef172df012113c012dbfcb8dc0c",
+      "id": "agnews-fresh_ood-0120"
+    },
+    {
+      "hash": "f77b2a760131c3100f3d0636c1964e3a23cf2c7a92c5cce0bf9061f8c2701de8",
+      "id": "agnews-fresh_ood-0099"
+    },
+    {
+      "hash": "e6027842d504f459316c954f703a2da1f648f8917fa6226e7285b50d03fc95c3",
+      "id": "agnews-fresh_ood-0088"
+    },
+    {
+      "hash": "57007bdae389bd193b1dfc74fd688cabbe65715b248a4545f85c1776e760aef7",
+      "id": "agnews-fresh_ood-0118"
+    },
+    {
+      "hash": "e9b588b119380662e5a4fe2cefe71cd5e2ccb42a40aecc386636f7ae177ff287",
+      "id": "agnews-fresh_ood-0035"
+    },
+    {
+      "hash": "cd51d3f0523c0875879a0451072accce64c2f1d7b783591cee1c253fbe6dad85",
+      "id": "agnews-fresh_ood-0019"
+    },
+    {
+      "hash": "4a021a53c237e7b38101a130bc5173f225bc25ce215da2b18fede0b731b1e4a7",
+      "id": "agnews-fresh_ood-0006"
+    },
+    {
+      "hash": "cb12c2a03431dfba8745f9e95a6dd6ae8e07182dab9936688960e5416453153d",
+      "id": "agnews-fresh_ood-0069"
+    },
+    {
+      "hash": "8ef65eab1568cec74063a767390057c05bcfc815498bc1b58b45fafbdc89d2c8",
+      "id": "agnews-fresh_ood-0103"
+    },
+    {
+      "hash": "98a57c1338343ee52165b9bc367d2bc67fcc03972a2c6dcc0649da93346483a4",
+      "id": "agnews-fresh_ood-0080"
+    },
+    {
+      "hash": "b16aaf1284c0ce0458c9809e8501bddde61ebfb4c12e0297af97883f7430b2a5",
+      "id": "agnews-fresh_ood-0020"
+    },
+    {
+      "hash": "b1737c4d58ef5fb58987c37894de22a5fccf94dd0a0fc403ba74d569b2f76e2b",
+      "id": "agnews-fresh_ood-0059"
+    },
+    {
+      "hash": "7cb750b52f7fe908c9de912fe08fda932293ab3540f86ac90c4f9068172b034c",
+      "id": "agnews-fresh_ood-0123"
+    },
+    {
+      "hash": "eda1a90b2fa0e9fe4f63f08729d6ed006dce6b19803e85cdd9eba6fc6602adc4",
+      "id": "agnews-fresh_ood-0121"
+    },
+    {
+      "hash": "ad0bfe0a2a950c7af48112dcd36e43d041d118177be020067b5a097982c2c1e0",
+      "id": "agnews-fresh_ood-0034"
+    },
+    {
+      "hash": "904757f04f9f5ab54b6aa32fb2284f5f63987b8f1520a21672aa6365f82121c3",
+      "id": "agnews-fresh_ood-0073"
+    },
+    {
+      "hash": "5501c791a503c650726b96608148965b2a619063faeb0f7742552ed990aea16b",
+      "id": "agnews-fresh_ood-0127"
+    },
+    {
+      "hash": "e3286f8e8727e2b62dab0389fc90af4c2d1fbbc673b4c8e4c10de3e23177a51d",
+      "id": "agnews-fresh_ood-0030"
+    },
+    {
+      "hash": "88e2a30693d355074fa8cc971f0c45670baa03809c07a328c6142b6eb8243c26",
+      "id": "agnews-fresh_ood-0028"
+    },
+    {
+      "hash": "aa1a92c93815b2eb813d902bc2e7da8ec2ac88398e7b6be8db2c865f40f8eddd",
+      "id": "agnews-fresh_ood-0024"
+    },
+    {
+      "hash": "45709f9defa27d3ca9c83971b4cdbdd32c7485b77d9fc386bda9482005d42521",
+      "id": "agnews-fresh_ood-0008"
+    },
+    {
+      "hash": "811a7dad2b3fa4f2ffae1d9785ff9cb14dadfe1e6548b26b591064f011efac56",
+      "id": "agnews-fresh_ood-0041"
+    },
+    {
+      "hash": "1f613569933ddfe5c6bf019eacc665bce353ea651747ad966319276056293669",
+      "id": "agnews-fresh_ood-0031"
+    },
+    {
+      "hash": "7db0df3494f082616813c29ccfc4f22bd6b6a9c46fb5de16ca8f509a064ffd97",
+      "id": "agnews-fresh_ood-0092"
+    },
+    {
+      "hash": "d8a1bb02c335e3d8aa934cbeef33576a6bee27803d99db6064864501334466f2",
+      "id": "agnews-fresh_ood-0063"
+    },
+    {
+      "hash": "5e70d2c9f9f7611db2060565e3e6f8122bb48ad2350439cf50dbc11e6b922a1a",
+      "id": "agnews-fresh_ood-0000"
+    },
+    {
+      "hash": "2734ba19fe51d7dcae4d639d71850e2b0e4710deee216022de8c93735ef42867",
+      "id": "agnews-fresh_ood-0119"
+    },
+    {
+      "hash": "ac68f74dd86fa75c685ddd1ba78e57215673a156dbb8cbd2138de0ac0d500c17",
+      "id": "agnews-fresh_ood-0011"
+    },
+    {
+      "hash": "b5eaef05bb7c538826966428cc42f8e18ef5b79b5a30825e92883782bf8ca393",
+      "id": "agnews-fresh_ood-0001"
+    },
+    {
+      "hash": "f95bf83b384962b295b822dd4b8c7cfea7a75d8552e0aa138308aa1cbb051160",
+      "id": "agnews-fresh_ood-0082"
+    },
+    {
+      "hash": "42cc84ce14019f8a7ad8f91fd1dba5386cc8eb0bb99d5ef654530fe936549201",
+      "id": "agnews-fresh_ood-0007"
+    },
+    {
+      "hash": "721f6fad35c51434febe6ab378351e9607ca7e05342b27c4426e8f97a92f0378",
+      "id": "agnews-fresh_ood-0122"
+    },
+    {
+      "hash": "5210f3982011ea0be02b4285a3f1960e0391405abcadaf5e12f0e0bed81e84ef",
+      "id": "agnews-fresh_ood-0066"
+    },
+    {
+      "hash": "946a008d49bf78a1267675ee40207f1406c305e453731d18a39d567b3f21190f",
+      "id": "agnews-fresh_ood-0056"
+    },
+    {
+      "hash": "9e117806d3b44cd16c3c646e4b66f19b4582afd7a82466390fbf01244a90d837",
+      "id": "agnews-fresh_ood-0114"
+    },
+    {
+      "hash": "cb633987609903bbc201f1ab11dbcfd01752042affd3b4ee4f3415701f99df24",
+      "id": "agnews-fresh_ood-0070"
+    },
+    {
+      "hash": "cb2f153b02e000ec9fa849b2254492e33a4cbb32768a0143675f81a107c29141",
+      "id": "agnews-fresh_ood-0026"
+    },
+    {
+      "hash": "b78507e628025fcb72113bf868f27dcc7da5de24b7dd6cc31c845c35a863bac5",
+      "id": "agnews-fresh_ood-0081"
+    },
+    {
+      "hash": "950d0a19f4a842c08932446c1b714bf5b66b37498d3a45d67151067a7a092618",
+      "id": "agnews-fresh_ood-0078"
+    },
+    {
+      "hash": "b4128810d88ea37a116512381a1f4cf4eb4260cde790c8c14d8923080a1ac5ee",
+      "id": "agnews-fresh_ood-0040"
+    },
+    {
+      "hash": "bd8f5fbf30ba1a341d9b7d380da1c565f09cac8d72e7a5ec01078fc4016cdd12",
+      "id": "agnews-fresh_ood-0055"
+    },
+    {
+      "hash": "ef4acc2bffc16da52035bd6986b0e4bbe147ef8649d55511db3f8448c01f87cf",
+      "id": "agnews-fresh_ood-0125"
+    },
+    {
+      "hash": "1e1ee70226b62835e7d7ca78d97c5928b2576b7bc0bd6fc71ff288768d3e7dfb",
+      "id": "agnews-fresh_ood-0116"
+    },
+    {
+      "hash": "9d9f844ca035cd5b8c354d089679b2ef97d17f37c4abfff2c9dd2d83a71bc080",
+      "id": "agnews-fresh_ood-0071"
+    },
+    {
+      "hash": "e8b0e401a0a640081d50c138f08767010c89a8e5fb971962c4a80fa3ca371d6f",
+      "id": "agnews-fresh_ood-0060"
+    },
+    {
+      "hash": "bbe66836dee1e4160670bbbe05203b5525c9af69e05ebf01acfe39a682d09353",
+      "id": "agnews-fresh_ood-0042"
+    },
+    {
+      "hash": "197a731f794f915d6894bee1645256cd7180f09426644e27aecf44ec2956ef55",
+      "id": "agnews-fresh_ood-0087"
+    },
+    {
+      "hash": "0848f886ea18ad7a49dd8fa5fba92ea9baca90d4c1d0a348972acf2779c8a9cc",
+      "id": "agnews-fresh_ood-0009"
+    },
+    {
+      "hash": "066d088b42f880b1ad5d2d87c3974c1928d8402994557ee4887876d554dab576",
+      "id": "agnews-fresh_ood-0093"
+    },
+    {
+      "hash": "9d78022fea109a7d95ac3519bb3ead6a201c5a38f6b82aac02ecb722a456dcfb",
+      "id": "agnews-fresh_ood-0105"
+    },
+    {
+      "hash": "582544d654472e61ffc63e73562931bc109295c5306fd3c399f7df0e9ebe62c8",
+      "id": "agnews-fresh_ood-0039"
+    },
+    {
+      "hash": "699d5e08f885803511c20babd2058fa21a48c41ee3989cf1284fea665a541f21",
+      "id": "agnews-fresh_ood-0018"
+    },
+    {
+      "hash": "40026229549c946a02e22dfea6ac54a982bd15a15d07dc14c7e86b8238fe447c",
+      "id": "agnews-fresh_ood-0077"
+    },
+    {
+      "hash": "0fe38d29486b95d17013f07627bd5d68debb5eb41d7a434b4a28024333c12446",
+      "id": "agnews-fresh_ood-0090"
+    },
+    {
+      "hash": "e7d2f4245fe4c484a1e0660f5e292421c338bdcb888cc62c195e16784a5b96f0",
+      "id": "agnews-fresh_ood-0068"
+    },
+    {
+      "hash": "7c902382a08d0900440ea55d0450cecf9209fabc982fd20a2aad4f30d6985420",
+      "id": "agnews-fresh_ood-0032"
+    },
+    {
+      "hash": "65c6bc45aac96a8041b7da38649ce6e49d3371b2b045ba3201634047fd6c11e5",
+      "id": "agnews-fresh_ood-0102"
+    },
+    {
+      "hash": "defb0eb0ad0c30ea5a70de41fcdc7ca634259e7374caad2852a1313eea29c880",
+      "id": "agnews-fresh_ood-0079"
+    },
+    {
+      "hash": "2da7df7e6412f4ad2c03d8ca524a06644f9a9fb832223f7a2efeba9b5c378140",
+      "id": "agnews-fresh_ood-0012"
+    },
+    {
+      "hash": "0717bf30f40fda591bb56bea9852b2893e89cca010527bbd3710f6e67a665866",
+      "id": "agnews-fresh_ood-0096"
+    },
+    {
+      "hash": "7a54adcc3adf142164ef4096cf97b4136cb382a3df04e66288a31b52fdeee8e1",
+      "id": "agnews-fresh_ood-0109"
+    },
+    {
+      "hash": "41315037fafe7c263a6092507c3a5d77efb8935f1797170c45293e451e9b7048",
+      "id": "agnews-fresh_ood-0036"
+    },
+    {
+      "hash": "4cf468361fcdf095b29e5f2dd9f4cebeb1ac6d0d1ba429374261a12cb95aaad9",
+      "id": "agnews-fresh_ood-0017"
+    },
+    {
+      "hash": "753b364a5ea48c8804a20a16be13a410de08017c37afcc56144cfcca0e7480a7",
+      "id": "agnews-fresh_ood-0064"
+    },
+    {
+      "hash": "01c943b2fb845747ce0b903c697be0552ebf500f07da686c1872726c89939e59",
+      "id": "agnews-fresh_ood-0027"
+    },
+    {
+      "hash": "9a0e0b0502614d90fbdc33480a12a70ecf243b142fb3f7917ae1685e19584b3b",
+      "id": "agnews-fresh_ood-0074"
+    },
+    {
+      "hash": "d1cee1121efb88b3c18d7ad92dd10a874e169fbca5d1e1ccf017aead77146681",
+      "id": "agnews-fresh_ood-0045"
+    },
+    {
+      "hash": "87c5bbb32e512b19103998612d58f82a1cf3d3d0dc65f967745a2168be357fed",
+      "id": "agnews-fresh_ood-0061"
+    },
+    {
+      "hash": "5fa91ef7556292bb112ad736986ea884c2b07eb16912a3222d3ee0f3a73f2603",
+      "id": "agnews-fresh_ood-0038"
+    },
+    {
+      "hash": "e7d5d8a992e886757ed97733943c3194bce5f828e08e52742d5fc54ee78aa32e",
+      "id": "agnews-fresh_ood-0106"
+    },
+    {
+      "hash": "b47d6d9a31b7dca9cba04a39552aa42fa344495ebf234596cc2a2defe0334087",
+      "id": "agnews-fresh_ood-0100"
+    },
+    {
+      "hash": "2113abcfec62381b760c456cf918d9de14198a30d6abb6ce526694e05ef036f7",
+      "id": "agnews-fresh_ood-0117"
+    },
+    {
+      "hash": "2d44c211f5d920251faaa9a0757abdb4727ed2f946239dd77bcbec3f2138ce00",
+      "id": "agnews-fresh_ood-0051"
+    },
+    {
+      "hash": "98a2ff91b8eae2044047072fd6c3601471027bd60e155743c56bc5e5a2a09fec",
+      "id": "agnews-fresh_ood-0062"
+    },
+    {
+      "hash": "55acd3f8d104f8b8b48d8232c053cd26ae01d51152dedc31f4384624e0f01480",
+      "id": "agnews-fresh_ood-0065"
+    },
+    {
+      "hash": "d10ea117692090c758afae70c745c99e3e83722b75d8eb242d35b93d508beb04",
+      "id": "agnews-fresh_ood-0033"
+    },
+    {
+      "hash": "ea7ad65a3d4abe93574dea55725e33ad94b0daffa68d1b08319bffd150c99f2e",
+      "id": "agnews-fresh_ood-0005"
+    },
+    {
+      "hash": "db7f54a25112a02dc6114be64208ec42e3a378de09caaf3988199ad01fa73246",
+      "id": "agnews-fresh_ood-0053"
+    },
+    {
+      "hash": "a1e0d7a10cceff7bdfc4db75b3943ccfd4aa11b02cd3227b3940165a63d057b8",
+      "id": "agnews-fresh_ood-0113"
+    },
+    {
+      "hash": "32894ec9587a5bdd33f1770336da242f68652a8ea826bb6f365525c126d39e94",
+      "id": "agnews-fresh_ood-0097"
+    },
+    {
+      "hash": "44f683bc258afecd4d0fa91037bef0c03e4b07c780030348819ca84ed20adaa8",
+      "id": "agnews-fresh_ood-0098"
+    }
+  ],
+  "model_fingerprint": "b3fc8ee06fb252f8ac31b7499404d13e938acfe8d0e3e82f55c4f2a737cc1c16",
+  "model_id": "Qwen2.5-0.5B-Instruct",
+  "model_path": "/home/me/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+  "preregistration": {
+    "path": "artifacts/todo8/t1_preregistration.md",
+    "sha256": "9e1d3069a77eb4b8c9184be485594428ebb7f9870cff1d9d45d4c9381edff54f"
+  },
+  "purpose": "confirmation",
+  "seed_roles": {
+    "dataset_order_seed": 0,
+    "generation_seed": 0,
+    "model_init_seed": 0,
+    "sham_seed": 1,
+    "socket_init_seed": 0
+  },
+  "skill_id": "hf_public_agnews_instruct",
+  "target_mode": "prefill",
+  "train_item_ids": [
+    "agnews-train-0370",
+    "agnews-train-0026",
+    "agnews-train-0153",
+    "agnews-train-0116",
+    "agnews-train-0366",
+    "agnews-train-0378",
+    "agnews-train-0331",
+    "agnews-train-0067",
+    "agnews-train-0475",
+    "agnews-train-0256",
+    "agnews-train-0208",
+    "agnews-train-0232",
+    "agnews-train-0369",
+    "agnews-train-0165",
+    "agnews-train-0502",
+    "agnews-train-0380",
+    "agnews-train-0131",
+    "agnews-train-0429",
+    "agnews-train-0125",
+    "agnews-train-0317",
+    "agnews-train-0024",
+    "agnews-train-0372",
+    "agnews-train-0216",
+    "agnews-train-0285",
+    "agnews-train-0056",
+    "agnews-train-0017",
+    "agnews-train-0073",
+    "agnews-train-0186",
+    "agnews-train-0134",
+    "agnews-train-0103",
+    "agnews-train-0295",
+    "agnews-train-0098",
+    "agnews-train-0192",
+    "agnews-train-0506",
+    "agnews-train-0478",
+    "agnews-train-0318",
+    "agnews-train-0446",
+    "agnews-train-0203",
+    "agnews-train-0044",
+    "agnews-train-0335",
+    "agnews-train-0062",
+    "agnews-train-0188",
+    "agnews-train-0100",
+    "agnews-train-0488",
+    "agnews-train-0068",
+    "agnews-train-0371",
+    "agnews-train-0157",
+    "agnews-train-0283",
+    "agnews-train-0090",
+    "agnews-train-0084",
+    "agnews-train-0109",
+    "agnews-train-0269",
+    "agnews-train-0262",
+    "agnews-train-0118",
+    "agnews-train-0027",
+    "agnews-train-0297",
+    "agnews-train-0127",
+    "agnews-train-0136",
+    "agnews-train-0450",
+    "agnews-train-0064",
+    "agnews-train-0364",
+    "agnews-train-0058",
+    "agnews-train-0129",
+    "agnews-train-0108",
+    "agnews-train-0139",
+    "agnews-train-0205",
+    "agnews-train-0001",
+    "agnews-train-0237",
+    "agnews-train-0448",
+    "agnews-train-0028",
+    "agnews-train-0263",
+    "agnews-train-0219",
+    "agnews-train-0462",
+    "agnews-train-0511",
+    "agnews-train-0174",
+    "agnews-train-0469",
+    "agnews-train-0440",
+    "agnews-train-0403",
+    "agnews-train-0345",
+    "agnews-train-0354",
+    "agnews-train-0196",
+    "agnews-train-0508",
+    "agnews-train-0501",
+    "agnews-train-0415",
+    "agnews-train-0376",
+    "agnews-train-0015",
+    "agnews-train-0341",
+    "agnews-train-0259",
+    "agnews-train-0307",
+    "agnews-train-0184",
+    "agnews-train-0254",
+    "agnews-train-0195",
+    "agnews-train-0359",
+    "agnews-train-0177",
+    "agnews-train-0348",
+    "agnews-train-0213",
+    "agnews-train-0292",
+    "agnews-train-0130",
+    "agnews-train-0291",
+    "agnews-train-0105",
+    "agnews-train-0146",
+    "agnews-train-0022",
+    "agnews-train-0238",
+    "agnews-train-0453",
+    "agnews-train-0319",
+    "agnews-train-0444",
+    "agnews-train-0233",
+    "agnews-train-0014",
+    "agnews-train-0302",
+    "agnews-train-0211",
+    "agnews-train-0231",
+    "agnews-train-0340",
+    "agnews-train-0167",
+    "agnews-train-0329",
+    "agnews-train-0236",
+    "agnews-train-0379",
+    "agnews-train-0493",
+    "agnews-train-0176",
+    "agnews-train-0476",
+    "agnews-train-0150",
+    "agnews-train-0306",
+    "agnews-train-0311",
+    "agnews-train-0043",
+    "agnews-train-0365",
+    "agnews-train-0091",
+    "agnews-train-0447",
+    "agnews-train-0164",
+    "agnews-train-0481",
+    "agnews-train-0235",
+    "agnews-train-0480",
+    "agnews-train-0038",
+    "agnews-train-0303",
+    "agnews-train-0002",
+    "agnews-train-0387",
+    "agnews-train-0420",
+    "agnews-train-0053",
+    "agnews-train-0383",
+    "agnews-train-0137",
+    "agnews-train-0390",
+    "agnews-train-0491",
+    "agnews-train-0117",
+    "agnews-train-0199",
+    "agnews-train-0393",
+    "agnews-train-0093",
+    "agnews-train-0247",
+    "agnews-train-0142",
+    "agnews-train-0210",
+    "agnews-train-0052",
+    "agnews-train-0442",
+    "agnews-train-0010",
+    "agnews-train-0004",
+    "agnews-train-0168",
+    "agnews-train-0039",
+    "agnews-train-0352",
+    "agnews-train-0088",
+    "agnews-train-0289",
+    "agnews-train-0034",
+    "agnews-train-0065",
+    "agnews-train-0284",
+    "agnews-train-0115",
+    "agnews-train-0070",
+    "agnews-train-0005",
+    "agnews-train-0287",
+    "agnews-train-0160",
+    "agnews-train-0101",
+    "agnews-train-0121",
+    "agnews-train-0281",
+    "agnews-train-0439",
+    "agnews-train-0487",
+    "agnews-train-0077",
+    "agnews-train-0473",
+    "agnews-train-0274",
+    "agnews-train-0498",
+    "agnews-train-0030",
+    "agnews-train-0202",
+    "agnews-train-0025",
+    "agnews-train-0156",
+    "agnews-train-0206",
+    "agnews-train-0277",
+    "agnews-train-0270",
+    "agnews-train-0187",
+    "agnews-train-0054",
+    "agnews-train-0201",
+    "agnews-train-0080",
+    "agnews-train-0194",
+    "agnews-train-0173",
+    "agnews-train-0221",
+    "agnews-train-0003",
+    "agnews-train-0503",
+    "agnews-train-0185",
+    "agnews-train-0021",
+    "agnews-train-0251",
+    "agnews-train-0454",
+    "agnews-train-0485",
+    "agnews-train-0400",
+    "agnews-train-0012",
+    "agnews-train-0119",
+    "agnews-train-0490",
+    "agnews-train-0083",
+    "agnews-train-0126",
+    "agnews-train-0009",
+    "agnews-train-0323",
+    "agnews-train-0193",
+    "agnews-train-0351",
+    "agnews-train-0504",
+    "agnews-train-0367",
+    "agnews-train-0135",
+    "agnews-train-0253",
+    "agnews-train-0265",
+    "agnews-train-0220",
+    "agnews-train-0381",
+    "agnews-train-0389",
+    "agnews-train-0362",
+    "agnews-train-0356",
+    "agnews-train-0330",
+    "agnews-train-0432",
+    "agnews-train-0467",
+    "agnews-train-0397",
+    "agnews-train-0484",
+    "agnews-train-0225",
+    "agnews-train-0299",
+    "agnews-train-0427",
+    "agnews-train-0346",
+    "agnews-train-0385",
+    "agnews-train-0505",
+    "agnews-train-0145",
+    "agnews-train-0172",
+    "agnews-train-0224",
+    "agnews-train-0463",
+    "agnews-train-0326",
+    "agnews-train-0114",
+    "agnews-train-0417",
+    "agnews-train-0057",
+    "agnews-train-0468",
+    "agnews-train-0264",
+    "agnews-train-0085",
+    "agnews-train-0178",
+    "agnews-train-0049",
+    "agnews-train-0152",
+    "agnews-train-0438",
+    "agnews-train-0333",
+    "agnews-train-0355",
+    "agnews-train-0212",
+    "agnews-train-0106",
+    "agnews-train-0191",
+    "agnews-train-0314",
+    "agnews-train-0079",
+    "agnews-train-0255",
+    "agnews-train-0033",
+    "agnews-train-0474",
+    "agnews-train-0339",
+    "agnews-train-0396",
+    "agnews-train-0228",
+    "agnews-train-0242",
+    "agnews-train-0151",
+    "agnews-train-0288",
+    "agnews-train-0441",
+    "agnews-train-0180",
+    "agnews-train-0246",
+    "agnews-train-0425",
+    "agnews-train-0069",
+    "agnews-train-0143",
+    "agnews-train-0334",
+    "agnews-train-0375",
+    "agnews-train-0040",
+    "agnews-train-0234",
+    "agnews-train-0275",
+    "agnews-train-0078",
+    "agnews-train-0279",
+    "agnews-train-0198",
+    "agnews-train-0357",
+    "agnews-train-0159",
+    "agnews-train-0416",
+    "agnews-train-0209",
+    "agnews-train-0466",
+    "agnews-train-0006",
+    "agnews-train-0089",
+    "agnews-train-0509",
+    "agnews-train-0060",
+    "agnews-train-0482",
+    "agnews-train-0271",
+    "agnews-train-0175",
+    "agnews-train-0082",
+    "agnews-train-0081",
+    "agnews-train-0029",
+    "agnews-train-0405",
+    "agnews-train-0086",
+    "agnews-train-0240",
+    "agnews-train-0497",
+    "agnews-train-0304",
+    "agnews-train-0102",
+    "agnews-train-0321",
+    "agnews-train-0398",
+    "agnews-train-0507",
+    "agnews-train-0239",
+    "agnews-train-0257",
+    "agnews-train-0309",
+    "agnews-train-0092",
+    "agnews-train-0223",
+    "agnews-train-0179",
+    "agnews-train-0413",
+    "agnews-train-0036",
+    "agnews-train-0426",
+    "agnews-train-0384",
+    "agnews-train-0486",
+    "agnews-train-0337",
+    "agnews-train-0217",
+    "agnews-train-0421",
+    "agnews-train-0315",
+    "agnews-train-0445",
+    "agnews-train-0107",
+    "agnews-train-0245",
+    "agnews-train-0459",
+    "agnews-train-0392",
+    "agnews-train-0099",
+    "agnews-train-0011",
+    "agnews-train-0332",
+    "agnews-train-0018",
+    "agnews-train-0344",
+    "agnews-train-0189",
+    "agnews-train-0399",
+    "agnews-train-0374",
+    "agnews-train-0061",
+    "agnews-train-0395",
+    "agnews-train-0310",
+    "agnews-train-0391",
+    "agnews-train-0325",
+    "agnews-train-0483",
+    "agnews-train-0013",
+    "agnews-train-0471",
+    "agnews-train-0404",
+    "agnews-train-0273",
+    "agnews-train-0324",
+    "agnews-train-0293",
+    "agnews-train-0023",
+    "agnews-train-0343",
+    "agnews-train-0074",
+    "agnews-train-0492",
+    "agnews-train-0451",
+    "agnews-train-0218",
+    "agnews-train-0407",
+    "agnews-train-0087",
+    "agnews-train-0190",
+    "agnews-train-0112",
+    "agnews-train-0353",
+    "agnews-train-0138",
+    "agnews-train-0008",
+    "agnews-train-0433",
+    "agnews-train-0428",
+    "agnews-train-0171",
+    "agnews-train-0322",
+    "agnews-train-0402",
+    "agnews-train-0249",
+    "agnews-train-0059",
+    "agnews-train-0510",
+    "agnews-train-0431",
+    "agnews-train-0042",
+    "agnews-train-0182",
+    "agnews-train-0377",
+    "agnews-train-0328",
+    "agnews-train-0338",
+    "agnews-train-0436",
+    "agnews-train-0230",
+    "agnews-train-0140",
+    "agnews-train-0296",
+    "agnews-train-0214",
+    "agnews-train-0301",
+    "agnews-train-0382",
+    "agnews-train-0110",
+    "agnews-train-0120",
+    "agnews-train-0267",
+    "agnews-train-0141",
+    "agnews-train-0268",
+    "agnews-train-0410",
+    "agnews-train-0200",
+    "agnews-train-0349",
+    "agnews-train-0406",
+    "agnews-train-0358",
+    "agnews-train-0418",
+    "agnews-train-0019",
+    "agnews-train-0076",
+    "agnews-train-0066",
+    "agnews-train-0347",
+    "agnews-train-0045",
+    "agnews-train-0035",
+    "agnews-train-0243",
+    "agnews-train-0452",
+    "agnews-train-0336",
+    "agnews-train-0437",
+    "agnews-train-0016",
+    "agnews-train-0095",
+    "agnews-train-0096",
+    "agnews-train-0094",
+    "agnews-train-0148",
+    "agnews-train-0123",
+    "agnews-train-0294",
+    "agnews-train-0162",
+    "agnews-train-0197",
+    "agnews-train-0305",
+    "agnews-train-0419",
+    "agnews-train-0227",
+    "agnews-train-0147",
+    "agnews-train-0300",
+    "agnews-train-0408",
+    "agnews-train-0477",
+    "agnews-train-0458",
+    "agnews-train-0276",
+    "agnews-train-0434",
+    "agnews-train-0449",
+    "agnews-train-0063",
+    "agnews-train-0479",
+    "agnews-train-0149",
+    "agnews-train-0457",
+    "agnews-train-0154",
+    "agnews-train-0055",
+    "agnews-train-0250",
+    "agnews-train-0260",
+    "agnews-train-0163",
+    "agnews-train-0041",
+    "agnews-train-0046",
+    "agnews-train-0229",
+    "agnews-train-0278",
+    "agnews-train-0499",
+    "agnews-train-0072",
+    "agnews-train-0411",
+    "agnews-train-0122",
+    "agnews-train-0113",
+    "agnews-train-0290",
+    "agnews-train-0097",
+    "agnews-train-0032",
+    "agnews-train-0360",
+    "agnews-train-0166",
+    "agnews-train-0472",
+    "agnews-train-0124",
+    "agnews-train-0170",
+    "agnews-train-0423",
+    "agnews-train-0252",
+    "agnews-train-0313",
+    "agnews-train-0000",
+    "agnews-train-0320",
+    "agnews-train-0342",
+    "agnews-train-0500",
+    "agnews-train-0422",
+    "agnews-train-0363",
+    "agnews-train-0204",
+    "agnews-train-0430",
+    "agnews-train-0368",
+    "agnews-train-0047",
+    "agnews-train-0007",
+    "agnews-train-0280",
+    "agnews-train-0412",
+    "agnews-train-0031",
+    "agnews-train-0133",
+    "agnews-train-0266",
+    "agnews-train-0443",
+    "agnews-train-0226",
+    "agnews-train-0496",
+    "agnews-train-0282",
+    "agnews-train-0104",
+    "agnews-train-0327",
+    "agnews-train-0312",
+    "agnews-train-0161",
+    "agnews-train-0222",
+    "agnews-train-0181",
+    "agnews-train-0051",
+    "agnews-train-0286",
+    "agnews-train-0241",
+    "agnews-train-0169",
+    "agnews-train-0350",
+    "agnews-train-0435",
+    "agnews-train-0460",
+    "agnews-train-0037",
+    "agnews-train-0373",
+    "agnews-train-0050",
+    "agnews-train-0158",
+    "agnews-train-0075",
+    "agnews-train-0461",
+    "agnews-train-0308",
+    "agnews-train-0414",
+    "agnews-train-0361",
+    "agnews-train-0272",
+    "agnews-train-0465",
+    "agnews-train-0128",
+    "agnews-train-0409",
+    "agnews-train-0316",
+    "agnews-train-0048",
+    "agnews-train-0386",
+    "agnews-train-0489",
+    "agnews-train-0144",
+    "agnews-train-0071",
+    "agnews-train-0258",
+    "agnews-train-0111",
+    "agnews-train-0464",
+    "agnews-train-0456",
+    "agnews-train-0298",
+    "agnews-train-0183",
+    "agnews-train-0244",
+    "agnews-train-0495",
+    "agnews-train-0155",
+    "agnews-train-0424",
+    "agnews-train-0401",
+    "agnews-train-0470",
+    "agnews-train-0207",
+    "agnews-train-0248",
+    "agnews-train-0261",
+    "agnews-train-0494",
+    "agnews-train-0132",
+    "agnews-train-0020",
+    "agnews-train-0215",
+    "agnews-train-0455",
+    "agnews-train-0388",
+    "agnews-train-0394"
+  ],
+  "trainer": "ce_e2e"
+}

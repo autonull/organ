@@ -1,0 +1,161 @@
+{
+  "accuracy": {
+    "base": 0.4453125,
+    "null": 0.4453125,
+    "organ": 0.8828125,
+    "sham": 0.4453125
+  },
+  "conditions": [
+    "base",
+    "organ",
+    "sham",
+    "null"
+  ],
+  "error_probe": null,
+  "eval_split": "confirmation",
+  "gate_margin": null,
+  "injection": {
+    "base": {
+      "eligible_requests": 128,
+      "expected_injections": 0,
+      "forward_calls": 0,
+      "injections": 0,
+      "ok": true,
+      "requests": 0,
+      "skipped_calls": 0
+    },
+    "null": {
+      "eligible_requests": 128,
+      "expected_injections": 128,
+      "forward_calls": 256,
+      "injections": 128,
+      "ok": true,
+      "requests": 128,
+      "skipped_calls": 128
+    },
+    "organ": {
+      "eligible_requests": 128,
+      "expected_injections": 128,
+      "forward_calls": 256,
+      "injections": 128,
+      "ok": true,
+      "requests": 128,
+      "skipped_calls": 128
+    },
+    "sham": {
+      "eligible_requests": 128,
+      "expected_injections": 128,
+      "forward_calls": 256,
+      "injections": 128,
+      "ok": true,
+      "requests": 128,
+      "skipped_calls": 128
+    }
+  },
+  "invariants": {
+    "base_mut_zero": true,
+    "gradient_isolation": true,
+    "injection_count": true,
+    "zero_init_noop": true
+  },
+  "invariants_ok": true,
+  "lift": {
+    "null": 0.0,
+    "organ": 0.4375,
+    "sham": 0.0
+  },
+  "manifest_hash": "51137a6b82b4bedb7d4a553cc31c924d7e9a15de565a541df6744d69e0e65431",
+  "matched_lora": null,
+  "model_id": "Qwen2.5-0.5B-Instruct",
+  "n_eval_items": 128,
+  "n_train_candidates": 512,
+  "n_train_items": 512,
+  "paired_stats": {
+    "null": {
+      "accuracy_diff": 0.0,
+      "alpha": 0.05,
+      "base_accuracy": 0.445312,
+      "discordant_base_right_treatment_wrong": 0,
+      "discordant_base_wrong_treatment_right": 0,
+      "mcnemar_exact_p": 1.0,
+      "n": 128,
+      "net_corrected_items": 0,
+      "significant": false,
+      "treatment_accuracy": 0.445312
+    },
+    "organ": {
+      "accuracy_diff": 0.4375,
+      "alpha": 0.05,
+      "base_accuracy": 0.445312,
+      "discordant_base_right_treatment_wrong": 3,
+      "discordant_base_wrong_treatment_right": 59,
+      "mcnemar_exact_p": 0.0,
+      "n": 128,
+      "net_corrected_items": 56,
+      "significant": true,
+      "treatment_accuracy": 0.882812
+    },
+    "sham": {
+      "accuracy_diff": 0.0,
+      "alpha": 0.05,
+      "base_accuracy": 0.445312,
+      "discordant_base_right_treatment_wrong": 10,
+      "discordant_base_wrong_treatment_right": 10,
+      "mcnemar_exact_p": 1.0,
+      "n": 128,
+      "net_corrected_items": 0,
+      "significant": false,
+      "treatment_accuracy": 0.445312
+    }
+  },
+  "preregistration": null,
+  "purpose": "exploratory",
+  "receipt_event_id": "experiment-1",
+  "receipt_sha256": "c9f9000c2f8ff9b03ac72bf90f3031d1d1cb1263d9953d29314e2197715b6698",
+  "receipt_verified": true,
+  "seeds": {
+    "dataset_order_seed": 0,
+    "generation_seed": 0,
+    "model_init_seed": 0,
+    "sham_seed": 1,
+    "socket_init_seed": 0
+  },
+  "skill_id": "hf_public_agnews_instruct",
+  "subset_accuracy": {
+    "base": {
+      "base_right_n": 57,
+      "base_right_subset": 1.0,
+      "base_wrong_n": 71,
+      "base_wrong_subset": 0.0
+    },
+    "null": {
+      "base_right_n": 57,
+      "base_right_subset": 1.0,
+      "base_wrong_n": 71,
+      "base_wrong_subset": 0.0
+    },
+    "organ": {
+      "base_right_n": 57,
+      "base_right_subset": 0.9473684210526315,
+      "base_wrong_n": 71,
+      "base_wrong_subset": 0.8309859154929577
+    },
+    "sham": {
+      "base_right_n": 57,
+      "base_right_subset": 0.8245614035087719,
+      "base_wrong_n": 71,
+      "base_wrong_subset": 0.14084507042253522
+    }
+  },
+  "train_filter": "all",
+  "train_result": {
+    "host_grads_all_none": true,
+    "host_mutated": false,
+    "loss": 0.31750624999403954,
+    "socket_grad_nonzero": true,
+    "steps": 300
+  },
+  "trainer": "ce_e2e",
+  "verdict": "HOLD",
+  "wall_time_s": 95.58254428798682
+}

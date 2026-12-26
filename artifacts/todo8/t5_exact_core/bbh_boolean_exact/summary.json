@@ -1,0 +1,11 @@
+{
+  "accuracy": 1.0,
+  "manifest_hash": "4f735e238bb28159",
+  "n_eval_failed": 0,
+  "n_items": 58,
+  "n_parse_failed": 0,
+  "n_solved": 58,
+  "receipt_sha256": "04c089fda49f97eb529f987184399b0d202293d07d12e5349d976d88920ddc2a",
+  "receipt_verified": true,
+  "verdict": "PASS"
+}

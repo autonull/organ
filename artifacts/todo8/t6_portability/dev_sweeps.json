@@ -1,0 +1,310 @@
+{
+  "host_info": {
+    "Qwen2.5-0.5B-Instruct": {
+      "derived_bus_layer": 18,
+      "hidden_size": 896,
+      "locked_bus_layer": 18,
+      "num_hidden_layers": 24,
+      "vocab_size": 151936
+    },
+    "SmolLM2-135M-Instruct": {
+      "derived_bus_layer": 28,
+      "hidden_size": 576,
+      "locked_bus_layer": 28,
+      "num_hidden_layers": 30,
+      "vocab_size": 49152
+    }
+  },
+  "mode": "dev_sweeps",
+  "runs": [
+    {
+      "accuracy": {
+        "base": 0.2578125,
+        "null": 0.2578125,
+        "organ": 0.6484375,
+        "sham": 0.2421875
+      },
+      "bundle": "artifacts/todo8/t6_portability/rank_SmolLM2-135M-Instruct_r2/run.db",
+      "bus_layer": 28,
+      "eval_split": "heldout",
+      "invariants_ok": true,
+      "lift": 0.390625,
+      "mcnemar_p": 0.0,
+      "model_id": "SmolLM2-135M-Instruct",
+      "rank": 2,
+      "seed": 0,
+      "wall_time_s": 74.81698869902175
+    },
+    {
+      "accuracy": {
+        "base": 0.2578125,
+        "null": 0.2578125,
+        "organ": 0.6171875,
+        "sham": 0.234375
+      },
+      "bundle": "artifacts/todo8/t6_portability/rank_SmolLM2-135M-Instruct_r4/run.db",
+      "bus_layer": 28,
+      "eval_split": "heldout",
+      "invariants_ok": true,
+      "lift": 0.359375,
+      "mcnemar_p": 0.0,
+      "model_id": "SmolLM2-135M-Instruct",
+      "rank": 4,
+      "seed": 0,
+      "wall_time_s": 69.54057544498937
+    },
+    {
+      "accuracy": {
+        "base": 0.2578125,
+        "null": 0.2578125,
+        "organ": 0.5078125,
+        "sham": 0.203125
+      },
+      "bundle": "artifacts/todo8/t6_portability/rank_SmolLM2-135M-Instruct_r8/run.db",
+      "bus_layer": 28,
+      "eval_split": "heldout",
+      "invariants_ok": true,
+      "lift": 0.25,
+      "mcnemar_p": 1.4e-05,
+      "model_id": "SmolLM2-135M-Instruct",
+      "rank": 8,
+      "seed": 0,
+      "wall_time_s": 68.84866042100475
+    },
+    {
+      "accuracy": {
+        "base": 0.2578125,
+        "null": 0.2578125,
+        "organ": 0.6015625,
+        "sham": 0.0
+      },
+      "bundle": "artifacts/todo8/t6_portability/rank_SmolLM2-135M-Instruct_r16/run.db",
+      "bus_layer": 28,
+      "eval_split": "heldout",
+      "invariants_ok": true,
+      "lift": 0.34375,
+      "mcnemar_p": 5e-06,
+      "model_id": "SmolLM2-135M-Instruct",
+      "rank": 16,
+      "seed": 0,
+      "wall_time_s": 70.60673354400205
+    },
+    {
+      "accuracy": {
+        "base": 0.2578125,
+        "null": 0.2578125,
+        "organ": 0.6328125,
+        "sham": 0.1640625
+      },
+      "bundle": "artifacts/todo8/t6_portability/layer_SmolLM2-135M-Instruct_L24/run.db",
+      "bus_layer": 24,
+      "eval_split": "heldout",
+      "invariants_ok": true,
+      "lift": 0.375,
+      "mcnemar_p": 1e-06,
+      "model_id": "SmolLM2-135M-Instruct",
+      "rank": 8,
+      "seed": 0,
+      "wall_time_s": 95.49422389699612
+    },
+    {
+      "accuracy": {
+        "base": 0.2578125,
+        "null": 0.2578125,
+        "organ": 0.4375,
+        "sham": 0.234375
+      },
+      "bundle": "artifacts/todo8/t6_portability/layer_SmolLM2-135M-Instruct_L26/run.db",
+      "bus_layer": 26,
+      "eval_split": "heldout",
+      "invariants_ok": true,
+      "lift": 0.1796875,
+      "mcnemar_p": 0.013999,
+      "model_id": "SmolLM2-135M-Instruct",
+      "rank": 8,
+      "seed": 0,
+      "wall_time_s": 82.84213095597806
+    },
+    {
+      "accuracy": {
+        "base": 0.2578125,
+        "null": 0.2578125,
+        "organ": 0.5078125,
+        "sham": 0.203125
+      },
+      "bundle": "artifacts/todo8/t6_portability/layer_SmolLM2-135M-Instruct_L28/run.db",
+      "bus_layer": 28,
+      "eval_split": "heldout",
+      "invariants_ok": true,
+      "lift": 0.25,
+      "mcnemar_p": 1.4e-05,
+      "model_id": "SmolLM2-135M-Instruct",
+      "rank": 8,
+      "seed": 0,
+      "wall_time_s": 68.22841944501852
+    },
+    {
+      "accuracy": {
+        "base": 0.2578125,
+        "null": 0.2578125,
+        "organ": 0.6484375,
+        "sham": 0.2890625
+      },
+      "bundle": "artifacts/todo8/t6_portability/layer_SmolLM2-135M-Instruct_L29/run.db",
+      "bus_layer": 29,
+      "eval_split": "heldout",
+      "invariants_ok": true,
+      "lift": 0.390625,
+      "mcnemar_p": 0.0,
+      "model_id": "SmolLM2-135M-Instruct",
+      "rank": 8,
+      "seed": 0,
+      "wall_time_s": 62.379887354996754
+    },
+    {
+      "accuracy": {
+        "base": 0.6171875,
+        "null": 0.6171875,
+        "organ": 0.8046875,
+        "sham": 0.6953125
+      },
+      "bundle": "artifacts/todo8/t6_portability/rank_Qwen2p5-0p5B-Instruct_r2/run.db",
+      "bus_layer": 18,
+      "eval_split": "heldout",
+      "invariants_ok": true,
+      "lift": 0.1875,
+      "mcnemar_p": 3.9e-05,
+      "model_id": "Qwen2.5-0.5B-Instruct",
+      "rank": 2,
+      "seed": 0,
+      "wall_time_s": 92.6037366509845
+    },
+    {
+      "accuracy": {
+        "base": 0.6171875,
+        "null": 0.6171875,
+        "organ": 0.796875,
+        "sham": 0.21875
+      },
+      "bundle": "artifacts/todo8/t6_portability/rank_Qwen2p5-0p5B-Instruct_r4/run.db",
+      "bus_layer": 18,
+      "eval_split": "heldout",
+      "invariants_ok": true,
+      "lift": 0.1796875,
+      "mcnemar_p": 0.000431,
+      "model_id": "Qwen2.5-0.5B-Instruct",
+      "rank": 4,
+      "seed": 0,
+      "wall_time_s": 94.94736347201979
+    },
+    {
+      "accuracy": {
+        "base": 0.6171875,
+        "null": 0.6171875,
+        "organ": 0.8671875,
+        "sham": 0.53125
+      },
+      "bundle": "artifacts/todo8/t6_portability/rank_Qwen2p5-0p5B-Instruct_r8/run.db",
+      "bus_layer": 18,
+      "eval_split": "heldout",
+      "invariants_ok": true,
+      "lift": 0.25,
+      "mcnemar_p": 0.0,
+      "model_id": "Qwen2.5-0.5B-Instruct",
+      "rank": 8,
+      "seed": 0,
+      "wall_time_s": 93.76406203699298
+    },
+    {
+      "accuracy": {
+        "base": 0.6171875,
+        "null": 0.6171875,
+        "organ": 0.8359375,
+        "sham": 0.671875
+      },
+      "bundle": "artifacts/todo8/t6_portability/rank_Qwen2p5-0p5B-Instruct_r16/run.db",
+      "bus_layer": 18,
+      "eval_split": "heldout",
+      "invariants_ok": true,
+      "lift": 0.21875,
+      "mcnemar_p": 1.5e-05,
+      "model_id": "Qwen2.5-0.5B-Instruct",
+      "rank": 16,
+      "seed": 0,
+      "wall_time_s": 92.67773465800565
+    },
+    {
+      "accuracy": {
+        "base": 0.6171875,
+        "null": 0.6171875,
+        "organ": 0.8359375,
+        "sham": 0.2421875
+      },
+      "bundle": "artifacts/todo8/t6_portability/layer_Qwen2p5-0p5B-Instruct_L14/run.db",
+      "bus_layer": 14,
+      "eval_split": "heldout",
+      "invariants_ok": true,
+      "lift": 0.21875,
+      "mcnemar_p": 8e-06,
+      "model_id": "Qwen2.5-0.5B-Instruct",
+      "rank": 8,
+      "seed": 0,
+      "wall_time_s": 115.06619970899192
+    },
+    {
+      "accuracy": {
+        "base": 0.6171875,
+        "null": 0.6171875,
+        "organ": 0.859375,
+        "sham": 0.6015625
+      },
+      "bundle": "artifacts/todo8/t6_portability/layer_Qwen2p5-0p5B-Instruct_L16/run.db",
+      "bus_layer": 16,
+      "eval_split": "heldout",
+      "invariants_ok": true,
+      "lift": 0.2421875,
+      "mcnemar_p": 0.0,
+      "model_id": "Qwen2.5-0.5B-Instruct",
+      "rank": 8,
+      "seed": 0,
+      "wall_time_s": 105.25323495399789
+    },
+    {
+      "accuracy": {
+        "base": 0.6171875,
+        "null": 0.6171875,
+        "organ": 0.8671875,
+        "sham": 0.53125
+      },
+      "bundle": "artifacts/todo8/t6_portability/layer_Qwen2p5-0p5B-Instruct_L18/run.db",
+      "bus_layer": 18,
+      "eval_split": "heldout",
+      "invariants_ok": true,
+      "lift": 0.25,
+      "mcnemar_p": 0.0,
+      "model_id": "Qwen2.5-0.5B-Instruct",
+      "rank": 8,
+      "seed": 0,
+      "wall_time_s": 94.15601185898413
+    },
+    {
+      "accuracy": {
+        "base": 0.6171875,
+        "null": 0.6171875,
+        "organ": 0.859375,
+        "sham": 0.59375
+      },
+      "bundle": "artifacts/todo8/t6_portability/layer_Qwen2p5-0p5B-Instruct_L19/run.db",
+      "bus_layer": 19,
+      "eval_split": "heldout",
+      "invariants_ok": true,
+      "lift": 0.2421875,
+      "mcnemar_p": 0.0,
+      "model_id": "Qwen2.5-0.5B-Instruct",
+      "rank": 8,
+      "seed": 0,
+      "wall_time_s": 87.31951303497772
+    }
+  ],
+  "wall_time_s": 1369.1770000457764
+}

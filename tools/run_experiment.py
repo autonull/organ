@@ -8,6 +8,8 @@ import json
 import sys
 from pathlib import Path
 
+import torch
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from organforge.experiments.runner import (
@@ -34,15 +36,38 @@ def main(argv=None) -> int:
     p.add_argument("--injection-rule", choices=["prefill_only", "per_step"], default="prefill_only")
     p.add_argument("--inference-delta-scale", type=float, default=10.0)
     p.add_argument("--train-delta-scale", type=float, default=2.0)
-    p.add_argument("--conditions", nargs="+", default=["base", "organ"])
+    p.add_argument(
+        "--conditions", nargs="+", default=["controls"],
+        help="conditions or presets: controls (base organ sham null), "
+             "full (controls + prompt_only + matched_lora)",
+    )
     p.add_argument("--purpose", default="exploratory")
     p.add_argument("--effect-floor", type=float, default=0.0)
     p.add_argument("--mcnemar-alpha", type=float)
     p.add_argument("--trainer", choices=["batched", "item", "ce_e2e"], default="batched")
-    p.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
+    p.add_argument("--device", choices=["cpu", "cuda", "auto"], default="auto")
+    p.add_argument("--b-init", choices=["random", "fixed", "orthonormal"], default="random")
+    p.add_argument("--answer-final-weight", type=float, default=1.0)
+    p.add_argument("--prereg-path")
+    p.add_argument(
+        "--replicate-from",
+        help="reuse deterministic non-sham conditions from a verified seed-0 "
+             "receipt (requires b_init=fixed and identical item hashes)",
+    )
     p.add_argument("--use-chat-template", action="store_true")
-    p.add_argument("--eval-split", choices=["heldout", "ood", "confirmation", "fresh_ood"], default="heldout")
-    p.add_argument("--target-mode", choices=["prefill", "multi_position"], default="prefill")
+    p.add_argument(
+        "--eval-split",
+        choices=[
+            "heldout", "ood", "confirmation", "fresh_ood",
+            "full_test", "full_validation",
+        ],
+        default="heldout",
+    )
+    p.add_argument(
+        "--target-mode",
+        choices=["prefill", "multi_position", "answer_sequence"],
+        default="prefill",
+    )
     p.add_argument("--train-filter", choices=["all", "base_wrong"], default="all")
     p.add_argument("--gate-margin", type=float)
     p.add_argument("--right-zero-weight", type=float, default=0.0)
@@ -52,6 +77,10 @@ def main(argv=None) -> int:
     p.add_argument("--output", required=True)
     args = p.parse_args(argv)
     model_path = args.model_path or resolve_hf_model_path(args.model_id)
+    device = (
+        "cuda" if args.device == "auto" and torch.cuda.is_available()
+        else "cpu" if args.device == "auto" else args.device
+    )
     cfg = ExperimentConfig(
         model_id=args.model_id,
         model_path=model_path,
@@ -87,7 +116,11 @@ def main(argv=None) -> int:
         right_zero_weight=args.right_zero_weight,
         error_probe_path=args.error_probe_path,
         error_probe_threshold=args.error_probe_threshold,
-        device=args.device,
+        device=device,
+        b_init=args.b_init,
+        prereg_path=args.prereg_path,
+        replicate_from=args.replicate_from,
+        answer_final_weight=args.answer_final_weight,
     )
     result = run_experiment(cfg, args.output)
     print(json.dumps(result["summary"], indent=2, sort_keys=True))

@@ -1,0 +1,66 @@
+{
+  "arms": {
+    "bbh_boolean": {
+      "exact_core": {
+        "accuracy": 1.0,
+        "n_eval_failed": 0,
+        "n_items": 58,
+        "n_parse_failed": 0,
+        "n_solved": 58
+      },
+      "exact_core_bundle": "artifacts/todo8/t5_exact_core/bbh_boolean_exact/run.db",
+      "socket": {
+        "base": 0.6206896551724138,
+        "null": 0.6206896551724138,
+        "organ": 0.6724137931034483,
+        "sham": 0.5517241379310345
+      },
+      "socket_bundle": "artifacts/todo8/t5_exact_core/bbh_boolean_socket/run.db",
+      "socket_verdict": "HOLD"
+    },
+    "gsm8k_single_token": {
+      "exact_core": {
+        "accuracy": 0.859375,
+        "n_items": 64,
+        "n_mismatch": 6,
+        "n_no_annotated_steps": 3,
+        "n_solved": 55
+      },
+      "exact_core_bundle": "artifacts/todo8/t5_exact_core/gsm8k_exact/run.db",
+      "socket": {
+        "base": 0.0,
+        "null": 0.0,
+        "organ": 0.140625,
+        "sham": 0.0
+      },
+      "socket_bundle": "artifacts/todo8/t5_exact_core/gsm8k_socket/run.db",
+      "socket_verdict": "HOLD"
+    }
+  },
+  "certified_hf_skills": {
+    "hf_exact_z4_kv_arith": {
+      "core_impl": "z4_kv_arith",
+      "derivation_verifies_all": true,
+      "leakage_free": true,
+      "n_items": 100,
+      "panel": {
+        "passed": 2,
+        "passes_nn": true,
+        "total": 2
+      }
+    },
+    "hf_exact_z8_ledger": {
+      "core_impl": "z8_ledger",
+      "derivation_verifies_all": true,
+      "leakage_free": true,
+      "n_items": 100,
+      "panel": {
+        "passed": 2,
+        "passes_nn": true,
+        "total": 2
+      }
+    }
+  },
+  "seed": 0,
+  "split": "fresh_ood"
+}

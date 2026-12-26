@@ -1,0 +1,161 @@
+{
+  "accuracy": {
+    "base": 0.2578125,
+    "null": 0.2578125,
+    "organ": 0.6328125,
+    "sham": 0.1640625
+  },
+  "conditions": [
+    "base",
+    "organ",
+    "sham",
+    "null"
+  ],
+  "error_probe": null,
+  "eval_split": "heldout",
+  "gate_margin": null,
+  "injection": {
+    "base": {
+      "eligible_requests": 128,
+      "expected_injections": 0,
+      "forward_calls": 0,
+      "injections": 0,
+      "ok": true,
+      "requests": 0,
+      "skipped_calls": 0
+    },
+    "null": {
+      "eligible_requests": 128,
+      "expected_injections": 128,
+      "forward_calls": 256,
+      "injections": 128,
+      "ok": true,
+      "requests": 128,
+      "skipped_calls": 128
+    },
+    "organ": {
+      "eligible_requests": 128,
+      "expected_injections": 128,
+      "forward_calls": 256,
+      "injections": 128,
+      "ok": true,
+      "requests": 128,
+      "skipped_calls": 128
+    },
+    "sham": {
+      "eligible_requests": 128,
+      "expected_injections": 128,
+      "forward_calls": 256,
+      "injections": 128,
+      "ok": true,
+      "requests": 128,
+      "skipped_calls": 128
+    }
+  },
+  "invariants": {
+    "base_mut_zero": true,
+    "gradient_isolation": true,
+    "injection_count": true,
+    "zero_init_noop": true
+  },
+  "invariants_ok": true,
+  "lift": {
+    "null": 0.0,
+    "organ": 0.375,
+    "sham": -0.09375
+  },
+  "manifest_hash": "9afe759c6777c003ccd294f1e1e4256d45d0e327c8e420c4871a52e908b77bdc",
+  "matched_lora": null,
+  "model_id": "SmolLM2-135M-Instruct",
+  "n_eval_items": 128,
+  "n_train_candidates": 512,
+  "n_train_items": 512,
+  "paired_stats": {
+    "null": {
+      "accuracy_diff": 0.0,
+      "alpha": 0.05,
+      "base_accuracy": 0.257812,
+      "discordant_base_right_treatment_wrong": 0,
+      "discordant_base_wrong_treatment_right": 0,
+      "mcnemar_exact_p": 1.0,
+      "n": 128,
+      "net_corrected_items": 0,
+      "significant": false,
+      "treatment_accuracy": 0.257812
+    },
+    "organ": {
+      "accuracy_diff": 0.375,
+      "alpha": 0.05,
+      "base_accuracy": 0.257812,
+      "discordant_base_right_treatment_wrong": 23,
+      "discordant_base_wrong_treatment_right": 71,
+      "mcnemar_exact_p": 1e-06,
+      "n": 128,
+      "net_corrected_items": 48,
+      "significant": true,
+      "treatment_accuracy": 0.632812
+    },
+    "sham": {
+      "accuracy_diff": -0.09375,
+      "alpha": 0.05,
+      "base_accuracy": 0.257812,
+      "discordant_base_right_treatment_wrong": 33,
+      "discordant_base_wrong_treatment_right": 21,
+      "mcnemar_exact_p": 0.133674,
+      "n": 128,
+      "net_corrected_items": -12,
+      "significant": false,
+      "treatment_accuracy": 0.164062
+    }
+  },
+  "preregistration": null,
+  "purpose": "exploratory",
+  "receipt_event_id": "experiment-1",
+  "receipt_sha256": "5672f9a95de5f2c3a58f4b29a23bec969f25c0e8710e43ed0138b1c5f091862f",
+  "receipt_verified": true,
+  "seeds": {
+    "dataset_order_seed": 0,
+    "generation_seed": 0,
+    "model_init_seed": 0,
+    "sham_seed": 1,
+    "socket_init_seed": 0
+  },
+  "skill_id": "hf_public_agnews_instruct",
+  "subset_accuracy": {
+    "base": {
+      "base_right_n": 33,
+      "base_right_subset": 1.0,
+      "base_wrong_n": 95,
+      "base_wrong_subset": 0.0
+    },
+    "null": {
+      "base_right_n": 33,
+      "base_right_subset": 1.0,
+      "base_wrong_n": 95,
+      "base_wrong_subset": 0.0
+    },
+    "organ": {
+      "base_right_n": 33,
+      "base_right_subset": 0.30303030303030304,
+      "base_wrong_n": 95,
+      "base_wrong_subset": 0.7473684210526316
+    },
+    "sham": {
+      "base_right_n": 33,
+      "base_right_subset": 0.0,
+      "base_wrong_n": 95,
+      "base_wrong_subset": 0.22105263157894736
+    }
+  },
+  "train_filter": "all",
+  "train_result": {
+    "host_grads_all_none": true,
+    "host_mutated": false,
+    "loss": 0.8870024606585503,
+    "socket_grad_nonzero": true,
+    "steps": 300
+  },
+  "trainer": "ce_e2e",
+  "verdict": "HOLD",
+  "wall_time_s": 95.49422389699612
+}

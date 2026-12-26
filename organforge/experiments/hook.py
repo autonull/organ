@@ -69,15 +69,16 @@ class OrganHook:
         else:
             hidden_states = output
 
-        hidden_fp32 = hidden_states.to(torch.float32)
-        core = hidden_fp32[:, -1, :]
-        if core.shape[0] == 1:
-            delta = self.socket(core.squeeze(0))
-        else:
-            delta = torch.stack([self.socket(row) for row in core], dim=0)
-        delta = delta.to(torch.float32) * self.scale
-        hidden_fp32[:, -1, :] = core + delta
-        hidden_states[:, -1, :] = hidden_fp32[:, -1, :].to(hidden_states.dtype)
+        with torch.no_grad():
+            hidden_fp32 = hidden_states.to(torch.float32)
+            core = hidden_fp32[:, -1, :]
+            if core.shape[0] == 1:
+                delta = self.socket(core.squeeze(0))
+            else:
+                delta = torch.stack([self.socket(row) for row in core], dim=0)
+            delta = delta.to(torch.float32) * self.scale
+            hidden_fp32[:, -1, :] = core + delta
+            hidden_states[:, -1, :] = hidden_fp32[:, -1, :].to(hidden_states.dtype)
         if isinstance(output, tuple):
             return (hidden_states,) + output[1:]
         return hidden_states

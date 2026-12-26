@@ -1,0 +1,1098 @@
+{
+  "answer_format": {
+    "adaptation": "prompt instructions disclose answer labels/letters",
+    "format": "single-letter A=ABBR B=DESC C=ENTY D=HUM E=LOC F=NUM"
+  },
+  "config": {
+    "answer_final_weight": 1.0,
+    "b_init": "fixed",
+    "bus_layer": 18,
+    "conditions": [
+      "base",
+      "organ"
+    ],
+    "device": "cuda",
+    "effect_floor": 0.0,
+    "error_probe_path": null,
+    "error_probe_threshold": null,
+    "eval_batch_size": 1,
+    "eval_split": "heldout",
+    "gate_margin": null,
+    "inference_delta_scale": 20.0,
+    "injection_rule": "prefill_only",
+    "lr": 0.02,
+    "max_eval_items": null,
+    "max_new": 2,
+    "max_train_items": 512,
+    "mcnemar_alpha": null,
+    "model_id": "Qwen2.5-0.5B-Instruct",
+    "model_path": "/home/me/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+    "parse_completion_only": true,
+    "prereg_path": null,
+    "purpose": "exploratory",
+    "rank": 8,
+    "replicate_from": null,
+    "right_zero_weight": 0.0,
+    "seeds": {
+      "dataset_order_seed": 0,
+      "generation_seed": 0,
+      "model_init_seed": 0,
+      "sham_seed": 1,
+      "socket_init_seed": 0
+    },
+    "skill_id": "hf_public_trec_instruct",
+    "target_mode": "prefill",
+    "train_delta_scale": 2.0,
+    "train_filter": "all",
+    "train_steps": 300,
+    "trainer": "ce_e2e",
+    "use_chat_template": true
+  },
+  "error_probe": null,
+  "eval_split": "heldout",
+  "format": "organforge-experiment-v1",
+  "injection_rule": "prefill_only",
+  "items": [
+    {
+      "hash": "e1742b43ba031fb9e9c4ec66e7d28fb889339f75e31bc71bec2dc32464ac64a7",
+      "id": "trec-dev-0048"
+    },
+    {
+      "hash": "3e5ab4f8bc2628d83dd107003da305328eb8c5dee96ee8eb9c980230c2c4d9e9",
+      "id": "trec-dev-0043"
+    },
+    {
+      "hash": "86f986cdd8d81cd39e836f84de948fe6c0b577fd83a786c85b68b991427a4e66",
+      "id": "trec-dev-0108"
+    },
+    {
+      "hash": "07cbbe0e184689116119978c88b2dcb3fcc90968f610abb23dcade42c93a1b07",
+      "id": "trec-dev-0072"
+    },
+    {
+      "hash": "0cb2f1c2a0f29e6b714e62914b3496014a20877a86de77a8d100fbec7b011f2c",
+      "id": "trec-dev-0029"
+    },
+    {
+      "hash": "4ce56af5a1212025eea74d759d7dad53e36e092613158180102f8cf22330cf25",
+      "id": "trec-dev-0014"
+    },
+    {
+      "hash": "d43c78e914d1fa52b676919c7ebbfd0ddd60a86aa0d6adc7d0f7aaaca2d06d38",
+      "id": "trec-dev-0054"
+    },
+    {
+      "hash": "c3f8113403236e9e8c6f5b7570cf211144bfe33e286892755585929bd49d131c",
+      "id": "trec-dev-0023"
+    },
+    {
+      "hash": "c88e57c6b1ac12ea14d929443858c2f9ef5018bd03feee9950c773c3db0f8315",
+      "id": "trec-dev-0124"
+    },
+    {
+      "hash": "2756624cba034ab73e33b670f45140ccc7d23c30bff0bbc099996aef14e8888a",
+      "id": "trec-dev-0094"
+    },
+    {
+      "hash": "005eb43a82e6118358f292a0d69e010a8f6f5ddfbd57e1c401d40f7544b55e81",
+      "id": "trec-dev-0010"
+    },
+    {
+      "hash": "bae67815b2dfc800126f64c44d0bb662caf575bf521b589121b9e1526efc611c",
+      "id": "trec-dev-0044"
+    },
+    {
+      "hash": "f121917b57ffe54b3e9947f9e709a36d944a03bab73aa9724eb7f015edba10b8",
+      "id": "trec-dev-0003"
+    },
+    {
+      "hash": "0103026c03657e13393d97b158abc66698dd3928f50f983c24b455219d956ae1",
+      "id": "trec-dev-0049"
+    },
+    {
+      "hash": "5bf680e315bb9d36f5338428b439caf130516e03f5d7a10a3645034717ead614",
+      "id": "trec-dev-0083"
+    },
+    {
+      "hash": "63be6ab1028dd3c63e409da7ebb1267a06ed065606be4f7137eebb0d7417025a",
+      "id": "trec-dev-0111"
+    },
+    {
+      "hash": "e2ba9832c2b5bf07067f5363f79c1a46c980e0faeb86cfe31e942b0ae140171e",
+      "id": "trec-dev-0016"
+    },
+    {
+      "hash": "4adf3698e672ae40f2a0739eadcd8e2198606cb384d8821cb72471c35e4ab21e",
+      "id": "trec-dev-0095"
+    },
+    {
+      "hash": "dfb895a2b53f706f5d6face4425fe0d5959321f777680455e767d48682693de5",
+      "id": "trec-dev-0107"
+    },
+    {
+      "hash": "9ee277c378433646f27d5780afd8c5e79ec49a5520a05d17019c7149e3454e9d",
+      "id": "trec-dev-0101"
+    },
+    {
+      "hash": "42c83b4e3a3dcb032ae9f66cf8caa316569ae23f569a387b9eaf4423c9137ae7",
+      "id": "trec-dev-0110"
+    },
+    {
+      "hash": "1bcc1aa76851c923dacffda87bf843043448f012be9c63b9e7dcdb9f5aabf004",
+      "id": "trec-dev-0022"
+    },
+    {
+      "hash": "76b295c1251461e7af36b8eade189151d4830ebe8c4d8fbbb2a88ac2adc277c8",
+      "id": "trec-dev-0004"
+    },
+    {
+      "hash": "436f8f8074549c267030690e422517ceba854a7a53cc00712ae27b108cf65248",
+      "id": "trec-dev-0126"
+    },
+    {
+      "hash": "faeed14d3b0ce9e422c2a85f2526a9320d4aede3089511f9ee1267f34be303f9",
+      "id": "trec-dev-0025"
+    },
+    {
+      "hash": "548430caab1a3eb4220ff594e7d10d18535eed653e965a4c773b609230c81c25",
+      "id": "trec-dev-0002"
+    },
+    {
+      "hash": "e1ef2353f8b6473ad5b296c9d44d198638d310ae97285b2e3246acff891610b2",
+      "id": "trec-dev-0076"
+    },
+    {
+      "hash": "4fb5c99e794f7ad75e3ec3c6915b24f1459533e4c82f1f339b8698d15abbc5e2",
+      "id": "trec-dev-0067"
+    },
+    {
+      "hash": "a2d3db908972f2a63e8076a05db81037cfdea685e000fc01da72b445dbc9b4e5",
+      "id": "trec-dev-0046"
+    },
+    {
+      "hash": "40a9b7094e0433d8b51fa6fbd736318a187347d844ba4470acc65b7a2d872430",
+      "id": "trec-dev-0052"
+    },
+    {
+      "hash": "4f9a88df17441677d3a5581074150b0291f136d97034c019829f1d04288ff156",
+      "id": "trec-dev-0075"
+    },
+    {
+      "hash": "97f6ee8a165ad6a91f2ff68c0aa9572f10d2042e5562ca6a4a49f06269537a28",
+      "id": "trec-dev-0085"
+    },
+    {
+      "hash": "f5c59a9b4e735502917fcd0eb693c3b96ae2613f15d1de1e227e562b1c7d082c",
+      "id": "trec-dev-0089"
+    },
+    {
+      "hash": "9ce0165a4d9f75c6040fd268000bd487210b709b27d2ee53eb94c77cdd814aa3",
+      "id": "trec-dev-0112"
+    },
+    {
+      "hash": "4f8c81488c8ae4b18b200b96a89caa0b9a39e397fd8cdf28e0ee6f931de7885f",
+      "id": "trec-dev-0086"
+    },
+    {
+      "hash": "cacd54fb2435ceb3e62ddb46c6e817bca95125c5960ce2bf2352548a5be73bb2",
+      "id": "trec-dev-0015"
+    },
+    {
+      "hash": "2fac81bb4a3a6626697cf1486befcd6ac92254250424ea8cdd3ae9c7bb99bff3",
+      "id": "trec-dev-0057"
+    },
+    {
+      "hash": "e9226bc89461caa36967f1611652a4a86e58860766b6cda3bbc7b608710b7654",
+      "id": "trec-dev-0104"
+    },
+    {
+      "hash": "1d172ea2093c773897cf4109ea6df0186639312ecdfe27711bf07d3337bad8e9",
+      "id": "trec-dev-0058"
+    },
+    {
+      "hash": "cf061096a6d844160621ca852f064ffcd9e1d4371448a683c03131157670a6c2",
+      "id": "trec-dev-0091"
+    },
+    {
+      "hash": "9593c1fdde0e30238a2ca11913394e74a1a955cca39bde53af5f80881f18c0cc",
+      "id": "trec-dev-0050"
+    },
+    {
+      "hash": "89281d45a39cf9671e62350a6376f2d9f2c5b7d495691763ef641a35477c55da",
+      "id": "trec-dev-0037"
+    },
+    {
+      "hash": "e6657bea530f8902da679b848106cf5a484d4d355da06810064e6714e9c49110",
+      "id": "trec-dev-0047"
+    },
+    {
+      "hash": "a1cd59b5824a20ecc4f87809bcf6f7be7473712bd6166ccbd00d5e2bda88f4f8",
+      "id": "trec-dev-0115"
+    },
+    {
+      "hash": "9fa9726a6dba2c93edc4f0ef35e88062098450400482204e26998ca1df7574fd",
+      "id": "trec-dev-0013"
+    },
+    {
+      "hash": "8383d5196ea210a71875be65dd0807a6a5a10b016990132b067303ffd471dfc0",
+      "id": "trec-dev-0084"
+    },
+    {
+      "hash": "e5da052f8bc7563320a5822cebddca412b65b7c64365d0a191fccdde973d711c",
+      "id": "trec-dev-0021"
+    },
+    {
+      "hash": "ce1798437baea18c496710548c6b454d39a9377d04ffc1585728c891c64907d4",
+      "id": "trec-dev-0120"
+    },
+    {
+      "hash": "63f25accb7fd120555af7bb4a98826a95956212fd3eb564243adf6af890eda4c",
+      "id": "trec-dev-0099"
+    },
+    {
+      "hash": "3e7dcea892b9b420579e0f35344ffb522b44e2e3004f491f664dfb90311c6b2b",
+      "id": "trec-dev-0088"
+    },
+    {
+      "hash": "0f18d7ba2177dd63aaa0f84da4d4fce390e44c0ff650dd13168e146da311c163",
+      "id": "trec-dev-0118"
+    },
+    {
+      "hash": "a65bc76c026758447f38f4a4423f5524fc4ad0d7082f53e2ef76b63b87e16862",
+      "id": "trec-dev-0035"
+    },
+    {
+      "hash": "bd5484427eb4ed346c4c75481c5aac39a78d5fecc573d45596b9170d9d71e964",
+      "id": "trec-dev-0019"
+    },
+    {
+      "hash": "c117c1d6617ef0f2dbe6960b825d1c53b11202edfa2900020a2fe87c837fa369",
+      "id": "trec-dev-0006"
+    },
+    {
+      "hash": "c81db3ce9338431f075fd1f540924e228bf1d478fe934a8b94bbf5979176c272",
+      "id": "trec-dev-0069"
+    },
+    {
+      "hash": "11d88885dabed720a9b2b02508288f98a759ca9085a2de2f3286dc2890b853c7",
+      "id": "trec-dev-0103"
+    },
+    {
+      "hash": "05f378766ce388c327bd4f57cdac9b2c2bf108e2aefa4dda83ff26fbfd123fc1",
+      "id": "trec-dev-0080"
+    },
+    {
+      "hash": "23eb1d9400b84e545f01f757c9d521085faa0b7bb9f25c8da27dddc44ae75640",
+      "id": "trec-dev-0020"
+    },
+    {
+      "hash": "af8c07ebf999a5580f3297747bb846a7222fd42f671dd7c41199f4ea34e1c968",
+      "id": "trec-dev-0059"
+    },
+    {
+      "hash": "a541189bd4b5eb0bb727c9ffac90985cfd51c90f7c11abb32d1134028d1a48ba",
+      "id": "trec-dev-0123"
+    },
+    {
+      "hash": "18395ea7a1c65a4472b000892964395a083da8c0a60123b5a4ccf67e8ffbbf55",
+      "id": "trec-dev-0121"
+    },
+    {
+      "hash": "12f32b7aaec91b0ec8f863a56c81dd7bd96d0992f7368169e7a60e146ff02378",
+      "id": "trec-dev-0034"
+    },
+    {
+      "hash": "ddcd6cbaa1182dde85f246eb61c3a24f26c66fd4bd39e5a35d3300c3372ac432",
+      "id": "trec-dev-0073"
+    },
+    {
+      "hash": "72778ebf5032da011b202e7341d964252ee6310ed04141e03472e7ba6d0176eb",
+      "id": "trec-dev-0127"
+    },
+    {
+      "hash": "7799ae1178dcad8d4095fb073fa9a2cb0e4f0e0ba5ae0567f8671532c3a76a19",
+      "id": "trec-dev-0030"
+    },
+    {
+      "hash": "44d8c48b40a2d11e7659d306df4010d68db6ea0256eb37f05e1457dd2c036396",
+      "id": "trec-dev-0028"
+    },
+    {
+      "hash": "a8deb63687334c581181dd1a3360706a5d57b31a0db0cd54af4cd6dfc55f90c7",
+      "id": "trec-dev-0024"
+    },
+    {
+      "hash": "895a6afbe447bc81f2cd957cdaae42f2efe8e92d4726cae5a71a920e60cad672",
+      "id": "trec-dev-0008"
+    },
+    {
+      "hash": "c622c69b1c7cb89b9bdba99951307472cccec3257e211845197d149093efe2c7",
+      "id": "trec-dev-0041"
+    },
+    {
+      "hash": "bc1d317de40725aa3ba020ea34430ef6fe9ce570ff78f88bd2b611c79dd7e2d9",
+      "id": "trec-dev-0031"
+    },
+    {
+      "hash": "70668be3b293d01ccd9749094986f03f32fc1b04b19d8c35a7fecbf461fd8a59",
+      "id": "trec-dev-0092"
+    },
+    {
+      "hash": "f4a8bdf510c39970dc1a7dc7ac01b1c9c34d5e041f787a34877d02728fb3615a",
+      "id": "trec-dev-0063"
+    },
+    {
+      "hash": "8489fa6b42ce601164b8ee51d89328f0796463cd47be1991358074e733fcbff7",
+      "id": "trec-dev-0000"
+    },
+    {
+      "hash": "d7f9d748725c3c186984d25e29f70ca3bfadddc484ec6171f37a8dae7e94e845",
+      "id": "trec-dev-0119"
+    },
+    {
+      "hash": "c1bb232b91c40d2b523f09a6f32db11968220ecf09eab5f7692a19eb870697a0",
+      "id": "trec-dev-0011"
+    },
+    {
+      "hash": "a4ab3d0351f1b242e2f08f78201e9267449d40ad98a646ff772ff5e4b0ad414c",
+      "id": "trec-dev-0001"
+    },
+    {
+      "hash": "5de36996485c2c59551029a96ffc01a8827cdbe51f7459028a5d6f6b631a8972",
+      "id": "trec-dev-0082"
+    },
+    {
+      "hash": "956b79c7a6315049ee15662baadf66c16801c482b241a17172d73016af4f228f",
+      "id": "trec-dev-0007"
+    },
+    {
+      "hash": "4b7969cb1979f210bf9e529d2e3b9979dea7df57c305867d9a229dd73b1d229b",
+      "id": "trec-dev-0122"
+    },
+    {
+      "hash": "fa49df4fba535c65a561f491395177d2e85443aad8afe3d025737264ea6e0cd5",
+      "id": "trec-dev-0066"
+    },
+    {
+      "hash": "b685a65ae296bbbce93732675ab273f1e2955e49bdf5b1645ec0a97048bc1abb",
+      "id": "trec-dev-0056"
+    },
+    {
+      "hash": "cbafca852084e23acb87882f61b8f5e072127910f7df5d9f874c0eb932e99af6",
+      "id": "trec-dev-0114"
+    },
+    {
+      "hash": "42ddaf3dc7a05b51c0f35d60d1d3b9403b867fc0343574eff9ae8a11e1811eb0",
+      "id": "trec-dev-0070"
+    },
+    {
+      "hash": "3f9d5c5c702503143c02623a02e67f195b5c610136cda2e628fe01d8bade9fee",
+      "id": "trec-dev-0026"
+    },
+    {
+      "hash": "71450f7c3dc21bbb4439d4a3e4f33e8ac5bb2b6567065ca63e1a94c426242a02",
+      "id": "trec-dev-0081"
+    },
+    {
+      "hash": "f2604428926a886762f37b1f297cdc1d186f21ff2d7381f44a9429136f6549f5",
+      "id": "trec-dev-0078"
+    },
+    {
+      "hash": "acce85ca83ba2f589071406b736db601823a8467b2efa4941ede34117053c0d5",
+      "id": "trec-dev-0040"
+    },
+    {
+      "hash": "1c31be2ec5bcbdc834dff6fd71ea8fca49760d20424e49bc8abe3b73a242ffc2",
+      "id": "trec-dev-0055"
+    },
+    {
+      "hash": "5f3e1a54b0c7a8f0306b5c1b5b93af132c64725e769f6a4bfba9a645bfcdd88d",
+      "id": "trec-dev-0125"
+    },
+    {
+      "hash": "f42d34db9bda848993db8d42e92b1212605d620b4808c815394aef356283abeb",
+      "id": "trec-dev-0116"
+    },
+    {
+      "hash": "54250d953ffffff135cc3ab4deca3c92b1f9313c825faaadc77da4e45ca1f7c8",
+      "id": "trec-dev-0071"
+    },
+    {
+      "hash": "3b057e9ec81df6bccc5da7b963241f3bd55ebf35167541827702f22642f45f3d",
+      "id": "trec-dev-0060"
+    },
+    {
+      "hash": "05604d73be56308af5eb72cd34231af5d67fa093f80b7818eba7f2c8acd9c497",
+      "id": "trec-dev-0042"
+    },
+    {
+      "hash": "1e8783a01e9876a833235d9d017742c7ddbb452cc4c2d088eca6531b82bd540a",
+      "id": "trec-dev-0087"
+    },
+    {
+      "hash": "df94819207466a3fda4b4115d3a9f5d043469c4a482110a0bc63ce7571711370",
+      "id": "trec-dev-0009"
+    },
+    {
+      "hash": "d632432a3b4696f1064bca0ac99ecabb27f6e94864064bdbe5177b34fb29cf63",
+      "id": "trec-dev-0093"
+    },
+    {
+      "hash": "5b5584ffe5dfa8c5c3183a94a22e62cee0bba492d19f9b3ef2cfcae521ff2df1",
+      "id": "trec-dev-0105"
+    },
+    {
+      "hash": "f11c20cd94bbac30b6d397ebd25080cb3d677733d340927354d5ffaf6c7282d3",
+      "id": "trec-dev-0039"
+    },
+    {
+      "hash": "ee881bef2992ff54f4ca60be8657c149efbbce7c4d60d257b6cbcd7b15841d5b",
+      "id": "trec-dev-0018"
+    },
+    {
+      "hash": "9cf14d8375f0393bcc9b8f998820b36290baa4e1cfe44fcb78d8981e5b5ea03a",
+      "id": "trec-dev-0077"
+    },
+    {
+      "hash": "b25290ccc122632523ba62ced456e99cc606a109609b8e14c2b449be2e70db2e",
+      "id": "trec-dev-0090"
+    },
+    {
+      "hash": "b877a749a44541e7c486660a5fef2e7c0d733cbf5c66574de2334e73ee991b54",
+      "id": "trec-dev-0068"
+    },
+    {
+      "hash": "02686a99bf763b06bcfcbf5df19c34d19a9353eacbe6c30ff9ecd69c5dc9985e",
+      "id": "trec-dev-0032"
+    },
+    {
+      "hash": "8ebc1f91eebe01e4b3051dc5c5349c78839475cde57034540e8d8fb9c1c916ba",
+      "id": "trec-dev-0102"
+    },
+    {
+      "hash": "1cc342f7171a248ba3d8e69a19f45d285454ab4651315abeb5937d4db73396bc",
+      "id": "trec-dev-0079"
+    },
+    {
+      "hash": "c413310be1bfbcb6b33618ff3261106076c6ff35d75b81f57b742ae17aae2e9d",
+      "id": "trec-dev-0012"
+    },
+    {
+      "hash": "dbd48ff46533de0b4aecd3d39d8d52c0002015c4ecbde7b0ba46b04564983179",
+      "id": "trec-dev-0096"
+    },
+    {
+      "hash": "846cd396a7ef89ea50af7631d155919e3ab0fac709a2924c6ea912e1d7db2f26",
+      "id": "trec-dev-0109"
+    },
+    {
+      "hash": "5e648fdee518befa173114ece25c27cd206a571b9542aabd533fcd152b73e275",
+      "id": "trec-dev-0036"
+    },
+    {
+      "hash": "ac16b917622bd71ffb5d1750f58bec40c1ad904aacf6546690a0f9f89a509e8a",
+      "id": "trec-dev-0017"
+    },
+    {
+      "hash": "69ad659c2da2b6dd2578b26c559db99d0c1bcb54f83ab703a16e0366c9ef1008",
+      "id": "trec-dev-0064"
+    },
+    {
+      "hash": "d06fb8569005757c410e23938c2e3acdbb1b2a7e805347156e846fce16f6ecd9",
+      "id": "trec-dev-0027"
+    },
+    {
+      "hash": "13c1450fe3593d63d4cae66412d06dafba39d116ea9e5bf24ea8736aa7087d54",
+      "id": "trec-dev-0074"
+    },
+    {
+      "hash": "5288e996057792aa487faf672b2bfadfbef20f1ddb6a3df18246eb6b6cd5a548",
+      "id": "trec-dev-0045"
+    },
+    {
+      "hash": "abaac6015fdd6567d81a0d8eebf50fe902812981ae33bd3dcd8fc60ff4878744",
+      "id": "trec-dev-0061"
+    },
+    {
+      "hash": "61cbc9d2fbaf3a5c3ca27c26aaed3baf1ee81dc7a4482e6cac94caa2944b47d4",
+      "id": "trec-dev-0038"
+    },
+    {
+      "hash": "875de2696311343ad2feaef7407710f687b8bde23e83fd4e76e9ba3dd6fa0ee8",
+      "id": "trec-dev-0106"
+    },
+    {
+      "hash": "ce1d6e64c70b846dec8f48667a741cd75739ecffe115f74c4f79ed38038e5592",
+      "id": "trec-dev-0100"
+    },
+    {
+      "hash": "c4294d735e113bf6a360ef97b17065d0d6be2faa5dae4bcea085b52a76a54847",
+      "id": "trec-dev-0117"
+    },
+    {
+      "hash": "7a495b50ff5e129c29abf413afebe30b9af7b2b15862a176ecf8c8aa31f5e90d",
+      "id": "trec-dev-0051"
+    },
+    {
+      "hash": "d2089d123672260b6b424d2518a0dfa9e055ae609aa516b7a32c7dda9c651319",
+      "id": "trec-dev-0062"
+    },
+    {
+      "hash": "3efe1e3f5478a360282604e5c009a3551d50f878d34abf5e1345e934c746c2a4",
+      "id": "trec-dev-0065"
+    },
+    {
+      "hash": "ab19a2a3932f1697cbf75c26e71d05026f110717fe9465613d0fa6f1d26e2df9",
+      "id": "trec-dev-0033"
+    },
+    {
+      "hash": "a50dc6447c0d5447acce5dad585957b4c716bb0a7d589f362039ac6ca7539278",
+      "id": "trec-dev-0005"
+    },
+    {
+      "hash": "8cfc518b8a967b5c50787d796c39cbde399e564267ba5f88e596d7dfc281afe0",
+      "id": "trec-dev-0053"
+    },
+    {
+      "hash": "1ac3dde9f9c6ac8e606a71c0b96f2170e083f139893e29e03ec640b370f98ae0",
+      "id": "trec-dev-0113"
+    },
+    {
+      "hash": "bab831acdc68b0edf0909ac292e7c142706825b9b475cdc1930693ca81d6bbb9",
+      "id": "trec-dev-0097"
+    },
+    {
+      "hash": "b5e720aa93776c3a59b284ebd6b62b5f9a6ad5350d056c9e0336f51b1ce0778b",
+      "id": "trec-dev-0098"
+    }
+  ],
+  "model_fingerprint": "b3fc8ee06fb252f8ac31b7499404d13e938acfe8d0e3e82f55c4f2a737cc1c16",
+  "model_id": "Qwen2.5-0.5B-Instruct",
+  "model_path": "/home/me/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+  "preregistration": null,
+  "purpose": "exploratory",
+  "seed_roles": {
+    "dataset_order_seed": 0,
+    "generation_seed": 0,
+    "model_init_seed": 0,
+    "sham_seed": 1,
+    "socket_init_seed": 0
+  },
+  "skill_id": "hf_public_trec_instruct",
+  "target_mode": "prefill",
+  "train_item_ids": [
+    "trec-train-0370",
+    "trec-train-0026",
+    "trec-train-0153",
+    "trec-train-0116",
+    "trec-train-0366",
+    "trec-train-0378",
+    "trec-train-0331",
+    "trec-train-0067",
+    "trec-train-0475",
+    "trec-train-0256",
+    "trec-train-0208",
+    "trec-train-0232",
+    "trec-train-0369",
+    "trec-train-0165",
+    "trec-train-0502",
+    "trec-train-0380",
+    "trec-train-0131",
+    "trec-train-0429",
+    "trec-train-0125",
+    "trec-train-0317",
+    "trec-train-0024",
+    "trec-train-0372",
+    "trec-train-0216",
+    "trec-train-0285",
+    "trec-train-0056",
+    "trec-train-0017",
+    "trec-train-0073",
+    "trec-train-0186",
+    "trec-train-0134",
+    "trec-train-0103",
+    "trec-train-0295",
+    "trec-train-0098",
+    "trec-train-0192",
+    "trec-train-0506",
+    "trec-train-0478",
+    "trec-train-0318",
+    "trec-train-0446",
+    "trec-train-0203",
+    "trec-train-0044",
+    "trec-train-0335",
+    "trec-train-0062",
+    "trec-train-0188",
+    "trec-train-0100",
+    "trec-train-0488",
+    "trec-train-0068",
+    "trec-train-0371",
+    "trec-train-0157",
+    "trec-train-0283",
+    "trec-train-0090",
+    "trec-train-0084",
+    "trec-train-0109",
+    "trec-train-0269",
+    "trec-train-0262",
+    "trec-train-0118",
+    "trec-train-0027",
+    "trec-train-0297",
+    "trec-train-0127",
+    "trec-train-0136",
+    "trec-train-0450",
+    "trec-train-0064",
+    "trec-train-0364",
+    "trec-train-0058",
+    "trec-train-0129",
+    "trec-train-0108",
+    "trec-train-0139",
+    "trec-train-0205",
+    "trec-train-0001",
+    "trec-train-0237",
+    "trec-train-0448",
+    "trec-train-0028",
+    "trec-train-0263",
+    "trec-train-0219",
+    "trec-train-0462",
+    "trec-train-0511",
+    "trec-train-0174",
+    "trec-train-0469",
+    "trec-train-0440",
+    "trec-train-0403",
+    "trec-train-0345",
+    "trec-train-0354",
+    "trec-train-0196",
+    "trec-train-0508",
+    "trec-train-0501",
+    "trec-train-0415",
+    "trec-train-0376",
+    "trec-train-0015",
+    "trec-train-0341",
+    "trec-train-0259",
+    "trec-train-0307",
+    "trec-train-0184",
+    "trec-train-0254",
+    "trec-train-0195",
+    "trec-train-0359",
+    "trec-train-0177",
+    "trec-train-0348",
+    "trec-train-0213",
+    "trec-train-0292",
+    "trec-train-0130",
+    "trec-train-0291",
+    "trec-train-0105",
+    "trec-train-0146",
+    "trec-train-0022",
+    "trec-train-0238",
+    "trec-train-0453",
+    "trec-train-0319",
+    "trec-train-0444",
+    "trec-train-0233",
+    "trec-train-0014",
+    "trec-train-0302",
+    "trec-train-0211",
+    "trec-train-0231",
+    "trec-train-0340",
+    "trec-train-0167",
+    "trec-train-0329",
+    "trec-train-0236",
+    "trec-train-0379",
+    "trec-train-0493",
+    "trec-train-0176",
+    "trec-train-0476",
+    "trec-train-0150",
+    "trec-train-0306",
+    "trec-train-0311",
+    "trec-train-0043",
+    "trec-train-0365",
+    "trec-train-0091",
+    "trec-train-0447",
+    "trec-train-0164",
+    "trec-train-0481",
+    "trec-train-0235",
+    "trec-train-0480",
+    "trec-train-0038",
+    "trec-train-0303",
+    "trec-train-0002",
+    "trec-train-0387",
+    "trec-train-0420",
+    "trec-train-0053",
+    "trec-train-0383",
+    "trec-train-0137",
+    "trec-train-0390",
+    "trec-train-0491",
+    "trec-train-0117",
+    "trec-train-0199",
+    "trec-train-0393",
+    "trec-train-0093",
+    "trec-train-0247",
+    "trec-train-0142",
+    "trec-train-0210",
+    "trec-train-0052",
+    "trec-train-0442",
+    "trec-train-0010",
+    "trec-train-0004",
+    "trec-train-0168",
+    "trec-train-0039",
+    "trec-train-0352",
+    "trec-train-0088",
+    "trec-train-0289",
+    "trec-train-0034",
+    "trec-train-0065",
+    "trec-train-0284",
+    "trec-train-0115",
+    "trec-train-0070",
+    "trec-train-0005",
+    "trec-train-0287",
+    "trec-train-0160",
+    "trec-train-0101",
+    "trec-train-0121",
+    "trec-train-0281",
+    "trec-train-0439",
+    "trec-train-0487",
+    "trec-train-0077",
+    "trec-train-0473",
+    "trec-train-0274",
+    "trec-train-0498",
+    "trec-train-0030",
+    "trec-train-0202",
+    "trec-train-0025",
+    "trec-train-0156",
+    "trec-train-0206",
+    "trec-train-0277",
+    "trec-train-0270",
+    "trec-train-0187",
+    "trec-train-0054",
+    "trec-train-0201",
+    "trec-train-0080",
+    "trec-train-0194",
+    "trec-train-0173",
+    "trec-train-0221",
+    "trec-train-0003",
+    "trec-train-0503",
+    "trec-train-0185",
+    "trec-train-0021",
+    "trec-train-0251",
+    "trec-train-0454",
+    "trec-train-0485",
+    "trec-train-0400",
+    "trec-train-0012",
+    "trec-train-0119",
+    "trec-train-0490",
+    "trec-train-0083",
+    "trec-train-0126",
+    "trec-train-0009",
+    "trec-train-0323",
+    "trec-train-0193",
+    "trec-train-0351",
+    "trec-train-0504",
+    "trec-train-0367",
+    "trec-train-0135",
+    "trec-train-0253",
+    "trec-train-0265",
+    "trec-train-0220",
+    "trec-train-0381",
+    "trec-train-0389",
+    "trec-train-0362",
+    "trec-train-0356",
+    "trec-train-0330",
+    "trec-train-0432",
+    "trec-train-0467",
+    "trec-train-0397",
+    "trec-train-0484",
+    "trec-train-0225",
+    "trec-train-0299",
+    "trec-train-0427",
+    "trec-train-0346",
+    "trec-train-0385",
+    "trec-train-0505",
+    "trec-train-0145",
+    "trec-train-0172",
+    "trec-train-0224",
+    "trec-train-0463",
+    "trec-train-0326",
+    "trec-train-0114",
+    "trec-train-0417",
+    "trec-train-0057",
+    "trec-train-0468",
+    "trec-train-0264",
+    "trec-train-0085",
+    "trec-train-0178",
+    "trec-train-0049",
+    "trec-train-0152",
+    "trec-train-0438",
+    "trec-train-0333",
+    "trec-train-0355",
+    "trec-train-0212",
+    "trec-train-0106",
+    "trec-train-0191",
+    "trec-train-0314",
+    "trec-train-0079",
+    "trec-train-0255",
+    "trec-train-0033",
+    "trec-train-0474",
+    "trec-train-0339",
+    "trec-train-0396",
+    "trec-train-0228",
+    "trec-train-0242",
+    "trec-train-0151",
+    "trec-train-0288",
+    "trec-train-0441",
+    "trec-train-0180",
+    "trec-train-0246",
+    "trec-train-0425",
+    "trec-train-0069",
+    "trec-train-0143",
+    "trec-train-0334",
+    "trec-train-0375",
+    "trec-train-0040",
+    "trec-train-0234",
+    "trec-train-0275",
+    "trec-train-0078",
+    "trec-train-0279",
+    "trec-train-0198",
+    "trec-train-0357",
+    "trec-train-0159",
+    "trec-train-0416",
+    "trec-train-0209",
+    "trec-train-0466",
+    "trec-train-0006",
+    "trec-train-0089",
+    "trec-train-0509",
+    "trec-train-0060",
+    "trec-train-0482",
+    "trec-train-0271",
+    "trec-train-0175",
+    "trec-train-0082",
+    "trec-train-0081",
+    "trec-train-0029",
+    "trec-train-0405",
+    "trec-train-0086",
+    "trec-train-0240",
+    "trec-train-0497",
+    "trec-train-0304",
+    "trec-train-0102",
+    "trec-train-0321",
+    "trec-train-0398",
+    "trec-train-0507",
+    "trec-train-0239",
+    "trec-train-0257",
+    "trec-train-0309",
+    "trec-train-0092",
+    "trec-train-0223",
+    "trec-train-0179",
+    "trec-train-0413",
+    "trec-train-0036",
+    "trec-train-0426",
+    "trec-train-0384",
+    "trec-train-0486",
+    "trec-train-0337",
+    "trec-train-0217",
+    "trec-train-0421",
+    "trec-train-0315",
+    "trec-train-0445",
+    "trec-train-0107",
+    "trec-train-0245",
+    "trec-train-0459",
+    "trec-train-0392",
+    "trec-train-0099",
+    "trec-train-0011",
+    "trec-train-0332",
+    "trec-train-0018",
+    "trec-train-0344",
+    "trec-train-0189",
+    "trec-train-0399",
+    "trec-train-0374",
+    "trec-train-0061",
+    "trec-train-0395",
+    "trec-train-0310",
+    "trec-train-0391",
+    "trec-train-0325",
+    "trec-train-0483",
+    "trec-train-0013",
+    "trec-train-0471",
+    "trec-train-0404",
+    "trec-train-0273",
+    "trec-train-0324",
+    "trec-train-0293",
+    "trec-train-0023",
+    "trec-train-0343",
+    "trec-train-0074",
+    "trec-train-0492",
+    "trec-train-0451",
+    "trec-train-0218",
+    "trec-train-0407",
+    "trec-train-0087",
+    "trec-train-0190",
+    "trec-train-0112",
+    "trec-train-0353",
+    "trec-train-0138",
+    "trec-train-0008",
+    "trec-train-0433",
+    "trec-train-0428",
+    "trec-train-0171",
+    "trec-train-0322",
+    "trec-train-0402",
+    "trec-train-0249",
+    "trec-train-0059",
+    "trec-train-0510",
+    "trec-train-0431",
+    "trec-train-0042",
+    "trec-train-0182",
+    "trec-train-0377",
+    "trec-train-0328",
+    "trec-train-0338",
+    "trec-train-0436",
+    "trec-train-0230",
+    "trec-train-0140",
+    "trec-train-0296",
+    "trec-train-0214",
+    "trec-train-0301",
+    "trec-train-0382",
+    "trec-train-0110",
+    "trec-train-0120",
+    "trec-train-0267",
+    "trec-train-0141",
+    "trec-train-0268",
+    "trec-train-0410",
+    "trec-train-0200",
+    "trec-train-0349",
+    "trec-train-0406",
+    "trec-train-0358",
+    "trec-train-0418",
+    "trec-train-0019",
+    "trec-train-0076",
+    "trec-train-0066",
+    "trec-train-0347",
+    "trec-train-0045",
+    "trec-train-0035",
+    "trec-train-0243",
+    "trec-train-0452",
+    "trec-train-0336",
+    "trec-train-0437",
+    "trec-train-0016",
+    "trec-train-0095",
+    "trec-train-0096",
+    "trec-train-0094",
+    "trec-train-0148",
+    "trec-train-0123",
+    "trec-train-0294",
+    "trec-train-0162",
+    "trec-train-0197",
+    "trec-train-0305",
+    "trec-train-0419",
+    "trec-train-0227",
+    "trec-train-0147",
+    "trec-train-0300",
+    "trec-train-0408",
+    "trec-train-0477",
+    "trec-train-0458",
+    "trec-train-0276",
+    "trec-train-0434",
+    "trec-train-0449",
+    "trec-train-0063",
+    "trec-train-0479",
+    "trec-train-0149",
+    "trec-train-0457",
+    "trec-train-0154",
+    "trec-train-0055",
+    "trec-train-0250",
+    "trec-train-0260",
+    "trec-train-0163",
+    "trec-train-0041",
+    "trec-train-0046",
+    "trec-train-0229",
+    "trec-train-0278",
+    "trec-train-0499",
+    "trec-train-0072",
+    "trec-train-0411",
+    "trec-train-0122",
+    "trec-train-0113",
+    "trec-train-0290",
+    "trec-train-0097",
+    "trec-train-0032",
+    "trec-train-0360",
+    "trec-train-0166",
+    "trec-train-0472",
+    "trec-train-0124",
+    "trec-train-0170",
+    "trec-train-0423",
+    "trec-train-0252",
+    "trec-train-0313",
+    "trec-train-0000",
+    "trec-train-0320",
+    "trec-train-0342",
+    "trec-train-0500",
+    "trec-train-0422",
+    "trec-train-0363",
+    "trec-train-0204",
+    "trec-train-0430",
+    "trec-train-0368",
+    "trec-train-0047",
+    "trec-train-0007",
+    "trec-train-0280",
+    "trec-train-0412",
+    "trec-train-0031",
+    "trec-train-0133",
+    "trec-train-0266",
+    "trec-train-0443",
+    "trec-train-0226",
+    "trec-train-0496",
+    "trec-train-0282",
+    "trec-train-0104",
+    "trec-train-0327",
+    "trec-train-0312",
+    "trec-train-0161",
+    "trec-train-0222",
+    "trec-train-0181",
+    "trec-train-0051",
+    "trec-train-0286",
+    "trec-train-0241",
+    "trec-train-0169",
+    "trec-train-0350",
+    "trec-train-0435",
+    "trec-train-0460",
+    "trec-train-0037",
+    "trec-train-0373",
+    "trec-train-0050",
+    "trec-train-0158",
+    "trec-train-0075",
+    "trec-train-0461",
+    "trec-train-0308",
+    "trec-train-0414",
+    "trec-train-0361",
+    "trec-train-0272",
+    "trec-train-0465",
+    "trec-train-0128",
+    "trec-train-0409",
+    "trec-train-0316",
+    "trec-train-0048",
+    "trec-train-0386",
+    "trec-train-0489",
+    "trec-train-0144",
+    "trec-train-0071",
+    "trec-train-0258",
+    "trec-train-0111",
+    "trec-train-0464",
+    "trec-train-0456",
+    "trec-train-0298",
+    "trec-train-0183",
+    "trec-train-0244",
+    "trec-train-0495",
+    "trec-train-0155",
+    "trec-train-0424",
+    "trec-train-0401",
+    "trec-train-0470",
+    "trec-train-0207",
+    "trec-train-0248",
+    "trec-train-0261",
+    "trec-train-0494",
+    "trec-train-0132",
+    "trec-train-0020",
+    "trec-train-0215",
+    "trec-train-0455",
+    "trec-train-0388",
+    "trec-train-0394"
+  ],
+  "trainer": "ce_e2e"
+}

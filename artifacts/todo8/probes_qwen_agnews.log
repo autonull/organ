@@ -1,0 +1,14 @@
+{
+  "bus_layer": 18,
+  "dev_n_fires": 49,
+  "dev_right_preserved_at_threshold": 1.0,
+  "dev_wrong_recall_at_threshold": 1.0,
+  "model_id": "Qwen2.5-0.5B-Instruct",
+  "n_base_wrong": 49,
+  "n_dev_items": 128,
+  "probe_path": "artifacts/todo8/probes/qwen_agnews/probe.json",
+  "skill_id": "hf_public_agnews_instruct",
+  "split": "dev",
+  "threshold": 3.2617619037628174,
+  "wall_time_s": 16.809551000595093
+}

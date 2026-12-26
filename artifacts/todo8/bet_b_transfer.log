@@ -1,0 +1,245 @@
+hf_public_trec_instruct {'base': 0.0078, 'organ': 0.1562, 'sham': 0.0078, 'null': 0.0078} p= 2.1e-05
+hf_public_dbpedia_instruct {'base': 0.0469, 'organ': 0.0469, 'sham': 0.0, 'null': 0.0469} p= 1.0
+hf_public_sst2_instruct {'base': 0.5391, 'organ': 0.3828, 'sham': 0.4062, 'null': 0.5391} p= 0.001193
+hf_public_agnews_instruct {'base': 0.2188, 'organ': 0.5156, 'sham': 0.1953, 'null': 0.2188} p= 0.0
+{
+  "eval_split": "confirmation",
+  "model_id": "SmolLM2-135M-Instruct",
+  "seed": 0,
+  "source": "hf_public_agnews_instruct",
+  "targets": {
+    "hf_public_agnews_instruct": {
+      "accuracy": {
+        "base": 0.21875,
+        "null": 0.21875,
+        "organ": 0.515625,
+        "sham": 0.1953125
+      },
+      "invariants": {
+        "base_mut_zero": true,
+        "gradient_isolation": true,
+        "null_equals_base": true,
+        "zero_init_noop": true
+      },
+      "invariants_ok": true,
+      "lift": {
+        "null": 0.0,
+        "organ": 0.296875,
+        "sham": -0.0234375
+      },
+      "paired": {
+        "null": {
+          "accuracy_diff": 0.0,
+          "alpha": 0.01,
+          "base_accuracy": 0.21875,
+          "discordant_base_right_treatment_wrong": 0,
+          "discordant_base_wrong_treatment_right": 0,
+          "mcnemar_exact_p": 1.0,
+          "n": 128,
+          "net_corrected_items": 0,
+          "significant": false,
+          "treatment_accuracy": 0.21875
+        },
+        "organ": {
+          "accuracy_diff": 0.296875,
+          "alpha": 0.01,
+          "base_accuracy": 0.21875,
+          "discordant_base_right_treatment_wrong": 6,
+          "discordant_base_wrong_treatment_right": 44,
+          "mcnemar_exact_p": 0.0,
+          "n": 128,
+          "net_corrected_items": 38,
+          "significant": true,
+          "treatment_accuracy": 0.515625
+        },
+        "sham": {
+          "accuracy_diff": -0.023438,
+          "alpha": 0.01,
+          "base_accuracy": 0.21875,
+          "discordant_base_right_treatment_wrong": 15,
+          "discordant_base_wrong_treatment_right": 12,
+          "mcnemar_exact_p": 0.701108,
+          "n": 128,
+          "net_corrected_items": -3,
+          "significant": false,
+          "treatment_accuracy": 0.195312
+        }
+      }
+    },
+    "hf_public_dbpedia_instruct": {
+      "accuracy": {
+        "base": 0.046875,
+        "null": 0.046875,
+        "organ": 0.046875,
+        "sham": 0.0
+      },
+      "invariants": {
+        "base_mut_zero": true,
+        "gradient_isolation": true,
+        "null_equals_base": true,
+        "zero_init_noop": true
+      },
+      "invariants_ok": true,
+      "lift": {
+        "null": 0.0,
+        "organ": 0.0,
+        "sham": -0.046875
+      },
+      "paired": {
+        "null": {
+          "accuracy_diff": 0.0,
+          "alpha": 0.01,
+          "base_accuracy": 0.046875,
+          "discordant_base_right_treatment_wrong": 0,
+          "discordant_base_wrong_treatment_right": 0,
+          "mcnemar_exact_p": 1.0,
+          "n": 128,
+          "net_corrected_items": 0,
+          "significant": false,
+          "treatment_accuracy": 0.046875
+        },
+        "organ": {
+          "accuracy_diff": 0.0,
+          "alpha": 0.01,
+          "base_accuracy": 0.046875,
+          "discordant_base_right_treatment_wrong": 3,
+          "discordant_base_wrong_treatment_right": 3,
+          "mcnemar_exact_p": 1.0,
+          "n": 128,
+          "net_corrected_items": 0,
+          "significant": false,
+          "treatment_accuracy": 0.046875
+        },
+        "sham": {
+          "accuracy_diff": -0.046875,
+          "alpha": 0.01,
+          "base_accuracy": 0.046875,
+          "discordant_base_right_treatment_wrong": 6,
+          "discordant_base_wrong_treatment_right": 0,
+          "mcnemar_exact_p": 0.03125,
+          "n": 128,
+          "net_corrected_items": -6,
+          "significant": false,
+          "treatment_accuracy": 0.0
+        }
+      }
+    },
+    "hf_public_sst2_instruct": {
+      "accuracy": {
+        "base": 0.5390625,
+        "null": 0.5390625,
+        "organ": 0.3828125,
+        "sham": 0.40625
+      },
+      "invariants": {
+        "base_mut_zero": true,
+        "gradient_isolation": true,
+        "null_equals_base": true,
+        "zero_init_noop": true
+      },
+      "invariants_ok": true,
+      "lift": {
+        "null": 0.0,
+        "organ": -0.15625,
+        "sham": -0.1328125
+      },
+      "paired": {
+        "null": {
+          "accuracy_diff": 0.0,
+          "alpha": 0.01,
+          "base_accuracy": 0.539062,
+          "discordant_base_right_treatment_wrong": 0,
+          "discordant_base_wrong_treatment_right": 0,
+          "mcnemar_exact_p": 1.0,
+          "n": 128,
+          "net_corrected_items": 0,
+          "significant": false,
+          "treatment_accuracy": 0.539062
+        },
+        "organ": {
+          "accuracy_diff": -0.15625,
+          "alpha": 0.01,
+          "base_accuracy": 0.539062,
+          "discordant_base_right_treatment_wrong": 28,
+          "discordant_base_wrong_treatment_right": 8,
+          "mcnemar_exact_p": 0.001193,
+          "n": 128,
+          "net_corrected_items": -20,
+          "significant": false,
+          "treatment_accuracy": 0.382812
+        },
+        "sham": {
+          "accuracy_diff": -0.132812,
+          "alpha": 0.01,
+          "base_accuracy": 0.539062,
+          "discordant_base_right_treatment_wrong": 20,
+          "discordant_base_wrong_treatment_right": 3,
+          "mcnemar_exact_p": 0.000488,
+          "n": 128,
+          "net_corrected_items": -17,
+          "significant": false,
+          "treatment_accuracy": 0.40625
+        }
+      }
+    },
+    "hf_public_trec_instruct": {
+      "accuracy": {
+        "base": 0.0078125,
+        "null": 0.0078125,
+        "organ": 0.15625,
+        "sham": 0.0078125
+      },
+      "invariants": {
+        "base_mut_zero": true,
+        "gradient_isolation": true,
+        "null_equals_base": true,
+        "zero_init_noop": true
+      },
+      "invariants_ok": true,
+      "lift": {
+        "null": 0.0,
+        "organ": 0.1484375,
+        "sham": 0.0
+      },
+      "paired": {
+        "null": {
+          "accuracy_diff": 0.0,
+          "alpha": 0.01,
+          "base_accuracy": 0.007812,
+          "discordant_base_right_treatment_wrong": 0,
+          "discordant_base_wrong_treatment_right": 0,
+          "mcnemar_exact_p": 1.0,
+          "n": 128,
+          "net_corrected_items": 0,
+          "significant": false,
+          "treatment_accuracy": 0.007812
+        },
+        "organ": {
+          "accuracy_diff": 0.148438,
+          "alpha": 0.01,
+          "base_accuracy": 0.007812,
+          "discordant_base_right_treatment_wrong": 1,
+          "discordant_base_wrong_treatment_right": 20,
+          "mcnemar_exact_p": 2.1e-05,
+          "n": 128,
+          "net_corrected_items": 19,
+          "significant": true,
+          "treatment_accuracy": 0.15625
+        },
+        "sham": {
+          "accuracy_diff": 0.0,
+          "alpha": 0.01,
+          "base_accuracy": 0.007812,
+          "discordant_base_right_treatment_wrong": 1,
+          "discordant_base_wrong_treatment_right": 1,
+          "mcnemar_exact_p": 1.0,
+          "n": 128,
+          "net_corrected_items": 0,
+          "significant": false,
+          "treatment_accuracy": 0.007812
+        }
+      }
+    }
+  },
+  "wall_time_s": 255.33526730537415
+}

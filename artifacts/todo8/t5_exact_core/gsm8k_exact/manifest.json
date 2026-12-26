@@ -1,0 +1,266 @@
+{
+  "config": {
+    "skill_id": "hf_public_gsm8k_instruct",
+    "split": "fresh_ood"
+  },
+  "format": "organforge-exact-core-v1",
+  "items": [
+    {
+      "hash": "a428a3ecf8c649d9b435aa60129d3425b25f375f76253accf196222b8017a48e",
+      "id": "gsm8k-fresh_ood-0000"
+    },
+    {
+      "hash": "0c4e93085fc532260e55bd5d900983d343f3a41768eb966e33d87e7fb838a60d",
+      "id": "gsm8k-fresh_ood-0001"
+    },
+    {
+      "hash": "c52755ce2b154f9a564a707c4e84265e5bc607f5fc5682451198dc6d901fe805",
+      "id": "gsm8k-fresh_ood-0002"
+    },
+    {
+      "hash": "988afa6d81a598aa6c7ff1bf9f419eeb0c7d2bf5b2b06bbecf3f05f4e8fb82ca",
+      "id": "gsm8k-fresh_ood-0003"
+    },
+    {
+      "hash": "7287e0a2441442f4b9a283b261bb69551de1aede1834ba630846e73b6b05767d",
+      "id": "gsm8k-fresh_ood-0004"
+    },
+    {
+      "hash": "2a636b0821b52bcc36cc41289e829ba6f688575852b4bfefd659f06522e9ed2c",
+      "id": "gsm8k-fresh_ood-0005"
+    },
+    {
+      "hash": "a0a5e01ec9c6a269061e95e95660418b78a1a2f45580a89e61af1c47753af89f",
+      "id": "gsm8k-fresh_ood-0006"
+    },
+    {
+      "hash": "3070ff4ef68c91edcb5409a0072e5498a0a88c96dc0c5bde38b557e6895762c1",
+      "id": "gsm8k-fresh_ood-0007"
+    },
+    {
+      "hash": "7f78ecd95c5d1f649e2846bbbc89d41a1fd4c65e71e5b9f1f56ff9e91ab8b111",
+      "id": "gsm8k-fresh_ood-0008"
+    },
+    {
+      "hash": "f58c611c7c0198650b90a9a982ffe2f593e90404a466ec084189318640969b04",
+      "id": "gsm8k-fresh_ood-0009"
+    },
+    {
+      "hash": "10e3d8787fe5efbb535dada786fb36ab093c304582723bc2b68b0eebb6be9aab",
+      "id": "gsm8k-fresh_ood-0010"
+    },
+    {
+      "hash": "178ff1af3f2edf14fbd8e8ecfa69b6801a4fbdf82c6ea1aaa6b312d3779862a6",
+      "id": "gsm8k-fresh_ood-0011"
+    },
+    {
+      "hash": "e58127358c9b7036872e92a2f227be247a621a6ce2670c3ad2197fa6c13ca7c9",
+      "id": "gsm8k-fresh_ood-0012"
+    },
+    {
+      "hash": "2beb6f82df058fc29855a5f4329c5ff3a07a71ce315cd7ae07cec494b6c35889",
+      "id": "gsm8k-fresh_ood-0013"
+    },
+    {
+      "hash": "c4d03af0e8c4d72d0aa0381c48aaedaf593b081865d7556ee2114759c5032924",
+      "id": "gsm8k-fresh_ood-0014"
+    },
+    {
+      "hash": "5fe70edcc43022ff7c3fb1920798c1e372136a60c9fd0561df11b6d433de3b1c",
+      "id": "gsm8k-fresh_ood-0015"
+    },
+    {
+      "hash": "ef3a1fbe0377e401d38d4877fa48cc0e6b4e3761433bbb779a2c6f87052fc9c0",
+      "id": "gsm8k-fresh_ood-0016"
+    },
+    {
+      "hash": "835b1cc213bac57f9b69a422f88cb923babd2c5fe4e1d84a31bb2d2bbb207979",
+      "id": "gsm8k-fresh_ood-0017"
+    },
+    {
+      "hash": "60b67562959a6344a6b6d248a9d91bfddd011a9b5fd328db47e49c378b07468e",
+      "id": "gsm8k-fresh_ood-0018"
+    },
+    {
+      "hash": "ad56b4c8d5cbd6bceb7e237d00dee4c85ccd3c14ecd63dfcf5b33d638be7af95",
+      "id": "gsm8k-fresh_ood-0019"
+    },
+    {
+      "hash": "2a3d7f695c6cd40e281f41800bc87c3351ee2554e4db741a56aed467755f403b",
+      "id": "gsm8k-fresh_ood-0020"
+    },
+    {
+      "hash": "6779a637245ed4522cd5472c3ee8576fa324fb429b571b36edede2e823546944",
+      "id": "gsm8k-fresh_ood-0021"
+    },
+    {
+      "hash": "d9bbd46c875afe39a1c8cbdf34de4c0cc0b42d30390b623249faaf6eed454394",
+      "id": "gsm8k-fresh_ood-0022"
+    },
+    {
+      "hash": "358ec6985972190e17ed91cf870aa5fa4a5e9c367931a81d8f3dc95c68e4f43e",
+      "id": "gsm8k-fresh_ood-0023"
+    },
+    {
+      "hash": "4f6b67ddffaabcc70aba8ceccc8bf6ff4f36bc9b745b8dbd1352154f4371a861",
+      "id": "gsm8k-fresh_ood-0024"
+    },
+    {
+      "hash": "cf9535c2cd6ee06089e7553cda005525acb6479ccb63326fb9995a0b9558fd4f",
+      "id": "gsm8k-fresh_ood-0025"
+    },
+    {
+      "hash": "87260443181a7a2e5d4dddfe29a358943538ab8d39276bf1ae5eee4c1db0ba57",
+      "id": "gsm8k-fresh_ood-0026"
+    },
+    {
+      "hash": "d3689bd9564fca1f9a560e08381e2a21adbd76ad0a731cf25f7c84cf7a78e461",
+      "id": "gsm8k-fresh_ood-0027"
+    },
+    {
+      "hash": "b5369a7e1c298314360bb83d25c81b5b7495741ea8e723da74f13fd2f7cec8e2",
+      "id": "gsm8k-fresh_ood-0028"
+    },
+    {
+      "hash": "f3cf218ef423d1b1ea7f22eaf1b33db9dd17150897d6766c912b9490e0ec8be6",
+      "id": "gsm8k-fresh_ood-0029"
+    },
+    {
+      "hash": "dc6aea13920cbbd84e87aa7970cc80eeb04cae302568872d9319ca913c0a72db",
+      "id": "gsm8k-fresh_ood-0030"
+    },
+    {
+      "hash": "90dd6e5614dbb756f9035de3210832ad9deb2d8895e5b27064a4d4cb125d5d3a",
+      "id": "gsm8k-fresh_ood-0031"
+    },
+    {
+      "hash": "1f7997d4e326b0b5d0f0d0c07a7b6309d36968c429769fe6471959d3d1f8d310",
+      "id": "gsm8k-fresh_ood-0032"
+    },
+    {
+      "hash": "e8128c288fdddf8dc6a0811269d10f9c5a5c40cfe635ea89b2564c2ab92c92e0",
+      "id": "gsm8k-fresh_ood-0033"
+    },
+    {
+      "hash": "0ebe4557cc844cd57a40b794adbdf85c03e614fe345b2e5e479618a26f2f8e12",
+      "id": "gsm8k-fresh_ood-0034"
+    },
+    {
+      "hash": "8732952de80459180f0b1142adbbef2f6b0d0e9fc3332934fd64d4c76563dc9e",
+      "id": "gsm8k-fresh_ood-0035"
+    },
+    {
+      "hash": "823001a96a576b16a86caa2cfb0e3486b65796dc9fb069fd7bf17a6bcda13b96",
+      "id": "gsm8k-fresh_ood-0036"
+    },
+    {
+      "hash": "3723905a6805fc250e292471e975fd6fb330ff939a6dce625c4e05bd3c361638",
+      "id": "gsm8k-fresh_ood-0037"
+    },
+    {
+      "hash": "2059bfca624976305dc452274fa8c9bed2dbcfa6833bb0bbcfaba292e1865613",
+      "id": "gsm8k-fresh_ood-0038"
+    },
+    {
+      "hash": "66d74ea8905edc77fbf055489fe9da014be886d19d2bb607f8d9527842bcb664",
+      "id": "gsm8k-fresh_ood-0039"
+    },
+    {
+      "hash": "a610a2fa9717b5a18f2bc9e3a980c27a77694e2d9fd7013a2818520462fdc987",
+      "id": "gsm8k-fresh_ood-0040"
+    },
+    {
+      "hash": "7d5e3ec5056ee0bc656827e4b1bf1087e559cff3633ba907af76a5a80d741be5",
+      "id": "gsm8k-fresh_ood-0041"
+    },
+    {
+      "hash": "efa582b71f28db1461767da8b6f4455789afeacbf048a6f5541dd6522419170e",
+      "id": "gsm8k-fresh_ood-0042"
+    },
+    {
+      "hash": "55010d8cd99399bff53dae84e2e5a834112c02cd406eca84b438845a773875bf",
+      "id": "gsm8k-fresh_ood-0043"
+    },
+    {
+      "hash": "fd8d57dd038bca19488b04bb847facc7b6fe4e43ef56795689cf7e275c7281c5",
+      "id": "gsm8k-fresh_ood-0044"
+    },
+    {
+      "hash": "5e69dcd993eb887d0d372bbd963afbc0166b28ee5053adbea7d7b3cb62402dd4",
+      "id": "gsm8k-fresh_ood-0045"
+    },
+    {
+      "hash": "d48040d8faededa32f9d5e798d28d25e67e013e4a65cbc07b262a2595dafffe1",
+      "id": "gsm8k-fresh_ood-0046"
+    },
+    {
+      "hash": "1c8c1eaa307711dbe1c74d69786d74af169eddfbe758c1daf37a156984449fdf",
+      "id": "gsm8k-fresh_ood-0047"
+    },
+    {
+      "hash": "ba367eded01c5449b1ee4ffee393c1beae6a0c83714d721628cc33523647bf55",
+      "id": "gsm8k-fresh_ood-0048"
+    },
+    {
+      "hash": "7cc59cb360b203f743fd75e0d4c3f98be0d5c9121a46595ed2141f5bac7f8b43",
+      "id": "gsm8k-fresh_ood-0049"
+    },
+    {
+      "hash": "05f352854c433b31460eaa3787bb153764d77175648dc665e8401495b99aa2a3",
+      "id": "gsm8k-fresh_ood-0050"
+    },
+    {
+      "hash": "72fd0f048015bdcb716d3b17791dbcc6fc367cc56b788252d306cccd0d9034ee",
+      "id": "gsm8k-fresh_ood-0051"
+    },
+    {
+      "hash": "01a7ff0b19845ccd8e5698a865767ffa2dca0553551524d5ae619af407949548",
+      "id": "gsm8k-fresh_ood-0052"
+    },
+    {
+      "hash": "be5f882cf9f0744fd8e4981daa271aa1c8e547f9dafbe628cb921aa5ad8bb3f3",
+      "id": "gsm8k-fresh_ood-0053"
+    },
+    {
+      "hash": "fb1d7f83c409764f3fe01256a8bc144c7e5b9e76889ca3fde5150ed4c6de2d47",
+      "id": "gsm8k-fresh_ood-0054"
+    },
+    {
+      "hash": "a0cb68f576da701a7de32415e3c67443edf06727435af54dd299b6bae64da6a7",
+      "id": "gsm8k-fresh_ood-0055"
+    },
+    {
+      "hash": "1e8a72c7cf8dac6bbe846e8759d8a26c7703277d80a27b55a97eacc1819258b6",
+      "id": "gsm8k-fresh_ood-0056"
+    },
+    {
+      "hash": "85b88371f8888d8028aa4a69b7036a1618c573096c7d70d341b00a18aedcc45e",
+      "id": "gsm8k-fresh_ood-0057"
+    },
+    {
+      "hash": "1aa49e95807ca8d5b139be7a5df879a72bedf1f2e620f61f30c92fa58220bd5d",
+      "id": "gsm8k-fresh_ood-0058"
+    },
+    {
+      "hash": "50bd878883bafb677521377f7936a777c60358b9511f4b7aed52a4afa75e7fbe",
+      "id": "gsm8k-fresh_ood-0059"
+    },
+    {
+      "hash": "425394313010a5d3e8f11aab22e2f6bd5068f200486d91c50604c1e298e8accb",
+      "id": "gsm8k-fresh_ood-0060"
+    },
+    {
+      "hash": "c0f5c14399eca211ac70757412f038bf150efd0d7168ad6dc912ff36c5d74fde",
+      "id": "gsm8k-fresh_ood-0061"
+    },
+    {
+      "hash": "c9e56283987448ce56e08df8d860727ef4e0106942c0010a7e7cd563036403a2",
+      "id": "gsm8k-fresh_ood-0062"
+    },
+    {
+      "hash": "7d3a9b181b833faef7735f585e6a0af6aa8bdf200daf9471c119582fab978a5a",
+      "id": "gsm8k-fresh_ood-0063"
+    }
+  ],
+  "name": "gsm8k_arith_core"
+}

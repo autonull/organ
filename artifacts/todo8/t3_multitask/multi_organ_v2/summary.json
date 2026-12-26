@@ -1,0 +1,83 @@
+{
+  "bus_layer": 28,
+  "cli_verify": "organforge verify: OK \u2014 sealed bundle at 'artifacts/todo8/t3_multitask/multi_organ_v2/workspace/db.sqlite'",
+  "false_fire_counts": {
+    "neutral_n": 100,
+    "on_neutral_chat": 0,
+    "on_other_task_dev": 0
+  },
+  "format": "organforge-multi-organ-v1",
+  "host": "SmolLM2-135M-Instruct",
+  "interference": {
+    "existing_recall_after": {
+      "agnews": 0.515625
+    },
+    "existing_recall_before": {
+      "agnews": 0.515625
+    },
+    "false_fire_on_existing": 0,
+    "false_fire_on_neutral": 0,
+    "neutral_chat_n": 100,
+    "neutral_kl": 0.0,
+    "own_task_recall": 0.59375
+  },
+  "interference_panel": {
+    "accepted": false,
+    "reasons": [
+      "own-task recall 0.594 < floor 0.9"
+    ]
+  },
+  "invariants": {
+    "at_most_one_slot": true,
+    "base_mut_zero": true,
+    "bit_identical_revert": false,
+    "interference_panel_accepted": false,
+    "revert_ok": true
+  },
+  "law18": {
+    "dev_cosine_ranges": {
+      "agnews_vs_agnews": [
+        0.96365829244211,
+        0.9963805228249463
+      ],
+      "agnews_vs_sst2": [
+        0.9065599285875168,
+        0.9423324738308938
+      ],
+      "sst2_vs_agnews": [
+        0.9160953569552654,
+        0.9352585508167239
+      ],
+      "sst2_vs_sst2": [
+        0.9811343257484387,
+        0.9968907642632675
+      ]
+    },
+    "p_min": 0.9065589285875167,
+    "slots": {
+      "agnews": 1,
+      "sst2": 2
+    },
+    "taus": {
+      "agnews": 0.9529953831365019,
+      "sst2": 0.9581964382825814
+    }
+  },
+  "model_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "receipt_verified": true,
+  "task_accuracy": {
+    "agnews": {
+      "base": 0.515625,
+      "organ": 0.515625,
+      "revert": 0.21875
+    },
+    "sst2": {
+      "base": 0.6171875,
+      "organ": 0.6171875,
+      "revert": 0.5390625
+    }
+  },
+  "verdict": "HOLD",
+  "wall_time_s": 318.3433439731598,
+  "workspace_db": "artifacts/todo8/t3_multitask/multi_organ_v2/workspace/db.sqlite"
+}

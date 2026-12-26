@@ -54,6 +54,50 @@ def test_e2e_training_updates_only_socket():
     assert socket.is_zero is False
 
 
+def test_answer_sequence_training_updates_only_socket():
+    torch.manual_seed(0)
+    wrapper = _TinyWrapper()
+    adapter = _TinyAdapter()
+    items = [
+        {"prompt": "ab", "answer": "cd ef"},
+        {"prompt": "ef", "answer": "gh ij"},
+    ]
+    socket = TorchSocket(8, rank=2, b_init="fixed")
+    result = train_socket_e2e(
+        wrapper, adapter, socket, items,
+        bus_layer=0, use_chat_template=False,
+        scale=5.0, steps=5, lr=0.02, seed=0,
+        target_mode="answer_sequence", minibatch=2,
+        answer_final_weight=10.0,
+    )
+    assert result.host_mutated is False
+    assert result.host_grads_all_none is True
+    assert result.socket_grad_nonzero is True
+    assert socket.is_zero is False
+
+
+def test_per_step_answer_sequence_training():
+    torch.manual_seed(0)
+    wrapper = _TinyWrapper()
+    adapter = _TinyAdapter()
+    items = [
+        {"prompt": "ab", "answer": "cd ef"},
+        {"prompt": "ef", "answer": "gh ij"},
+    ]
+    socket = TorchSocket(8, rank=2, b_init="fixed")
+    result = train_socket_e2e(
+        wrapper, adapter, socket, items,
+        bus_layer=0, use_chat_template=False,
+        scale=5.0, steps=5, lr=0.02, seed=0,
+        target_mode="answer_sequence", minibatch=2,
+        injection_mode="per_step",
+    )
+    assert result.host_mutated is False
+    assert result.host_grads_all_none is True
+    assert result.socket_grad_nonzero is True
+    assert socket.is_zero is False
+
+
 def test_ce_e2e_config_and_public_skill_registered():
     cfg = ExperimentConfig(
         model_id="SmolLM2-135M-Instruct", model_path="x",

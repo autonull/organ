@@ -162,6 +162,9 @@ class WorkbenchService:
 
         # In-memory model registry.
         self._models: dict[str, dict[str, Any]] = {}
+        # Fingerprint cache invalidated on every model mutation (T6 efficiency).
+        self._fp_cache: dict[tuple[str | None, int], bool] = {}
+        self._mutation_seq = 0
         # Real backend adapters.
         self._adapters: dict[str, Any] = {}
         self._router: Router | None = None  # organ bus router (Tier-B host only)
@@ -330,6 +333,7 @@ class WorkbenchService:
             "_host_adapter": adapter,
         }
         self._models[model_id] = info
+        self._mutation_seq += 1
         self.log.append("model.load", {"model_id": model_id, "family": family})
         return info
 
@@ -412,16 +416,20 @@ class WorkbenchService:
         adapter = self._adapters.get(model_id)
         if adapter is None:
             return True
+        key = (model_id, self._mutation_seq)
+        if key in self._fp_cache:
+            return self._fp_cache[key]
         current = adapter.fingerprint()
         stored = info.get("fingerprint", "")
-        if current != stored:
+        ok = current == stored
+        if not ok:
             self.log.append("fingerprint.drift", {
                 "model_id": model_id,
                 "stored": stored,
                 "current": current,
             })
-            return False
-        return True
+        self._fp_cache[key] = ok
+        return ok
 
     # ------------------------------------------------------------------ #
     # Skills / train
@@ -487,9 +495,53 @@ class WorkbenchService:
             and hasattr(self._host_adapter, "_encode_ids")
         )
 
-        socket = TorchSocket(d_model=d_model, rank=rank)
+        trainer_name = str(kwargs.get("trainer", "batched"))
+        socket = TorchSocket(
+            d_model=d_model, rank=rank,
+            b_init=str(kwargs.get("b_init", "random")),
+        )
         torch.manual_seed(seed)
-        if canonical:
+        if canonical and trainer_name == "ce_e2e":
+            from organforge.experiments.runner import ordered_items
+            from organforge.train.socket_e2e import train_socket_e2e
+            from organforge.train.socket_train import zero_init_socket_is_noop
+
+            adapter = self._host_adapter
+            socket = socket.to(device=next(adapter.model.parameters()).device)
+            bus_layer = int(kwargs.get(
+                "bus_layer", getattr(adapter, "bus_layer", 2)
+            ))
+            use_chat_template = bool(kwargs.get("use_chat_template", False))
+            max_items = kwargs.get("max_train_items", kwargs.get("max_items"))
+            e2e_items = ordered_items(list(skill.train_items), seed)
+            if max_items is not None:
+                e2e_items = e2e_items[: int(max_items)]
+            scale = float(kwargs.get(
+                "inference_delta_scale", kwargs.get("scale", 10.0)
+            ))
+            sample_ids = adapter._encode_ids(
+                e2e_items[0]["prompt"], use_chat_template=use_chat_template
+            )
+            with torch.no_grad():
+                sample_core = adapter.model.forward(
+                    torch.tensor([sample_ids], dtype=torch.long,
+                                 device=next(adapter.model.parameters()).device),
+                    layer_override=bus_layer,
+                )[0, len(sample_ids) - 1, :].detach().to(torch.float32)
+            zero_ok = zero_init_socket_is_noop(socket, sample_core)
+            result = train_socket_e2e(
+                wrapper=adapter.model,
+                adapter=adapter,
+                socket=socket,
+                items=e2e_items,
+                bus_layer=bus_layer,
+                use_chat_template=use_chat_template,
+                scale=scale,
+                steps=steps,
+                lr=lr,
+                seed=seed,
+            )
+        elif canonical:
             from organforge.experiments.runner import build_training_dataset
             from organforge.train.socket_train import zero_init_socket_is_noop
 
@@ -510,7 +562,7 @@ class WorkbenchService:
             )
             result = train_socket(
                 host, socket, dataset, steps=steps, lr=lr, seed=seed,
-                mode=str(kwargs.get("trainer", "batched")),
+                mode=trainer_name,
             )
         else:
             zero_ok = True
@@ -525,7 +577,31 @@ class WorkbenchService:
             )
 
         prototype: tuple[float, ...] = ()
-        if canonical:
+        if canonical and trainer_name == "ce_e2e":
+            bus_layer = int(kwargs.get(
+                "bus_layer", getattr(self._host_adapter, "bus_layer", 2)
+            ))
+            use_chat_template = bool(kwargs.get("use_chat_template", False))
+            adapter = self._host_adapter
+            vecs = []
+            with torch.no_grad():
+                for item in e2e_items:
+                    ids = adapter._encode_ids(
+                        item["prompt"], use_chat_template=use_chat_template
+                    )
+                    h = adapter.model.forward(
+                        torch.tensor([ids], dtype=torch.long,
+                                     device=next(adapter.model.parameters()).device),
+                        layer_override=bus_layer,
+                    )
+                    vecs.append(h[0, len(ids) - 1, :].detach().to(torch.float32).tolist())
+            if vecs:
+                width = min(len(v) for v in vecs)
+                prototype = tuple(
+                    sum(v[i] for v in vecs) / len(vecs)
+                    for i in range(width)
+                )
+        elif canonical:
             from organforge.experiments.runner import ordered_items
             prompts = [
                 it["prompt"]
@@ -570,8 +646,10 @@ class WorkbenchService:
         if mid is not None and mid in self._models:
             self._models[mid]["_trained_socket"] = socket
             self._models[mid]["_trained_organs"] = dict(self._trained_organs)
-        host.to(torch.float32)
+        if not canonical:
+            host.to(torch.float32)
 
+        self._mutation_seq += 1
         # C1: Check gradient isolation (I3) DET invariant
         train_result = {
             "host_mutated": result.host_mutated,
@@ -587,6 +665,7 @@ class WorkbenchService:
             "skill_id": skill_id,
             "organ_id": organ_key,
             "canonical": canonical,
+            "trainer": trainer_name,
             "host_mutated": result.host_mutated,
             "socket_grad_nonzero": result.socket_grad_nonzero,
             "steps": result.steps,
@@ -597,6 +676,7 @@ class WorkbenchService:
             "organ_id": organ_key,
             "status": "done",
             "canonical": canonical,
+            "trainer": trainer_name,
             "host_mutated": result.host_mutated,
             "host_grads_all_none": result.host_grads_all_none,
             "socket_grad_nonzero": result.socket_grad_nonzero,
@@ -1332,6 +1412,7 @@ class WorkbenchService:
                 self._models[model_id]["_hook_handles"] = dict(
                     self._hook_handles
                 )
+            self._mutation_seq += 1
             self.log.append("organ.mount", {"organ_id": organ_id, "slot": slot_id, "alpha": alpha})
             return self._organ
         # Stub mode: in-memory bookkeeping only (no real host/router).
@@ -1375,6 +1456,7 @@ class WorkbenchService:
                 self._models[model_id]["_hook_handles"] = dict(
                     self._hook_handles
                 )
+            self._mutation_seq += 1
             self.log.append("organ.revert", {"organ_id": organ_id})
 
             # C1: Verify bit-identity restored (QUIET_HOST active)

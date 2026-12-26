@@ -17,17 +17,25 @@ from organforge.grounding.exact_parser import CoreInput, ExactParserGrounding
 from organforge.skills.hf_instruct import Skill
 
 _DATA_DIR = Path(__file__).resolve().parent / "public_data"
+_CORE_SPLITS = ("train", "dev", "confirmation", "fresh_ood")
 
 _SST2_MAP = {0: "A", 1: "B"}
 _AGNEWS_MAP = {0: "A", 1: "B", 2: "C", 3: "D"}
+_TREC_MAP = {i: chr(ord("A") + i) for i in range(6)}
+_DBPEDIA_MAP = {i: chr(ord("A") + i) for i in range(14)}
 
 
 def _normalize(text: str) -> str:
     return re.sub(r"\s+", " ", text.strip().lower())
 
 
-def _audit(name: str, splits: dict[str, list[dict[str, Any]]]) -> dict[str, Any]:
-    ids = {k: {it["id"] for it in v} for k, v in splits.items()}
+def _audit(
+    name: str,
+    splits: dict[str, list[dict[str, Any]]],
+    full_split_meta: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    core = {k: splits[k] for k in _CORE_SPLITS if k in splits}
+    ids = {k: {it["id"] for it in v} for k, v in core.items()}
     hashes = {
         k: {
             hashlib.sha256(
@@ -35,9 +43,9 @@ def _audit(name: str, splits: dict[str, list[dict[str, Any]]]) -> dict[str, Any]
             ).hexdigest()
             for it in v
         }
-        for k, v in splits.items()
+        for k, v in core.items()
     }
-    keys = list(splits)
+    keys = list(core)
     id_overlaps: dict[str, list[str]] = {}
     content_overlaps: dict[str, list[str]] = {}
     for i in range(len(keys)):
@@ -53,7 +61,9 @@ def _audit(name: str, splits: dict[str, list[dict[str, Any]]]) -> dict[str, Any]
     )
     return {
         "skill_id": name,
+        "core_splits": keys,
         "split_overlaps": {**id_overlaps, **content_overlaps},
+        "full_split_meta": full_split_meta or {},
         "total_split_overlap": total,
         "leakage_free": total == 0,
     }
@@ -89,6 +99,12 @@ def _bool_parser(text: str) -> Optional[CoreInput]:
     return CoreInput(
         fields={"answer": "True" if m.group(1).lower() == "true" else "False"}
     )
+
+
+def _letter_parser(text: str, count: int) -> Optional[CoreInput]:
+    allowed = "".join(chr(ord("A") + i) for i in range(count))
+    m = re.search(rf"(?<![A-Za-z])([{allowed}])(?![A-Za-z])", text.upper())
+    return CoreInput(fields={"answer": m.group(1)}) if m else None
 
 
 def _numeric_parser(text: str) -> Optional[CoreInput]:
@@ -155,7 +171,7 @@ def _make_skill(
         "confirmation": splits["confirmation"],
         "fresh_ood": splits["fresh_ood"],
     }
-    audit = _audit(skill_id, items)
+    audit = _audit(skill_id, items, meta.get("full_split_meta"))
     spec = _spec(skill_id, domain, answer_format, meta["source"], audit)
     skill = Skill(
         id=skill_id,
@@ -173,6 +189,10 @@ def _make_skill(
     )
     object.__setattr__(skill, "confirmation_items", splits["confirmation"])
     object.__setattr__(skill, "fresh_ood_items", splits["fresh_ood"])
+    object.__setattr__(skill, "full_test_items", splits.get("full_test", []))
+    object.__setattr__(skill, "full_validation_items", splits.get("full_validation", []))
+    object.__setattr__(skill, "split_hashes", meta.get("split_hashes", {}))
+    object.__setattr__(skill, "full_split_meta", meta.get("full_split_meta", {}))
     object.__setattr__(skill, "answer_format", answer_format)
     return skill
 
@@ -208,6 +228,11 @@ def _fewshot_variant(base: Skill, skill_id: str) -> Skill:
         few, "fresh_ood_items",
         add(getattr(base, "fresh_ood_items", base.ood_items)),
     )
+    for attr in ("full_test_items", "full_validation_items"):
+        items = getattr(base, attr, [])
+        object.__setattr__(few, attr, add(items) if items else [])
+    object.__setattr__(few, "split_hashes", getattr(base, "split_hashes", {}))
+    object.__setattr__(few, "full_split_meta", getattr(base, "full_split_meta", {}))
     object.__setattr__(few, "answer_format", getattr(base, "answer_format", ""))
     return few
 
@@ -268,9 +293,39 @@ gsm8k_skill = _make_skill(
     derive_fn=lambda it: f"{it['question']} -> {it['answer']}",
 )
 
+trec_skill = _make_skill(
+    skill_id="hf_public_trec_instruct",
+    domain="trec",
+    data_name="trec",
+    answer_fn=lambda r: _TREC_MAP[int(r["label"])],
+    parser=lambda text: _letter_parser(text, 6),
+    fixtures=[
+        ("D", CoreInput(fields={"answer": "D"})),
+        ("The answer is F.", CoreInput(fields={"answer": "F"})),
+    ],
+    answer_format="single-letter A=ABBR B=DESC C=ENTY D=HUM E=LOC F=NUM",
+    derive_fn=lambda it: f"question type -> {it['answer']}",
+)
+
+dbpedia_skill = _make_skill(
+    skill_id="hf_public_dbpedia_instruct",
+    domain="dbpedia",
+    data_name="dbpedia",
+    answer_fn=lambda r: _DBPEDIA_MAP[int(r["label"])],
+    parser=lambda text: _letter_parser(text, 14),
+    fixtures=[
+        ("A", CoreInput(fields={"answer": "A"})),
+        ("The answer is N.", CoreInput(fields={"answer": "N"})),
+    ],
+    answer_format="single-letter A..N for classes 0..13",
+    derive_fn=lambda it: f"topic -> {it['answer']}",
+)
+
 PUBLIC_SKILLS: dict[str, Skill] = {
     sst2_skill.id: sst2_skill,
     agnews_skill.id: agnews_skill,
+    trec_skill.id: trec_skill,
+    dbpedia_skill.id: dbpedia_skill,
     bbh_boolean_skill.id: bbh_boolean_skill,
     gsm8k_skill.id: gsm8k_skill,
 }
@@ -293,6 +348,8 @@ def list_hf_public_skills() -> list[dict[str, Any]]:
             "n_dev": len(s.heldout_items),
             "n_confirmation": len(getattr(s, "confirmation_items", [])),
             "n_fresh_ood": len(getattr(s, "fresh_ood_items", [])),
+            "n_full_test": len(getattr(s, "full_test_items", [])),
+            "n_full_validation": len(getattr(s, "full_validation_items", [])),
             "leakage_free": s.leakage_audit["leakage_free"],
         }
         for s in PUBLIC_SKILLS.values()
@@ -305,6 +362,8 @@ __all__ = [
     "list_hf_public_skills",
     "sst2_skill",
     "agnews_skill",
+    "trec_skill",
+    "dbpedia_skill",
     "bbh_boolean_skill",
     "gsm8k_skill",
 ]

@@ -1,0 +1,161 @@
+{
+  "accuracy": {
+    "base": 0.2578125,
+    "null": 0.2578125,
+    "organ": 0.6484375,
+    "sham": 0.2890625
+  },
+  "conditions": [
+    "base",
+    "organ",
+    "sham",
+    "null"
+  ],
+  "error_probe": null,
+  "eval_split": "heldout",
+  "gate_margin": null,
+  "injection": {
+    "base": {
+      "eligible_requests": 128,
+      "expected_injections": 0,
+      "forward_calls": 0,
+      "injections": 0,
+      "ok": true,
+      "requests": 0,
+      "skipped_calls": 0
+    },
+    "null": {
+      "eligible_requests": 128,
+      "expected_injections": 128,
+      "forward_calls": 256,
+      "injections": 128,
+      "ok": true,
+      "requests": 128,
+      "skipped_calls": 128
+    },
+    "organ": {
+      "eligible_requests": 128,
+      "expected_injections": 128,
+      "forward_calls": 256,
+      "injections": 128,
+      "ok": true,
+      "requests": 128,
+      "skipped_calls": 128
+    },
+    "sham": {
+      "eligible_requests": 128,
+      "expected_injections": 128,
+      "forward_calls": 256,
+      "injections": 128,
+      "ok": true,
+      "requests": 128,
+      "skipped_calls": 128
+    }
+  },
+  "invariants": {
+    "base_mut_zero": true,
+    "gradient_isolation": true,
+    "injection_count": true,
+    "zero_init_noop": true
+  },
+  "invariants_ok": true,
+  "lift": {
+    "null": 0.0,
+    "organ": 0.390625,
+    "sham": 0.03125
+  },
+  "manifest_hash": "1d345db5e14a0a8a4d37223fe86b0f649730106240a942872e1eaf95d38008a4",
+  "matched_lora": null,
+  "model_id": "SmolLM2-135M-Instruct",
+  "n_eval_items": 128,
+  "n_train_candidates": 512,
+  "n_train_items": 512,
+  "paired_stats": {
+    "null": {
+      "accuracy_diff": 0.0,
+      "alpha": 0.05,
+      "base_accuracy": 0.257812,
+      "discordant_base_right_treatment_wrong": 0,
+      "discordant_base_wrong_treatment_right": 0,
+      "mcnemar_exact_p": 1.0,
+      "n": 128,
+      "net_corrected_items": 0,
+      "significant": false,
+      "treatment_accuracy": 0.257812
+    },
+    "organ": {
+      "accuracy_diff": 0.390625,
+      "alpha": 0.05,
+      "base_accuracy": 0.257812,
+      "discordant_base_right_treatment_wrong": 13,
+      "discordant_base_wrong_treatment_right": 63,
+      "mcnemar_exact_p": 0.0,
+      "n": 128,
+      "net_corrected_items": 50,
+      "significant": true,
+      "treatment_accuracy": 0.648438
+    },
+    "sham": {
+      "accuracy_diff": 0.03125,
+      "alpha": 0.05,
+      "base_accuracy": 0.257812,
+      "discordant_base_right_treatment_wrong": 4,
+      "discordant_base_wrong_treatment_right": 8,
+      "mcnemar_exact_p": 0.387695,
+      "n": 128,
+      "net_corrected_items": 4,
+      "significant": false,
+      "treatment_accuracy": 0.289062
+    }
+  },
+  "preregistration": null,
+  "purpose": "exploratory",
+  "receipt_event_id": "experiment-1",
+  "receipt_sha256": "26bbf76326e361823b8fc7d7d567333d2fc91e1b7b537cb677560269620f4f77",
+  "receipt_verified": true,
+  "seeds": {
+    "dataset_order_seed": 0,
+    "generation_seed": 0,
+    "model_init_seed": 0,
+    "sham_seed": 1,
+    "socket_init_seed": 0
+  },
+  "skill_id": "hf_public_agnews_instruct",
+  "subset_accuracy": {
+    "base": {
+      "base_right_n": 33,
+      "base_right_subset": 1.0,
+      "base_wrong_n": 95,
+      "base_wrong_subset": 0.0
+    },
+    "null": {
+      "base_right_n": 33,
+      "base_right_subset": 1.0,
+      "base_wrong_n": 95,
+      "base_wrong_subset": 0.0
+    },
+    "organ": {
+      "base_right_n": 33,
+      "base_right_subset": 0.6060606060606061,
+      "base_wrong_n": 95,
+      "base_wrong_subset": 0.6631578947368421
+    },
+    "sham": {
+      "base_right_n": 33,
+      "base_right_subset": 0.8787878787878788,
+      "base_wrong_n": 95,
+      "base_wrong_subset": 0.08421052631578947
+    }
+  },
+  "train_filter": "all",
+  "train_result": {
+    "host_grads_all_none": true,
+    "host_mutated": false,
+    "loss": 1.0667796432971954,
+    "socket_grad_nonzero": true,
+    "steps": 300
+  },
+  "trainer": "ce_e2e",
+  "verdict": "HOLD",
+  "wall_time_s": 62.379887354996754
+}

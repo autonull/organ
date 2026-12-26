@@ -1,0 +1,10 @@
+{
+  "accuracy": 1.0,
+  "core_impl": "z4_kv_arith",
+  "manifest_hash": "4cc76f899516dcf7",
+  "n_items": 100,
+  "n_solved": 100,
+  "receipt_sha256": "d47f6e604000331fa88f2e254782cf704e9f90280c63e45ec8a2fedb68418bfd",
+  "receipt_verified": true,
+  "verdict": "PASS"
+}

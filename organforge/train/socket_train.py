@@ -24,6 +24,25 @@ import torch
 import torch.nn as nn
 
 
+_DETERMINISTIC_B_SEED = 0x0A2F08
+
+
+def _init_socket_b(rank: int, d_model: int, b_init: str, b_seed: int) -> torch.Tensor:
+    """Build the random projection B (A stays zero for I4 no-op)."""
+    if b_init == "random":
+        return torch.randn(rank, d_model) * 0.01
+    if b_init in ("fixed", "orthonormal"):
+        gen = torch.Generator().manual_seed(_DETERMINISTIC_B_SEED + int(b_seed))
+        raw = torch.randn(rank, d_model, generator=gen)
+        if b_init == "fixed":
+            return raw * 0.01
+        q, _ = torch.linalg.qr(raw.transpose(0, 1), mode="reduced")
+        rows = q[:, :rank].transpose(0, 1)
+        # Row-orthonormal basis with the same per-entry RMS as random*0.01.
+        return rows * (0.01 * (d_model / max(1, rank)) ** 0.5)
+    raise ValueError(f"Unknown socket B init: {b_init!r}")
+
+
 class TorchSocket(nn.Module):
     """Zero-initialized socket: delta = W @ core_state, W starts at zero.
 
@@ -31,15 +50,22 @@ class TorchSocket(nn.Module):
     After training, W holds the learned skill delta.
     """
 
-    def __init__(self, d_model: int, rank: int = 8) -> None:
+    def __init__(
+        self,
+        d_model: int,
+        rank: int = 8,
+        b_init: str = "random",
+        b_seed: int = 0,
+    ) -> None:
         super().__init__()
         self.d_model = d_model
         self.rank = rank
+        self.b_init = b_init
         # Zero-init: A starts at zero so delta = A @ B @ core_state is zero
-        # at init => bit-identical no-op (I4). B starts random (small) so
+        # at init => bit-identical no-op (I4). B starts small non-zero so
         # gradients flow to A during training (avoids dead low-rank init).
         self.A = nn.Parameter(torch.zeros(d_model, rank))
-        self.B = nn.Parameter(torch.randn(rank, d_model) * 0.01)
+        self.B = nn.Parameter(_init_socket_b(rank, d_model, b_init, b_seed))
 
     def forward(self, core_state: torch.Tensor) -> torch.Tensor:
         """Return socket delta for core_state. Zero-init (A=0) => zero delta."""

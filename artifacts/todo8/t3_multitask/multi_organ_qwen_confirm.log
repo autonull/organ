@@ -1,0 +1,81 @@
+{
+  "bus_layer": 18,
+  "cli_verify": "organforge verify: OK \u2014 sealed bundle at 'artifacts/todo8/t3_multitask/multi_organ_qwen_confirm/workspace/db.sqlite'",
+  "false_fire_counts": {
+    "neutral_n": 100,
+    "on_neutral_chat": 0,
+    "on_other_task_dev": 0
+  },
+  "format": "organforge-multi-organ-v1",
+  "host": "Qwen2.5-0.5B-Instruct",
+  "interference": {
+    "existing_recall_after": {
+      "agnews": 0.8828125
+    },
+    "existing_recall_before": {
+      "agnews": 0.4453125
+    },
+    "false_fire_on_existing": 0,
+    "false_fire_on_neutral": 0,
+    "neutral_chat_n": 100,
+    "neutral_kl": 0.0,
+    "own_task_recall": 0.90625
+  },
+  "interference_panel": {
+    "accepted": true,
+    "reasons": []
+  },
+  "invariants": {
+    "at_most_one_slot": true,
+    "base_mut_zero": true,
+    "bit_identical_revert": true,
+    "interference_panel_accepted": true,
+    "revert_ok": true
+  },
+  "law18": {
+    "dev_cosine_ranges": {
+      "task0_vs_task0": [
+        0.956523622448024,
+        0.9936179391722345
+      ],
+      "task0_vs_task1": [
+        0.8702831151400439,
+        0.9355434327900454
+      ],
+      "task1_vs_task0": [
+        0.9071761557506404,
+        0.93434796627866
+      ],
+      "task1_vs_task1": [
+        0.9804671823195418,
+        0.995466320262112
+      ]
+    },
+    "p_min": 0.8702821151400438,
+    "slots": {
+      "task0": 1,
+      "task1": 2
+    },
+    "taus": {
+      "task0": 0.9460335276190347,
+      "task1": 0.9574075742991008
+    }
+  },
+  "model_fingerprint": "b3fc8ee06fb252f8ac31b7499404d13e938acfe8d0e3e82f55c4f2a737cc1c16",
+  "receipt_verified": true,
+  "task_accuracy": {
+    "agnews": {
+      "base": 0.4453125,
+      "organ": 0.8828125,
+      "revert": 0.4453125
+    },
+    "trec": {
+      "base": 0.171875,
+      "organ": 0.8984375,
+      "revert": 0.171875
+    }
+  },
+  "verdict": "PASS",
+  "wall_time_s": 347.38147377967834,
+  "workspace_db": "artifacts/todo8/t3_multitask/multi_organ_qwen_confirm/workspace/db.sqlite"
+}

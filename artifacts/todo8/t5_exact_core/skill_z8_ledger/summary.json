@@ -1,0 +1,10 @@
+{
+  "accuracy": 1.0,
+  "core_impl": "z8_ledger",
+  "manifest_hash": "e46977aa2bd45a9e",
+  "n_items": 100,
+  "n_solved": 100,
+  "receipt_sha256": "5c4f67a759c52ee6b811e2304bc338ca6d385b8b70506153e7e488f7a35ce1e5",
+  "receipt_verified": true,
+  "verdict": "PASS"
+}

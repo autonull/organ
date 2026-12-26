@@ -1,0 +1,168 @@
+{
+  "accuracy": {
+    "base": 0.3046875,
+    "null": 0.3046875,
+    "organ": 0.453125,
+    "sham": 0.2578125
+  },
+  "conditions": [
+    "base",
+    "organ",
+    "sham",
+    "null"
+  ],
+  "error_probe": {
+    "path": "artifacts/todo8/probes/smollm2_agnews/probe.json",
+    "sha256": "d49c07decbdc7de7ab526c4d1195904dbdeb547af8169e63cfc02e589768f95e",
+    "threshold": 3.4252591133117676
+  },
+  "eval_split": "fresh_ood",
+  "gate_margin": null,
+  "injection": {
+    "base": {
+      "eligible_requests": 128,
+      "expected_injections": 0,
+      "forward_calls": 0,
+      "injections": 0,
+      "ok": true,
+      "requests": 0,
+      "skipped_calls": 0
+    },
+    "null": {
+      "eligible_requests": 59,
+      "expected_injections": 59,
+      "forward_calls": 256,
+      "injections": 59,
+      "ok": true,
+      "requests": 128,
+      "skipped_calls": 197
+    },
+    "organ": {
+      "eligible_requests": 59,
+      "expected_injections": 59,
+      "forward_calls": 256,
+      "injections": 59,
+      "ok": true,
+      "requests": 128,
+      "skipped_calls": 197
+    },
+    "sham": {
+      "eligible_requests": 59,
+      "expected_injections": 59,
+      "forward_calls": 256,
+      "injections": 59,
+      "ok": true,
+      "requests": 128,
+      "skipped_calls": 197
+    }
+  },
+  "invariants": {
+    "base_mut_zero": true,
+    "gradient_isolation": true,
+    "injection_count": true,
+    "zero_init_noop": true
+  },
+  "invariants_ok": true,
+  "lift": {
+    "null": 0.0,
+    "organ": 0.1484375,
+    "sham": -0.046875
+  },
+  "manifest_hash": "c9c9bada5467cb072ded2ee6be929dff3c9e50eec450bc531c4c74c9a9e748c3",
+  "matched_lora": null,
+  "model_id": "SmolLM2-135M-Instruct",
+  "n_eval_items": 128,
+  "n_train_candidates": 512,
+  "n_train_items": 512,
+  "paired_stats": {
+    "null": {
+      "accuracy_diff": 0.0,
+      "alpha": 0.01,
+      "base_accuracy": 0.304688,
+      "discordant_base_right_treatment_wrong": 0,
+      "discordant_base_wrong_treatment_right": 0,
+      "mcnemar_exact_p": 1.0,
+      "n": 128,
+      "net_corrected_items": 0,
+      "significant": false,
+      "treatment_accuracy": 0.304688
+    },
+    "organ": {
+      "accuracy_diff": 0.148438,
+      "alpha": 0.01,
+      "base_accuracy": 0.304688,
+      "discordant_base_right_treatment_wrong": 1,
+      "discordant_base_wrong_treatment_right": 20,
+      "mcnemar_exact_p": 2.1e-05,
+      "n": 128,
+      "net_corrected_items": 19,
+      "significant": true,
+      "treatment_accuracy": 0.453125
+    },
+    "sham": {
+      "accuracy_diff": -0.046875,
+      "alpha": 0.01,
+      "base_accuracy": 0.304688,
+      "discordant_base_right_treatment_wrong": 6,
+      "discordant_base_wrong_treatment_right": 0,
+      "mcnemar_exact_p": 0.03125,
+      "n": 128,
+      "net_corrected_items": -6,
+      "significant": false,
+      "treatment_accuracy": 0.257812
+    }
+  },
+  "preregistration": {
+    "path": "artifacts/todo8/t1_preregistration.md",
+    "sha256": "9e1d3069a77eb4b8c9184be485594428ebb7f9870cff1d9d45d4c9381edff54f"
+  },
+  "purpose": "confirmation",
+  "receipt_event_id": "experiment-1",
+  "receipt_sha256": "5aa27330057b5dc2b164abb78fdc1b3652bdac8c090f4849871ec683020896cd",
+  "receipt_verified": true,
+  "seeds": {
+    "dataset_order_seed": 0,
+    "generation_seed": 0,
+    "model_init_seed": 0,
+    "sham_seed": 1,
+    "socket_init_seed": 0
+  },
+  "skill_id": "hf_public_agnews_instruct",
+  "subset_accuracy": {
+    "base": {
+      "base_right_n": 39,
+      "base_right_subset": 1.0,
+      "base_wrong_n": 89,
+      "base_wrong_subset": 0.0
+    },
+    "null": {
+      "base_right_n": 39,
+      "base_right_subset": 1.0,
+      "base_wrong_n": 89,
+      "base_wrong_subset": 0.0
+    },
+    "organ": {
+      "base_right_n": 39,
+      "base_right_subset": 0.9743589743589743,
+      "base_wrong_n": 89,
+      "base_wrong_subset": 0.2247191011235955
+    },
+    "sham": {
+      "base_right_n": 39,
+      "base_right_subset": 0.8461538461538461,
+      "base_wrong_n": 89,
+      "base_wrong_subset": 0.0
+    }
+  },
+  "train_filter": "all",
+  "train_result": {
+    "host_grads_all_none": true,
+    "host_mutated": false,
+    "loss": 1.2992829084396362,
+    "socket_grad_nonzero": true,
+    "steps": 300
+  },
+  "trainer": "ce_e2e",
+  "verdict": "PASS",
+  "wall_time_s": 96.8374025170051
+}

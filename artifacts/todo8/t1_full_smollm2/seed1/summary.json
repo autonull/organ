@@ -1,0 +1,243 @@
+{
+  "accuracy": {
+    "base": 0.2421023965141612,
+    "matched_lora": 0.46064814814814814,
+    "null": 0.2421023965141612,
+    "organ": 0.5070806100217865,
+    "prompt_only": 0.24809368191721132,
+    "sham": 0.05991285403050109
+  },
+  "conditions": [
+    "base",
+    "organ",
+    "sham",
+    "null",
+    "prompt_only",
+    "matched_lora"
+  ],
+  "error_probe": null,
+  "eval_split": "full_test",
+  "gate_margin": null,
+  "injection": {
+    "base": {
+      "eligible_requests": 7344,
+      "expected_injections": 0,
+      "forward_calls": 0,
+      "injections": 0,
+      "ok": true,
+      "requests": 0,
+      "skipped_calls": 0
+    },
+    "matched_lora": {
+      "eligible_requests": 0,
+      "expected_injections": 0,
+      "forward_calls": 0,
+      "injections": 0,
+      "ok": true,
+      "requests": 0,
+      "skipped_calls": 0
+    },
+    "null": {
+      "eligible_requests": 7344,
+      "expected_injections": 7344,
+      "forward_calls": 14688,
+      "injections": 7344,
+      "ok": true,
+      "requests": 7344,
+      "skipped_calls": 7344
+    },
+    "organ": {
+      "eligible_requests": 7344,
+      "expected_injections": 7344,
+      "forward_calls": 14688,
+      "injections": 7344,
+      "ok": true,
+      "requests": 7344,
+      "skipped_calls": 7344
+    },
+    "prompt_only": {
+      "eligible_requests": 0,
+      "expected_injections": 0,
+      "forward_calls": 0,
+      "injections": 0,
+      "ok": true,
+      "requests": 0,
+      "skipped_calls": 0
+    },
+    "sham": {
+      "eligible_requests": 7344,
+      "expected_injections": 7344,
+      "forward_calls": 14688,
+      "injections": 7344,
+      "ok": true,
+      "requests": 7344,
+      "skipped_calls": 7344
+    }
+  },
+  "invariants": {
+    "base_mut_zero": true,
+    "gradient_isolation": true,
+    "injection_count": true,
+    "matched_lora_base_mut_zero": true,
+    "matched_lora_gradient_isolation": true,
+    "zero_init_noop": true
+  },
+  "invariants_ok": true,
+  "lift": {
+    "matched_lora": 0.21854575163398693,
+    "null": 0.0,
+    "organ": 0.2649782135076253,
+    "prompt_only": 0.005991285403050106,
+    "sham": -0.18218954248366012
+  },
+  "manifest_hash": "86d085b5a78eac628de0ba59ce3fb471f669b72a559d26a3e3b2e0f2f6f2f95c",
+  "matched_lora": {
+    "alpha": 16.0,
+    "base_mutated": false,
+    "host_grads_all_none": true,
+    "host_params": 134515008,
+    "lora_grad_nonzero": true,
+    "loss": 0.02986232191324234,
+    "lr": 0.002,
+    "rank": 8,
+    "steps": 300,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ],
+    "trainable_params": 921600
+  },
+  "model_id": "SmolLM2-135M-Instruct",
+  "n_eval_items": 7344,
+  "n_train_candidates": 512,
+  "n_train_items": 512,
+  "paired_stats": {
+    "matched_lora": {
+      "accuracy_diff": 0.218546,
+      "alpha": 0.01,
+      "base_accuracy": 0.242102,
+      "discordant_base_right_treatment_wrong": 954,
+      "discordant_base_wrong_treatment_right": 2559,
+      "mcnemar_exact_p": 0.0,
+      "n": 7344,
+      "net_corrected_items": 1605,
+      "significant": true,
+      "treatment_accuracy": 0.460648
+    },
+    "null": {
+      "accuracy_diff": 0.0,
+      "alpha": 0.01,
+      "base_accuracy": 0.242102,
+      "discordant_base_right_treatment_wrong": 0,
+      "discordant_base_wrong_treatment_right": 0,
+      "mcnemar_exact_p": 1.0,
+      "n": 7344,
+      "net_corrected_items": 0,
+      "significant": false,
+      "treatment_accuracy": 0.242102
+    },
+    "organ": {
+      "accuracy_diff": 0.264978,
+      "alpha": 0.01,
+      "base_accuracy": 0.242102,
+      "discordant_base_right_treatment_wrong": 444,
+      "discordant_base_wrong_treatment_right": 2390,
+      "mcnemar_exact_p": 0.0,
+      "n": 7344,
+      "net_corrected_items": 1946,
+      "significant": true,
+      "treatment_accuracy": 0.507081
+    },
+    "prompt_only": {
+      "accuracy_diff": 0.005991,
+      "alpha": 0.01,
+      "base_accuracy": 0.242102,
+      "discordant_base_right_treatment_wrong": 1467,
+      "discordant_base_wrong_treatment_right": 1511,
+      "mcnemar_exact_p": 0.430723,
+      "n": 7344,
+      "net_corrected_items": 44,
+      "significant": false,
+      "treatment_accuracy": 0.248094
+    },
+    "sham": {
+      "accuracy_diff": -0.18219,
+      "alpha": 0.01,
+      "base_accuracy": 0.242102,
+      "discordant_base_right_treatment_wrong": 1650,
+      "discordant_base_wrong_treatment_right": 312,
+      "mcnemar_exact_p": 0.0,
+      "n": 7344,
+      "net_corrected_items": -1338,
+      "significant": false,
+      "treatment_accuracy": 0.059913
+    }
+  },
+  "preregistration": {
+    "path": "artifacts/todo8/t1_preregistration.md",
+    "sha256": "9e1d3069a77eb4b8c9184be485594428ebb7f9870cff1d9d45d4c9381edff54f"
+  },
+  "purpose": "confirmation",
+  "receipt_event_id": "experiment-1",
+  "receipt_sha256": "06efa8675155ae395d92eaf85d86b86545cdf78335d7799483e89eb994101f17",
+  "receipt_verified": true,
+  "seeds": {
+    "dataset_order_seed": 1,
+    "generation_seed": 1,
+    "model_init_seed": 1,
+    "sham_seed": 2,
+    "socket_init_seed": 1
+  },
+  "skill_id": "hf_public_agnews_instruct",
+  "subset_accuracy": {
+    "base": {
+      "base_right_n": 1778,
+      "base_right_subset": 1.0,
+      "base_wrong_n": 5566,
+      "base_wrong_subset": 0.0
+    },
+    "matched_lora": {
+      "base_right_n": 1778,
+      "base_right_subset": 0.4634420697412823,
+      "base_wrong_n": 5566,
+      "base_wrong_subset": 0.45975565936040247
+    },
+    "null": {
+      "base_right_n": 1778,
+      "base_right_subset": 1.0,
+      "base_wrong_n": 5566,
+      "base_wrong_subset": 0.0
+    },
+    "organ": {
+      "base_right_n": 1778,
+      "base_right_subset": 0.750281214848144,
+      "base_wrong_n": 5566,
+      "base_wrong_subset": 0.42939274164570607
+    },
+    "prompt_only": {
+      "base_right_n": 1778,
+      "base_right_subset": 0.1749156355455568,
+      "base_wrong_n": 5566,
+      "base_wrong_subset": 0.27146963708228533
+    },
+    "sham": {
+      "base_right_n": 1778,
+      "base_right_subset": 0.0719910011248594,
+      "base_wrong_n": 5566,
+      "base_wrong_subset": 0.056054617319439455
+    }
+  },
+  "train_filter": "all",
+  "train_result": {
+    "host_grads_all_none": true,
+    "host_mutated": false,
+    "loss": 1.2992827892303467,
+    "socket_grad_nonzero": true,
+    "steps": 300
+  },
+  "trainer": "ce_e2e",
+  "verdict": "PASS",
+  "wall_time_s": 687.7033764010121
+}

@@ -11,6 +11,39 @@ References
 
 ---
 
+## Shipped capability (TODO8 v8)
+`ce_e2e` is the canonical capability trainer: 512 official train items, 300
+steps, rank-8 zero-init `TorchSocket(d_model, rank=8, b_init=fixed)`, full-vocab
+answer CE through frozen upper layers, prefill-only injection at scale 10.0,
+BaseMut=0 and bit-identical revert. On the full official AG News test (7,344
+items disjoint from all splits), it lifts SmolLM2-135M-Instruct from 24.21% to
+50.71% and Qwen2.5-0.5B-Instruct from 58.47% to 85.59% (p=0.0, 3/3 seeds each,
+sham/null collapsed, matched-LoRA and prompt-only secondary comparisons).
+
+One-command product path:
+```bash
+python tools/run_service_impact.py --host SmolLM2-135M-Instruct \
+  --skill-id hf_public_agnews_instruct --trainer ce_e2e --bus-layer 28 \
+  --eval-split full_test --max-eval-items 512 --b-init fixed --device auto \
+  --output artifacts/todo8/impact_bundle/run_smollm2
+```
+Canonical research runner: `tools/run_experiment.py --trainer ce_e2e --device
+auto --conditions full --b-init fixed --prereg-path <file>`. Headline numbers,
+honest boundaries, and offline verify commands: `IMPACT.md`, `RESULTS.md`.
+
+**Composition (gated):** two `ce_e2e` organs can coexist on one frozen host
+under `Law18Gate` + `InterferencePanel` admission; verified PASS on
+Qwen2.5-0.5B (AG News + TREC, 0 false fires, bit-identical revert), HOLD on
+SmolLM2 (AG News + SST-2, panel own-task recall floor). See `IMPACT.md`.
+
+**Deprecation notice:** gradient-proxy socket training (`Trainer="batched"` /
+`"item"` in `WorkbenchService.train`, `train_socket` / `build_training_dataset`)
+is retained only for legacy receipt reproduction and exploratory use; new
+capability claims must use `trainer="ce_e2e"`. Deterministic `b_init="fixed"`
+is frozen for v8; `b_init="random"` is legacy.
+
+---
+
 ## 0. Principles & Deliverable Scope
 
 **Non-negotiable principles**

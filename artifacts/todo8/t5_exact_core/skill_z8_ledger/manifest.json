@@ -1,0 +1,410 @@
+{
+  "config": {
+    "skill_id": "hf_exact_z8_ledger",
+    "split": "all"
+  },
+  "format": "organforge-exact-core-v1",
+  "items": [
+    {
+      "hash": "a7ee701c560146acdf077d0ff87871140b2f61c1cdbfb9219a568be93405b561",
+      "id": "z8_ledger-train-ledger-1001-000"
+    },
+    {
+      "hash": "160375a758e79ab4907bc87aae0728e3992bc31aa558e6e5836d2df9462ea440",
+      "id": "z8_ledger-train-ledger-1001-001"
+    },
+    {
+      "hash": "51dd1ec75b883169ac0be633c9ec8e153db913e356d7735e284e96feaa7fd565",
+      "id": "z8_ledger-train-ledger-1001-002"
+    },
+    {
+      "hash": "d1e99f4f2cbd363c83e1ac084e9d4c4ec390a7d0f2447210d94e42838b0076a7",
+      "id": "z8_ledger-train-ledger-1001-003"
+    },
+    {
+      "hash": "865258b5fc75e9f63eaf136f68844e31d6d4af346878960ddf34d253b6f2cd50",
+      "id": "z8_ledger-train-ledger-1001-004"
+    },
+    {
+      "hash": "a034234c85717a44da6c14f4a1933c627ea7d1f329b34f17a2ba430713906941",
+      "id": "z8_ledger-train-ledger-1001-005"
+    },
+    {
+      "hash": "4f4b518a6d9c3a96576ab382b4ec5d8ccaf6381f17ba4645e039634e706c7e2a",
+      "id": "z8_ledger-train-ledger-1002-000"
+    },
+    {
+      "hash": "004246fed53dfe37b0bbfc7fd18d9adbb4334c5420ea87228c67d08aaca92715",
+      "id": "z8_ledger-train-ledger-1002-001"
+    },
+    {
+      "hash": "7ad9aa463fb516c1004a93183ba0ea9e57522ac224808e563320880a97571cb9",
+      "id": "z8_ledger-train-ledger-1002-002"
+    },
+    {
+      "hash": "2782aa3060d00b4e0a21e0f7c3befc58d2d00963c92bf51005696f1019cf3097",
+      "id": "z8_ledger-train-ledger-1002-003"
+    },
+    {
+      "hash": "105658313d9965da43ea67487ce8f7040d3e4037068b8e1e677085557c74a28a",
+      "id": "z8_ledger-train-ledger-1002-004"
+    },
+    {
+      "hash": "b298fcbf005100564d7730509122aa753c25f9f38fde8b9e43c35f6cfc454a59",
+      "id": "z8_ledger-train-ledger-1002-005"
+    },
+    {
+      "hash": "54524c180f525cec30b64f1f94ccfba3c1b292d7d03aa7282b2458e8516c6f84",
+      "id": "z8_ledger-train-ledger-1003-000"
+    },
+    {
+      "hash": "7d6ed9e7e8552c1408a4ce11ce886de8b5a4afb0d6e3c7fe969e90fc39d6eaa6",
+      "id": "z8_ledger-train-ledger-1003-001"
+    },
+    {
+      "hash": "52f45f00a56da93b177762cea6c9f5425ecb25e8bf2ee31d898478ac7f9fbb78",
+      "id": "z8_ledger-train-ledger-1003-002"
+    },
+    {
+      "hash": "b4c070e0ef5fd08f16d79ce49de6f99068dc5689af6e324cc8120359a148651c",
+      "id": "z8_ledger-train-ledger-1003-003"
+    },
+    {
+      "hash": "b3011a488d60078a0feee094a2bba10ea56a8ef847ad31a9e93c557905af6d40",
+      "id": "z8_ledger-train-ledger-1003-004"
+    },
+    {
+      "hash": "d28130fcca302b2b4f9f8198ae9aeb7afceb19437c936d2db8c674faa02c06f5",
+      "id": "z8_ledger-train-ledger-1003-005"
+    },
+    {
+      "hash": "2ad9e99b106416ff1ed6f3b169e9618a089f3d87744833950e59de00cb9581be",
+      "id": "z8_ledger-heldout-ledger-2001-000"
+    },
+    {
+      "hash": "bfbccc3a6886d028f03c50ab03f5348e26eded6287aecf2c0a0402097df59b2b",
+      "id": "z8_ledger-heldout-ledger-2001-001"
+    },
+    {
+      "hash": "4afef72654fe91edd17f5e0b87401ca68cbe227563afe921f015c51276c1a96d",
+      "id": "z8_ledger-heldout-ledger-2001-002"
+    },
+    {
+      "hash": "eb608d5ca9855942c2033c2d50d99df3286b42884ad0f96e2b4ac2a55b780faa",
+      "id": "z8_ledger-heldout-ledger-2001-003"
+    },
+    {
+      "hash": "c3973f8ed9118c3d43b530b6dcad24f30dcec26c095d4a6c7b7a8bf2a02bd8d2",
+      "id": "z8_ledger-heldout-ledger-2002-000"
+    },
+    {
+      "hash": "91323623cc19569f89fe1df59fe81a14ecb370f753d6010bb23618f67f1149c5",
+      "id": "z8_ledger-heldout-ledger-2002-001"
+    },
+    {
+      "hash": "2db081698b6ec7a3d691c66890327f5a1d408c74d3e9080a9c9ce240eb35aa59",
+      "id": "z8_ledger-heldout-ledger-2002-002"
+    },
+    {
+      "hash": "cee09613d3278323c700da1fcf0f2714160654b2e9b1fa0b8bb112156d48831d",
+      "id": "z8_ledger-heldout-ledger-2002-003"
+    },
+    {
+      "hash": "3a954862c7836c716541fd76c1478df0f8bdc0f79b6363507fb2fa0b6f3735f4",
+      "id": "z8_ledger-heldout-ledger-2003-000"
+    },
+    {
+      "hash": "fb55005a8bde083e9948d58f379ca68121ef13b776d9dfafc1882e6c47ac9c58",
+      "id": "z8_ledger-heldout-ledger-2003-001"
+    },
+    {
+      "hash": "d5808962a8c49f0a40ab1428871b1c89bbece980f8d3f13d8f82b27733a13b5b",
+      "id": "z8_ledger-heldout-ledger-2003-002"
+    },
+    {
+      "hash": "0f31a2fa65dfc335cad543194773f51255467e4a99eb79d6ac6203879c566a8f",
+      "id": "z8_ledger-heldout-ledger-2003-003"
+    },
+    {
+      "hash": "89cf3b0657cd771eb370cb38fc1dd2dbee3bb05b4dfae6809f3858fe9db0d7c2",
+      "id": "z8_ledger-confirm-0000"
+    },
+    {
+      "hash": "a43425da414ea24235313a5b7cabce1d92b8919954bdd81d62635854c31c5be5",
+      "id": "z8_ledger-confirm-0001"
+    },
+    {
+      "hash": "043bfe97ae92e034720a2a2b8e7e6e5b95a63b488242fea38357616fe11f9cf0",
+      "id": "z8_ledger-confirm-0002"
+    },
+    {
+      "hash": "4c9139e2b4062292a508bdc9a2d4dde7b8d43761ffdfa1b8df05a46974923279",
+      "id": "z8_ledger-confirm-0003"
+    },
+    {
+      "hash": "ec2645bf7f3b610123e549b119d8b0685a4a93a11cc9b72bbcd7bc8063a0e11c",
+      "id": "z8_ledger-confirm-0004"
+    },
+    {
+      "hash": "16957383aa4496b07ff88e0707beb03cc2ea93c8730a82c25c147c3c0a79e2b1",
+      "id": "z8_ledger-confirm-0005"
+    },
+    {
+      "hash": "c62e021aa5dde62d051a7e2f4b7e1565c84334b7c32db23bebf370d944fcd9de",
+      "id": "z8_ledger-confirm-0006"
+    },
+    {
+      "hash": "bfd8d4540ba4644e1104db3ab71239a0d5ca0e64bece4f6953d78c90d8e7e0df",
+      "id": "z8_ledger-confirm-0007"
+    },
+    {
+      "hash": "a5aab563e260b74a9fdf6d7e3737b4e0fefc7f0133d38d41cb6489430a30328f",
+      "id": "z8_ledger-confirm-0008"
+    },
+    {
+      "hash": "0e5160e0b9661ddd1d8926d3f1a8ac0d73c5c9e01f8fec483b38f4398f7bfd82",
+      "id": "z8_ledger-confirm-0009"
+    },
+    {
+      "hash": "e9dc932104921ed2662969f52f082e4b3385af0a736e9dd01de53218295ecc73",
+      "id": "z8_ledger-confirm-0010"
+    },
+    {
+      "hash": "ef535ac85709395e8efecff4713fe093ef3dc87bb071ac3fac7d91a1ada763fe",
+      "id": "z8_ledger-confirm-0011"
+    },
+    {
+      "hash": "1f18efa7be8cf063bf76e184950e111f61c1a9cd0748ef24bfac0819fa62e7ad",
+      "id": "z8_ledger-confirm-0012"
+    },
+    {
+      "hash": "b07d4d735b94f6137a11079a5133a6836ba32d57b643a3b8d2516560ccfeb2f6",
+      "id": "z8_ledger-confirm-0013"
+    },
+    {
+      "hash": "c5372e5b56a7c98832ff2e504ddd9d64e57f6250928213df18424716d4852d8a",
+      "id": "z8_ledger-confirm-0014"
+    },
+    {
+      "hash": "834e330ca05284dd22f7d5c5f7dd9790cfaff6e1a31e1ee57bf6ce84ab076979",
+      "id": "z8_ledger-confirm-0015"
+    },
+    {
+      "hash": "69fc8b53e4c2c3fd99780c08a58519cc1a82e7c5959a5884da6b5a3d5419256a",
+      "id": "z8_ledger-confirm-0016"
+    },
+    {
+      "hash": "a6ebd8c29ae0b19709a2e797d55ce124e8f96432de405ce79e4f0d5cac81f92c",
+      "id": "z8_ledger-confirm-0017"
+    },
+    {
+      "hash": "fbfeacee44cdf7223695eac4db2a5267090c4e171ab4a1c5dbd1bbc556435377",
+      "id": "z8_ledger-confirm-0018"
+    },
+    {
+      "hash": "023b69d3995aa060f40deb90d167803213b0498b5ec9c422fa570b97980f2741",
+      "id": "z8_ledger-confirm-0019"
+    },
+    {
+      "hash": "d64c184d74017e77e83365dc3239d1ccff9bfa6af3bf3650276ab77292187885",
+      "id": "z8_ledger-confirm-0020"
+    },
+    {
+      "hash": "871a5fb2f271311b85a08ee6acd4997136541c19acc66bf62debc6c421252f15",
+      "id": "z8_ledger-confirm-0021"
+    },
+    {
+      "hash": "96ef15ae6e83061982b83c7a48202963ba5b474f3c616cab0526bea315dc4dac",
+      "id": "z8_ledger-confirm-0022"
+    },
+    {
+      "hash": "8d4c1135887ef38bf5c295bc181934ae5c3e2ad467457265f96966fc3edb66da",
+      "id": "z8_ledger-confirm-0023"
+    },
+    {
+      "hash": "c3190899d4245b266c573ba06c0f10005e86711b7d85952337641bc50244189a",
+      "id": "z8_ledger-confirm-0024"
+    },
+    {
+      "hash": "15e82944e83ed589a0d61e920b335149e955aa17ae3e817c91d30b308684bef8",
+      "id": "z8_ledger-confirm-0025"
+    },
+    {
+      "hash": "13f5108630512db4092bb4d349cde97c36e855037f3bd90e84f9220af22d4cac",
+      "id": "z8_ledger-confirm-0026"
+    },
+    {
+      "hash": "c10bf85897a07f20d0790e4e88c663cc20d0729688df9a0b082219bb502616a3",
+      "id": "z8_ledger-confirm-0027"
+    },
+    {
+      "hash": "605e1323a7af8ead7bb1a3bb2fd39ce9bc58dc0c19d814ab0ad21fc42ccf5d64",
+      "id": "z8_ledger-confirm-0028"
+    },
+    {
+      "hash": "e71914830815805ec763cf64950d5d86e3336c2889d7ec788ab0e6540ff9aaf9",
+      "id": "z8_ledger-confirm-0029"
+    },
+    {
+      "hash": "95c4413a3fc1773f7097fd9b3f7774e6fafdcf6d0ca4764983b068e6bae7ed98",
+      "id": "z8_ledger-confirm-0030"
+    },
+    {
+      "hash": "ec04bdd2c2e3627b59efd6d7f6234c90e8c771235799bae3ddedb997dbe69cb6",
+      "id": "z8_ledger-confirm-0031"
+    },
+    {
+      "hash": "2810e1444c1daab6cdbf06fd4a3e7936fca52fbdcb09a240c5f4bae36282ad7c",
+      "id": "z8_ledger-confirm-0032"
+    },
+    {
+      "hash": "bb88e899eba55efdc681ed53ec890df855716b1736c6012016694d6efb63c70f",
+      "id": "z8_ledger-confirm-0033"
+    },
+    {
+      "hash": "1345d47f7aaea9e0d7bbfda81b9dbee5389a5248b78ad39c3a04636291253f99",
+      "id": "z8_ledger-confirm-0034"
+    },
+    {
+      "hash": "3380d105b236df76f053e6b4cbc87537bd65e415013d2913c38925ce757b4a85",
+      "id": "z8_ledger-confirm-0035"
+    },
+    {
+      "hash": "3bac93cec7f352777d5dce75d61d5d231a182af0ddef93ffcfad259203bb5d3c",
+      "id": "z8_ledger-confirm-0036"
+    },
+    {
+      "hash": "5f6c8c6fc47ab6d45b3fb415e169a2e4775955bb3246731a27293c1b81467d31",
+      "id": "z8_ledger-confirm-0037"
+    },
+    {
+      "hash": "d2034283097d044c1d35940d8f89ce1605ae46e57de748c90eb0a94de6ff10ae",
+      "id": "z8_ledger-confirm-0038"
+    },
+    {
+      "hash": "06141c01fe0a3dc26badb1930b144f28a54c7d70babb462019e84f947dd8575a",
+      "id": "z8_ledger-confirm-0039"
+    },
+    {
+      "hash": "39787a61cf049fc210cfac6e22595e069299b9f61a434d024c37633e44911471",
+      "id": "z8_ledger-confirm-0040"
+    },
+    {
+      "hash": "95f65f26d215e29363a5cfe56d06965f10e25126a4095023136259ac16928fb6",
+      "id": "z8_ledger-confirm-0041"
+    },
+    {
+      "hash": "892ecb6798d75a3062d473b3b18163fbfadeb288a03e48016c36415c08d3195d",
+      "id": "z8_ledger-confirm-0042"
+    },
+    {
+      "hash": "6dacf35219838490d31e9394d2adb640d79e436c24836226e439745ef6f2da4a",
+      "id": "z8_ledger-confirm-0043"
+    },
+    {
+      "hash": "80c1beaa07bc791968422eb46545951cf2aec06f447a940ad6b2ed43cfcc1d61",
+      "id": "z8_ledger-confirm-0044"
+    },
+    {
+      "hash": "f01eca019b3c5927b0c3ce8c50857784285f18fc76f995117744154cfdd02029",
+      "id": "z8_ledger-confirm-0045"
+    },
+    {
+      "hash": "e865b07543cf462d23849a1ab51b9a14e0178f6eb882876d7dea7050a3aa39f1",
+      "id": "z8_ledger-confirm-0046"
+    },
+    {
+      "hash": "a3d6d55a6ed197ae2d2cd460c88751fadb3f21a6343829e2af8529a61adaf9db",
+      "id": "z8_ledger-confirm-0047"
+    },
+    {
+      "hash": "68fa074eb08299a716f5884b64bc7587fc7b3ebfece4925e195ad07258a150a2",
+      "id": "z8_ledger-confirm-0048"
+    },
+    {
+      "hash": "e78d39d85011f44c56f2850f66260a0d64182878d82236c3b32d078fe876e674",
+      "id": "z8_ledger-confirm-0049"
+    },
+    {
+      "hash": "8998ffcea0a398f1577ba47baf44dc584b77f29c7ed8b669b1418975cb897cc5",
+      "id": "z8_ledger-confirm-0050"
+    },
+    {
+      "hash": "a0f99b187332311032698a816b9fb616eeb47984de1e4046ac180e3879c9d44b",
+      "id": "z8_ledger-confirm-0051"
+    },
+    {
+      "hash": "1e5039da9e9768d8303836a9b85251536a169547ab5ff0b768f0da127eac486f",
+      "id": "z8_ledger-confirm-0052"
+    },
+    {
+      "hash": "e56e1c2388701d8dc769cdfede7f1b570259b435088e5e0823972bc8b54c1d46",
+      "id": "z8_ledger-confirm-0053"
+    },
+    {
+      "hash": "fc5513978846b597425a6d73e607ed4e4db76725b2e9824ae7529d37166fb408",
+      "id": "z8_ledger-confirm-0054"
+    },
+    {
+      "hash": "72ee07c7894c4d9f9d05ff3b03b4fd35deb9a160e02a53aca5ff52e92dbb09b2",
+      "id": "z8_ledger-confirm-0055"
+    },
+    {
+      "hash": "cd2c3ff5473b456f7935c6e6caf773fc3074a978668538276ef1c32fe088c288",
+      "id": "z8_ledger-confirm-0056"
+    },
+    {
+      "hash": "90807e0dedf865ace98cadd1a48ebb9babb215c73c75a84babca4f99a3af4388",
+      "id": "z8_ledger-confirm-0057"
+    },
+    {
+      "hash": "87aeb38cda2e6b80f9065d54d87a5251bb5432496d498039ce7e2db7101204eb",
+      "id": "z8_ledger-confirm-0058"
+    },
+    {
+      "hash": "ed0501dacc538ad5fbf020960e83f349e2785cb03ff30377b26349bb293e6e0d",
+      "id": "z8_ledger-confirm-0059"
+    },
+    {
+      "hash": "e4104715b8162da979638af8638eea75c52ae6c185f3393d8a4890fbff9b253b",
+      "id": "z8_ledger-confirm-0060"
+    },
+    {
+      "hash": "f1521a4d5ab48524377d87eb5af575591fdb14b6b66028d4205477e07d56fde9",
+      "id": "z8_ledger-confirm-0061"
+    },
+    {
+      "hash": "a2067d6d54236912db859aea5016f96798f4097b0c370fd1a42f53192051469e",
+      "id": "z8_ledger-confirm-0062"
+    },
+    {
+      "hash": "16c0784908a531c7a79d3c5c3e2a291a2f3a9000d5eb1a1283fd437d9169cd98",
+      "id": "z8_ledger-confirm-0063"
+    },
+    {
+      "hash": "c87ef921e777eb364ea865f24b35875aab212c2ede65b442a8e43f109ee45051",
+      "id": "z8_ledger-ood-ledger-3000-000"
+    },
+    {
+      "hash": "1d37facdaba467fb50291378b94645c96b0b1b65d18732bbd677edab01a0a399",
+      "id": "z8_ledger-ood-ledger-3000-001"
+    },
+    {
+      "hash": "223a01c3cdab0261319e986f77881d485146bb9e85e0002813e86ebbcaa21c33",
+      "id": "z8_ledger-ood-ledger-3000-002"
+    },
+    {
+      "hash": "f2345473961faec464634e2fa2f3c06fcd887a4f498c9767c31bbc6c12fdc483",
+      "id": "z8_ledger-ood-ledger-3000-003"
+    },
+    {
+      "hash": "f0bcc865906814df0643561937be00797425221c811b3a9c5bdeb5c00025ba71",
+      "id": "z8_ledger-ood-ledger-3000-004"
+    },
+    {
+      "hash": "4635337ccc9b6f6b14256a19ea7264458b275f2b6fcbdbc6159bc2974fb3e01d",
+      "id": "z8_ledger-ood-ledger-3000-005"
+    }
+  ],
+  "name": "hf_exact_z8_ledger"
+}

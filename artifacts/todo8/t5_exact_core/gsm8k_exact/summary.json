@@ -1,0 +1,11 @@
+{
+  "accuracy": 0.859375,
+  "manifest_hash": "243764c11c7acbc1",
+  "n_items": 64,
+  "n_mismatch": 6,
+  "n_no_annotated_steps": 3,
+  "n_solved": 55,
+  "receipt_sha256": "847b2f27ad845992e924d22f959a1a4fe79e38c1f497af23a325264bc4784080",
+  "receipt_verified": true,
+  "verdict": "HOLD"
+}

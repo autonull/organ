@@ -1,0 +1,86 @@
+host SmolLM2-135M-Instruct: organ=0.5156
+host Qwen2.5-0.5B-Instruct: organ=0.8828
+host Qwen2.5-1.5B-Instruct: organ=0.8984
+{
+  "host_info": {
+    "Qwen2.5-0.5B-Instruct": {
+      "derived_bus_layer": 18,
+      "hidden_size": 896,
+      "locked_bus_layer": 18,
+      "num_hidden_layers": 24,
+      "vocab_size": 151936
+    },
+    "Qwen2.5-1.5B-Instruct": {
+      "derived_bus_layer": 21,
+      "hidden_size": 1536,
+      "locked_bus_layer": 21,
+      "num_hidden_layers": 28,
+      "vocab_size": 151936
+    },
+    "SmolLM2-135M-Instruct": {
+      "derived_bus_layer": 28,
+      "hidden_size": 576,
+      "locked_bus_layer": 28,
+      "num_hidden_layers": 30,
+      "vocab_size": 49152
+    }
+  },
+  "mode": "host_compare",
+  "runs": [
+    {
+      "accuracy": {
+        "base": 0.21875,
+        "null": 0.21875,
+        "organ": 0.515625,
+        "sham": 0.1953125
+      },
+      "bundle": "artifacts/todo8/t6_portability/host_SmolLM2-135M-Instruct/run.db",
+      "bus_layer": 28,
+      "eval_split": "confirmation",
+      "invariants_ok": true,
+      "lift": 0.296875,
+      "mcnemar_p": 0.0,
+      "model_id": "SmolLM2-135M-Instruct",
+      "rank": 8,
+      "seed": 0,
+      "wall_time_s": 74.58445598100661
+    },
+    {
+      "accuracy": {
+        "base": 0.4453125,
+        "null": 0.4453125,
+        "organ": 0.8828125,
+        "sham": 0.4453125
+      },
+      "bundle": "artifacts/todo8/t6_portability/host_Qwen2p5-0p5B-Instruct/run.db",
+      "bus_layer": 18,
+      "eval_split": "confirmation",
+      "invariants_ok": true,
+      "lift": 0.4375,
+      "mcnemar_p": 0.0,
+      "model_id": "Qwen2.5-0.5B-Instruct",
+      "rank": 8,
+      "seed": 0,
+      "wall_time_s": 95.58254428798682
+    },
+    {
+      "accuracy": {
+        "base": 0.796875,
+        "null": 0.796875,
+        "organ": 0.8984375,
+        "sham": 0.15625
+      },
+      "bundle": "artifacts/todo8/t6_portability/host_Qwen2p5-1p5B-Instruct/run.db",
+      "bus_layer": 21,
+      "eval_split": "confirmation",
+      "invariants_ok": true,
+      "lift": 0.1015625,
+      "mcnemar_p": 0.00235,
+      "model_id": "Qwen2.5-1.5B-Instruct",
+      "rank": 8,
+      "seed": 0,
+      "wall_time_s": 148.90587422499084
+    }
+  ],
+  "wall_time_s": 319.18430352211
+}

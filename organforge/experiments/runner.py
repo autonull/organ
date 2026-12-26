@@ -83,6 +83,11 @@ class ExperimentConfig:
     error_probe_path: str | None = None
     error_probe_threshold: float | None = None
     device: str = "cpu"
+    b_init: str = "random"
+    prereg_path: str | None = None
+    eval_batch_size: int = 1
+    replicate_from: str | None = None
+    answer_final_weight: float = 1.0
 
     def to_dict(self) -> dict[str, Any]:
         d = asdict(self)
@@ -128,8 +133,14 @@ def get_skill(skill_id: str):
     from organforge.skills.hf_repeat_chat import get_hf_repeat_chat_skill
     from organforge.skills.hf_public import get_hf_public_skill
     from organforge.skills.hf_parity_length import get_hf_parity_length_skill
+    from organforge.skills.hf_exact_core import get_hf_exact_core_skill
+    from organforge.skills.hf_bbh_rationale import get_hf_bbh_rationale_skill
+    from organforge.skills.hf_gsm8k_rationale import get_hf_gsm8k_rationale_skill
 
     for getter in (
+        get_hf_gsm8k_rationale_skill,
+        get_hf_bbh_rationale_skill,
+        get_hf_exact_core_skill,
         get_hf_parity_length_skill,
         get_hf_public_skill,
         get_hf_instruct_skill,
@@ -318,9 +329,9 @@ def build_zero_target_dataset(
     return dataset, ids
 
 
-def make_sham_socket(trained: TorchSocket, seed: int) -> TorchSocket:
+def make_sham_socket(trained: TorchSocket, seed: int, b_init: str = "random") -> TorchSocket:
     """Random non-zero socket matched to the trained delta magnitude."""
-    sham = TorchSocket(trained.d_model, trained.rank)
+    sham = TorchSocket(trained.d_model, trained.rank, b_init=b_init)
     state = torch.random.get_rng_state()
     try:
         torch.manual_seed(seed)
@@ -335,6 +346,25 @@ def make_sham_socket(trained: TorchSocket, seed: int) -> TorchSocket:
     return sham
 
 
+def expand_conditions(conditions: tuple[str, ...] | list[str]) -> list[str]:
+    """Expand `--conditions` presets into canonical condition names."""
+    out: list[str] = []
+    valid = {
+        "base", "organ", "sham", "null", "prompt_only", "matched_lora",
+        "controls", "full",
+    }
+    for c in conditions:
+        if c not in valid:
+            raise ValueError(f"Unknown condition or preset: {c!r}")
+        if c == "controls":
+            out.extend(["base", "organ", "sham", "null"])
+        elif c == "full":
+            out.extend(["base", "organ", "sham", "null", "prompt_only", "matched_lora"])
+        elif c not in out:
+            out.append(c)
+    return out
+
+
 def _condition_socket(
     condition: str, trained: TorchSocket, config: ExperimentConfig, zero_socket: TorchSocket
 ) -> TorchSocket | None:
@@ -343,9 +373,11 @@ def _condition_socket(
     if condition == "organ":
         return trained
     if condition == "sham":
-        return make_sham_socket(trained, config.seeds.sham_seed)
+        return make_sham_socket(trained, config.seeds.sham_seed, config.b_init)
     if condition == "null":
         return zero_socket
+    if condition in ("prompt_only", "matched_lora"):
+        return None
     raise ValueError(f"Unknown condition: {condition}")
 
 
@@ -422,7 +454,7 @@ def evaluate_condition(
             parse_text = raw_completion if config.parse_completion_only else prompt + raw_completion
             parsed = skill.grounding.parse(parse_text)
             parsed_answer = parsed.fields.get("answer", "") if parsed else ""
-            expected = str(item["answer"])
+            expected = str(item.get("final_answer", item["answer"]))
             ok = parsed_answer.strip().lower() == expected.strip().lower()
             if ok:
                 correct += 1
@@ -469,11 +501,16 @@ def _verdict(config: ExperimentConfig, summary: dict[str, Any], invariants_ok: b
     if config.purpose == "defect_check":
         return "PASS"
     if config.purpose == "confirmation":
+        if config.prereg_path and not summary.get("preregistration", {}).get("sha256"):
+            return "FAIL"
         acc = summary.get("accuracy", {})
         base = acc.get("base", 0.0)
         organ = acc.get("organ", 0.0)
         sham = acc.get("sham", base)
+        null = acc.get("null", base)
         lift_ok = organ - max(base, sham) >= config.effect_floor
+        sham_collapse_ok = sham <= base + 0.05
+        null_ok = abs(null - base) <= 1e-9
         stats_ok = True
         if config.mcnemar_alpha is not None:
             organ_stats = summary.get("paired_stats", {}).get("organ")
@@ -482,10 +519,86 @@ def _verdict(config: ExperimentConfig, summary: dict[str, Any], invariants_ok: b
                 and organ_stats.get("mcnemar_exact_p", 1.0) < config.mcnemar_alpha
                 and organ_stats.get("net_corrected_items", 0) > 0
             )
-        if lift_ok and stats_ok:
+        if lift_ok and stats_ok and sham_collapse_ok and null_ok:
             return "PASS"
         return "HOLD"
     return "HOLD"
+
+
+def _split_items_for(skill: Any, eval_split: str) -> list[dict[str, Any]]:
+    if eval_split == "heldout":
+        return list(skill.heldout_items)
+    if eval_split == "ood":
+        return list(getattr(skill, "ood_items", []))
+    if eval_split == "confirmation":
+        return list(getattr(skill, "confirmation_items", getattr(skill, "ood_items", [])))
+    if eval_split == "fresh_ood":
+        return list(getattr(skill, "fresh_ood_items", getattr(skill, "ood_items", [])))
+    if eval_split == "full_test":
+        return list(getattr(skill, "full_test_items", []))
+    if eval_split == "full_validation":
+        return list(getattr(skill, "full_validation_items", []))
+    raise ValueError(f"Unknown eval_split: {eval_split!r}")
+
+
+def _prompt_only_eval_items(
+    skill: Any, eval_items: list[dict[str, Any]], eval_split: str
+) -> tuple[Any, list[dict[str, Any]]]:
+    few_id = skill.id.replace("_instruct", "_fewshot_instruct")
+    few = get_skill(few_id) if few_id != skill.id else None
+    if few is None:
+        raise ValueError(f"No prompt-only few-shot variant for skill {skill.id!r}")
+    few_items = _split_items_for(few, eval_split)
+    prompt_by_id = {str(it["id"]): it["prompt"] for it in few_items}
+    mapped = [
+        {**it, "prompt": prompt_by_id[str(it["id"])]}
+        for it in eval_items
+        if str(it["id"]) in prompt_by_id
+    ]
+    return few, mapped
+
+
+def _load_replicated(
+    replicate_from: str, config: ExperimentConfig,
+    eval_items: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """Load deterministic non-sham conditions from a verified seed-0 receipt.
+
+    Valid only with `b_init="fixed"` and identical item hashes; sham is always
+    evaluated freshly with this seed's `sham_seed`.
+    """
+    ref = Path(replicate_from)
+    ref_manifest = json.loads((ref / "manifest.json").read_text())
+    if config.b_init != "fixed":
+        raise ValueError("replicate_from requires b_init='fixed'")
+    expected = {str(it["id"]): _item_hash(config.skill_id, it) for it in eval_items}
+    ref_items = {str(it["id"]): it["hash"] for it in ref_manifest.get("items", [])}
+    if ref_items != expected:
+        raise ValueError("replicate_from item inventory mismatch")
+    by_id: dict[str, dict[str, PerItemDiagnostic]] = {}
+    with (ref / "per_item.jsonl").open() as fh:
+        for line in fh:
+            rec = json.loads(line)
+            by_id.setdefault(rec["condition"], {})[str(rec["item_id"])] = (
+                PerItemDiagnostic(**rec)
+            )
+    ref_summary = json.loads((ref / "summary.json").read_text())
+    ordered_ids = [str(it["id"]) for it in eval_items]
+    by_condition: dict[str, list[PerItemDiagnostic]] = {}
+    for cond, mapping in by_id.items():
+        if set(mapping) != set(ordered_ids):
+            raise ValueError(f"replicate_from condition {cond} item set mismatch")
+        by_condition[cond] = [
+            replace(mapping[iid], seed=config.seeds.generation_seed)
+            for iid in ordered_ids
+        ]
+    return {
+        "records_by_condition": by_condition,
+        "accuracy": ref_summary["accuracy"],
+        "injection": ref_summary["injection"],
+        "matched_lora": ref_summary.get("matched_lora"),
+        "invariants": ref_summary.get("invariants", {}),
+    }
 
 
 def run_experiment(
@@ -494,6 +607,7 @@ def run_experiment(
 ) -> dict[str, Any]:
     """Run a canonical experiment and optionally write manifest/records/receipt."""
     started = time.perf_counter()
+    config = replace(config, conditions=tuple(expand_conditions(config.conditions)))
     model_path = resolve_hf_model_path(config.model_path)
     # Role 1: model init seed, applied before model construction/load.
     torch.manual_seed(config.seeds.model_init_seed)
@@ -512,20 +626,9 @@ def run_experiment(
     model_fp = adapter.fingerprint()
 
     skill = get_skill(config.skill_id)
-    if config.eval_split == "heldout":
-        split_items = list(skill.heldout_items)
-    elif config.eval_split == "ood":
-        split_items = list(getattr(skill, "ood_items", []))
-    elif config.eval_split == "confirmation":
-        split_items = list(
-            getattr(skill, "confirmation_items", getattr(skill, "ood_items", []))
-        )
-    elif config.eval_split == "fresh_ood":
-        split_items = list(
-            getattr(skill, "fresh_ood_items", getattr(skill, "ood_items", []))
-        )
-    else:
-        raise ValueError(f"Unknown eval_split: {config.eval_split!r}")
+    split_items = _split_items_for(skill, config.eval_split)
+    if config.eval_split == "full_test" and not split_items:
+        raise ValueError(f"Skill {skill.id!r} has no full_test_items")
     eval_items = ordered_items(split_items, config.seeds.dataset_order_seed)
     if config.max_eval_items is not None:
         eval_items = eval_items[: config.max_eval_items]
@@ -555,7 +658,9 @@ def run_experiment(
             )
             parsed = skill.grounding.parse(parse_text)
             parsed_answer = parsed.fields.get("answer", "") if parsed else ""
-            if parsed_answer.strip().lower() != str(item["answer"]).strip().lower():
+            if parsed_answer.strip().lower() != str(
+                item.get("final_answer", item["answer"])
+            ).strip().lower():
                 wrong_items.append(item)
             else:
                 right_items.append(item)
@@ -606,8 +711,12 @@ def run_experiment(
 
     # Role 2: socket init seed, applied before TorchSocket construction.
     torch.manual_seed(config.seeds.socket_init_seed)
-    socket = TorchSocket(d_model=adapter.d_model, rank=config.rank)
-    zero_socket = TorchSocket(d_model=adapter.d_model, rank=config.rank)
+    socket = TorchSocket(
+        d_model=adapter.d_model, rank=config.rank, b_init=config.b_init
+    )
+    zero_socket = TorchSocket(
+        d_model=adapter.d_model, rank=config.rank, b_init=config.b_init
+    )
     zero_noop = zero_init_socket_is_noop(zero_socket, sample_core)
 
     if config.trainer == "ce_e2e":
@@ -622,6 +731,14 @@ def run_experiment(
             steps=config.train_steps,
             lr=config.lr,
             seed=config.seeds.socket_init_seed,
+            target_mode=(
+                "answer_sequence" if config.target_mode == "answer_sequence"
+                else "first_token"
+            ),
+            answer_final_weight=config.answer_final_weight,
+            injection_mode=(
+                "per_step" if config.injection_rule == "per_step" else "prefill"
+            ),
         )
     else:
         train_result = train_socket(
@@ -635,6 +752,8 @@ def run_experiment(
             sample_weights=sample_weights if config.trainer != "ce_e2e" else None,
         )
     socket = socket.to(next(wrapper.parameters()).device)
+    if config.device != "cpu" and torch.cuda.is_available():
+        torch.cuda.empty_cache()
     host_mutated = host_fingerprint(wrapper) != train_result.host_fingerprint_before
     invariants = {
         "base_mut_zero": bool(
@@ -650,6 +769,13 @@ def run_experiment(
     }
 
     cfg_hash = hashlib.sha256(canonical(config.to_dict()).encode("utf-8")).hexdigest()[:16]
+    prereg_info = None
+    if config.prereg_path is not None:
+        prereg_path = Path(config.prereg_path)
+        prereg_info = {
+            "path": str(prereg_path),
+            "sha256": hashlib.sha256(prereg_path.read_bytes()).hexdigest(),
+        }
     error_probe_info = None
     if config.error_probe_path is not None:
         probe_path = Path(config.error_probe_path)
@@ -670,6 +796,7 @@ def run_experiment(
         "eval_split": config.eval_split,
         "config": config.to_dict(),
         "error_probe": error_probe_info,
+        "preregistration": prereg_info,
         "target_mode": config.target_mode,
         "seed_roles": config.seeds.to_dict(),
         "injection_rule": config.injection_rule,
@@ -685,13 +812,27 @@ def run_experiment(
     records_by_condition: dict[str, list[PerItemDiagnostic]] = {}
     accuracy: dict[str, float] = {}
     injection: dict[str, Any] = {}
+    replicated = (
+        _load_replicated(config.replicate_from, config, eval_items)
+        if config.replicate_from else None
+    )
+    matched_lora_info = replicated["matched_lora"] if replicated else None
     for condition in config.conditions:
+        if config.device != "cpu" and torch.cuda.is_available():
+            torch.cuda.empty_cache()
         cond_socket = _condition_socket(condition, socket, config, zero_socket)
-        if cond_socket is not None:
-            cond_socket = cond_socket.to(next(wrapper.parameters()).device)
-        cond_records, cond_acc, stats = evaluate_condition(
-            adapter, skill, eval_items, config, condition, cond_socket, model_fp, cfg_hash
-        )
+        if (replicated is not None and condition != "sham"
+                and condition in replicated["records_by_condition"]):
+            cond_records = replicated["records_by_condition"][condition]
+            cond_acc = replicated["accuracy"][condition]
+            stats = replicated["injection"][condition]
+        else:
+            if cond_socket is not None:
+                cond_socket = cond_socket.to(next(wrapper.parameters()).device)
+            cond_records, cond_acc, stats = evaluate_condition(
+                adapter, skill, eval_items, config, condition, cond_socket,
+                model_fp, cfg_hash,
+            )
         records.extend(r.to_dict() for r in cond_records)
         records_by_condition[condition] = cond_records
         accuracy[condition] = cond_acc
@@ -729,6 +870,95 @@ def run_experiment(
             "expected_injections": expected,
             "ok": ok,
         }
+        if os.environ.get("ORGANFORGE_MEM_TRACE") == "1" and torch.cuda.is_available():
+            print(
+                f"[mem] {condition}: allocated={torch.cuda.memory_allocated()/1e9:.2f}GB "
+                f"max={torch.cuda.max_memory_allocated()/1e9:.2f}GB",
+                flush=True,
+            )
+
+    zero_stats = {
+        "requests": 0, "forward_calls": 0, "injections": 0,
+        "skipped_calls": 0, "eligible_requests": 0, "expected_injections": 0,
+        "ok": True,
+    }
+    if ("prompt_only" in config.conditions
+            and not (replicated and "prompt_only" in replicated["records_by_condition"])):
+        few_skill, few_items = _prompt_only_eval_items(skill, eval_items, config.eval_split)
+        if len(few_items) != len(eval_items):
+            raise RuntimeError("Prompt-only split size mismatch")
+        cond_records, cond_acc, _ = evaluate_condition(
+            adapter, few_skill, few_items, config, "prompt_only", None,
+            model_fp, cfg_hash,
+        )
+        records.extend(r.to_dict() for r in cond_records)
+        records_by_condition["prompt_only"] = cond_records
+        accuracy["prompt_only"] = cond_acc
+        injection["prompt_only"] = dict(zero_stats)
+    if ("matched_lora" in config.conditions
+            and not (replicated and "matched_lora" in replicated["records_by_condition"])):
+        from organforge.train.matched_lora import apply_lora, train_matched_lora
+
+        if config.device != "cpu" and torch.cuda.is_available():
+            torch.cuda.empty_cache()
+        inner = getattr(wrapper, "_model", wrapper)
+        _, restore = apply_lora(inner, config.rank, config.seeds.socket_init_seed)
+        try:
+            lora_lr = config.lr * 0.1
+            lora_items = ordered_items(
+                list(training_skill.train_items), config.seeds.dataset_order_seed
+            )
+            if effective_max_train is not None:
+                lora_items = lora_items[:effective_max_train]
+            lora_result = train_matched_lora(
+                wrapper=wrapper,
+                adapter=adapter,
+                items=lora_items,
+                bus_layer=config.bus_layer,
+                use_chat_template=config.use_chat_template,
+                steps=config.train_steps,
+                lr=lora_lr,
+                rank=config.rank,
+                seed=config.seeds.socket_init_seed,
+                target_mode=(
+                    "answer_sequence" if config.target_mode == "answer_sequence"
+                    else "first_token"
+                ),
+                answer_final_weight=config.answer_final_weight,
+            )
+            cond_records, cond_acc, _ = evaluate_condition(
+                adapter, skill, eval_items, config, "matched_lora", None,
+                model_fp, cfg_hash,
+            )
+            records.extend(r.to_dict() for r in cond_records)
+            records_by_condition["matched_lora"] = cond_records
+            accuracy["matched_lora"] = cond_acc
+        finally:
+            restore()
+        matched_lora_info = {
+            "rank": config.rank,
+            "alpha": lora_result.lora_alpha,
+            "lr": lora_lr,
+            "steps": lora_result.train.steps,
+            "loss": lora_result.train.loss,
+            "trainable_params": lora_result.trainable_params,
+            "host_params": lora_result.host_params,
+            "target_modules": lora_result.target_modules,
+            "base_mutated": lora_result.train.host_mutated,
+            "host_grads_all_none": lora_result.train.host_grads_all_none,
+            "lora_grad_nonzero": lora_result.train.socket_grad_nonzero,
+        }
+        invariants["matched_lora_base_mut_zero"] = not lora_result.train.host_mutated
+        invariants["matched_lora_gradient_isolation"] = bool(
+            lora_result.train.host_grads_all_none
+            and lora_result.train.socket_grad_nonzero
+        )
+        injection["matched_lora"] = dict(zero_stats)
+    if replicated and "matched_lora" in replicated["records_by_condition"]:
+        injection["matched_lora"] = dict(replicated["injection"]["matched_lora"])
+        for key in ("matched_lora_base_mut_zero", "matched_lora_gradient_isolation"):
+            if key in replicated["invariants"]:
+                invariants[key] = replicated["invariants"][key]
 
     invariants["injection_count"] = all(v["ok"] for v in injection.values())
     invariants_ok = all(bool(v) for v in invariants.values())
@@ -781,6 +1011,8 @@ def run_experiment(
         "train_filter": config.train_filter,
         "gate_margin": config.gate_margin,
         "error_probe": error_probe_info,
+        "preregistration": prereg_info,
+        "matched_lora": matched_lora_info,
         "model_id": config.model_id,
         "skill_id": skill.id,
         "conditions": list(config.conditions),

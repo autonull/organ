@@ -1,0 +1,1100 @@
+{
+  "answer_format": {
+    "adaptation": "prompt instructions disclose answer labels/letters",
+    "format": "single-letter A..N for classes 0..13"
+  },
+  "config": {
+    "answer_final_weight": 1.0,
+    "b_init": "fixed",
+    "bus_layer": 28,
+    "conditions": [
+      "base",
+      "organ",
+      "sham",
+      "null"
+    ],
+    "device": "cuda",
+    "effect_floor": 0.0,
+    "error_probe_path": null,
+    "error_probe_threshold": null,
+    "eval_batch_size": 1,
+    "eval_split": "confirmation",
+    "gate_margin": null,
+    "inference_delta_scale": 10.0,
+    "injection_rule": "prefill_only",
+    "lr": 0.02,
+    "max_eval_items": null,
+    "max_new": 2,
+    "max_train_items": 512,
+    "mcnemar_alpha": null,
+    "model_id": "SmolLM2-135M-Instruct",
+    "model_path": "/home/me/.cache/huggingface/hub/models--HuggingFaceTB--SmolLM2-135M-Instruct/snapshots/12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "parse_completion_only": true,
+    "prereg_path": null,
+    "purpose": "exploratory",
+    "rank": 8,
+    "replicate_from": null,
+    "right_zero_weight": 0.0,
+    "seeds": {
+      "dataset_order_seed": 0,
+      "generation_seed": 0,
+      "model_init_seed": 0,
+      "sham_seed": 1,
+      "socket_init_seed": 0
+    },
+    "skill_id": "hf_public_dbpedia_instruct",
+    "target_mode": "prefill",
+    "train_delta_scale": 2.0,
+    "train_filter": "all",
+    "train_steps": 300,
+    "trainer": "ce_e2e",
+    "use_chat_template": true
+  },
+  "error_probe": null,
+  "eval_split": "confirmation",
+  "format": "organforge-experiment-v1",
+  "injection_rule": "prefill_only",
+  "items": [
+    {
+      "hash": "d56fb0b559b7a2a48081e218c34821a2294af9cfb533d88a66df259d964fb7a8",
+      "id": "dbpedia-confirmation-0048"
+    },
+    {
+      "hash": "1c097d33d9597fd7beafde4fa76a7cc434674a78ad6bbf162b87298f9cb016fb",
+      "id": "dbpedia-confirmation-0043"
+    },
+    {
+      "hash": "cfccc82b45a70f121d82dc53043b2bae1fe0c5c69a351dc3df5846e55cecb50d",
+      "id": "dbpedia-confirmation-0108"
+    },
+    {
+      "hash": "4371195622fe2188c498568ba3100c8906b890d74564a9b5cf4685d080f9dc2a",
+      "id": "dbpedia-confirmation-0072"
+    },
+    {
+      "hash": "fdcd8a168db422772cb32a4bd4813d64daad1bd2090ac20c96a6751979fcc140",
+      "id": "dbpedia-confirmation-0029"
+    },
+    {
+      "hash": "4df06c4f936cee89396cb7445160a29f16a92525d01343169f79e25804f85482",
+      "id": "dbpedia-confirmation-0014"
+    },
+    {
+      "hash": "a72cbecafaeaf9c171b90635dc22f4d3387548fbb44c673931b44a8f9ba1cb42",
+      "id": "dbpedia-confirmation-0054"
+    },
+    {
+      "hash": "57d7eea94ac4510918450c6d21e76bdccb00bef3ffd325c8bddfd0f480183f82",
+      "id": "dbpedia-confirmation-0023"
+    },
+    {
+      "hash": "1ec464d58e0640ac25ff201a8f93b6fce37227c3886756b87ad356bc1f2c5f08",
+      "id": "dbpedia-confirmation-0124"
+    },
+    {
+      "hash": "f875223cf3cc337eda4270417752cdcae2bf083d5ab8f1c3f1d2cef7ef949956",
+      "id": "dbpedia-confirmation-0094"
+    },
+    {
+      "hash": "25843cdd7b576cbd3946bd218f9e31a3a629723b25ce32562484604462f8fbd0",
+      "id": "dbpedia-confirmation-0010"
+    },
+    {
+      "hash": "b8b49e023ca6f02fd727cd80f3a3ba78ae2b88ac0ce14e33a3b190f7a3f35d28",
+      "id": "dbpedia-confirmation-0044"
+    },
+    {
+      "hash": "245d65f65e0202a729f8cc39c4b7d2fc8aff6cb335bc16663900063cb336e0d3",
+      "id": "dbpedia-confirmation-0003"
+    },
+    {
+      "hash": "77b8601f9f0aba1a32282508576e65bba4ddc4c8ec4cdfdac4b0758b303a3f8c",
+      "id": "dbpedia-confirmation-0049"
+    },
+    {
+      "hash": "3b0a647a629c22b686d88a17fd031aeb3fd2487b35ce2d897fdce21ab6ef590a",
+      "id": "dbpedia-confirmation-0083"
+    },
+    {
+      "hash": "ebab874ab3ffdb80d0ceeac7a61ee58c4521d8620984df600737007d8e666116",
+      "id": "dbpedia-confirmation-0111"
+    },
+    {
+      "hash": "ec19e563a6ac9f8f8519c3eb6cd5871c6662d94d0f17784873bd4f8f7b16c594",
+      "id": "dbpedia-confirmation-0016"
+    },
+    {
+      "hash": "3aa62c9ecaf68101d5cf3a2f6fde9fb8aa63eb04814b622665aba44413578ec6",
+      "id": "dbpedia-confirmation-0095"
+    },
+    {
+      "hash": "30476e25ee348ca5e8de3561b40847bf682fb2af131b7e9314d74502ec69aae8",
+      "id": "dbpedia-confirmation-0107"
+    },
+    {
+      "hash": "dfdfbb872d0942ef8fa04817d3b3896754a8a9f5898ecfe8f031837cb022b96e",
+      "id": "dbpedia-confirmation-0101"
+    },
+    {
+      "hash": "63e9ecd196aacf0e21e5a87bd27765d2cb07f012cf20b812e3065822664d6a79",
+      "id": "dbpedia-confirmation-0110"
+    },
+    {
+      "hash": "fa0db32a761f0ec14e79d5830e3e8b7cc890b68f4708079f7216fb03b24ee4ec",
+      "id": "dbpedia-confirmation-0022"
+    },
+    {
+      "hash": "5d04db57ca748450d7eca849e21b0b87fc0dd73a2f25f7142f4b8577b06bd4b6",
+      "id": "dbpedia-confirmation-0004"
+    },
+    {
+      "hash": "ac679ccdb4ed6739714c3efeeda4517d7899e9ab5ada8fa799d2d429a73012b6",
+      "id": "dbpedia-confirmation-0126"
+    },
+    {
+      "hash": "8942336b2e659f0f5b5b6d94a3869481f04e4779d345920dd46c035b9635f4a9",
+      "id": "dbpedia-confirmation-0025"
+    },
+    {
+      "hash": "23f3cdde5dfa7f840d340ca1534751e2f183cc40d6cca89c4de909113cc8febf",
+      "id": "dbpedia-confirmation-0002"
+    },
+    {
+      "hash": "850a8af9a76c663b32cdd46f28b25a6e9f53a6c6cfe7c54c4098f62c32ff7bd0",
+      "id": "dbpedia-confirmation-0076"
+    },
+    {
+      "hash": "85e548f3a66a520aad950824dc7db1373ee56286215eb412a048e3b335e146c7",
+      "id": "dbpedia-confirmation-0067"
+    },
+    {
+      "hash": "0fc49f5ad708486ba71d665116fe1018156c86e570fef56ef011b01e69c0be0c",
+      "id": "dbpedia-confirmation-0046"
+    },
+    {
+      "hash": "d18ef46cc8e8865708026987f05b7735e50051bae15d7a1dcd03f8eaad046078",
+      "id": "dbpedia-confirmation-0052"
+    },
+    {
+      "hash": "edf5721a0bd4d8aebbdddb26a9a649100c59abb1784e1f7c9fd760601f08958c",
+      "id": "dbpedia-confirmation-0075"
+    },
+    {
+      "hash": "408ba9d50279f1b8fa9fe21bba4ccec5437fb7aa1c7c046dd929ecd2619de4de",
+      "id": "dbpedia-confirmation-0085"
+    },
+    {
+      "hash": "2c652c91a235441d8ffaef4a4842dea0b868a5baa09a61729d4b7d1b33279fda",
+      "id": "dbpedia-confirmation-0089"
+    },
+    {
+      "hash": "d30d1f153a56878c7bc428bde310b01d4f277136c978f9dea920dc50ce25e89f",
+      "id": "dbpedia-confirmation-0112"
+    },
+    {
+      "hash": "79ce8a660e85a18add5a8de81ad83d5f72780f8eacca55e7b4e99618782cb39f",
+      "id": "dbpedia-confirmation-0086"
+    },
+    {
+      "hash": "ab091840198f3bfeb977be58fb7f108fc4852db8942ea7949f538ad322cdee54",
+      "id": "dbpedia-confirmation-0015"
+    },
+    {
+      "hash": "15c831ad7b0a330b5212d78a9cd37e35d911f18309c14083ced108f20410831b",
+      "id": "dbpedia-confirmation-0057"
+    },
+    {
+      "hash": "55522e24c0be05201c2cc78bdfb96087d18c8f8d4c2f38491178a4b808c96625",
+      "id": "dbpedia-confirmation-0104"
+    },
+    {
+      "hash": "f94dc4c6bd25803ef60b62ef2555a933814a42fe52bbef8441b5d3fe6cea19a3",
+      "id": "dbpedia-confirmation-0058"
+    },
+    {
+      "hash": "6f1409f193e4cfebc31115bfd85a155bd2b4c6c31978fe389512d2fd15dd00f7",
+      "id": "dbpedia-confirmation-0091"
+    },
+    {
+      "hash": "fa7f0530c9694990c10271adfbe56ec4c862e9878f7f65ee9aeed14d3e8c4dda",
+      "id": "dbpedia-confirmation-0050"
+    },
+    {
+      "hash": "52834a17223d0f34876b4f9ed0b02a7efdf20522d6b7d8dd62f97c8f8e72bd93",
+      "id": "dbpedia-confirmation-0037"
+    },
+    {
+      "hash": "caa311ec6394207b7a8be4a829ea07adb09e0e11ae007d33a77cdf0454595bfd",
+      "id": "dbpedia-confirmation-0047"
+    },
+    {
+      "hash": "0b99465ad2491f34208f85f221ccd575211bb72f91d1852d499c9af3335daf46",
+      "id": "dbpedia-confirmation-0115"
+    },
+    {
+      "hash": "0f94e3dc90332dd7d5680b9524ce3407bebf262dfcb58efcc2201a5170293f25",
+      "id": "dbpedia-confirmation-0013"
+    },
+    {
+      "hash": "6e9c19e4444ee2a35e0c14629c786b724fc2a836fb264808d7350d257c00b693",
+      "id": "dbpedia-confirmation-0084"
+    },
+    {
+      "hash": "4f130a38d3e92fed2d0baf198aef1c1f86fdc9857ed0e634647d1f4df46b48ed",
+      "id": "dbpedia-confirmation-0021"
+    },
+    {
+      "hash": "c8a65c6a1f19d86bfd51d8b7807702b4e0f6a6da747f8c8ce0ef621787a15d56",
+      "id": "dbpedia-confirmation-0120"
+    },
+    {
+      "hash": "f4e532dc369d5d024a49d445be70ad6b7ddd3bebef17565981f2aa3d47d459c3",
+      "id": "dbpedia-confirmation-0099"
+    },
+    {
+      "hash": "647ec040e09f4f321c6eaed9cf8a6f87b2d35f66818e86df5202476ea62dcf33",
+      "id": "dbpedia-confirmation-0088"
+    },
+    {
+      "hash": "4d67d963a8c8d057fd1435c455e4805aa2bd7156585e1e036cb9fc2a0cc07171",
+      "id": "dbpedia-confirmation-0118"
+    },
+    {
+      "hash": "1227e4bfa74e8f7ea373da7db253ecb3b7e745d67a73dd6274cc5b001bde81f7",
+      "id": "dbpedia-confirmation-0035"
+    },
+    {
+      "hash": "ebd7392b2c14725fce244f7486bddd2c9ea89b7fdd9f54375a02637260ac2f5a",
+      "id": "dbpedia-confirmation-0019"
+    },
+    {
+      "hash": "9870268d8cc853a7d3496ec17f4438d776e33f9ae066f49edbd3f2284f075119",
+      "id": "dbpedia-confirmation-0006"
+    },
+    {
+      "hash": "81f9094bb3fbbfbfc73549280e941d8da7a83398dc0f94346e264e1273927355",
+      "id": "dbpedia-confirmation-0069"
+    },
+    {
+      "hash": "fb7da3ef131e5714e7f02bf05940a7cdb68f9a1c43c505bfbfd4615a19f89b3a",
+      "id": "dbpedia-confirmation-0103"
+    },
+    {
+      "hash": "dee81e8ae0faefeea67d11d728f2424f332ec9bab634d9eaca2dfbe51f4c8fed",
+      "id": "dbpedia-confirmation-0080"
+    },
+    {
+      "hash": "0b68a2ded917188735ea3f9f0be31234e201aac413cf7da3c9c9911622b1ac26",
+      "id": "dbpedia-confirmation-0020"
+    },
+    {
+      "hash": "87f9ce34a52b98f6ebcbc208674b24f4ae24d304174b7b7532256458ab9b62f7",
+      "id": "dbpedia-confirmation-0059"
+    },
+    {
+      "hash": "11f6122018ffda73d27f772d86fc183c85dd520054ec0116f0a0832579b5360d",
+      "id": "dbpedia-confirmation-0123"
+    },
+    {
+      "hash": "086a709284630a06414c9bd871bbc461053501f41a9490816796d6e57998a0f1",
+      "id": "dbpedia-confirmation-0121"
+    },
+    {
+      "hash": "8246fc127266814de098275a523c69ddb988b3e570b30d484fcd57631632846b",
+      "id": "dbpedia-confirmation-0034"
+    },
+    {
+      "hash": "7a6541559173a776034880a1b4c271cd59616db22382af19a00d37a1da5a63de",
+      "id": "dbpedia-confirmation-0073"
+    },
+    {
+      "hash": "b5d874d6145a8fdbe731dbd6c9f0828ac010d1d338fbc087324898e199ce7f2d",
+      "id": "dbpedia-confirmation-0127"
+    },
+    {
+      "hash": "ca4c1d54fbcd67a018f52928dff9854df0301ed668a11b64006914ded8b29887",
+      "id": "dbpedia-confirmation-0030"
+    },
+    {
+      "hash": "1e425e17f37a37eb737d5248e4824f2406bf0e437628659c0ec7670a5cf524c7",
+      "id": "dbpedia-confirmation-0028"
+    },
+    {
+      "hash": "ee1958464f048c2e695f18265ab9527d251760ea7c9708bb5ee4627854960946",
+      "id": "dbpedia-confirmation-0024"
+    },
+    {
+      "hash": "32ba116515712b952cd11759d4f9a302564b7e2bed138652ed1f03654a795b36",
+      "id": "dbpedia-confirmation-0008"
+    },
+    {
+      "hash": "fe1806f73d4b084f5b558f5ab3321940dcbc9bd8ca5dc33049416f8c9d899913",
+      "id": "dbpedia-confirmation-0041"
+    },
+    {
+      "hash": "5c88285946ac91d8a6ed4e19a74f43c942f67534c2f4f10e0b198ddfa3825b1a",
+      "id": "dbpedia-confirmation-0031"
+    },
+    {
+      "hash": "02de6a500b3885e79502fab84ee983559b39e0c56c408405d99966df0100f7b8",
+      "id": "dbpedia-confirmation-0092"
+    },
+    {
+      "hash": "3dbffb2229adddccd03afcebc08d2e130aef40960b817c3f031e7827e99f1973",
+      "id": "dbpedia-confirmation-0063"
+    },
+    {
+      "hash": "db30df21a5961d97df66b6291fc01a60efd52df333b4bca3fe5622750e0e0bdf",
+      "id": "dbpedia-confirmation-0000"
+    },
+    {
+      "hash": "3bc4ec49f915ac123ea73261c18bd5e0aea310b5d6428bd6f43bb29c90642c72",
+      "id": "dbpedia-confirmation-0119"
+    },
+    {
+      "hash": "4756a0cade4850455ffbc35722eaeac9706f5a5807ec5f97964a307ff99587be",
+      "id": "dbpedia-confirmation-0011"
+    },
+    {
+      "hash": "e9315f10cc14a484c05e1cafb1bc9f95367a7c0ffd0bc031e5a7c015aca3eecc",
+      "id": "dbpedia-confirmation-0001"
+    },
+    {
+      "hash": "593e67d1b6b656ed0ba9b55c26c689fffb81a223bd1f45b6eb84af1e589f650f",
+      "id": "dbpedia-confirmation-0082"
+    },
+    {
+      "hash": "fc617b2e9f0a55ba1eaa290a390a5e7c2440c4fb233c7fbf2bc4c6255882364b",
+      "id": "dbpedia-confirmation-0007"
+    },
+    {
+      "hash": "56b4a8c915fe83e0b60283e7d3e52d93286aab827fdd542e06f5b84e6ae810e5",
+      "id": "dbpedia-confirmation-0122"
+    },
+    {
+      "hash": "11ef99f6fcf71206c2dc86d5e447e15940db95201da54922afcdef646582aa6f",
+      "id": "dbpedia-confirmation-0066"
+    },
+    {
+      "hash": "cc51600d531c3b30ae5847101abef6b908a4b2e6f08e12d0638200aee4717343",
+      "id": "dbpedia-confirmation-0056"
+    },
+    {
+      "hash": "d98f1e66589039d460e1e7c7455836646a61661d5e3f367332f38bedb6f0322d",
+      "id": "dbpedia-confirmation-0114"
+    },
+    {
+      "hash": "5f6f944a6a3ea41a9738bfbe8f13085eeed157b3cde923eb35cf3cae3675d220",
+      "id": "dbpedia-confirmation-0070"
+    },
+    {
+      "hash": "2fca3536e2701635d9b6ad08a192f601ecc7e869911b6db5a320cd1ca2bd666d",
+      "id": "dbpedia-confirmation-0026"
+    },
+    {
+      "hash": "0739cfce12eb2c5c691083a49f433b93dc34193a2cbd0c66dbf4271d2670b051",
+      "id": "dbpedia-confirmation-0081"
+    },
+    {
+      "hash": "ce918f1b28d468293d9c65d0f83d7cc2ac53107abda73eb997e35bc5c4899d06",
+      "id": "dbpedia-confirmation-0078"
+    },
+    {
+      "hash": "64d3b509477beab76afc01381d18d0bb805a3bc411710cf6cebe99f5d7e31625",
+      "id": "dbpedia-confirmation-0040"
+    },
+    {
+      "hash": "ff8553db71c6ec7387106db123d54390895012f9d25221266e24d1e8fb1d3de3",
+      "id": "dbpedia-confirmation-0055"
+    },
+    {
+      "hash": "3070cea7c489e338ae6f60388c25ecb6463d1dc18c6edab9111f0c174953b78c",
+      "id": "dbpedia-confirmation-0125"
+    },
+    {
+      "hash": "bee20a89d3faf82e9c954ed82f4f8afca90283e03b8d05b898f5b2fc35f1479f",
+      "id": "dbpedia-confirmation-0116"
+    },
+    {
+      "hash": "b2988b7224e14045dfd2ae04c84344b43c0ace911b75c62985609822e3c433ed",
+      "id": "dbpedia-confirmation-0071"
+    },
+    {
+      "hash": "4a2436fa51a353c57a70239d2bc260201ea325125590be14155952ae8893238c",
+      "id": "dbpedia-confirmation-0060"
+    },
+    {
+      "hash": "5810dcad3bb6a8e2ff5a70202b93ade1396c0f7740a27da76c05f24be1ad5bfe",
+      "id": "dbpedia-confirmation-0042"
+    },
+    {
+      "hash": "87528f0d54640d13855c3f4d5417dac182c82e809b7998414f4d1624b207b08c",
+      "id": "dbpedia-confirmation-0087"
+    },
+    {
+      "hash": "f9603d4d241f86b804651aabba9cf22eeaeb92f81fce5438854cdfe2ca9634ff",
+      "id": "dbpedia-confirmation-0009"
+    },
+    {
+      "hash": "0cc10f12ba1194e786b3cf27765b6fa0976363c6c070ad84b4bfa97d7ad26f24",
+      "id": "dbpedia-confirmation-0093"
+    },
+    {
+      "hash": "fd1d08bf18424c69708ecd94d9ab7407bfb17cca4e0c3b62be2e6b54054d164e",
+      "id": "dbpedia-confirmation-0105"
+    },
+    {
+      "hash": "eb89c5d31ef1b98333a74487b422bc65b0ed1db907f8363777526a0162c995dd",
+      "id": "dbpedia-confirmation-0039"
+    },
+    {
+      "hash": "1e18e9f711f2db80718d8b506ff56acbaf2528ccc07d5477f352be5c12a0fd8f",
+      "id": "dbpedia-confirmation-0018"
+    },
+    {
+      "hash": "96256e9ff076fd0eefd41c7da77946b0c4f13b7987533c9539c28fb0fafeac94",
+      "id": "dbpedia-confirmation-0077"
+    },
+    {
+      "hash": "06a3078f2731c792ddba228a4b1982ff44f57166685aa81d19d291975ac7a953",
+      "id": "dbpedia-confirmation-0090"
+    },
+    {
+      "hash": "5a5a97d7a8ef8840ba95a4c86c391790f0737e9149b35bf87c757439726b5911",
+      "id": "dbpedia-confirmation-0068"
+    },
+    {
+      "hash": "fef60a692723c91994a2e554f91623ee6a40114830406623ed089026bd998f41",
+      "id": "dbpedia-confirmation-0032"
+    },
+    {
+      "hash": "72be360cbb42bb1d77fe1dbc2fc916a454fa9c388bf3fd0af5527018d73cb1ea",
+      "id": "dbpedia-confirmation-0102"
+    },
+    {
+      "hash": "5404a786be64a4f2ace60d4f21a83bbf408f91984aaf911bbf8ea6e0d5139166",
+      "id": "dbpedia-confirmation-0079"
+    },
+    {
+      "hash": "7e63010e7316d587a1ade8a11fca09b386466f8c0e9f2d1390df37060fbb80a6",
+      "id": "dbpedia-confirmation-0012"
+    },
+    {
+      "hash": "c21b18ad11d8803a73c23da8d48c34ae67240263a8108a9c463999654b878958",
+      "id": "dbpedia-confirmation-0096"
+    },
+    {
+      "hash": "fa9477dbd42000b96fc8e495019dc7d46fc7487018c47c67f947ec9a34e333f6",
+      "id": "dbpedia-confirmation-0109"
+    },
+    {
+      "hash": "0f71eeb481172586484c8f2c153e16616644ac115713515a9b7d911467e028fd",
+      "id": "dbpedia-confirmation-0036"
+    },
+    {
+      "hash": "a019f4d79fcddfeca8be1dc67dd4006af53e4d13ab593e7a0f7b49c128f2361d",
+      "id": "dbpedia-confirmation-0017"
+    },
+    {
+      "hash": "600e7aed5eaef0ad2d3acb30ffd9a09e95e16b1fe4bb552be41c87ac5e54300c",
+      "id": "dbpedia-confirmation-0064"
+    },
+    {
+      "hash": "e596dd45d19fc97d45009bf0eb750fc8f7f2c620cd9e55d2258fcf9692fee890",
+      "id": "dbpedia-confirmation-0027"
+    },
+    {
+      "hash": "fcf94e87b675ce5133769c542608d1f4009fddedb50e5075331c815e4c171157",
+      "id": "dbpedia-confirmation-0074"
+    },
+    {
+      "hash": "9e32c23fbec19d8d6472cd5011378a98e9be01f00926ef4835cde3409aa44729",
+      "id": "dbpedia-confirmation-0045"
+    },
+    {
+      "hash": "a9a91eb429fda861134730bfb9c95d6d533702a0d4751e3eedb09ed9eeef7409",
+      "id": "dbpedia-confirmation-0061"
+    },
+    {
+      "hash": "29f0774340badf0a33d99244d53f80c65a2609514e62569579a2723002fc94d3",
+      "id": "dbpedia-confirmation-0038"
+    },
+    {
+      "hash": "767137bb0d36d910cbfb905a455209f88ed60d05ca99ab53d7845321e1db5c36",
+      "id": "dbpedia-confirmation-0106"
+    },
+    {
+      "hash": "39dd2dfe8f9ff55034ae4fa41645e770fe8e54ed12ab812cf0ec839a1fac07c1",
+      "id": "dbpedia-confirmation-0100"
+    },
+    {
+      "hash": "5128e7427b04b210a67745f9ef7d0fc71e5b4d7e3e2e0b9cacda9308fe68c420",
+      "id": "dbpedia-confirmation-0117"
+    },
+    {
+      "hash": "c3cd4f5253a8c79a0812a1e65230b9396f6d253edbbb6f77de93ddb017fa3281",
+      "id": "dbpedia-confirmation-0051"
+    },
+    {
+      "hash": "a4db4cab1d176f52bf69ae3b2bbbd971a81518a1b5e3ce7685e11d3910df3947",
+      "id": "dbpedia-confirmation-0062"
+    },
+    {
+      "hash": "bdf1b760a56b50a75785d3f186e47ff13cb6370c1c2486f9bb5a0435044cad41",
+      "id": "dbpedia-confirmation-0065"
+    },
+    {
+      "hash": "3d008e732269afc018380dc3e7dbd9baba77b58f62ffa9a4e97830a48a6f311f",
+      "id": "dbpedia-confirmation-0033"
+    },
+    {
+      "hash": "88e2a93d192df7911becdf5c6a205b8d7ed844a7b2a9ef41c157c2165f41283e",
+      "id": "dbpedia-confirmation-0005"
+    },
+    {
+      "hash": "780bc910203ef32e77f1726dee6c3bcf8bb05b96a3926862b83a497d3c94e02a",
+      "id": "dbpedia-confirmation-0053"
+    },
+    {
+      "hash": "a7b4da3907c1d5ecf5b69147b2a1284f70eb81e00c8c792b54bd46df600f1bbf",
+      "id": "dbpedia-confirmation-0113"
+    },
+    {
+      "hash": "69def996cb52cbb6600a5bf275ba8ea2c2ebafe4e185495bb883ef62e0e513da",
+      "id": "dbpedia-confirmation-0097"
+    },
+    {
+      "hash": "bb8ca48a1c06d66d7b0e85c68b6f72ee7ea5e81679aefd3d8b5ef6d608be7623",
+      "id": "dbpedia-confirmation-0098"
+    }
+  ],
+  "model_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "model_id": "SmolLM2-135M-Instruct",
+  "model_path": "/home/me/.cache/huggingface/hub/models--HuggingFaceTB--SmolLM2-135M-Instruct/snapshots/12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "preregistration": null,
+  "purpose": "exploratory",
+  "seed_roles": {
+    "dataset_order_seed": 0,
+    "generation_seed": 0,
+    "model_init_seed": 0,
+    "sham_seed": 1,
+    "socket_init_seed": 0
+  },
+  "skill_id": "hf_public_dbpedia_instruct",
+  "target_mode": "prefill",
+  "train_item_ids": [
+    "dbpedia-train-0370",
+    "dbpedia-train-0026",
+    "dbpedia-train-0153",
+    "dbpedia-train-0116",
+    "dbpedia-train-0366",
+    "dbpedia-train-0378",
+    "dbpedia-train-0331",
+    "dbpedia-train-0067",
+    "dbpedia-train-0475",
+    "dbpedia-train-0256",
+    "dbpedia-train-0208",
+    "dbpedia-train-0232",
+    "dbpedia-train-0369",
+    "dbpedia-train-0165",
+    "dbpedia-train-0502",
+    "dbpedia-train-0380",
+    "dbpedia-train-0131",
+    "dbpedia-train-0429",
+    "dbpedia-train-0125",
+    "dbpedia-train-0317",
+    "dbpedia-train-0024",
+    "dbpedia-train-0372",
+    "dbpedia-train-0216",
+    "dbpedia-train-0285",
+    "dbpedia-train-0056",
+    "dbpedia-train-0017",
+    "dbpedia-train-0073",
+    "dbpedia-train-0186",
+    "dbpedia-train-0134",
+    "dbpedia-train-0103",
+    "dbpedia-train-0295",
+    "dbpedia-train-0098",
+    "dbpedia-train-0192",
+    "dbpedia-train-0506",
+    "dbpedia-train-0478",
+    "dbpedia-train-0318",
+    "dbpedia-train-0446",
+    "dbpedia-train-0203",
+    "dbpedia-train-0044",
+    "dbpedia-train-0335",
+    "dbpedia-train-0062",
+    "dbpedia-train-0188",
+    "dbpedia-train-0100",
+    "dbpedia-train-0488",
+    "dbpedia-train-0068",
+    "dbpedia-train-0371",
+    "dbpedia-train-0157",
+    "dbpedia-train-0283",
+    "dbpedia-train-0090",
+    "dbpedia-train-0084",
+    "dbpedia-train-0109",
+    "dbpedia-train-0269",
+    "dbpedia-train-0262",
+    "dbpedia-train-0118",
+    "dbpedia-train-0027",
+    "dbpedia-train-0297",
+    "dbpedia-train-0127",
+    "dbpedia-train-0136",
+    "dbpedia-train-0450",
+    "dbpedia-train-0064",
+    "dbpedia-train-0364",
+    "dbpedia-train-0058",
+    "dbpedia-train-0129",
+    "dbpedia-train-0108",
+    "dbpedia-train-0139",
+    "dbpedia-train-0205",
+    "dbpedia-train-0001",
+    "dbpedia-train-0237",
+    "dbpedia-train-0448",
+    "dbpedia-train-0028",
+    "dbpedia-train-0263",
+    "dbpedia-train-0219",
+    "dbpedia-train-0462",
+    "dbpedia-train-0511",
+    "dbpedia-train-0174",
+    "dbpedia-train-0469",
+    "dbpedia-train-0440",
+    "dbpedia-train-0403",
+    "dbpedia-train-0345",
+    "dbpedia-train-0354",
+    "dbpedia-train-0196",
+    "dbpedia-train-0508",
+    "dbpedia-train-0501",
+    "dbpedia-train-0415",
+    "dbpedia-train-0376",
+    "dbpedia-train-0015",
+    "dbpedia-train-0341",
+    "dbpedia-train-0259",
+    "dbpedia-train-0307",
+    "dbpedia-train-0184",
+    "dbpedia-train-0254",
+    "dbpedia-train-0195",
+    "dbpedia-train-0359",
+    "dbpedia-train-0177",
+    "dbpedia-train-0348",
+    "dbpedia-train-0213",
+    "dbpedia-train-0292",
+    "dbpedia-train-0130",
+    "dbpedia-train-0291",
+    "dbpedia-train-0105",
+    "dbpedia-train-0146",
+    "dbpedia-train-0022",
+    "dbpedia-train-0238",
+    "dbpedia-train-0453",
+    "dbpedia-train-0319",
+    "dbpedia-train-0444",
+    "dbpedia-train-0233",
+    "dbpedia-train-0014",
+    "dbpedia-train-0302",
+    "dbpedia-train-0211",
+    "dbpedia-train-0231",
+    "dbpedia-train-0340",
+    "dbpedia-train-0167",
+    "dbpedia-train-0329",
+    "dbpedia-train-0236",
+    "dbpedia-train-0379",
+    "dbpedia-train-0493",
+    "dbpedia-train-0176",
+    "dbpedia-train-0476",
+    "dbpedia-train-0150",
+    "dbpedia-train-0306",
+    "dbpedia-train-0311",
+    "dbpedia-train-0043",
+    "dbpedia-train-0365",
+    "dbpedia-train-0091",
+    "dbpedia-train-0447",
+    "dbpedia-train-0164",
+    "dbpedia-train-0481",
+    "dbpedia-train-0235",
+    "dbpedia-train-0480",
+    "dbpedia-train-0038",
+    "dbpedia-train-0303",
+    "dbpedia-train-0002",
+    "dbpedia-train-0387",
+    "dbpedia-train-0420",
+    "dbpedia-train-0053",
+    "dbpedia-train-0383",
+    "dbpedia-train-0137",
+    "dbpedia-train-0390",
+    "dbpedia-train-0491",
+    "dbpedia-train-0117",
+    "dbpedia-train-0199",
+    "dbpedia-train-0393",
+    "dbpedia-train-0093",
+    "dbpedia-train-0247",
+    "dbpedia-train-0142",
+    "dbpedia-train-0210",
+    "dbpedia-train-0052",
+    "dbpedia-train-0442",
+    "dbpedia-train-0010",
+    "dbpedia-train-0004",
+    "dbpedia-train-0168",
+    "dbpedia-train-0039",
+    "dbpedia-train-0352",
+    "dbpedia-train-0088",
+    "dbpedia-train-0289",
+    "dbpedia-train-0034",
+    "dbpedia-train-0065",
+    "dbpedia-train-0284",
+    "dbpedia-train-0115",
+    "dbpedia-train-0070",
+    "dbpedia-train-0005",
+    "dbpedia-train-0287",
+    "dbpedia-train-0160",
+    "dbpedia-train-0101",
+    "dbpedia-train-0121",
+    "dbpedia-train-0281",
+    "dbpedia-train-0439",
+    "dbpedia-train-0487",
+    "dbpedia-train-0077",
+    "dbpedia-train-0473",
+    "dbpedia-train-0274",
+    "dbpedia-train-0498",
+    "dbpedia-train-0030",
+    "dbpedia-train-0202",
+    "dbpedia-train-0025",
+    "dbpedia-train-0156",
+    "dbpedia-train-0206",
+    "dbpedia-train-0277",
+    "dbpedia-train-0270",
+    "dbpedia-train-0187",
+    "dbpedia-train-0054",
+    "dbpedia-train-0201",
+    "dbpedia-train-0080",
+    "dbpedia-train-0194",
+    "dbpedia-train-0173",
+    "dbpedia-train-0221",
+    "dbpedia-train-0003",
+    "dbpedia-train-0503",
+    "dbpedia-train-0185",
+    "dbpedia-train-0021",
+    "dbpedia-train-0251",
+    "dbpedia-train-0454",
+    "dbpedia-train-0485",
+    "dbpedia-train-0400",
+    "dbpedia-train-0012",
+    "dbpedia-train-0119",
+    "dbpedia-train-0490",
+    "dbpedia-train-0083",
+    "dbpedia-train-0126",
+    "dbpedia-train-0009",
+    "dbpedia-train-0323",
+    "dbpedia-train-0193",
+    "dbpedia-train-0351",
+    "dbpedia-train-0504",
+    "dbpedia-train-0367",
+    "dbpedia-train-0135",
+    "dbpedia-train-0253",
+    "dbpedia-train-0265",
+    "dbpedia-train-0220",
+    "dbpedia-train-0381",
+    "dbpedia-train-0389",
+    "dbpedia-train-0362",
+    "dbpedia-train-0356",
+    "dbpedia-train-0330",
+    "dbpedia-train-0432",
+    "dbpedia-train-0467",
+    "dbpedia-train-0397",
+    "dbpedia-train-0484",
+    "dbpedia-train-0225",
+    "dbpedia-train-0299",
+    "dbpedia-train-0427",
+    "dbpedia-train-0346",
+    "dbpedia-train-0385",
+    "dbpedia-train-0505",
+    "dbpedia-train-0145",
+    "dbpedia-train-0172",
+    "dbpedia-train-0224",
+    "dbpedia-train-0463",
+    "dbpedia-train-0326",
+    "dbpedia-train-0114",
+    "dbpedia-train-0417",
+    "dbpedia-train-0057",
+    "dbpedia-train-0468",
+    "dbpedia-train-0264",
+    "dbpedia-train-0085",
+    "dbpedia-train-0178",
+    "dbpedia-train-0049",
+    "dbpedia-train-0152",
+    "dbpedia-train-0438",
+    "dbpedia-train-0333",
+    "dbpedia-train-0355",
+    "dbpedia-train-0212",
+    "dbpedia-train-0106",
+    "dbpedia-train-0191",
+    "dbpedia-train-0314",
+    "dbpedia-train-0079",
+    "dbpedia-train-0255",
+    "dbpedia-train-0033",
+    "dbpedia-train-0474",
+    "dbpedia-train-0339",
+    "dbpedia-train-0396",
+    "dbpedia-train-0228",
+    "dbpedia-train-0242",
+    "dbpedia-train-0151",
+    "dbpedia-train-0288",
+    "dbpedia-train-0441",
+    "dbpedia-train-0180",
+    "dbpedia-train-0246",
+    "dbpedia-train-0425",
+    "dbpedia-train-0069",
+    "dbpedia-train-0143",
+    "dbpedia-train-0334",
+    "dbpedia-train-0375",
+    "dbpedia-train-0040",
+    "dbpedia-train-0234",
+    "dbpedia-train-0275",
+    "dbpedia-train-0078",
+    "dbpedia-train-0279",
+    "dbpedia-train-0198",
+    "dbpedia-train-0357",
+    "dbpedia-train-0159",
+    "dbpedia-train-0416",
+    "dbpedia-train-0209",
+    "dbpedia-train-0466",
+    "dbpedia-train-0006",
+    "dbpedia-train-0089",
+    "dbpedia-train-0509",
+    "dbpedia-train-0060",
+    "dbpedia-train-0482",
+    "dbpedia-train-0271",
+    "dbpedia-train-0175",
+    "dbpedia-train-0082",
+    "dbpedia-train-0081",
+    "dbpedia-train-0029",
+    "dbpedia-train-0405",
+    "dbpedia-train-0086",
+    "dbpedia-train-0240",
+    "dbpedia-train-0497",
+    "dbpedia-train-0304",
+    "dbpedia-train-0102",
+    "dbpedia-train-0321",
+    "dbpedia-train-0398",
+    "dbpedia-train-0507",
+    "dbpedia-train-0239",
+    "dbpedia-train-0257",
+    "dbpedia-train-0309",
+    "dbpedia-train-0092",
+    "dbpedia-train-0223",
+    "dbpedia-train-0179",
+    "dbpedia-train-0413",
+    "dbpedia-train-0036",
+    "dbpedia-train-0426",
+    "dbpedia-train-0384",
+    "dbpedia-train-0486",
+    "dbpedia-train-0337",
+    "dbpedia-train-0217",
+    "dbpedia-train-0421",
+    "dbpedia-train-0315",
+    "dbpedia-train-0445",
+    "dbpedia-train-0107",
+    "dbpedia-train-0245",
+    "dbpedia-train-0459",
+    "dbpedia-train-0392",
+    "dbpedia-train-0099",
+    "dbpedia-train-0011",
+    "dbpedia-train-0332",
+    "dbpedia-train-0018",
+    "dbpedia-train-0344",
+    "dbpedia-train-0189",
+    "dbpedia-train-0399",
+    "dbpedia-train-0374",
+    "dbpedia-train-0061",
+    "dbpedia-train-0395",
+    "dbpedia-train-0310",
+    "dbpedia-train-0391",
+    "dbpedia-train-0325",
+    "dbpedia-train-0483",
+    "dbpedia-train-0013",
+    "dbpedia-train-0471",
+    "dbpedia-train-0404",
+    "dbpedia-train-0273",
+    "dbpedia-train-0324",
+    "dbpedia-train-0293",
+    "dbpedia-train-0023",
+    "dbpedia-train-0343",
+    "dbpedia-train-0074",
+    "dbpedia-train-0492",
+    "dbpedia-train-0451",
+    "dbpedia-train-0218",
+    "dbpedia-train-0407",
+    "dbpedia-train-0087",
+    "dbpedia-train-0190",
+    "dbpedia-train-0112",
+    "dbpedia-train-0353",
+    "dbpedia-train-0138",
+    "dbpedia-train-0008",
+    "dbpedia-train-0433",
+    "dbpedia-train-0428",
+    "dbpedia-train-0171",
+    "dbpedia-train-0322",
+    "dbpedia-train-0402",
+    "dbpedia-train-0249",
+    "dbpedia-train-0059",
+    "dbpedia-train-0510",
+    "dbpedia-train-0431",
+    "dbpedia-train-0042",
+    "dbpedia-train-0182",
+    "dbpedia-train-0377",
+    "dbpedia-train-0328",
+    "dbpedia-train-0338",
+    "dbpedia-train-0436",
+    "dbpedia-train-0230",
+    "dbpedia-train-0140",
+    "dbpedia-train-0296",
+    "dbpedia-train-0214",
+    "dbpedia-train-0301",
+    "dbpedia-train-0382",
+    "dbpedia-train-0110",
+    "dbpedia-train-0120",
+    "dbpedia-train-0267",
+    "dbpedia-train-0141",
+    "dbpedia-train-0268",
+    "dbpedia-train-0410",
+    "dbpedia-train-0200",
+    "dbpedia-train-0349",
+    "dbpedia-train-0406",
+    "dbpedia-train-0358",
+    "dbpedia-train-0418",
+    "dbpedia-train-0019",
+    "dbpedia-train-0076",
+    "dbpedia-train-0066",
+    "dbpedia-train-0347",
+    "dbpedia-train-0045",
+    "dbpedia-train-0035",
+    "dbpedia-train-0243",
+    "dbpedia-train-0452",
+    "dbpedia-train-0336",
+    "dbpedia-train-0437",
+    "dbpedia-train-0016",
+    "dbpedia-train-0095",
+    "dbpedia-train-0096",
+    "dbpedia-train-0094",
+    "dbpedia-train-0148",
+    "dbpedia-train-0123",
+    "dbpedia-train-0294",
+    "dbpedia-train-0162",
+    "dbpedia-train-0197",
+    "dbpedia-train-0305",
+    "dbpedia-train-0419",
+    "dbpedia-train-0227",
+    "dbpedia-train-0147",
+    "dbpedia-train-0300",
+    "dbpedia-train-0408",
+    "dbpedia-train-0477",
+    "dbpedia-train-0458",
+    "dbpedia-train-0276",
+    "dbpedia-train-0434",
+    "dbpedia-train-0449",
+    "dbpedia-train-0063",
+    "dbpedia-train-0479",
+    "dbpedia-train-0149",
+    "dbpedia-train-0457",
+    "dbpedia-train-0154",
+    "dbpedia-train-0055",
+    "dbpedia-train-0250",
+    "dbpedia-train-0260",
+    "dbpedia-train-0163",
+    "dbpedia-train-0041",
+    "dbpedia-train-0046",
+    "dbpedia-train-0229",
+    "dbpedia-train-0278",
+    "dbpedia-train-0499",
+    "dbpedia-train-0072",
+    "dbpedia-train-0411",
+    "dbpedia-train-0122",
+    "dbpedia-train-0113",
+    "dbpedia-train-0290",
+    "dbpedia-train-0097",
+    "dbpedia-train-0032",
+    "dbpedia-train-0360",
+    "dbpedia-train-0166",
+    "dbpedia-train-0472",
+    "dbpedia-train-0124",
+    "dbpedia-train-0170",
+    "dbpedia-train-0423",
+    "dbpedia-train-0252",
+    "dbpedia-train-0313",
+    "dbpedia-train-0000",
+    "dbpedia-train-0320",
+    "dbpedia-train-0342",
+    "dbpedia-train-0500",
+    "dbpedia-train-0422",
+    "dbpedia-train-0363",
+    "dbpedia-train-0204",
+    "dbpedia-train-0430",
+    "dbpedia-train-0368",
+    "dbpedia-train-0047",
+    "dbpedia-train-0007",
+    "dbpedia-train-0280",
+    "dbpedia-train-0412",
+    "dbpedia-train-0031",
+    "dbpedia-train-0133",
+    "dbpedia-train-0266",
+    "dbpedia-train-0443",
+    "dbpedia-train-0226",
+    "dbpedia-train-0496",
+    "dbpedia-train-0282",
+    "dbpedia-train-0104",
+    "dbpedia-train-0327",
+    "dbpedia-train-0312",
+    "dbpedia-train-0161",
+    "dbpedia-train-0222",
+    "dbpedia-train-0181",
+    "dbpedia-train-0051",
+    "dbpedia-train-0286",
+    "dbpedia-train-0241",
+    "dbpedia-train-0169",
+    "dbpedia-train-0350",
+    "dbpedia-train-0435",
+    "dbpedia-train-0460",
+    "dbpedia-train-0037",
+    "dbpedia-train-0373",
+    "dbpedia-train-0050",
+    "dbpedia-train-0158",
+    "dbpedia-train-0075",
+    "dbpedia-train-0461",
+    "dbpedia-train-0308",
+    "dbpedia-train-0414",
+    "dbpedia-train-0361",
+    "dbpedia-train-0272",
+    "dbpedia-train-0465",
+    "dbpedia-train-0128",
+    "dbpedia-train-0409",
+    "dbpedia-train-0316",
+    "dbpedia-train-0048",
+    "dbpedia-train-0386",
+    "dbpedia-train-0489",
+    "dbpedia-train-0144",
+    "dbpedia-train-0071",
+    "dbpedia-train-0258",
+    "dbpedia-train-0111",
+    "dbpedia-train-0464",
+    "dbpedia-train-0456",
+    "dbpedia-train-0298",
+    "dbpedia-train-0183",
+    "dbpedia-train-0244",
+    "dbpedia-train-0495",
+    "dbpedia-train-0155",
+    "dbpedia-train-0424",
+    "dbpedia-train-0401",
+    "dbpedia-train-0470",
+    "dbpedia-train-0207",
+    "dbpedia-train-0248",
+    "dbpedia-train-0261",
+    "dbpedia-train-0494",
+    "dbpedia-train-0132",
+    "dbpedia-train-0020",
+    "dbpedia-train-0215",
+    "dbpedia-train-0455",
+    "dbpedia-train-0388",
+    "dbpedia-train-0394"
+  ],
+  "trainer": "ce_e2e"
+}

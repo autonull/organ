@@ -1,0 +1,161 @@
+{
+  "accuracy": {
+    "base": 0.65625,
+    "null": 0.65625,
+    "organ": 0.4375,
+    "sham": 0.609375
+  },
+  "conditions": [
+    "base",
+    "organ",
+    "sham",
+    "null"
+  ],
+  "error_probe": null,
+  "eval_split": "heldout",
+  "gate_margin": null,
+  "injection": {
+    "base": {
+      "eligible_requests": 64,
+      "expected_injections": 0,
+      "forward_calls": 0,
+      "injections": 0,
+      "ok": true,
+      "requests": 0,
+      "skipped_calls": 0
+    },
+    "null": {
+      "eligible_requests": 64,
+      "expected_injections": 64,
+      "forward_calls": 2048,
+      "injections": 64,
+      "ok": true,
+      "requests": 64,
+      "skipped_calls": 1984
+    },
+    "organ": {
+      "eligible_requests": 64,
+      "expected_injections": 64,
+      "forward_calls": 2048,
+      "injections": 64,
+      "ok": true,
+      "requests": 64,
+      "skipped_calls": 1984
+    },
+    "sham": {
+      "eligible_requests": 64,
+      "expected_injections": 64,
+      "forward_calls": 2048,
+      "injections": 64,
+      "ok": true,
+      "requests": 64,
+      "skipped_calls": 1984
+    }
+  },
+  "invariants": {
+    "base_mut_zero": true,
+    "gradient_isolation": true,
+    "injection_count": true,
+    "zero_init_noop": true
+  },
+  "invariants_ok": true,
+  "lift": {
+    "null": 0.0,
+    "organ": -0.21875,
+    "sham": -0.046875
+  },
+  "manifest_hash": "ea549d6cf869fa8fba355ec44150f141a0bcab28ae75a4414e6638635e964887",
+  "matched_lora": null,
+  "model_id": "SmolLM2-135M-Instruct",
+  "n_eval_items": 64,
+  "n_train_candidates": 64,
+  "n_train_items": 64,
+  "paired_stats": {
+    "null": {
+      "accuracy_diff": 0.0,
+      "alpha": 0.05,
+      "base_accuracy": 0.65625,
+      "discordant_base_right_treatment_wrong": 0,
+      "discordant_base_wrong_treatment_right": 0,
+      "mcnemar_exact_p": 1.0,
+      "n": 64,
+      "net_corrected_items": 0,
+      "significant": false,
+      "treatment_accuracy": 0.65625
+    },
+    "organ": {
+      "accuracy_diff": -0.21875,
+      "alpha": 0.05,
+      "base_accuracy": 0.65625,
+      "discordant_base_right_treatment_wrong": 20,
+      "discordant_base_wrong_treatment_right": 6,
+      "mcnemar_exact_p": 0.009355,
+      "n": 64,
+      "net_corrected_items": -14,
+      "significant": false,
+      "treatment_accuracy": 0.4375
+    },
+    "sham": {
+      "accuracy_diff": -0.046875,
+      "alpha": 0.05,
+      "base_accuracy": 0.65625,
+      "discordant_base_right_treatment_wrong": 3,
+      "discordant_base_wrong_treatment_right": 0,
+      "mcnemar_exact_p": 0.25,
+      "n": 64,
+      "net_corrected_items": -3,
+      "significant": false,
+      "treatment_accuracy": 0.609375
+    }
+  },
+  "preregistration": null,
+  "purpose": "exploratory",
+  "receipt_event_id": "experiment-1",
+  "receipt_sha256": "0f392a13654a57e46bea654cdd6acebacc7a35fcfb6b996cb4c4827cfe14876e",
+  "receipt_verified": true,
+  "seeds": {
+    "dataset_order_seed": 0,
+    "generation_seed": 0,
+    "model_init_seed": 0,
+    "sham_seed": 1,
+    "socket_init_seed": 0
+  },
+  "skill_id": "hf_public_bbh_boolean_rationale_instruct",
+  "subset_accuracy": {
+    "base": {
+      "base_right_n": 42,
+      "base_right_subset": 1.0,
+      "base_wrong_n": 22,
+      "base_wrong_subset": 0.0
+    },
+    "null": {
+      "base_right_n": 42,
+      "base_right_subset": 1.0,
+      "base_wrong_n": 22,
+      "base_wrong_subset": 0.0
+    },
+    "organ": {
+      "base_right_n": 42,
+      "base_right_subset": 0.5238095238095238,
+      "base_wrong_n": 22,
+      "base_wrong_subset": 0.2727272727272727
+    },
+    "sham": {
+      "base_right_n": 42,
+      "base_right_subset": 0.9285714285714286,
+      "base_wrong_n": 22,
+      "base_wrong_subset": 0.0
+    }
+  },
+  "train_filter": "all",
+  "train_result": {
+    "host_grads_all_none": true,
+    "host_mutated": false,
+    "loss": 0.9512478165260051,
+    "socket_grad_nonzero": true,
+    "steps": 300
+  },
+  "trainer": "ce_e2e",
+  "verdict": "HOLD",
+  "wall_time_s": 614.5479455490131
+}

@@ -1,0 +1,131 @@
+{
+  "accuracy": {
+    "base": 0.703125,
+    "null": 0.703125,
+    "organ": 0.671875
+  },
+  "conditions": [
+    "base",
+    "organ",
+    "null"
+  ],
+  "error_probe": null,
+  "eval_split": "heldout",
+  "gate_margin": null,
+  "injection": {
+    "base": {
+      "eligible_requests": 64,
+      "expected_injections": 0,
+      "forward_calls": 0,
+      "injections": 0,
+      "ok": true,
+      "requests": 0,
+      "skipped_calls": 0
+    },
+    "null": {
+      "eligible_requests": 64,
+      "expected_injections": 64,
+      "forward_calls": 512,
+      "injections": 64,
+      "ok": true,
+      "requests": 64,
+      "skipped_calls": 448
+    },
+    "organ": {
+      "eligible_requests": 64,
+      "expected_injections": 64,
+      "forward_calls": 512,
+      "injections": 64,
+      "ok": true,
+      "requests": 64,
+      "skipped_calls": 448
+    }
+  },
+  "invariants": {
+    "base_mut_zero": true,
+    "gradient_isolation": true,
+    "injection_count": true,
+    "zero_init_noop": true
+  },
+  "invariants_ok": true,
+  "lift": {
+    "null": 0.0,
+    "organ": -0.03125
+  },
+  "manifest_hash": "1a2b3c67933f15356a41d702f8c3db2aee307faacac49a48177e986d4663a85f",
+  "matched_lora": null,
+  "model_id": "SmolLM2-135M-Instruct",
+  "n_eval_items": 64,
+  "n_train_candidates": 64,
+  "n_train_items": 64,
+  "paired_stats": {
+    "null": {
+      "accuracy_diff": 0.0,
+      "alpha": 0.05,
+      "base_accuracy": 0.703125,
+      "discordant_base_right_treatment_wrong": 0,
+      "discordant_base_wrong_treatment_right": 0,
+      "mcnemar_exact_p": 1.0,
+      "n": 64,
+      "net_corrected_items": 0,
+      "significant": false,
+      "treatment_accuracy": 0.703125
+    },
+    "organ": {
+      "accuracy_diff": -0.03125,
+      "alpha": 0.05,
+      "base_accuracy": 0.703125,
+      "discordant_base_right_treatment_wrong": 7,
+      "discordant_base_wrong_treatment_right": 5,
+      "mcnemar_exact_p": 0.774414,
+      "n": 64,
+      "net_corrected_items": -2,
+      "significant": false,
+      "treatment_accuracy": 0.671875
+    }
+  },
+  "preregistration": null,
+  "purpose": "exploratory",
+  "receipt_event_id": "experiment-1",
+  "receipt_sha256": "895f77c7830bd31fe2e570992b2e2b0713b05a7f1e0a743799da925bdecfcf63",
+  "receipt_verified": true,
+  "seeds": {
+    "dataset_order_seed": 0,
+    "generation_seed": 0,
+    "model_init_seed": 0,
+    "sham_seed": 1,
+    "socket_init_seed": 0
+  },
+  "skill_id": "hf_public_bbh_boolean_instruct",
+  "subset_accuracy": {
+    "base": {
+      "base_right_n": 45,
+      "base_right_subset": 1.0,
+      "base_wrong_n": 19,
+      "base_wrong_subset": 0.0
+    },
+    "null": {
+      "base_right_n": 45,
+      "base_right_subset": 1.0,
+      "base_wrong_n": 19,
+      "base_wrong_subset": 0.0
+    },
+    "organ": {
+      "base_right_n": 45,
+      "base_right_subset": 0.8444444444444444,
+      "base_wrong_n": 19,
+      "base_wrong_subset": 0.2631578947368421
+    }
+  },
+  "train_filter": "all",
+  "train_result": {
+    "host_grads_all_none": true,
+    "host_mutated": false,
+    "loss": 0.4680202603340149,
+    "socket_grad_nonzero": true,
+    "steps": 300
+  },
+  "trainer": "ce_e2e",
+  "verdict": "HOLD",
+  "wall_time_s": 69.33932093498879
+}

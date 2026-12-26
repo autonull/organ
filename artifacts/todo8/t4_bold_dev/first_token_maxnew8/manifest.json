@@ -1,0 +1,395 @@
+{
+  "answer_format": {
+    "adaptation": "prompt instructions disclose answer labels/letters",
+    "format": "single-word True/False"
+  },
+  "config": {
+    "answer_final_weight": 1.0,
+    "b_init": "fixed",
+    "bus_layer": 28,
+    "conditions": [
+      "base",
+      "organ",
+      "null"
+    ],
+    "device": "cuda",
+    "effect_floor": 0.0,
+    "error_probe_path": null,
+    "error_probe_threshold": null,
+    "eval_batch_size": 1,
+    "eval_split": "heldout",
+    "gate_margin": null,
+    "inference_delta_scale": 10.0,
+    "injection_rule": "prefill_only",
+    "lr": 0.02,
+    "max_eval_items": null,
+    "max_new": 8,
+    "max_train_items": 64,
+    "mcnemar_alpha": null,
+    "model_id": "SmolLM2-135M-Instruct",
+    "model_path": "/home/me/.cache/huggingface/hub/models--HuggingFaceTB--SmolLM2-135M-Instruct/snapshots/12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "parse_completion_only": true,
+    "prereg_path": null,
+    "purpose": "exploratory",
+    "rank": 8,
+    "replicate_from": null,
+    "right_zero_weight": 0.0,
+    "seeds": {
+      "dataset_order_seed": 0,
+      "generation_seed": 0,
+      "model_init_seed": 0,
+      "sham_seed": 1,
+      "socket_init_seed": 0
+    },
+    "skill_id": "hf_public_bbh_boolean_instruct",
+    "target_mode": "prefill",
+    "train_delta_scale": 2.0,
+    "train_filter": "all",
+    "train_steps": 300,
+    "trainer": "ce_e2e",
+    "use_chat_template": true
+  },
+  "error_probe": null,
+  "eval_split": "heldout",
+  "format": "organforge-experiment-v1",
+  "injection_rule": "prefill_only",
+  "items": [
+    {
+      "hash": "60722280f9b70a5358d9a1bf4c0460c56cd20fec2a242ea5d20939b6d5e57f56",
+      "id": "bbh-bool-dev-0029"
+    },
+    {
+      "hash": "87f72ba2dde671f27739ab5750869acc83f484074f5189d43901174d70a1061d",
+      "id": "bbh-bool-dev-0028"
+    },
+    {
+      "hash": "4b45079352d2bdb13e6ed07d56b67412a9b8e73e87c0792239c3408064eae89e",
+      "id": "bbh-bool-dev-0024"
+    },
+    {
+      "hash": "5235fe0aafc74d820f0938c296fa4abb2aac13d53852238c8eefa73901e8cd52",
+      "id": "bbh-bool-dev-0033"
+    },
+    {
+      "hash": "f327ea91c024b0053dbd248600fe4779a3cd9b39dec3cd3484946cd01f7a5a81",
+      "id": "bbh-bool-dev-0035"
+    },
+    {
+      "hash": "f40f017c30a3c384c3649668292992d7c9ee57733ee1b7c20f1941957f19d573",
+      "id": "bbh-bool-dev-0060"
+    },
+    {
+      "hash": "7d6aab2716089d99be866def52d2edd93b32d801c179cf6f31c0229cc75f4cbb",
+      "id": "bbh-bool-dev-0023"
+    },
+    {
+      "hash": "8b7fd091926151d79b7d09993666fb4e794d604c19e95563b3cd92ad88bd057b",
+      "id": "bbh-bool-dev-0040"
+    },
+    {
+      "hash": "e69b4ec526ff8855729bb5c4d5f639bf67dc19f87f7cfb76c82809f8824b1938",
+      "id": "bbh-bool-dev-0011"
+    },
+    {
+      "hash": "0374c3ea3aae21280c28c849d628350cca93935d23b07bbf34eefb0e0352ee59",
+      "id": "bbh-bool-dev-0027"
+    },
+    {
+      "hash": "160241837f96acb8330d6912e8586654a5472b5fa5470245d31d87be07b81dc4",
+      "id": "bbh-bool-dev-0061"
+    },
+    {
+      "hash": "0406c2b6d18d264a1da547f6ef93034a63d6211f98e504dd5a2f0fc6c3bc3930",
+      "id": "bbh-bool-dev-0003"
+    },
+    {
+      "hash": "c9a0940dc584b71dca6707172e5cb37150d538c5e22af4070ee7d0ddcc2bbf4f",
+      "id": "bbh-bool-dev-0005"
+    },
+    {
+      "hash": "e4306caeb3fe0deca3b4caeed809edfe76f0e80d281368ef4d323db31d9a6332",
+      "id": "bbh-bool-dev-0007"
+    },
+    {
+      "hash": "cc8c2f210836308b22e84f14152f300ef7d804d2f8bc4e339b9423cca37d262a",
+      "id": "bbh-bool-dev-0042"
+    },
+    {
+      "hash": "b05d50672da1151dafa145d1509b36fc37998a3df4dd973080b51eade326c27c",
+      "id": "bbh-bool-dev-0045"
+    },
+    {
+      "hash": "72e1fd9ddf376f131f27ae587050295375be397eb68b95e9be693cd1aba5b598",
+      "id": "bbh-bool-dev-0012"
+    },
+    {
+      "hash": "1ecd6604a5982c664e7a0dfb6b030067a882535686b4142efefe8fb975dc09cb",
+      "id": "bbh-bool-dev-0059"
+    },
+    {
+      "hash": "137b40c976478dfd36b4f1184402cb875ed2c34a368a0000a02f883a12d91eb0",
+      "id": "bbh-bool-dev-0000"
+    },
+    {
+      "hash": "8ffd2a49674014992efd20d8b6ed280a6d3673b565532ba45d82ceaf87991eac",
+      "id": "bbh-bool-dev-0055"
+    },
+    {
+      "hash": "06d852a2e0846d0dccdf73f52ecfc696c7810c765667646bf0ea6d525f7b43c8",
+      "id": "bbh-bool-dev-0001"
+    },
+    {
+      "hash": "c9460af3419b8df529cb168474c303a71b88be7f82de7be89e1de8217a8883d3",
+      "id": "bbh-bool-dev-0044"
+    },
+    {
+      "hash": "c04f26308e6e82107ab7359ba46e19eb2df8ec8c525080f7c7582204853527d0",
+      "id": "bbh-bool-dev-0041"
+    },
+    {
+      "hash": "44dbe1e367ecfb653024b2fbb6f1180779a4c0937de9ceab5089bfb970bc3e3b",
+      "id": "bbh-bool-dev-0014"
+    },
+    {
+      "hash": "fdf40a0c7d8ce02f4fe62ab3b8321280df0828f115221893418f8130f3e82b17",
+      "id": "bbh-bool-dev-0015"
+    },
+    {
+      "hash": "51a95cbaaaf4198cace666b0e2f50df7cbfce285586f7673e289b645e2975ae0",
+      "id": "bbh-bool-dev-0017"
+    },
+    {
+      "hash": "cabf39311461f08f5473cbf933d486ec906b6d0602712113b58f39e90c776d84",
+      "id": "bbh-bool-dev-0047"
+    },
+    {
+      "hash": "c062fd84a28cf712e359145f31ffab8ffc92d665c180b087b630dee33c331f2a",
+      "id": "bbh-bool-dev-0020"
+    },
+    {
+      "hash": "98b23e22bb881ea5e4a07bb0b90f60bd983b9fae3a9312cb022e32ae990c7545",
+      "id": "bbh-bool-dev-0063"
+    },
+    {
+      "hash": "8b77a5d91ce416957581be93bdd0b20028f0969d48e36689925b2b4aea853fde",
+      "id": "bbh-bool-dev-0010"
+    },
+    {
+      "hash": "705652054d9d33673bc10c8b85e5efa1d25969e4c3d4d7af8f8ca168d56a93dc",
+      "id": "bbh-bool-dev-0062"
+    },
+    {
+      "hash": "5cfe5e38964b1a72bd362165b22390b61a625ee9d58dc39d1423b81d57de17f2",
+      "id": "bbh-bool-dev-0054"
+    },
+    {
+      "hash": "93d8b8d5b02b109ba47202a564e3f841702560506ce6b65902090a5f5cf4f18f",
+      "id": "bbh-bool-dev-0036"
+    },
+    {
+      "hash": "ae7c3021d4f3c6384860c3e49501fe2241a3d726113a9348a7bcda16b79ee42f",
+      "id": "bbh-bool-dev-0051"
+    },
+    {
+      "hash": "9fe6ed0df8fcc57e6c05a396d26f0b0e3e70d5a57ba8cf27fddba3e958d25784",
+      "id": "bbh-bool-dev-0021"
+    },
+    {
+      "hash": "214441a75205d2f7e1e5b2289f6bf6fe85958753b22b158ea4c0ffa3df7cf1b2",
+      "id": "bbh-bool-dev-0004"
+    },
+    {
+      "hash": "a09d5913997460eee3fb0bf0fdb9ca27e70659a56ee32529574c943c4ae1ef50",
+      "id": "bbh-bool-dev-0043"
+    },
+    {
+      "hash": "df02f2d299cb8cb7a663041f78d885c66619ee049ee701d4565d1811ae070b92",
+      "id": "bbh-bool-dev-0052"
+    },
+    {
+      "hash": "880825bd7f443fa5e3801c33c036e87b51cde9c453b3764a99973f843474ef24",
+      "id": "bbh-bool-dev-0009"
+    },
+    {
+      "hash": "04e69070c5ee9b79441cd05ed4788a7d7aaf29aa8cc954ccf75ef3cf8f0fe3b0",
+      "id": "bbh-bool-dev-0038"
+    },
+    {
+      "hash": "776132b352bb467bd985ef570b3e97c8872817f7a9fc5bfe9eca23c95c7a5a9c",
+      "id": "bbh-bool-dev-0034"
+    },
+    {
+      "hash": "251c5aeec39416eb0e42990ffd1df15681cb89922dfb1dfe8f1f31798ba9f60a",
+      "id": "bbh-bool-dev-0058"
+    },
+    {
+      "hash": "512c4c9bf8b5f098422a2648c281b25b68fd5e73a90ae31d5bd138672927ddd6",
+      "id": "bbh-bool-dev-0039"
+    },
+    {
+      "hash": "10aa86c4d224291d2c3e3ae6903610fbb57f1b4e3d4832ac7cfadb218b05540e",
+      "id": "bbh-bool-dev-0006"
+    },
+    {
+      "hash": "611f3072ddb38c108b389225c7c67ee63b362ef6a77ffd509e9e0ffbc50d81bd",
+      "id": "bbh-bool-dev-0046"
+    },
+    {
+      "hash": "cdb38c19794ede33fcd1d62bda3c4e0579caba6713264172c65b3046ca1b26db",
+      "id": "bbh-bool-dev-0018"
+    },
+    {
+      "hash": "5f353e224b6a200bc0d6a1a4fdbdb95439971d0f72fdf1c50174be28797c7b55",
+      "id": "bbh-bool-dev-0008"
+    },
+    {
+      "hash": "29cd39b30971aee9348de7f1ce96ebcfd3a299c326e10ed44373b013cc414a3f",
+      "id": "bbh-bool-dev-0057"
+    },
+    {
+      "hash": "a953fa07e58a616f3840cfea249c22a74f26a694a9ceb7b7691f645f7730cd57",
+      "id": "bbh-bool-dev-0013"
+    },
+    {
+      "hash": "dd97226853fce71411a0b42f6168646ab649714630868e700783529ba6bd3125",
+      "id": "bbh-bool-dev-0037"
+    },
+    {
+      "hash": "a9fb0162610cb4d197d9786e6038360515f8793ef0613f626a2616dabf1b4b22",
+      "id": "bbh-bool-dev-0022"
+    },
+    {
+      "hash": "f99f7532019ed1ec00e93a65a82bb3e5a7f26db2f62ccc320da9f9be0ff91a68",
+      "id": "bbh-bool-dev-0030"
+    },
+    {
+      "hash": "27f8f81805420c361cdad517c566fadef8b69d4fd9647865ec3682b521de3ecd",
+      "id": "bbh-bool-dev-0019"
+    },
+    {
+      "hash": "4201fa269f6a82382899658483523401caa6b073bf740d76a9f49e8ea68930fc",
+      "id": "bbh-bool-dev-0053"
+    },
+    {
+      "hash": "e1c29245e64fef5fbe3a96f88dae5e8888b9e64510cedf35d179a70430307951",
+      "id": "bbh-bool-dev-0050"
+    },
+    {
+      "hash": "51a583050c03a84064c8d150e66c8b19257719495541af619fcf9286d4488148",
+      "id": "bbh-bool-dev-0025"
+    },
+    {
+      "hash": "c1f5855690a2f033e72e49cd58aa24ea3045e6416e09f62e6c7b5443d87706a3",
+      "id": "bbh-bool-dev-0031"
+    },
+    {
+      "hash": "90ddeca659a1769b77b149ef44d6e82bdb243ba0543c474eeb47bde07383fa7b",
+      "id": "bbh-bool-dev-0032"
+    },
+    {
+      "hash": "7348877591954b73e3dffc599fef53d9db73dc2f8e67fee17816e4d8ec0e3784",
+      "id": "bbh-bool-dev-0016"
+    },
+    {
+      "hash": "58a39da6d50d4a28c7ee15eb6535e68c910e633cd394e65e79667872286c9a91",
+      "id": "bbh-bool-dev-0002"
+    },
+    {
+      "hash": "6be16af88d7e24ed9f49709c5cbd85f5ba39bc6351965e4457b6d8cf05cfcfb2",
+      "id": "bbh-bool-dev-0026"
+    },
+    {
+      "hash": "12f84391370f3f58f3ff7ce3603129472a8c63cdc8ea2a77546d729081211d06",
+      "id": "bbh-bool-dev-0056"
+    },
+    {
+      "hash": "c88c84a2db78e117f6630216b8db8563d808135dfe5c5d2d88ea51776a205a0f",
+      "id": "bbh-bool-dev-0048"
+    },
+    {
+      "hash": "4982f7995de066bd0db0996391cd751b8c65049b3cf471deb45551785d57528a",
+      "id": "bbh-bool-dev-0049"
+    }
+  ],
+  "model_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "model_id": "SmolLM2-135M-Instruct",
+  "model_path": "/home/me/.cache/huggingface/hub/models--HuggingFaceTB--SmolLM2-135M-Instruct/snapshots/12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "preregistration": null,
+  "purpose": "exploratory",
+  "seed_roles": {
+    "dataset_order_seed": 0,
+    "generation_seed": 0,
+    "model_init_seed": 0,
+    "sham_seed": 1,
+    "socket_init_seed": 0
+  },
+  "skill_id": "hf_public_bbh_boolean_instruct",
+  "target_mode": "prefill",
+  "train_item_ids": [
+    "bbh-bool-train-0029",
+    "bbh-bool-train-0028",
+    "bbh-bool-train-0024",
+    "bbh-bool-train-0033",
+    "bbh-bool-train-0035",
+    "bbh-bool-train-0060",
+    "bbh-bool-train-0023",
+    "bbh-bool-train-0040",
+    "bbh-bool-train-0011",
+    "bbh-bool-train-0027",
+    "bbh-bool-train-0061",
+    "bbh-bool-train-0003",
+    "bbh-bool-train-0005",
+    "bbh-bool-train-0007",
+    "bbh-bool-train-0042",
+    "bbh-bool-train-0045",
+    "bbh-bool-train-0012",
+    "bbh-bool-train-0059",
+    "bbh-bool-train-0000",
+    "bbh-bool-train-0055",
+    "bbh-bool-train-0001",
+    "bbh-bool-train-0044",
+    "bbh-bool-train-0041",
+    "bbh-bool-train-0014",
+    "bbh-bool-train-0015",
+    "bbh-bool-train-0017",
+    "bbh-bool-train-0047",
+    "bbh-bool-train-0020",
+    "bbh-bool-train-0063",
+    "bbh-bool-train-0010",
+    "bbh-bool-train-0062",
+    "bbh-bool-train-0054",
+    "bbh-bool-train-0036",
+    "bbh-bool-train-0051",
+    "bbh-bool-train-0021",
+    "bbh-bool-train-0004",
+    "bbh-bool-train-0043",
+    "bbh-bool-train-0052",
+    "bbh-bool-train-0009",
+    "bbh-bool-train-0038",
+    "bbh-bool-train-0034",
+    "bbh-bool-train-0058",
+    "bbh-bool-train-0039",
+    "bbh-bool-train-0006",
+    "bbh-bool-train-0046",
+    "bbh-bool-train-0018",
+    "bbh-bool-train-0008",
+    "bbh-bool-train-0057",
+    "bbh-bool-train-0013",
+    "bbh-bool-train-0037",
+    "bbh-bool-train-0022",
+    "bbh-bool-train-0030",
+    "bbh-bool-train-0019",
+    "bbh-bool-train-0053",
+    "bbh-bool-train-0050",
+    "bbh-bool-train-0025",
+    "bbh-bool-train-0031",
+    "bbh-bool-train-0032",
+    "bbh-bool-train-0016",
+    "bbh-bool-train-0002",
+    "bbh-bool-train-0026",
+    "bbh-bool-train-0056",
+    "bbh-bool-train-0048",
+    "bbh-bool-train-0049"
+  ],
+  "trainer": "ce_e2e"
+}

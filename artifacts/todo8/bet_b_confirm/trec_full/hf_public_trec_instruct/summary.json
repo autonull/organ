@@ -1,0 +1,66 @@
+{
+  "accuracy": {
+    "base": 0.0,
+    "null": 0.0,
+    "organ": 0.21238938053097345,
+    "sham": 0.0
+  },
+  "invariants": {
+    "base_mut_zero": true,
+    "gradient_isolation": true,
+    "null_equals_base": true,
+    "zero_init_noop": true
+  },
+  "invariants_ok": true,
+  "lift": {
+    "null": 0.0,
+    "organ": 0.21238938053097345,
+    "sham": 0.0
+  },
+  "manifest_hash": "dd97b07c102c71ae",
+  "paired": {
+    "null": {
+      "accuracy_diff": 0.0,
+      "alpha": 0.01,
+      "base_accuracy": 0.0,
+      "discordant_base_right_treatment_wrong": 0,
+      "discordant_base_wrong_treatment_right": 0,
+      "mcnemar_exact_p": 1.0,
+      "n": 113,
+      "net_corrected_items": 0,
+      "significant": false,
+      "treatment_accuracy": 0.0
+    },
+    "organ": {
+      "accuracy_diff": 0.212389,
+      "alpha": 0.01,
+      "base_accuracy": 0.0,
+      "discordant_base_right_treatment_wrong": 0,
+      "discordant_base_wrong_treatment_right": 24,
+      "mcnemar_exact_p": 0.0,
+      "n": 113,
+      "net_corrected_items": 24,
+      "significant": true,
+      "treatment_accuracy": 0.212389
+    },
+    "sham": {
+      "accuracy_diff": 0.0,
+      "alpha": 0.01,
+      "base_accuracy": 0.0,
+      "discordant_base_right_treatment_wrong": 0,
+      "discordant_base_wrong_treatment_right": 0,
+      "mcnemar_exact_p": 1.0,
+      "n": 113,
+      "net_corrected_items": 0,
+      "significant": false,
+      "treatment_accuracy": 0.0
+    }
+  },
+  "preregistration": {
+    "path": "artifacts/todo8/bet_b_preregistration.md",
+    "sha256": "5ad05faac7016426d6af0b5c206085765b60dede70e534cd8bcbe488b67c501e"
+  },
+  "receipt_sha256": "3e79d9775446ab3285edd322a670d4468b386f3032defb19f3f7a0bffff255d6",
+  "receipt_verified": true,
+  "verdict": "PASS"
+}

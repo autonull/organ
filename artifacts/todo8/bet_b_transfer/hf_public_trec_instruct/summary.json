@@ -1,0 +1,61 @@
+{
+  "accuracy": {
+    "base": 0.0078125,
+    "null": 0.0078125,
+    "organ": 0.15625,
+    "sham": 0.0078125
+  },
+  "invariants": {
+    "base_mut_zero": true,
+    "gradient_isolation": true,
+    "null_equals_base": true,
+    "zero_init_noop": true
+  },
+  "invariants_ok": true,
+  "lift": {
+    "null": 0.0,
+    "organ": 0.1484375,
+    "sham": 0.0
+  },
+  "manifest_hash": "f0841262b54977c5",
+  "paired": {
+    "null": {
+      "accuracy_diff": 0.0,
+      "alpha": 0.01,
+      "base_accuracy": 0.007812,
+      "discordant_base_right_treatment_wrong": 0,
+      "discordant_base_wrong_treatment_right": 0,
+      "mcnemar_exact_p": 1.0,
+      "n": 128,
+      "net_corrected_items": 0,
+      "significant": false,
+      "treatment_accuracy": 0.007812
+    },
+    "organ": {
+      "accuracy_diff": 0.148438,
+      "alpha": 0.01,
+      "base_accuracy": 0.007812,
+      "discordant_base_right_treatment_wrong": 1,
+      "discordant_base_wrong_treatment_right": 20,
+      "mcnemar_exact_p": 2.1e-05,
+      "n": 128,
+      "net_corrected_items": 19,
+      "significant": true,
+      "treatment_accuracy": 0.15625
+    },
+    "sham": {
+      "accuracy_diff": 0.0,
+      "alpha": 0.01,
+      "base_accuracy": 0.007812,
+      "discordant_base_right_treatment_wrong": 1,
+      "discordant_base_wrong_treatment_right": 1,
+      "mcnemar_exact_p": 1.0,
+      "n": 128,
+      "net_corrected_items": 0,
+      "significant": false,
+      "treatment_accuracy": 0.007812
+    }
+  },
+  "receipt_sha256": "cc439988db1c14e7715e6a384eb696dd8f8aa806ba8fee8ae5c8b639c63d20eb",
+  "receipt_verified": true
+}

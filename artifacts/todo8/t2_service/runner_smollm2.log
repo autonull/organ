@@ -1,0 +1,161 @@
+{
+  "accuracy": {
+    "base": 0.265625,
+    "null": 0.265625,
+    "organ": 0.546875,
+    "sham": 0.189453125
+  },
+  "conditions": [
+    "base",
+    "organ",
+    "sham",
+    "null"
+  ],
+  "error_probe": null,
+  "eval_split": "full_test",
+  "gate_margin": null,
+  "injection": {
+    "base": {
+      "eligible_requests": 512,
+      "expected_injections": 0,
+      "forward_calls": 0,
+      "injections": 0,
+      "ok": true,
+      "requests": 0,
+      "skipped_calls": 0
+    },
+    "null": {
+      "eligible_requests": 512,
+      "expected_injections": 512,
+      "forward_calls": 1024,
+      "injections": 512,
+      "ok": true,
+      "requests": 512,
+      "skipped_calls": 512
+    },
+    "organ": {
+      "eligible_requests": 512,
+      "expected_injections": 512,
+      "forward_calls": 1024,
+      "injections": 512,
+      "ok": true,
+      "requests": 512,
+      "skipped_calls": 512
+    },
+    "sham": {
+      "eligible_requests": 512,
+      "expected_injections": 512,
+      "forward_calls": 1024,
+      "injections": 512,
+      "ok": true,
+      "requests": 512,
+      "skipped_calls": 512
+    }
+  },
+  "invariants": {
+    "base_mut_zero": true,
+    "gradient_isolation": true,
+    "injection_count": true,
+    "zero_init_noop": true
+  },
+  "invariants_ok": true,
+  "lift": {
+    "null": 0.0,
+    "organ": 0.28125,
+    "sham": -0.076171875
+  },
+  "manifest_hash": "746c8d4d189444f6932cd53b4f3a83b5047b622a47c14368a881da2717c968a2",
+  "matched_lora": null,
+  "model_id": "SmolLM2-135M-Instruct",
+  "n_eval_items": 512,
+  "n_train_candidates": 512,
+  "n_train_items": 512,
+  "paired_stats": {
+    "null": {
+      "accuracy_diff": 0.0,
+      "alpha": 0.05,
+      "base_accuracy": 0.265625,
+      "discordant_base_right_treatment_wrong": 0,
+      "discordant_base_wrong_treatment_right": 0,
+      "mcnemar_exact_p": 1.0,
+      "n": 512,
+      "net_corrected_items": 0,
+      "significant": false,
+      "treatment_accuracy": 0.265625
+    },
+    "organ": {
+      "accuracy_diff": 0.28125,
+      "alpha": 0.05,
+      "base_accuracy": 0.265625,
+      "discordant_base_right_treatment_wrong": 41,
+      "discordant_base_wrong_treatment_right": 185,
+      "mcnemar_exact_p": 0.0,
+      "n": 512,
+      "net_corrected_items": 144,
+      "significant": true,
+      "treatment_accuracy": 0.546875
+    },
+    "sham": {
+      "accuracy_diff": -0.076172,
+      "alpha": 0.05,
+      "base_accuracy": 0.265625,
+      "discordant_base_right_treatment_wrong": 64,
+      "discordant_base_wrong_treatment_right": 25,
+      "mcnemar_exact_p": 4.3e-05,
+      "n": 512,
+      "net_corrected_items": -39,
+      "significant": false,
+      "treatment_accuracy": 0.189453
+    }
+  },
+  "preregistration": null,
+  "purpose": "exploratory",
+  "receipt_event_id": "experiment-1",
+  "receipt_sha256": "c6f0be8dba2ac0b7e4dad2fda13d087d3bd65c93e15a553c71d56185054e32cf",
+  "receipt_verified": true,
+  "seeds": {
+    "dataset_order_seed": 0,
+    "generation_seed": 0,
+    "model_init_seed": 0,
+    "sham_seed": 1,
+    "socket_init_seed": 0
+  },
+  "skill_id": "hf_public_agnews_instruct",
+  "subset_accuracy": {
+    "base": {
+      "base_right_n": 136,
+      "base_right_subset": 1.0,
+      "base_wrong_n": 376,
+      "base_wrong_subset": 0.0
+    },
+    "null": {
+      "base_right_n": 136,
+      "base_right_subset": 1.0,
+      "base_wrong_n": 376,
+      "base_wrong_subset": 0.0
+    },
+    "organ": {
+      "base_right_n": 136,
+      "base_right_subset": 0.6985294117647058,
+      "base_wrong_n": 376,
+      "base_wrong_subset": 0.4920212765957447
+    },
+    "sham": {
+      "base_right_n": 136,
+      "base_right_subset": 0.5294117647058824,
+      "base_wrong_n": 376,
+      "base_wrong_subset": 0.06648936170212766
+    }
+  },
+  "train_filter": "all",
+  "train_result": {
+    "host_grads_all_none": true,
+    "host_mutated": false,
+    "loss": 1.2992827594280243,
+    "socket_grad_nonzero": true,
+    "steps": 300
+  },
+  "trainer": "ce_e2e",
+  "verdict": "HOLD",
+  "wall_time_s": 198.31637333499384
+}

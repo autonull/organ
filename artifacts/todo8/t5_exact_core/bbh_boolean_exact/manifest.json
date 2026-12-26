@@ -1,0 +1,242 @@
+{
+  "config": {
+    "skill_id": "hf_public_bbh_boolean_instruct",
+    "split": "fresh_ood"
+  },
+  "format": "organforge-exact-core-v1",
+  "items": [
+    {
+      "hash": "35b447218c7047ed4bfd5972dbb15d940e227596f8059155e49bed0a8390465a",
+      "id": "bbh-bool-fresh_ood-0000"
+    },
+    {
+      "hash": "7c863a42fb890ca9342a206627d71908e9e292f7459bc2c4f35c1adcf29b4433",
+      "id": "bbh-bool-fresh_ood-0001"
+    },
+    {
+      "hash": "19192606d3da92d8559cab93b3e86a93f255710dac4392df64ea22b7a6fbe808",
+      "id": "bbh-bool-fresh_ood-0002"
+    },
+    {
+      "hash": "e4a1f7b5314ec7946f2c19c0cff46b420f5149b229922decd7cfe62778c8f110",
+      "id": "bbh-bool-fresh_ood-0003"
+    },
+    {
+      "hash": "8a694788ea79c2eb14660944d9f3f70472e35d8d105a29a710ee2d858890a0e1",
+      "id": "bbh-bool-fresh_ood-0004"
+    },
+    {
+      "hash": "d2555d1c111f58cee2625fd62b8a7df54f7ec732bf745c48c41f5f0bac93dff7",
+      "id": "bbh-bool-fresh_ood-0005"
+    },
+    {
+      "hash": "def58867b8b88db511652cef1f8ffddbc3b7fd2baec4923877da7746c0dbc91d",
+      "id": "bbh-bool-fresh_ood-0006"
+    },
+    {
+      "hash": "dfb7383f5243c949c63ae498727224b34a5054e065a7c72fb287fff9b3e7dbb9",
+      "id": "bbh-bool-fresh_ood-0007"
+    },
+    {
+      "hash": "5892f55e96ed3e19dcd48b0b50518f6381181c1c6e7cd09c2189664652f0ed37",
+      "id": "bbh-bool-fresh_ood-0008"
+    },
+    {
+      "hash": "da8243536444bead82e98eb161792bd9ea288c5be0e1034de5a4dd0effee50b3",
+      "id": "bbh-bool-fresh_ood-0009"
+    },
+    {
+      "hash": "b6e3a52bfbdbfe3a95db1872f292bf7f3165817565b659207107e1f10a2c6138",
+      "id": "bbh-bool-fresh_ood-0010"
+    },
+    {
+      "hash": "f4a5fad7239399ae68cf8d1529ff98f8d2f76e62634b6d9cf00879cfe70a6929",
+      "id": "bbh-bool-fresh_ood-0011"
+    },
+    {
+      "hash": "5035fda595c556d71c392947f5f7288f0aee2b25e97b2a3b506376d0630f7558",
+      "id": "bbh-bool-fresh_ood-0012"
+    },
+    {
+      "hash": "aeb1d803e8dcdeba64062ab3b6b8dfa5a130965bbe9b44625c5495004b81a077",
+      "id": "bbh-bool-fresh_ood-0013"
+    },
+    {
+      "hash": "e1ab1f00d4dd056e2b92bb5f2814dd931386b6728e9fd51448dd71d03bc1016d",
+      "id": "bbh-bool-fresh_ood-0014"
+    },
+    {
+      "hash": "be97751f0b650de72155e65b582b6dd1b608bbbd61d658555df5550a91be9623",
+      "id": "bbh-bool-fresh_ood-0015"
+    },
+    {
+      "hash": "11da27cdf5306dff92d1702f62e5c512d421c962c98d0a05f9fa903b8e638c8a",
+      "id": "bbh-bool-fresh_ood-0016"
+    },
+    {
+      "hash": "ad833b2e952a60c16705660725f158079b97125e9d3ae730f6cbb12b850573c4",
+      "id": "bbh-bool-fresh_ood-0017"
+    },
+    {
+      "hash": "096cd0d0e0d6d51fa8d79a2da45af06cfb5669ed0f37cee47f76a75edc70392c",
+      "id": "bbh-bool-fresh_ood-0018"
+    },
+    {
+      "hash": "a762e21c7b7e0da139aad4af1e180f5515c018859104f176b37574f8b39185c7",
+      "id": "bbh-bool-fresh_ood-0019"
+    },
+    {
+      "hash": "ab4c8dfd7b1410a421bce17b4691e3078afc6ba3e6024605ee6f34b1d0d6e95b",
+      "id": "bbh-bool-fresh_ood-0020"
+    },
+    {
+      "hash": "6636512353780ad7c03927c93e6fe1975528aa5fb1eb6cabad732e134b39e7b5",
+      "id": "bbh-bool-fresh_ood-0021"
+    },
+    {
+      "hash": "1bbdac52cd2fd1e62139d85d93aba9c36c3a1459be1dc296f1e6dc9a2c562b8c",
+      "id": "bbh-bool-fresh_ood-0022"
+    },
+    {
+      "hash": "cb1efb899f66920b54fc77e8d166f8814e29424bf2e5ecb535e3bc99be5fa615",
+      "id": "bbh-bool-fresh_ood-0023"
+    },
+    {
+      "hash": "eacfd3bdca25f7a033000791eaa2f8eea97729433f597237a66381113875392c",
+      "id": "bbh-bool-fresh_ood-0024"
+    },
+    {
+      "hash": "c46db0cd117c72b919a1ee11f79fccd3ca2fae582d1a507526f29fc036932c5d",
+      "id": "bbh-bool-fresh_ood-0025"
+    },
+    {
+      "hash": "e272f49823e991714d34c0c3fc9a15596b721ef8830177ecc69db2ec56df7cc2",
+      "id": "bbh-bool-fresh_ood-0026"
+    },
+    {
+      "hash": "86cfbb03599e2e8a235cd24f1445359995b9adbc50226ed1ef87d13b1d9aa2ff",
+      "id": "bbh-bool-fresh_ood-0027"
+    },
+    {
+      "hash": "fa8fa1534d191a135ccb074dd94d007fd3641cf547d6e570c5fc2ec4fad837c5",
+      "id": "bbh-bool-fresh_ood-0028"
+    },
+    {
+      "hash": "4e841126c05bf5d835162a35c7a447c10110dc04af581340c0327f42f03bc1db",
+      "id": "bbh-bool-fresh_ood-0029"
+    },
+    {
+      "hash": "1a37fd7867566b958c1153271eb7e9b9e8db0816668998b2a642ca0d712cafdd",
+      "id": "bbh-bool-fresh_ood-0030"
+    },
+    {
+      "hash": "efb26c933124a92c2684665d20f0b2c2cdbf9e2582dbee483d81d1df6ee8a14a",
+      "id": "bbh-bool-fresh_ood-0031"
+    },
+    {
+      "hash": "0a5acd096ffb6b24990a836bd77381a0d0850a02acddbbdaa6b6fe21695d9791",
+      "id": "bbh-bool-fresh_ood-0032"
+    },
+    {
+      "hash": "230319098a6fc511f2a0e7a4f6ba4e5194163664f487871c7e75dcd292d5aa58",
+      "id": "bbh-bool-fresh_ood-0033"
+    },
+    {
+      "hash": "0053551d1fe838b87ee9939d62c1e2c81f312ee24c747c801f0165ab408720aa",
+      "id": "bbh-bool-fresh_ood-0034"
+    },
+    {
+      "hash": "10b6e22acee8fc4b514ae71106ac7fde679c68649ce912b8c7612f325ecee949",
+      "id": "bbh-bool-fresh_ood-0035"
+    },
+    {
+      "hash": "79bfb68c5d26d76a8821a49109e7c2f40dc425937f3934c28d835f94295e30ea",
+      "id": "bbh-bool-fresh_ood-0036"
+    },
+    {
+      "hash": "80033c7d4b9d5a5d0a488dae217ffd2f9d4e5e7eb996d5a1f58848c8a4622798",
+      "id": "bbh-bool-fresh_ood-0037"
+    },
+    {
+      "hash": "6c94de4045a91602e78447bd89fe6e822fd1e6a9b08802a01ece1de68ccf5928",
+      "id": "bbh-bool-fresh_ood-0038"
+    },
+    {
+      "hash": "e7b81fd7a2a8e607344915610dd3287632ce630427f8bbd3142c53020459ad27",
+      "id": "bbh-bool-fresh_ood-0039"
+    },
+    {
+      "hash": "3876c3c9340f33ed89581d04c49b860dda998d55e781a9ce2bb393d87b2eaa60",
+      "id": "bbh-bool-fresh_ood-0040"
+    },
+    {
+      "hash": "0cecc579431df05f5298ff3321ba25c939fbb4ce7245342050bae13516062e78",
+      "id": "bbh-bool-fresh_ood-0041"
+    },
+    {
+      "hash": "e75d30131b07d926fc9df82095cd46a63c7897b33a73af4a8914722a26856d10",
+      "id": "bbh-bool-fresh_ood-0042"
+    },
+    {
+      "hash": "cecd8335c2ee77a4811c46b66d1414cc9f26023d6fbd0bab84506d7e99c6d40e",
+      "id": "bbh-bool-fresh_ood-0043"
+    },
+    {
+      "hash": "06d169b0d92b3e5d56dfe0be9cfe05c6f05900eb62f511305caee69d4ffdf52c",
+      "id": "bbh-bool-fresh_ood-0044"
+    },
+    {
+      "hash": "8ccef4b9be8cba6fcbca5ce089aa12ef2892456e19ce2bd16b99da843fbadead",
+      "id": "bbh-bool-fresh_ood-0045"
+    },
+    {
+      "hash": "21747255526bce854114492e74dd9a2456f04ebc1d7f25ef46c3f0cbdefe530c",
+      "id": "bbh-bool-fresh_ood-0046"
+    },
+    {
+      "hash": "755adfe240d7a72ea51f5f5a94f677f30cbc6fa41d9442b4af775a3405406b3c",
+      "id": "bbh-bool-fresh_ood-0047"
+    },
+    {
+      "hash": "39c343a35bce3ea6dbcef76755cc002127f139055ab4b7f16db3d40f70721fd7",
+      "id": "bbh-bool-fresh_ood-0048"
+    },
+    {
+      "hash": "e2bdf0629032e87e949144b408832ca16820c488ee69f99cc7f8a9a0ea66a996",
+      "id": "bbh-bool-fresh_ood-0049"
+    },
+    {
+      "hash": "f779758c0616ab5c2113f51c5e23ad8370fd628bd5730f016670266c6f0fc3c3",
+      "id": "bbh-bool-fresh_ood-0050"
+    },
+    {
+      "hash": "acfe66a299470fe2106f9e9deba4d18ae76eca9f71cb8c93af604547557e51fa",
+      "id": "bbh-bool-fresh_ood-0051"
+    },
+    {
+      "hash": "73eb0bf9982a103af3f8f8295e49c2847e74ddda5192a578aea3b6e7b1bb4aa4",
+      "id": "bbh-bool-fresh_ood-0052"
+    },
+    {
+      "hash": "bd6f8dd8e216ab1bd35e177a5b534c937ba10d0bba932744a360d39ad2d04a41",
+      "id": "bbh-bool-fresh_ood-0053"
+    },
+    {
+      "hash": "cc07634a3a4ca606021979fbfe26b100537a2b9c03aefb8cbe1a761ce2686f6f",
+      "id": "bbh-bool-fresh_ood-0054"
+    },
+    {
+      "hash": "3e1323fe1e4dee068029fa1ded31137eda9f5009bb7245c4caae99d5bd7c5c47",
+      "id": "bbh-bool-fresh_ood-0055"
+    },
+    {
+      "hash": "2bb31f4b07d5af7da59c964ec723612e434931805a194b8bad9046343bfe36f9",
+      "id": "bbh-bool-fresh_ood-0056"
+    },
+    {
+      "hash": "70051b05a26c1d1861eb6b3a2f4b42b9e96973f83100635423e9ecf3aabd5886",
+      "id": "bbh-bool-fresh_ood-0057"
+    }
+  ],
+  "name": "bbh_boolean_exact_core"
+}

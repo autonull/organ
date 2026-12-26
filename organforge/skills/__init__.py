@@ -17,6 +17,10 @@ from organforge.skills.builtin import (  # noqa: F401
     kv_arith_skill,
     tool_args_skill,
 )
+from organforge.skills.hf_exact_core import (  # noqa: F401
+    EXACT_CORE_SKILLS,
+    get_hf_exact_core_skill,
+)
 from organforge.skills.sdk import (  # noqa: F401
     create_skill_scaffold,
     scan_workspace_skills,
@@ -29,6 +33,8 @@ __all__ = [
     "BUILTIN_SKILLS",
     "get_skill",
     "list_skills",
+    "EXACT_CORE_SKILLS",
+    "get_hf_exact_core_skill",
     "ledger_skill",
     "kv_arith_skill",
     "tool_args_skill",

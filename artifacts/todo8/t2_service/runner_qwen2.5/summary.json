@@ -1,0 +1,161 @@
+{
+  "accuracy": {
+    "base": 0.59375,
+    "null": 0.59375,
+    "organ": 0.833984375,
+    "sham": 0.53125
+  },
+  "conditions": [
+    "base",
+    "organ",
+    "sham",
+    "null"
+  ],
+  "error_probe": null,
+  "eval_split": "full_test",
+  "gate_margin": null,
+  "injection": {
+    "base": {
+      "eligible_requests": 512,
+      "expected_injections": 0,
+      "forward_calls": 0,
+      "injections": 0,
+      "ok": true,
+      "requests": 0,
+      "skipped_calls": 0
+    },
+    "null": {
+      "eligible_requests": 512,
+      "expected_injections": 512,
+      "forward_calls": 1024,
+      "injections": 512,
+      "ok": true,
+      "requests": 512,
+      "skipped_calls": 512
+    },
+    "organ": {
+      "eligible_requests": 512,
+      "expected_injections": 512,
+      "forward_calls": 1024,
+      "injections": 512,
+      "ok": true,
+      "requests": 512,
+      "skipped_calls": 512
+    },
+    "sham": {
+      "eligible_requests": 512,
+      "expected_injections": 512,
+      "forward_calls": 1024,
+      "injections": 512,
+      "ok": true,
+      "requests": 512,
+      "skipped_calls": 512
+    }
+  },
+  "invariants": {
+    "base_mut_zero": true,
+    "gradient_isolation": true,
+    "injection_count": true,
+    "zero_init_noop": true
+  },
+  "invariants_ok": true,
+  "lift": {
+    "null": 0.0,
+    "organ": 0.240234375,
+    "sham": -0.0625
+  },
+  "manifest_hash": "f2a213b576032a52999b29143e1edccb184643fc8073c02c87513df4df945c81",
+  "matched_lora": null,
+  "model_id": "Qwen2.5-0.5B-Instruct",
+  "n_eval_items": 512,
+  "n_train_candidates": 512,
+  "n_train_items": 512,
+  "paired_stats": {
+    "null": {
+      "accuracy_diff": 0.0,
+      "alpha": 0.05,
+      "base_accuracy": 0.59375,
+      "discordant_base_right_treatment_wrong": 0,
+      "discordant_base_wrong_treatment_right": 0,
+      "mcnemar_exact_p": 1.0,
+      "n": 512,
+      "net_corrected_items": 0,
+      "significant": false,
+      "treatment_accuracy": 0.59375
+    },
+    "organ": {
+      "accuracy_diff": 0.240234,
+      "alpha": 0.05,
+      "base_accuracy": 0.59375,
+      "discordant_base_right_treatment_wrong": 19,
+      "discordant_base_wrong_treatment_right": 142,
+      "mcnemar_exact_p": 0.0,
+      "n": 512,
+      "net_corrected_items": 123,
+      "significant": true,
+      "treatment_accuracy": 0.833984
+    },
+    "sham": {
+      "accuracy_diff": -0.0625,
+      "alpha": 0.05,
+      "base_accuracy": 0.59375,
+      "discordant_base_right_treatment_wrong": 66,
+      "discordant_base_wrong_treatment_right": 34,
+      "mcnemar_exact_p": 0.00179,
+      "n": 512,
+      "net_corrected_items": -32,
+      "significant": false,
+      "treatment_accuracy": 0.53125
+    }
+  },
+  "preregistration": null,
+  "purpose": "exploratory",
+  "receipt_event_id": "experiment-1",
+  "receipt_sha256": "e60567dff4eccf96c1e37087e26a970d99493e6eeca9ea6b25ae7da9b489d3e9",
+  "receipt_verified": true,
+  "seeds": {
+    "dataset_order_seed": 0,
+    "generation_seed": 0,
+    "model_init_seed": 0,
+    "sham_seed": 1,
+    "socket_init_seed": 0
+  },
+  "skill_id": "hf_public_agnews_instruct",
+  "subset_accuracy": {
+    "base": {
+      "base_right_n": 304,
+      "base_right_subset": 1.0,
+      "base_wrong_n": 208,
+      "base_wrong_subset": 0.0
+    },
+    "null": {
+      "base_right_n": 304,
+      "base_right_subset": 1.0,
+      "base_wrong_n": 208,
+      "base_wrong_subset": 0.0
+    },
+    "organ": {
+      "base_right_n": 304,
+      "base_right_subset": 0.9375,
+      "base_wrong_n": 208,
+      "base_wrong_subset": 0.6826923076923077
+    },
+    "sham": {
+      "base_right_n": 304,
+      "base_right_subset": 0.7828947368421053,
+      "base_wrong_n": 208,
+      "base_wrong_subset": 0.16346153846153846
+    }
+  },
+  "train_filter": "all",
+  "train_result": {
+    "host_grads_all_none": true,
+    "host_mutated": false,
+    "loss": 0.31750624999403954,
+    "socket_grad_nonzero": true,
+    "steps": 300
+  },
+  "trainer": "ce_e2e",
+  "verdict": "HOLD",
+  "wall_time_s": 214.51385243001278
+}

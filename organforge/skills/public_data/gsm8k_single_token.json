@@ -1,7 +1,37 @@
 {
   "answer_format": "single-token numeric answer (Qwen2.5-0.5B-Instruct tokenizer); filtered single-token subset",
+  "leakage_audit": {
+    "core_splits": [
+      "train",
+      "dev",
+      "confirmation",
+      "fresh_ood"
+    ],
+    "leakage_free": true,
+    "overlaps": {
+      "confirmation_fresh_ood_content": [],
+      "confirmation_fresh_ood_id": [],
+      "dev_confirmation_content": [],
+      "dev_confirmation_id": [],
+      "dev_fresh_ood_content": [],
+      "dev_fresh_ood_id": [],
+      "train_confirmation_content": [],
+      "train_confirmation_id": [],
+      "train_dev_content": [],
+      "train_dev_id": [],
+      "train_fresh_ood_content": [],
+      "train_fresh_ood_id": []
+    },
+    "total_split_overlap": 0
+  },
   "name": "gsm8k_single_token",
   "source": "openai/gsm8k:main",
+  "split_hashes": {
+    "confirmation": "f4c8e401cd3c4f5d35c3ef1895542a5cb17db22fdf8f620b928dd405e173517d",
+    "dev": "968c5f96d8bc1096dafab24b60135550b6bdbd3606569cc2cb5d800ddb288866",
+    "fresh_ood": "35145245dfda1d2df3a4c61429e55de1a37454d67e595a597ab51f2dd774323a",
+    "train": "523a2fdda33a8913e469b391b0661cbfc835e541965289fafa9697d2414e5493"
+  },
   "splits": {
     "confirmation": [
       {
