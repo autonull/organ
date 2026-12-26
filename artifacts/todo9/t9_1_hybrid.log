@@ -1,0 +1,2 @@
+[z8_ledger] dev organ=0.000 coverage=0.000 | ood base=0.000 organ=0.000 hybrid=1.000 coverage=0.000
+[z4_kv_arith] dev organ=0.000 coverage=0.000 | ood base=0.000 organ=0.000 hybrid=1.000 coverage=0.000

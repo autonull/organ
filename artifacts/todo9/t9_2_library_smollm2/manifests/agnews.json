@@ -1,0 +1,40 @@
+{
+  "bus_layer": 28,
+  "capability_id": "SmolLM2-135M-Instruct:agnews",
+  "controller": {
+    "injection_rule": "prefill_only",
+    "rank": 8,
+    "scale": 10.0,
+    "skill_id": "hf_public_agnews_instruct",
+    "slot": 1,
+    "trainer": "ce_e2e"
+  },
+  "core": {
+    "id": "agnews",
+    "verifier_ref": "grounding.parse"
+  },
+  "data_hashes": {
+    "eval_items": "a4c5e192094c5070998023920b6300164048d55462b452b5842ff67004bc18ba"
+  },
+  "evidence": {
+    "workspace": "artifacts/todo9/t9_2_library_smollm2/workspace/db.sqlite"
+  },
+  "gate": {
+    "interference": {
+      "accepted": true,
+      "criterion": "first_capability_no_existing_organs",
+      "reasons": []
+    },
+    "p_min": 0.8239311123430226,
+    "probe": null,
+    "taus": 0.9485568770089292
+  },
+  "host_fingerprint": {
+    "fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+    "model_id": "SmolLM2-135M-Instruct"
+  },
+  "metadata": {},
+  "prereg_sha256": "10fb36f3fe1824f4f027538e681745ac77da334b8c204c9869fb22169548b2c5",
+  "receipt_sha256": "ac6aeeda25dc5eb245c12dc12b807b161e01e4abe606c1d2644fd0a1e155b123",
+  "schema_version": "v9.1"
+}

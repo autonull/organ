@@ -1,0 +1,126 @@
+{
+  "arms": {
+    "dev": {
+      "base": {
+        "accuracy": 0.0,
+        "certified_accuracy": 0.0,
+        "coverage": 0.0,
+        "n": 128,
+        "oracle_ceiling": 1.0
+      },
+      "hybrid": {
+        "accuracy": 1.0,
+        "certified_accuracy": 1.0,
+        "coverage": 0.0,
+        "n": 128,
+        "oracle_ceiling": 1.0
+      },
+      "invariants": {
+        "base_mut_zero": true,
+        "host_grads_all_none": true
+      },
+      "null": {
+        "accuracy": 0.0,
+        "certified_accuracy": 0.0,
+        "coverage": 0.0,
+        "n": 128,
+        "oracle_ceiling": 1.0
+      },
+      "organ": {
+        "accuracy": 0.0,
+        "certified_accuracy": 0.0,
+        "coverage": 0.0,
+        "n": 128,
+        "oracle_ceiling": 1.0
+      },
+      "sham": {
+        "accuracy": 0.0,
+        "certified_accuracy": 0.0,
+        "coverage": 0.0,
+        "n": 128,
+        "oracle_ceiling": 1.0
+      }
+    },
+    "ood": {
+      "base": {
+        "accuracy": 0.0,
+        "certified_accuracy": 0.0,
+        "coverage": 0.0,
+        "n": 400,
+        "oracle_ceiling": 1.0
+      },
+      "hybrid": {
+        "accuracy": 1.0,
+        "certified_accuracy": 1.0,
+        "coverage": 0.0,
+        "n": 400,
+        "oracle_ceiling": 1.0
+      },
+      "invariants": {
+        "base_mut_zero": true,
+        "host_grads_all_none": true
+      },
+      "null": {
+        "accuracy": 0.0,
+        "certified_accuracy": 0.0,
+        "coverage": 0.0,
+        "n": 400,
+        "oracle_ceiling": 1.0
+      },
+      "organ": {
+        "accuracy": 0.0,
+        "certified_accuracy": 0.0,
+        "coverage": 0.0,
+        "n": 400,
+        "oracle_ceiling": 1.0
+      },
+      "sham": {
+        "accuracy": 0.0,
+        "certified_accuracy": 0.0,
+        "coverage": 0.0,
+        "n": 400,
+        "oracle_ceiling": 1.0
+      }
+    }
+  },
+  "bus_layer": 28,
+  "derivation_format": "compact",
+  "host": "SmolLM2-135M-Instruct",
+  "invariants": {
+    "base_mut_zero": true,
+    "host_grads_all_none": true,
+    "host_params": 134515008,
+    "injection_rule": "per_step",
+    "params_pct_host": 0.0068512801188697105,
+    "socket_params": 9216
+  },
+  "ok": true,
+  "seal": {
+    "event_id": "t9_1_hybrid-2",
+    "receipt_sha256": "956c61318cd83111c95cd4d9229c68d1ae8a3ee7b5be3ea46974e3a8646aa8f1",
+    "run_db": "/home/me/organ/artifacts/todo9/t9_1_hybrid/z8_ledger/run.db"
+  },
+  "seed": 0,
+  "split_hashes": {
+    "dev": "ba828591714e276d82cfde478e1cf4bec890c84baa8e922ca491f3c21a87ff1b",
+    "ood": "a0f7d43038ea5c06981319cbb69875eab2c955aaa204802b0c763a3684c991ea",
+    "train": "4f714905714a0a60a8b7b486702818764b12e19c990404007827571980e8b668"
+  },
+  "task": "z8_ledger",
+  "train": {
+    "ce": {
+      "host_grads_all_none": true,
+      "host_mutated": false,
+      "loss": 0.7740981610419825,
+      "steps": 400
+    },
+    "rl": {
+      "certified_samples": 0,
+      "policy_updates": 0,
+      "rl_items": 24,
+      "rl_samples": 72,
+      "sample_certified_rate": 0.0
+    }
+  },
+  "wall_time_s": 890.84
+}

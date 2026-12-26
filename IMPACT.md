@@ -1,3 +1,42 @@
+# OrganForge v9 — Impact
+## Capability Programs: control and computation stay separated
+
+**v9 framing.** A `CapabilityProgram` binds a frozen host, a zero-init injected
+controller (≤0.01% of host), an admission gate, an exact computation core, and
+sealed receipts (`organforge/capability/program.py`,
+`organforge capability train|mount|route|execute|revert|verify|list`).
+Every gain has a `run.db` or workspace `db.sqlite`, BaseMut=0, and bit-identical
+revert. Power-conscious breadth-first runs; no threshold loosening.
+
+| v9 result | Number | Sealed evidence |
+|---|---|---|
+| Oracle curriculum (dual independent oracles, leakage 0) | 2,352 certified items, 1,200 OOD-depth held-out | `artifacts/todo9/t9_1_curriculum/manifest.json` |
+| Exact-core ceiling on official BBH boolean test | 250/250 = 100% certified | `artifacts/todo9/t9_1_exact_core_public/run.db` |
+| Exact-core ceiling on official GSM8K full test | 1,319 → 91.36% certified (112 rejected, no loosening) | `artifacts/todo9/t9_1_exact_core_public/run.db` |
+| Certified hybrid on OOD-depth ledger / kv-arith | 1.000 certified accuracy at 0.000 verified coverage (exact-core fallback); controller-only 0.000 | `artifacts/todo9/t9_1_hybrid/{z8_ledger,z4_kv_arith}/run.db` |
+| Certified hybrid on OOD-depth boolean | OOD controller **31.25%** vs base 0.00% (+31.25 pp); hybrid 1.000 certified accuracy at 0.156 verified coverage; dev controller 0.500, 1/8 certified rollouts | `artifacts/todo9/t9_1_hybrid_bool/ast_boolean/run.db` |
+| Truth attacks (receipt/manifest tamper, slot-steering, evasion, shift revert) | PASS; 4/4 receipt tamper variants detected, 0 invariant breaches | `artifacts/todo9/t9_2_truth_attacks/run.db` |
+| Bounded N-organ library (`InterferencePanel` floor enforced) | Qwen0.5B 1/3, SmolLM2 1/2 admitted; exact failing criteria published; 0 false fires on 120 neutral + 120 mixed prompts; BaseMut=0, bit-identical revert | `artifacts/todo9/t9_2_library_{qwen,smollm2}/workspace/db.sqlite` |
+| Dev-only frontier (12 cells, 100-step budget) | best lift +0.0625 (HOLD), fit R²=0.5035 | `artifacts/todo9/t9_3_frontier/report.json` |
+| Minimal recipe confirmation (2 labels, rank 2, 128 items) | 21.88% → 31.25% (+9.38 pp, HOLD below 0.10 floor) | `artifacts/todo9/t9_3_minimal_confirmation/run.db` |
+| Cross-host zero-shot controller transfer (same and cross family) | HOLD, lift 0.0000; source lift 0.0000 at 100-step budget, width mismatch 576→960/896, projection residual 1.0 | `artifacts/todo9/t9_3_portability_{same,cross}_family/run.db` |
+
+**The central v9 finding:** a 9,216-param rank-8 socket (0.00685% of
+SmolLM2-135M-Instruct) learns compact derivation *format* (CE loss 0.111–0.774)
+but produced **0 certified rollouts in 72 samples** on arithmetic and **1 in 8**
+on boolean. Unseen-depth boolean control did show a real signal
+(0.000 → 0.3125 OOD, 1/8 certified rollouts), while arithmetic stayed at zero.
+The controller cannot compute unseen-depth arithmetic on a frozen host;
+delegating computation to verified exact cores delivers oracle-level accuracy
+with BaseMut=0. Control and computation must stay separated.
+
+**Honest boundaries:** the ≥4-organ library target and ≥+10 pp minimal
+full-test target are HOLD under the power-conscious budget; panel rejections
+and the verifier's GSM8K coverage limit are published with exact criteria.
+TODO8's public-benchmark headline below is retained unchanged.
+
+---
+
 # OrganForge v8 — Impact
 
 **Headline:** A rank-8 zero-init socket (9,216–14,336 trainable params, 0.0029–0.0069%

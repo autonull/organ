@@ -1,0 +1,44 @@
+{
+  "boundary_note": "zero-shot transfer HOLD: rank-matched principal subspaces differ; see geometric_boundary.subspace_cosine_min",
+  "eval_split": "confirmation",
+  "format": "organforge-portability-v9",
+  "geometric_boundary": {
+    "cross_width_projection_error": 1.0,
+    "d_model_source": 576,
+    "d_model_target": 896,
+    "source_explained_variance": 0.8408917784690857,
+    "subspace_cosine_mean": 0.0,
+    "subspace_cosine_min": 0.0,
+    "target_explained_variance": 0.8765808939933777
+  },
+  "invariants": {
+    "null_eq_base": true,
+    "sham_le_base_005": true,
+    "source_base_mut_zero": true,
+    "target_base_mut_zero": true,
+    "target_training_steps": 0
+  },
+  "n_eval": 32,
+  "receipt_sha256": "124a2141eea571f247d3361a39f304f4fe855180c40a26da3cc1ad606f7c35ce",
+  "source": "SmolLM2-135M-Instruct",
+  "source_accuracy": {
+    "base": 0.0625,
+    "null": 0.0625,
+    "organ": 0.0625,
+    "sham": 0.0625
+  },
+  "source_bus": 28,
+  "source_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "target": "Qwen2.5-0.5B-Instruct",
+  "target_accuracy": {
+    "base": 0.5,
+    "null": 0.5,
+    "organ": 0.5,
+    "sham": 0.5
+  },
+  "target_bus": 18,
+  "target_fingerprint": "b3fc8ee06fb252f8ac31b7499404d13e938acfe8d0e3e82f55c4f2a737cc1c16",
+  "target_lift": 0.0,
+  "verdict": "HOLD",
+  "wall_time_s": 54.69
+}

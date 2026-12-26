@@ -1,0 +1,28 @@
+[SmolLM2-135M-Instruct labels=2 rank=1] lift=-0.15625 wall=22.91s verdict=HOLD
+[SmolLM2-135M-Instruct labels=2 rank=2] lift=-0.15625 wall=22.33s verdict=HOLD
+[SmolLM2-135M-Instruct labels=2 rank=8] lift=-0.15625 wall=23.05s verdict=HOLD
+[SmolLM2-135M-Instruct labels=16 rank=1] lift=-0.15625 wall=22.65s verdict=HOLD
+[SmolLM2-135M-Instruct labels=16 rank=2] lift=-0.125 wall=22.57s verdict=HOLD
+[SmolLM2-135M-Instruct labels=16 rank=8] lift=-0.15625 wall=22.28s verdict=HOLD
+[Qwen2.5-0.5B-Instruct labels=2 rank=1] lift=-0.375 wall=29.2s verdict=HOLD
+[Qwen2.5-0.5B-Instruct labels=2 rank=2] lift=-0.375 wall=29.2s verdict=HOLD
+[Qwen2.5-0.5B-Instruct labels=2 rank=8] lift=-0.375 wall=28.54s verdict=HOLD
+[Qwen2.5-0.5B-Instruct labels=16 rank=1] lift=-0.09375 wall=29.96s verdict=HOLD
+[Qwen2.5-0.5B-Instruct labels=16 rank=2] lift=-0.1875 wall=30.9s verdict=HOLD
+[Qwen2.5-0.5B-Instruct labels=16 rank=8] lift=0.0625 wall=29.66s verdict=HOLD
+{
+  "n_cells": 12,
+  "report": "/home/me/organ/artifacts/todo9/t9_3_frontier/report.json",
+  "scaling_fit": {
+    "coefficients": [
+      0.732706,
+      -0.146058,
+      0.050051,
+      0.173017
+    ],
+    "fitted": true,
+    "model": "lift \u2248 b0 + b1*log10(host_params) + b2*log10(socket_params) + b3*log10(labels)",
+    "n_cells": 12,
+    "r2": 0.5035
+  }
+}

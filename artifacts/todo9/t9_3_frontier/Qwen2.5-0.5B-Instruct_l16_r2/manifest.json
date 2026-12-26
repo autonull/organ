@@ -1,0 +1,220 @@
+{
+  "answer_format": {
+    "adaptation": "prompt instructions disclose answer labels/letters",
+    "format": "single-letter A=World B=Sports C=Business D=Sci/Tech"
+  },
+  "config": {
+    "answer_final_weight": 1.0,
+    "b_init": "fixed",
+    "bus_layer": 18,
+    "conditions": [
+      "base",
+      "organ",
+      "sham",
+      "null"
+    ],
+    "device": "cuda",
+    "effect_floor": 0.0,
+    "error_probe_path": null,
+    "error_probe_threshold": null,
+    "eval_batch_size": 1,
+    "eval_split": "heldout",
+    "gate_margin": null,
+    "inference_delta_scale": 10.0,
+    "injection_rule": "prefill_only",
+    "lr": 0.02,
+    "max_eval_items": 32,
+    "max_new": 2,
+    "max_train_items": 16,
+    "mcnemar_alpha": null,
+    "model_id": "Qwen2.5-0.5B-Instruct",
+    "model_path": "/home/me/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+    "parse_completion_only": true,
+    "prereg_path": null,
+    "purpose": "exploratory",
+    "rank": 2,
+    "replicate_from": null,
+    "right_zero_weight": 0.0,
+    "seeds": {
+      "dataset_order_seed": 0,
+      "generation_seed": 0,
+      "model_init_seed": 0,
+      "sham_seed": 1,
+      "socket_init_seed": 0
+    },
+    "skill_id": "hf_public_agnews_instruct",
+    "target_mode": "prefill",
+    "train_delta_scale": 2.0,
+    "train_filter": "all",
+    "train_steps": 100,
+    "trainer": "ce_e2e",
+    "use_chat_template": true
+  },
+  "error_probe": null,
+  "eval_split": "heldout",
+  "format": "organforge-experiment-v1",
+  "injection_rule": "prefill_only",
+  "items": [
+    {
+      "hash": "6052aaa3fe6cd2e0681e47669e9c5a888a0aaa7464dd303200cb33ddcd2ff405",
+      "id": "agnews-dev-0048"
+    },
+    {
+      "hash": "ec60e12037c0614518d1cfd6712cef405ff2f75a5facac192963d3d71b2564ed",
+      "id": "agnews-dev-0043"
+    },
+    {
+      "hash": "11bea36e0e0cf9e81b45af1e2fe0b721c98fa5f6c2233c9a6a68dc0f0ed24fd6",
+      "id": "agnews-dev-0108"
+    },
+    {
+      "hash": "8bc31bf22ce019ddf3aebe5795f545bb9c20b86e4550b8bb6a464eff6d95720b",
+      "id": "agnews-dev-0072"
+    },
+    {
+      "hash": "92b6fc05e1b39fae85b43d2ab0c643e7b9d9d935f3f76d8c5dba109d23de0253",
+      "id": "agnews-dev-0029"
+    },
+    {
+      "hash": "b3f9a23da9cb80ec7b935cb3e2d896d53bc89e173bcf429a5d7846dc9bfcfbea",
+      "id": "agnews-dev-0014"
+    },
+    {
+      "hash": "7a11b7725c2dacaa7fa8d4d6755e9f475ffcb9c93d6cd6f02c0fafb9e3c0ca0a",
+      "id": "agnews-dev-0054"
+    },
+    {
+      "hash": "63f70f0fe4b75e5c31ff60376290dbdfdd3ccb9aae67e3ea0649572d5e183762",
+      "id": "agnews-dev-0023"
+    },
+    {
+      "hash": "d6f167452e895d2c60401882af1e581a12208163e0f6f95d2efa104716737c53",
+      "id": "agnews-dev-0124"
+    },
+    {
+      "hash": "546191b7803be57aab68185644f29a2897fb731840f6f62fb16a00b3366ab5dd",
+      "id": "agnews-dev-0094"
+    },
+    {
+      "hash": "3c74e39df555fa35e29bcbb5be259d66d5f4a8247554d350ac323f175726ed3e",
+      "id": "agnews-dev-0010"
+    },
+    {
+      "hash": "c067ca178f2bc0862542994efaa43526403340a2f08e48e2e6ab1c2d1690c2a4",
+      "id": "agnews-dev-0044"
+    },
+    {
+      "hash": "3a1154370391460d95be82bb4d9534822843b16ac3a722f2e38677e24d984db4",
+      "id": "agnews-dev-0003"
+    },
+    {
+      "hash": "956d4ba34a2cca566cbd47e2a521614f7d535a6113757fe10b6400a94a47b727",
+      "id": "agnews-dev-0049"
+    },
+    {
+      "hash": "46927759b3509e504d9ffd7c32ffdc56f03da1f9ee60936c90cf462475951a1a",
+      "id": "agnews-dev-0083"
+    },
+    {
+      "hash": "e48a11d28a99572a07590018e2b0db75c6fa904151c8ea7e425db5d6ceaf0ba8",
+      "id": "agnews-dev-0111"
+    },
+    {
+      "hash": "12cffa1798c5434b7e70e52be81bfedb1e06480da1b46d8ed6cc575689e1f229",
+      "id": "agnews-dev-0016"
+    },
+    {
+      "hash": "6806bfd596e2b578cf179112284e7c3556d4f04bc101684f82493d7e8748d943",
+      "id": "agnews-dev-0095"
+    },
+    {
+      "hash": "e1ef238b4bf86feecdb772752b9aa8394f3d69d5010bf8d46176b935ce63a612",
+      "id": "agnews-dev-0107"
+    },
+    {
+      "hash": "9d25239d263cf0b4ba41f80883a356717d8c80aa6675a931c288ee1e17d8e582",
+      "id": "agnews-dev-0101"
+    },
+    {
+      "hash": "13e7a8bb79e8e33c4aa4c50f289ab8e3f525d5bc01541360ad70cfea783b0134",
+      "id": "agnews-dev-0110"
+    },
+    {
+      "hash": "bb06876358e7f1bed0e61c92b0e23379914b64b723dac3f1166f15d9fe429931",
+      "id": "agnews-dev-0022"
+    },
+    {
+      "hash": "e1339e1e1f09421eb57308c34f9a20bfccb7c4f7113373338139ddb34e95e3b8",
+      "id": "agnews-dev-0004"
+    },
+    {
+      "hash": "2b39044461051584e0e80697091343007c94e8fa98333ec75de843eea4d82c04",
+      "id": "agnews-dev-0126"
+    },
+    {
+      "hash": "ea060070f199ffdee92af0a6cad3df0cdf69b41723ac93219d9a6367aa477c03",
+      "id": "agnews-dev-0025"
+    },
+    {
+      "hash": "08939222e30f58548ce99fd6f3ee2492a2e42a1cf6bfc191f69e7dcce2390779",
+      "id": "agnews-dev-0002"
+    },
+    {
+      "hash": "9c15503d67af924cdc46dadf3623b9a7a4b4df718f1599c427151f64e9b397cb",
+      "id": "agnews-dev-0076"
+    },
+    {
+      "hash": "592f0a6946c48cb3323aad081d953d26c4a75fd13e31447847da23eced33b6ad",
+      "id": "agnews-dev-0067"
+    },
+    {
+      "hash": "5774c5c1c214754f5dd74e19c3280f4ef94a1e7697e01120d5dfef8055bb5df1",
+      "id": "agnews-dev-0046"
+    },
+    {
+      "hash": "31c169f8b894270801850756e97a9357b061ab3737f241e244f4298018dbbe8b",
+      "id": "agnews-dev-0052"
+    },
+    {
+      "hash": "334db362bc720ebe57949d65e02482e8d9987d1248478eec8897f683e64b6f71",
+      "id": "agnews-dev-0075"
+    },
+    {
+      "hash": "fa42f92bc392a6d4313d973879cd1c1dce99c6b5aa2b4f98fd871caa3ec029e9",
+      "id": "agnews-dev-0085"
+    }
+  ],
+  "model_fingerprint": "b3fc8ee06fb252f8ac31b7499404d13e938acfe8d0e3e82f55c4f2a737cc1c16",
+  "model_id": "Qwen2.5-0.5B-Instruct",
+  "model_path": "/home/me/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+  "preregistration": null,
+  "purpose": "exploratory",
+  "seed_roles": {
+    "dataset_order_seed": 0,
+    "generation_seed": 0,
+    "model_init_seed": 0,
+    "sham_seed": 1,
+    "socket_init_seed": 0
+  },
+  "skill_id": "hf_public_agnews_instruct",
+  "target_mode": "prefill",
+  "train_item_ids": [
+    "agnews-train-0370",
+    "agnews-train-0026",
+    "agnews-train-0153",
+    "agnews-train-0116",
+    "agnews-train-0366",
+    "agnews-train-0378",
+    "agnews-train-0331",
+    "agnews-train-0067",
+    "agnews-train-0475",
+    "agnews-train-0256",
+    "agnews-train-0208",
+    "agnews-train-0232",
+    "agnews-train-0369",
+    "agnews-train-0165",
+    "agnews-train-0502",
+    "agnews-train-0380"
+  ],
+  "trainer": "ce_e2e"
+}

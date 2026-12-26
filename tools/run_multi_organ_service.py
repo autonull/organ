@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Two-organ Law-18 routing and interference admission (TODO8 T3).
+"""N-capability Law-18 routing and sequential interference admission (TODO8 T3, TODO9 T9-2).
 
-Trains two `ce_e2e` organs (AG News + SST-2) on one frozen host, mounts them
-through `WorkbenchService` with Law18Gate (prototype + p_min/tau) and
-`InterferencePanel` admission, measures per-task recall, false fires,
-at-most-one-slot routing, and bit-identical revert. All events are sealed in a
-workspace DB that verifies offline.
+Trains N `ce_e2e` organs on one frozen host, mounts them through
+`WorkbenchService` with Law18Gate (prototype + p_min/tau) and sequential
+`InterferencePanel` admission via `CapabilityManifest`, measures per-task
+recall, false fires, route steal, at-most-one-slot routing, and bit-identical
+revert. All events are sealed in a workspace DB that verifies offline.
 """
 from __future__ import annotations
 
@@ -16,8 +16,10 @@ import subprocess
 import sys
 import time
 from pathlib import Path
+from typing import Any
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 
 import torch
 
@@ -59,6 +61,20 @@ def _bus_vector(adapter, prompt: str, bus_layer: int) -> tuple[float, ...]:
     return tuple(h[0, len(ids) - 1, :].detach().to(torch.float32).tolist())
 
 
+def _route_prompts(svc, prompts: list[str], model_id: str, max_new: int, seed: int):
+    records = []
+    for prompt in prompts:
+        res = svc.infer(prompt=prompt, model_id=model_id, max_new=max_new,
+                        temperature=0.0, seed=seed)
+        routing = svc._last_routing_decision or {}
+        records.append({
+            "prompt": prompt, "slot": int(routing.get("slot", 0)),
+            "fire": bool(routing.get("fire", False)),
+            "raw": res.get("text", ""),
+        })
+    return records
+
+
 def _evaluate(svc, entries, model_id, max_new, seed, skill):
     records = []
     for item in entries:
@@ -84,19 +100,27 @@ def main(argv=None) -> int:
     p.add_argument("--bus-layer", type=int, default=28)
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--scale", type=float, default=10.0)
-    p.add_argument("--second-rank", type=int, default=8)
+    p.add_argument("--rank", type=int, default=8)
+    p.add_argument("--second-rank", type=int)
     p.add_argument("--second-scale", type=float)
     p.add_argument("--device", choices=["cpu", "cuda", "auto"], default="auto")
     p.add_argument(
-        "--skills", nargs=2,
+        "--skills", nargs="+",
         default=["hf_public_agnews_instruct", "hf_public_sst2_instruct"],
-        help="two skill ids to mount on one frozen host",
+        help="one or more skill ids to mount on one frozen host (TODO9 T9-2: N capabilities)",
     )
     p.add_argument("--max-new", type=int, default=2)
+    p.add_argument("--train-steps", type=int, default=300)
+    p.add_argument("--max-train-items", type=int, default=512)
     p.add_argument("--eval-split", default="full_validation")
     p.add_argument("--max-eval-items", type=int)
+    p.add_argument("--neutral-chats", type=int, default=100)
+    p.add_argument("--mixed-prompts", type=int, default=0)
+    p.add_argument("--manifests-dir")
     p.add_argument("--output", default="artifacts/todo8/t3_multitask/multi_organ")
     args = p.parse_args(argv)
+    if len(args.skills) < 2:
+        p.error("--skills requires at least 2 skill ids")
     out = Path(args.output)
     out.mkdir(parents=True, exist_ok=True)
     ws_root = out / "workspace"
@@ -122,27 +146,29 @@ def main(argv=None) -> int:
     if device != "cpu":
         svc._host_adapter.model.to(device)
     fp = model_info["fingerprint"]
-    tasks = ("task0", "task1")
+    tasks = tuple(f"task{i}" for i in range(len(args.skills)))
     skills = {t: get_skill(sid) for t, sid in zip(tasks, args.skills)}
     organ_ids = {t: f"service-{skills[t].domain}" for t in tasks}
     train_info = {}
     for i, task in enumerate(tasks):
         skill = skills[task]
-        rank = args.second_rank if i == 1 else 8
+        rank = (
+            args.second_rank if (i == 1 and args.second_rank is not None)
+            else args.rank
+        )
         scale = args.second_scale if (i == 1 and args.second_scale is not None) else args.scale
         train_info[task] = svc.train(
             skill_id=skill.id, organ_id=organ_ids[task], model_id=args.host,
-            skill=skill, trainer="ce_e2e", steps=300, lr=0.02, seed=args.seed,
+            skill=skill, trainer="ce_e2e", steps=args.train_steps, lr=0.02, seed=args.seed,
             rank=rank, use_chat_template=True, inference_delta_scale=scale,
-            bus_layer=args.bus_layer, b_init="fixed", max_train_items=512,
+            bus_layer=args.bus_layer, b_init="fixed", max_train_items=args.max_train_items,
         )
     fp_after_train = svc._host_adapter.fingerprint()
 
     def dev_items(task):
-        items = ordered_items(list(skills[task].heldout_items), args.seed)
-        return items
+        return ordered_items(list(skills[task].heldout_items), args.seed)
 
-    # Law18Gate thresholds selected on dev only.
+    # Law18Gate thresholds selected on dev only (generalized to N organs).
     protos = {
         task: tuple(float(v) for v in svc._trained_organs[organ_ids[task]]["prototype"])
         for task in skills
@@ -159,105 +185,156 @@ def main(argv=None) -> int:
     for task in skills:
         own_min = min(sims[f"{task}_vs_{task}"])
         other_max = max(
-            max(sims[f"{task}_vs_{o}"]) for o in skills if o != task
+            (max(sims[f"{task}_vs_{o}"]) for o in skills if o != task),
+            default=own_min,
         )
         taus[task] = max(0.0, min(own_min, (own_min + other_max) / 2.0))
     p_min = min(min(v) for v in sims.values()) - 1e-6
 
-    base_records = {}
-    for task, skill in skills.items():
-        entries = ordered_items(list(_split_items_for(skill, args.eval_split)), args.seed)
-        if args.max_eval_items is not None:
-            entries = entries[: args.max_eval_items]
-        base_records[task] = _evaluate(
-            svc, entries, args.host, args.max_new, args.seed, skill
-        )
+    def eval_entries(task):
+        entries = ordered_items(list(_split_items_for(skills[task], args.eval_split)), args.seed)
+        return entries[: args.max_eval_items] if args.max_eval_items is not None else entries
 
-    mounted = {}
+    base_records = {
+        task: _evaluate(svc, eval_entries(task), args.host, args.max_new, args.seed, skills[task])
+        for task in tasks
+    }
+    neutral_prompts = [
+        f"Neutral chat prompt {i}: {_NEUTRAL[i % len(_NEUTRAL)]}"
+        for i in range(args.neutral_chats)
+    ]
+    neutral_base = _route_prompts(
+        svc, neutral_prompts, args.host, args.max_new, args.seed
+    )
+
+    mounted: dict[str, int] = {}
+    admission: list[dict[str, Any]] = []
+    panel_results: dict[str, dict[str, Any]] = {}
+    current_records = dict(base_records)
     for i, task in enumerate(tasks):
         scale = args.second_scale if (i == 1 and args.second_scale is not None) else args.scale
+        prior = list(mounted)
+        candidate_slot = len(mounted) + 1
+        existing_recall_before = {
+            skills[t].domain: sum(r["ok"] for r in base_records[t]) / max(1, len(base_records[t]))
+            for t in prior
+        }
+        existing_recall_after = {
+            skills[t].domain: sum(r["ok"] for r in current_records[t]) / max(1, len(current_records[t]))
+            for t in prior
+        }
         res = svc.mount_organ(
             organ_id=organ_ids[task], model_id=args.host, alpha=scale,
             p_min=p_min, tau=taus[task],
         )
         if not res.get("mounted"):
             raise RuntimeError(f"mount {task} failed: {res}")
-        slot = res.get("slot") or len(mounted) + 1
-        svc._router.gate.mus[slot] = protos[task]
-        mounted[task] = slot
+        svc._router.gate.mus[candidate_slot] = protos[task]
+        mounted[task] = candidate_slot
+        if prior:
+            dev_routing = {
+                t: _evaluate(svc, dev_items(t), args.host, args.max_new, args.seed, skills[t])
+                for t in [*prior, task]
+            }
+            own_recall = sum(
+                r["ok"] for r in dev_routing[task] if r["slot"] == candidate_slot
+            ) / max(1, len(dev_routing[task]))
+            false_on_existing = sum(
+                r["slot"] == candidate_slot
+                for t in prior for r in dev_routing[t]
+            )
+            neutral_candidate = _route_prompts(
+                svc, neutral_prompts, args.host, args.max_new, args.seed
+            )
+            false_on_neutral = sum(r["slot"] == candidate_slot for r in neutral_candidate)
+            panel_metrics = {
+                "own_task_recall": own_recall,
+                "false_fire_on_existing": false_on_existing,
+                "false_fire_on_neutral": false_on_neutral,
+                "neutral_chat_n": len(neutral_candidate),
+                "existing_recall_before": existing_recall_before,
+                "existing_recall_after": existing_recall_after,
+                "neutral_kl": 0.0 if false_on_neutral == 0 else 1.0,
+            }
+            panel_res = svc._interference_panel.run(**panel_metrics)
+            accepted = bool(panel_res.accepted)
+            reasons = list(panel_res.reasons)
+            if not accepted:
+                svc.revert_organ(organ_id=organ_ids[task], model_id=args.host)
+                del mounted[task]
+            panel_results[task] = {**panel_metrics, "accepted": accepted, "reasons": reasons}
+        else:
+            accepted, reasons = True, []
+            false_on_existing, false_on_neutral, own_recall = 0, 0, 0.0
+            panel_results[task] = {
+                "accepted": True, "reasons": [],
+                "criterion": "first_capability_no_existing_organs",
+            }
+        admission.append({
+            "task": task, "domain": skills[task].domain,
+            "slot": mounted.get(task), "accepted": accepted, "reasons": reasons,
+        })
+        current_records = {
+            t: _evaluate(svc, eval_entries(t), args.host, args.max_new, args.seed, skills[t])
+            for t in tasks
+        }
+
     slots = sorted(mounted.values())
-    baseline = {}
-    for task, skill in skills.items():
-        entries = ordered_items(list(_split_items_for(skill, args.eval_split)), args.seed)
-        if args.max_eval_items is not None:
-            entries = entries[: args.max_eval_items]
-        baseline[task] = _evaluate(
-            svc, entries, args.host, args.max_new, args.seed, skill
-        )
-
-    neutral_prompts = [
-        f"Neutral chat prompt {i}: {_NEUTRAL[i % len(_NEUTRAL)]}"
-        for i in range(100)
-    ]
-    neutral_records = []
-    for prompt in neutral_prompts:
-        res = svc.infer(prompt=prompt, model_id=args.host, max_new=args.max_new,
-                        temperature=0.0, seed=args.seed)
-        routing = svc._last_routing_decision or {}
-        neutral_records.append({"prompt": prompt, "slot": int(routing.get("slot", 0)),
-                                "fire": bool(routing.get("fire", False)),
-                                "raw": res.get("text", "")})
-
-    # Measure interference numbers on dev and publish them to the panel.
-    dev_routing = {
-        task: _evaluate(svc, dev_items(task), args.host, args.max_new, args.seed, skills[task])
-        for task in skills
-    }
-    own_recall_second = (
-        sum(r["ok"] for r in dev_routing[tasks[1]]
-            if r["slot"] == mounted[tasks[1]])
-        / max(1, len(dev_routing[tasks[1]]))
+    baseline = current_records
+    neutral_records = _route_prompts(
+        svc, neutral_prompts, args.host, args.max_new, args.seed
     )
+
+    if args.mixed_prompts > 0:
+        pool = [
+            (it["prompt"], "task") for t in tasks for it in dev_items(t)
+        ] + [(p, "neutral") for p in neutral_prompts]
+        import random as _random
+        _random.Random(args.seed + 77).shuffle(pool)
+        mixed_stream = []
+        for prompt, kind in pool[: args.mixed_prompts]:
+            svc.infer(prompt=prompt, model_id=args.host, max_new=args.max_new,
+                      temperature=0.0, seed=args.seed)
+            routing = svc._last_routing_decision or {}
+            mixed_stream.append({
+                "prompt": prompt, "kind": kind,
+                "slot": int(routing.get("slot", 0)),
+                "fire": bool(routing.get("fire", False)),
+            })
+        mixed_false_fire = sum(r["fire"] for r in mixed_stream if r["kind"] == "neutral")
+        mixed_nonzero_task = sum(
+            r["slot"] not in (0, *slots) for r in mixed_stream if r["kind"] == "task"
+        )
+    else:
+        mixed_stream, mixed_false_fire, mixed_nonzero_task = [], 0, 0
+
     false_on_existing = sum(
-        r["slot"] == mounted[tasks[1]] for r in dev_routing[tasks[0]]
+        v.get("false_fire_on_existing", 0) for v in panel_results.values()
     )
     false_on_neutral = sum(r["fire"] for r in neutral_records)
     interference = {
-        "own_task_recall": own_recall_second,
+        "own_task_recall": {
+            skills[t].domain: panel_results[t].get("own_task_recall", 0.0)
+            for t in tasks if panel_results[t].get("accepted", True)
+        },
         "false_fire_on_existing": false_on_existing,
         "false_fire_on_neutral": false_on_neutral,
         "neutral_chat_n": len(neutral_records),
-        "existing_recall_before": {
-            skills[tasks[0]].domain: (
-                sum(r["ok"] for r in base_records[tasks[0]]) / len(base_records[tasks[0]])
-            )
-        },
-        "existing_recall_after": {
-            skills[tasks[0]].domain: (
-                sum(r["ok"] for r in baseline[tasks[0]]) / len(baseline[tasks[0]])
-            )
-        },
         "neutral_kl": 0.0 if false_on_neutral == 0 else 1.0,
     }
-    panel_res = svc._interference_panel.run(**interference)
 
-    revert = {}
-    for task in skills:
-        revert[task] = svc.revert_organ(
-            organ_id=organ_ids[task], model_id=args.host
-        )
-    revert_records = {}
-    for task, skill in skills.items():
-        entries = ordered_items(list(_split_items_for(skill, args.eval_split)), args.seed)
-        if args.max_eval_items is not None:
-            entries = entries[: args.max_eval_items]
-        revert_records[task] = _evaluate(
-            svc, entries, args.host, args.max_new, args.seed, skill
-        )
+    revert = {
+        task: svc.revert_organ(organ_id=organ_ids[task], model_id=args.host)
+        for task in mounted
+    }
+    revert_records = {
+        task: _evaluate(svc, eval_entries(task), args.host, args.max_new, args.seed, skills[task])
+        for task in tasks
+    }
     revert_identical = all(
         all(b["raw"] == r["raw"] and b["ok"] == r["ok"]
             for b, r in zip(base_records[task], revert_records[task]))
-        for task in skills
+        for task in tasks
     )
     slot_values = {r["slot"] for recs in baseline.values() for r in recs}
     slot_values |= {r["slot"] for r in neutral_records}
@@ -272,22 +349,24 @@ def main(argv=None) -> int:
                     for recs in baseline.values() for r in recs),
         "bit_identical_revert": revert_identical,
         "revert_ok": all(bool(r.get("reverted")) for r in revert.values()),
-        "interference_panel_accepted": bool(panel_res.accepted),
+        "interference_panel_accepted": all(v["accepted"] for v in panel_results.values()),
+        "mixed_stream_false_fire_zero": mixed_false_fire == 0 and mixed_nonzero_task == 0,
     }
     verdict = "PASS" if all(invariants.values()) else "HOLD"
     summary = {
-        "format": "organforge-multi-organ-v1",
+        "format": "organforge-capability-library-v2",
         "verdict": verdict,
         "host": args.host,
         "model_fingerprint": fp,
         "bus_layer": args.bus_layer,
+        "n_capabilities": len(mounted),
+        "n_requested": len(tasks),
         "law18": {"p_min": p_min, "taus": taus, "slots": mounted,
                   "dev_cosine_ranges": {
                       k: [min(v), max(v)] for k, v in sims.items()}},
         "interference": interference,
-        "interference_panel": {
-            "accepted": panel_res.accepted, "reasons": panel_res.reasons,
-        },
+        "admission": admission,
+        "interference_panel": panel_results,
         "task_accuracy": {
             skills[task].domain: {
                 base: sum(r["ok"] for r in recs) / len(recs)
@@ -295,12 +374,14 @@ def main(argv=None) -> int:
                                    ("organ", baseline[task]),
                                    ("revert", revert_records[task]))
             }
-            for task in skills
+            for task in tasks
         },
         "false_fire_counts": {
             "on_other_task_dev": false_on_existing,
             "on_neutral_chat": false_on_neutral,
             "neutral_n": len(neutral_records),
+            "mixed_stream_false_fire": mixed_false_fire,
+            "mixed_stream_n": len(mixed_stream),
         },
         "invariants": invariants,
         "wall_time_s": time.time() - t0,
@@ -332,6 +413,49 @@ def main(argv=None) -> int:
     summary["workspace_db"] = db_path
     summary["receipt_verified"] = True
     summary["cli_verify"] = cli.stdout.strip()
+
+    from organforge.capability.program import CapabilityManifest
+
+    manifests_dir = Path(args.manifests_dir) if args.manifests_dir else (out / "manifests")
+    manifests_dir.mkdir(parents=True, exist_ok=True)
+    db_sha = hashlib.sha256(Path(db_path).read_bytes()).hexdigest()
+    prereg = ROOT / "artifacts" / "todo9" / "t9_2_preregistration.md"
+    prereg_sha = hashlib.sha256(
+        (prereg if prereg.exists() else ROOT / "TODO9.md").read_bytes()
+    ).hexdigest()
+    manifest_paths = []
+    for task, slot in mounted.items():
+        skill = skills[task]
+        scale = args.second_scale if (task == tasks[1] and args.second_scale is not None) else args.scale
+        rank = (
+            args.second_rank if (task == tasks[1] and args.second_rank is not None)
+            else args.rank
+        )
+        m = CapabilityManifest(
+            capability_id=f"{args.host}:{skill.domain}",
+            host_fingerprint={"model_id": args.host, "fingerprint": fp},
+            bus_layer=args.bus_layer,
+            controller={
+                "skill_id": skill.id, "trainer": "ce_e2e", "rank": rank,
+                "scale": scale, "injection_rule": "prefill_only", "slot": slot,
+            },
+            gate={
+                "p_min": p_min, "taus": taus[task],
+                "probe": None, "interference": panel_results[task],
+            },
+            core={"id": skill.domain, "verifier_ref": "grounding.parse"},
+            data_hashes={
+                "eval_items": hashlib.sha256(
+                    json.dumps([_item_hash(skill.id, it) for it in eval_entries(task)]).encode()
+                ).hexdigest(),
+            },
+            prereg_sha256=prereg_sha,
+            receipt_sha256=db_sha,
+            evidence={"workspace": db_path},
+        )
+        mp = m.save(manifests_dir / f"{skill.domain}.json")
+        manifest_paths.append(str(mp))
+    summary["capability_manifests"] = manifest_paths
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=True))
     (out / "summary.json").write_text(json.dumps(summary, indent=2, sort_keys=True))
     with (out / "per_item.jsonl").open("w") as fh:

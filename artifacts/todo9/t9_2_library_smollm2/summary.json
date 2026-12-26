@@ -1,0 +1,122 @@
+{
+  "admission": [
+    {
+      "accepted": true,
+      "domain": "agnews",
+      "reasons": [],
+      "slot": 1,
+      "task": "task0"
+    },
+    {
+      "accepted": false,
+      "domain": "trec",
+      "reasons": [
+        "own-task recall 0.508 < floor 0.9"
+      ],
+      "slot": null,
+      "task": "task1"
+    }
+  ],
+  "bus_layer": 28,
+  "capability_manifests": [
+    "artifacts/todo9/t9_2_library_smollm2/manifests/agnews.json"
+  ],
+  "cli_verify": "organforge verify: OK \u2014 sealed bundle at 'artifacts/todo9/t9_2_library_smollm2/workspace/db.sqlite'",
+  "false_fire_counts": {
+    "mixed_stream_false_fire": 0,
+    "mixed_stream_n": 120,
+    "neutral_n": 120,
+    "on_neutral_chat": 0,
+    "on_other_task_dev": 0
+  },
+  "format": "organforge-capability-library-v2",
+  "host": "SmolLM2-135M-Instruct",
+  "interference": {
+    "false_fire_on_existing": 0,
+    "false_fire_on_neutral": 0,
+    "neutral_chat_n": 120,
+    "neutral_kl": 0.0,
+    "own_task_recall": {
+      "agnews": 0.0
+    }
+  },
+  "interference_panel": {
+    "task0": {
+      "accepted": true,
+      "criterion": "first_capability_no_existing_organs",
+      "reasons": []
+    },
+    "task1": {
+      "accepted": false,
+      "existing_recall_after": {
+        "agnews": 0.3125
+      },
+      "existing_recall_before": {
+        "agnews": 0.21875
+      },
+      "false_fire_on_existing": 0,
+      "false_fire_on_neutral": 0,
+      "neutral_chat_n": 120,
+      "neutral_kl": 0.0,
+      "own_task_recall": 0.5078125,
+      "reasons": [
+        "own-task recall 0.508 < floor 0.9"
+      ]
+    }
+  },
+  "invariants": {
+    "at_most_one_slot": true,
+    "base_mut_zero": true,
+    "bit_identical_revert": true,
+    "interference_panel_accepted": false,
+    "mixed_stream_false_fire_zero": true,
+    "revert_ok": true
+  },
+  "law18": {
+    "dev_cosine_ranges": {
+      "task0_vs_task0": [
+        0.9637409759748653,
+        0.9964653633571342
+      ],
+      "task0_vs_task1": [
+        0.8955203703677326,
+        0.9333727780429931
+      ],
+      "task1_vs_task0": [
+        0.8239321123430227,
+        0.9248922216182321
+      ],
+      "task1_vs_task1": [
+        0.9097180355308245,
+        0.9886338874672748
+      ]
+    },
+    "p_min": 0.8239311123430226,
+    "slots": {
+      "task0": 1
+    },
+    "taus": {
+      "task0": 0.9485568770089292,
+      "task1": 0.9097180355308245
+    }
+  },
+  "model_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "n_capabilities": 1,
+  "n_requested": 2,
+  "receipt_verified": true,
+  "task_accuracy": {
+    "agnews": {
+      "base": 0.21875,
+      "organ": 0.3125,
+      "revert": 0.21875
+    },
+    "trec": {
+      "base": 0.0,
+      "organ": 0.0,
+      "revert": 0.0
+    }
+  },
+  "verdict": "HOLD",
+  "wall_time_s": 242.3911476135254,
+  "workspace_db": "artifacts/todo9/t9_2_library_smollm2/workspace/db.sqlite"
+}

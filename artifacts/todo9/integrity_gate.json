@@ -1,0 +1,37 @@
+{
+  "checks": {
+    "artifacts": {
+      "checked": 228,
+      "failed": 0,
+      "ok": true
+    },
+    "capability_manifests": {
+      "ok": true,
+      "results": [
+        {
+          "ok": true,
+          "path": "artifacts/todo9/t9_1_hybrid/z4_kv_arith/capability_manifest.json"
+        },
+        {
+          "ok": true,
+          "path": "artifacts/todo9/t9_1_hybrid/z8_ledger/capability_manifest.json"
+        },
+        {
+          "ok": true,
+          "path": "artifacts/todo9/t9_1_hybrid_bool/ast_boolean/capability_manifest.json"
+        }
+      ]
+    },
+    "defect_check": {
+      "ok": true
+    },
+    "prove": {
+      "ok": true
+    },
+    "pytest": {
+      "ok": true,
+      "tail": "593 passed, 89 skipped in 161.56s (0:02:41)"
+    }
+  },
+  "overall": "PASS"
+}

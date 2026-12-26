@@ -1,0 +1,56 @@
+{
+  "bus_layer": 28,
+  "capability_id": "SmolLM2-135M-Instruct:t9_1:z8_ledger",
+  "controller": {
+    "derivation_format": "compact",
+    "injection_rule": "per_step",
+    "params": 9216,
+    "pct_host": 0.0068512801188697105,
+    "rank": 8,
+    "scale": 10.0,
+    "trainer": "ce_e2e+verifier_reinforce"
+  },
+  "core": {
+    "id": "z8_ledger",
+    "verifier_ref": "organforge.grounding.t9_verifier.certify"
+  },
+  "data_hashes": {
+    "dev": "ba828591714e276d82cfde478e1cf4bec890c84baa8e922ca491f3c21a87ff1b",
+    "ood": "a0f7d43038ea5c06981319cbb69875eab2c955aaa204802b0c763a3684c991ea",
+    "train": "4f714905714a0a60a8b7b486702818764b12e19c990404007827571980e8b668"
+  },
+  "evidence": {
+    "prereg": "/home/me/organ/artifacts/todo9/preregistration.md",
+    "receipt": "/home/me/organ/artifacts/todo9/t9_1_hybrid/z8_ledger/run.db"
+  },
+  "gate": {
+    "abstention": "exact_core_fallback",
+    "interference": null,
+    "p_min": null,
+    "probe": null,
+    "taus": null,
+    "verifier": "organforge.grounding.t9_verifier:z8_ledger"
+  },
+  "host_fingerprint": {
+    "bus_layer": 28,
+    "model_id": "SmolLM2-135M-Instruct"
+  },
+  "metadata": {
+    "seal": {
+      "event_id": "t9_1_hybrid-2",
+      "receipt_sha256": "956c61318cd83111c95cd4d9229c68d1ae8a3ee7b5be3ea46974e3a8646aa8f1",
+      "run_db": "/home/me/organ/artifacts/todo9/t9_1_hybrid/z8_ledger/run.db"
+    },
+    "wall_time_s": {
+      "base_mut_zero": true,
+      "host_grads_all_none": true,
+      "host_params": 134515008,
+      "injection_rule": "per_step",
+      "params_pct_host": 0.0068512801188697105,
+      "socket_params": 9216
+    }
+  },
+  "prereg_sha256": "4aae81dad0b1f71be74db92983d14c8611d053f168dde48938e55a9552623e29",
+  "receipt_sha256": "54997c09335eb265c0cdc6bb1ffe333013f7f3ab59354061486bc9c5436484e1",
+  "schema_version": "v9.1"
+}

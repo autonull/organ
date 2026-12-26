@@ -122,6 +122,8 @@ class _HFModelWrapper(nn.Module):
         self,
         input_ids: Union[torch.Tensor, list],
         layer_override: Optional[int] = None,
+        attention_mask: Optional[torch.Tensor] = None,
+        position_ids: Optional[torch.Tensor] = None,
     ) -> torch.Tensor:
         """Forward pass with optional layer_override.
 
@@ -148,6 +150,8 @@ class _HFModelWrapper(nn.Module):
             )
             outputs = self._model(
                 input_ids=input_ids,
+                attention_mask=attention_mask,
+                position_ids=position_ids,
                 output_hidden_states=True,
                 use_cache=False,
                 return_dict=True,

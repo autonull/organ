@@ -1,0 +1,174 @@
+{
+  "admission": [
+    {
+      "accepted": true,
+      "domain": "agnews",
+      "reasons": [],
+      "slot": 1,
+      "task": "task0"
+    },
+    {
+      "accepted": false,
+      "domain": "trec",
+      "reasons": [
+        "own-task recall 0.422 < floor 0.9"
+      ],
+      "slot": null,
+      "task": "task1"
+    },
+    {
+      "accepted": false,
+      "domain": "dbpedia",
+      "reasons": [
+        "own-task recall 0.555 < floor 0.9"
+      ],
+      "slot": null,
+      "task": "task2"
+    }
+  ],
+  "bus_layer": 18,
+  "capability_manifests": [
+    "artifacts/todo9/t9_2_library_qwen/manifests/agnews.json"
+  ],
+  "cli_verify": "organforge verify: OK \u2014 sealed bundle at 'artifacts/todo9/t9_2_library_qwen/workspace/db.sqlite'",
+  "false_fire_counts": {
+    "mixed_stream_false_fire": 0,
+    "mixed_stream_n": 120,
+    "neutral_n": 120,
+    "on_neutral_chat": 0,
+    "on_other_task_dev": 0
+  },
+  "format": "organforge-capability-library-v2",
+  "host": "Qwen2.5-0.5B-Instruct",
+  "interference": {
+    "false_fire_on_existing": 0,
+    "false_fire_on_neutral": 0,
+    "neutral_chat_n": 120,
+    "neutral_kl": 0.0,
+    "own_task_recall": {
+      "agnews": 0.0
+    }
+  },
+  "interference_panel": {
+    "task0": {
+      "accepted": true,
+      "criterion": "first_capability_no_existing_organs",
+      "reasons": []
+    },
+    "task1": {
+      "accepted": false,
+      "existing_recall_after": {
+        "agnews": 0.78125
+      },
+      "existing_recall_before": {
+        "agnews": 0.46875
+      },
+      "false_fire_on_existing": 0,
+      "false_fire_on_neutral": 0,
+      "neutral_chat_n": 120,
+      "neutral_kl": 0.0,
+      "own_task_recall": 0.421875,
+      "reasons": [
+        "own-task recall 0.422 < floor 0.9"
+      ]
+    },
+    "task2": {
+      "accepted": false,
+      "existing_recall_after": {
+        "agnews": 0.78125
+      },
+      "existing_recall_before": {
+        "agnews": 0.46875
+      },
+      "false_fire_on_existing": 0,
+      "false_fire_on_neutral": 0,
+      "neutral_chat_n": 120,
+      "neutral_kl": 0.0,
+      "own_task_recall": 0.5546875,
+      "reasons": [
+        "own-task recall 0.555 < floor 0.9"
+      ]
+    }
+  },
+  "invariants": {
+    "at_most_one_slot": true,
+    "base_mut_zero": true,
+    "bit_identical_revert": true,
+    "interference_panel_accepted": false,
+    "mixed_stream_false_fire_zero": true,
+    "revert_ok": true
+  },
+  "law18": {
+    "dev_cosine_ranges": {
+      "task0_vs_task0": [
+        0.9540615157660611,
+        0.9941563778838541
+      ],
+      "task0_vs_task1": [
+        0.8702209944045051,
+        0.935294559776696
+      ],
+      "task0_vs_task2": [
+        0.9052577559537842,
+        0.9547597833514938
+      ],
+      "task1_vs_task0": [
+        0.9081125182348654,
+        0.9351941735778941
+      ],
+      "task1_vs_task1": [
+        0.980781339649182,
+        0.9955005855145731
+      ],
+      "task1_vs_task2": [
+        0.9106079609009442,
+        0.9388701370319775
+      ],
+      "task2_vs_task0": [
+        0.9352056214846992,
+        0.9565287623767718
+      ],
+      "task2_vs_task1": [
+        0.9213193555884814,
+        0.9415805890019003
+      ],
+      "task2_vs_task2": [
+        0.9795603064611699,
+        0.9972395951365133
+      ]
+    },
+    "p_min": 0.870219994404505,
+    "slots": {
+      "task0": 1
+    },
+    "taus": {
+      "task0": 0.9540615157660611,
+      "task1": 0.9598257383405797,
+      "task2": 0.9680445344189708
+    }
+  },
+  "model_fingerprint": "b3fc8ee06fb252f8ac31b7499404d13e938acfe8d0e3e82f55c4f2a737cc1c16",
+  "n_capabilities": 1,
+  "n_requested": 3,
+  "receipt_verified": true,
+  "task_accuracy": {
+    "agnews": {
+      "base": 0.46875,
+      "organ": 0.78125,
+      "revert": 0.46875
+    },
+    "dbpedia": {
+      "base": 0.0625,
+      "organ": 0.0625,
+      "revert": 0.0625
+    },
+    "trec": {
+      "base": 0.21875,
+      "organ": 0.21875,
+      "revert": 0.21875
+    }
+  },
+  "verdict": "HOLD",
+  "wall_time_s": 451.56789445877075,
+  "workspace_db": "artifacts/todo9/t9_2_library_qwen/workspace/db.sqlite"
+}

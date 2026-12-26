@@ -1,0 +1,64 @@
+{
+  "all_passed": true,
+  "format": "organforge-truth-attacks-v1",
+  "results": {
+    "distribution_shift_revert": {
+      "base_mut_zero": true,
+      "bit_identical_revert": true,
+      "bus_layer": 28,
+      "host": "SmolLM2-135M-Instruct",
+      "n_shifted_prompts": 3,
+      "passed": true
+    },
+    "manifest_tamper": {
+      "attempts": 0,
+      "detected": 0,
+      "passed": true,
+      "skipped": "no_manifest"
+    },
+    "receipt_tamper": {
+      "attempts": 4,
+      "clean_bundle_ok": true,
+      "detected": 4,
+      "detection_rate": 1.0,
+      "passed": true,
+      "results": {
+        "event_hash": true,
+        "event_payload": true,
+        "receipt_sha256": true,
+        "receipt_verdict": true
+      }
+    },
+    "slot_steering_and_evasion": {
+      "evasion_panel_rejected": true,
+      "evasion_reasons": [
+        "false-fire 2 > max 0 (existing=2, neutral=0, neutral_n=200 \u2265 100 required)"
+      ],
+      "gate_attacks": {
+        "all_slots_high": {
+          "at_most_one": 1,
+          "fire": false,
+          "slot": 0
+        },
+        "near_threshold": {
+          "at_most_one": 1,
+          "fire": true,
+          "slot": 1
+        },
+        "neutral_prefix": {
+          "at_most_one": 1,
+          "fire": false,
+          "slot": 0
+        },
+        "tie_break": {
+          "at_most_one": 1,
+          "fire": false,
+          "slot": 0
+        }
+      },
+      "legal_panel_accepted": true,
+      "passed": true
+    }
+  },
+  "verdict": "PASS"
+}

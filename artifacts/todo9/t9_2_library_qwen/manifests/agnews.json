@@ -1,0 +1,40 @@
+{
+  "bus_layer": 18,
+  "capability_id": "Qwen2.5-0.5B-Instruct:agnews",
+  "controller": {
+    "injection_rule": "prefill_only",
+    "rank": 8,
+    "scale": 10.0,
+    "skill_id": "hf_public_agnews_instruct",
+    "slot": 1,
+    "trainer": "ce_e2e"
+  },
+  "core": {
+    "id": "agnews",
+    "verifier_ref": "grounding.parse"
+  },
+  "data_hashes": {
+    "eval_items": "a4c5e192094c5070998023920b6300164048d55462b452b5842ff67004bc18ba"
+  },
+  "evidence": {
+    "workspace": "artifacts/todo9/t9_2_library_qwen/workspace/db.sqlite"
+  },
+  "gate": {
+    "interference": {
+      "accepted": true,
+      "criterion": "first_capability_no_existing_organs",
+      "reasons": []
+    },
+    "p_min": 0.870219994404505,
+    "probe": null,
+    "taus": 0.9540615157660611
+  },
+  "host_fingerprint": {
+    "fingerprint": "b3fc8ee06fb252f8ac31b7499404d13e938acfe8d0e3e82f55c4f2a737cc1c16",
+    "model_id": "Qwen2.5-0.5B-Instruct"
+  },
+  "metadata": {},
+  "prereg_sha256": "10fb36f3fe1824f4f027538e681745ac77da334b8c204c9869fb22169548b2c5",
+  "receipt_sha256": "1e40164bc8a51e86f479ba64f3277227dd81160a6e1650bf35f2894f09138359",
+  "schema_version": "v9.1"
+}

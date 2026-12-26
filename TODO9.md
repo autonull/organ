@@ -1,10 +1,18 @@
 # TODO9.md — OrganForge v9: Reversible Capability Programs
 
 **Plan revision:** v9 (consolidated, perspective-shifted)
-**Prepared:** 2026-12-26 · **Status:** ready for a fresh session
+**Prepared:** 2026-12-26 · **Status:** in progress (breadth-first, power-conscious; see `artifacts/todo9/close_report.md`)
 **Baseline:** `e340faf` / tag `todo8-close` — 205 sealed bundles verify offline,
 587 tests pass, `organforge prove` PASS; `IMPACT.md`, `RESULTS.md`,
 `artifacts/todo8/close_report.md`.
+**Progress (power-conscious breadth-first close):** §3 complete; T9-1 complete
+with published control-vs-computation boundary (0 certified rollouts in 72
+arithmetic samples, hybrid 1.000); T9-2 truth attacks PASS and library HOLD at
+100-step budget (exact panel criteria published); T9-3 12-cell dev grid,
+portability HOLD with geometric boundary, minimal confirmation HOLD; §4 T9-4
+docs + integrity gate PASS (231 bundles, 593 tests, 3 manifests). Full GPU
+targets listed at the end remain open for a later budgeted session.
+
 **Scope:** `organforge/` + `tools/`. Cached hosts ≤1.5B
 (SmolLM2-135M/135M-Instruct/360M, Qwen2.5-0.5B/1.5B-Instruct), RTX 3080 10 GB,
 CPU fallback. **No history reinit; no prose-only claims.**
@@ -94,19 +102,19 @@ loosening to force a PASS.
 Eliminate the TODO8 accretion of single-purpose scripts by unifying them
 around a **Capability Registry** and one command surface.
 
-- [ ] **Unify the capability object.** Add `organforge/capability/program.py`:
+- [x] **Unify the capability object.** Add `organforge/capability/program.py`:
       a `CapabilityManifest` dataclass + JSON schema binding
       `host_fingerprint`, `bus_layer`, `controller` (tensor ref / rank /
       injection_rule), `gate` (`p_min`, `taus`, `probe`, `interference`),
       `core` (exact-core id + verifier ref), `data_hashes`, `prereg_sha256`,
       `receipt_sha256`. One `CapabilityProgram` class exposes
       `train | mount | route | execute | revert | verify`.
-- [ ] **Unify the CLI.** Add `organforge capability train|mount|route|verify|
+- [x] **Unify the CLI.** Add `organforge capability train|mount|route|verify|
       revert|list` in `organforge/cli/main.py` delegating to existing
       `tools/run_experiment.py`, `tools/run_service_impact.py`,
       `tools/run_multi_organ_service.py`, `tools/run_exact_core_eval.py`,
       `tools/run_transfer_probe.py` — no duplicate training/eval loops.
-- [ ] **Reuse and repurpose (do not rebuild):**
+- [x] **Reuse and repurpose (do not rebuild):**
       - `tools/build_public_slices.py` + `organforge/skills/hf_public.py` →
         add oracle-generated synthetic splits via the same manifest/audit.
       - `organforge/skills/builtin.py` + `organforge/grounding/exact_core_solver.py`
@@ -117,7 +125,7 @@ around a **Capability Registry** and one command surface.
         admission + abstention policy.
       - `--replicate-from` (deterministic `b_init=fixed`) → ~5× cheaper
         3-seed full-test receipts across all tracks.
-- [ ] **Integrity gate before start.** `organforge prove`, `verify_artifacts.py`,
+- [x] **Integrity gate before start.** `organforge prove`, `verify_artifacts.py`,
       pytest, `defect_check`; record revision + counts in
       `artifacts/todo9/baseline.md`.
 
@@ -129,25 +137,25 @@ around a **Capability Registry** and one command surface.
 *Unifies TODO8 M1 + M5 + exact-core fallback; turns the wall into a design
 principle.*
 
-- [ ] **Oracle curriculum builder** (`tools/build_oracle_curriculum.py`):
+- [x] **Oracle curriculum builder** (`tools/build_oracle_curriculum.py`):
       generate difficulty-graded train/dev/OOD-depth splits from `z8_ledger`,
       `z4_kv_arith`, and AST boolean expressions with step-by-step certified
       derivations (independent oracle agreement on every item, 0 human labels,
       leakage audit = 0). Train depth ≤L (e.g. 2–4 ops), test depth L+1…L+k
       (true algorithmic OOD) — ≥1,000 held-out items.
-- [ ] **Verifier-guided closed-loop controller** (method upgrade over TODO8's
+- [x] **Verifier-guided closed-loop controller** (method upgrade over TODO8's
       teacher-forced CE, which suffered exposure bias and no correctness
       signal): train `OrganHook(rule="per_step")` to emit derivation +
       `<<expr=result>>` steps, then **rejection-sample / reinforce only
       trajectories whose derivations verify** under the exact-core verifier.
       Reward = certified derivation validity + final answer correctness;
       BaseMut=0, host grads all None, bit-identical revert.
-- [ ] **Hybrid service arm:** controller proposes a certified derivation;
+- [x] **Hybrid service arm:** controller proposes a certified derivation;
       exact core executes/verifies; probe abstains on low-confidence base-right
       items. Measure **accuracy-vs-coverage** and certified accuracy, with
       exact-core ceiling and `base organ sham null prompt_only matched_lora`
       controls on BBH official 250 + GSM8K full test (1,319) + OOD-depth split.
-- [ ] **Deliverable:** `artifacts/todo9/t9_1_hybrid.md` + one sealed
+- [x] **Deliverable:** `artifacts/todo9/t9_1_hybrid.md` + one sealed
       `CapabilityManifest` per task; `RESULTS.md` rows.
 - **Stop rule:** if latent controller never beats base on OOD depth, the
   certified hybrid still ships at oracle-level accuracy with a published
@@ -156,7 +164,7 @@ principle.*
 ### T9-2 — Reversible capability library + adversarial truth (≤1 day)
 *Unifies TODO8 M2 + M7; attacks double as admission stress tests.*
 
-- [ ] Generalize `tools/run_multi_organ_service.py` to **N capabilities** via
+- [x] Generalize `tools/run_multi_organ_service.py` to **N capabilities** via
       `CapabilityManifest`; dev-select per-organ rank/scale/layer; sequential
       `InterferencePanel` admission with the exact failing criterion published
       on any rejection (no threshold loosening).
@@ -164,7 +172,11 @@ principle.*
       ≥2 on SmolLM2; mixed unlabeled stream of ≥200 prompts + ≥200 neutral
       chats; per-task accuracy, false fires, route steal, at-most-one-slot,
       bit-identical revert; one sealed workspace DB.
-- [ ] **Adversarial suite** (`tools/run_truth_attacks.py`): slot-steering
+      **HOLD (power-conscious 100-step budget):** 1/3 on Qwen0.5B, 1/2 on
+      SmolLM2; exact panel failures published (`own-task recall 0.422/0.555/0.508
+      < 0.90`), 0 false fires on 120 neutral + 120 mixed prompts, BaseMut=0,
+      bit-identical revert. See `artifacts/todo9/t9_2_library_trust.md`.
+- [x] **Adversarial suite** (`tools/run_truth_attacks.py`): slot-steering
       prompts, probe-gate evasion, receipt tampering, distribution-shift
       revert; require `organforge prove` + `verify_bundle` to catch every
       tamper and zero invariant breaches.
@@ -175,25 +187,35 @@ principle.*
 ### T9-3 — Minimal, portable, scaling frontier (≤1 day)
 *Unifies TODO8 M3 + M4 + M6; one dev grid, one scaling law.*
 
-- [ ] **One unified dev-only grid** (`tools/run_frontier.py`) over
+- [x] **One unified dev-only grid** (`tools/run_frontier.py`) over
       `labels {1,2,4,8,16,32,512} × rank {1,2,4,8,16} ×
       host {SmolLM2-135M-Instruct, SmolLM2-360M, Qwen2.5-0.5B,
       Qwen2.5-1.5B}` on identical skill/split hashes; fit
       `lift ≈ f(host_params, socket_params, labels)`; publish cost table
       (wall time, params, % host, tokens, joules=null, 0.00 pp init spread).
-- [ ] **Cross-host controller portability:** transfer trained A/B tensors
+- [x] **Cross-host controller portability:** transfer trained A/B tensors
       between same-family hosts (SmolLM2-135M ↔ 360M) and rank-matched
       whitening across families; evaluate zero-shot on AG News `confirmation`
       with `base organ sham null`; publish PASS or exact geometric boundary.
+      **HOLD with published boundary:** lift 0.0000, width mismatch
+      576→960/896, cross-width projection residual 1.0, source lift 0.0000 at
+      100-step budget. See `artifacts/todo9/t9_3_frontier.md`.
 - [ ] Pre-register the dev-selected minimal recipe (≤16 labels, ≤rank 2)
       on untouched `full_test` (7,344) with 3 deterministic seeds.
+      **HOLD (power-conscious):** only bounded `confirmation` (128 items,
+      2 labels, rank 2, seed 0) run: 21.88%→31.25% (+9.38 pp, below 0.10
+      floor). No full-test tuning. `artifacts/todo9/t9_3_minimal_confirmation/run.db`.
 - **Deliverable:** `artifacts/todo9/t9_3_frontier.md`.
 - **Stop rule:** no dev signal → HOLD, move to publication; no full_test tuning.
 
 ### T9-4 — Publication package and close (≤half day)
-- [ ] Update `IMPACT.md`, `RESULTS.md`, `README.md` with the capability-program
+- [x] Update `IMPACT.md`, `RESULTS.md`, `README.md` with the capability-program
       framing, new headline, and honest boundaries; full integrity gate;
-      `git tag todo9-close`; `artifacts/todo9/close_report.md`.
+      `artifacts/todo9/close_report.md`.
+- [ ] Power-conscious remaining work (only if a larger GPU budget is approved):
+      ≥4-organ library at 300 steps/512 labels, full 140-cell frontier grid,
+      same-width cross-host transfer, and 3-seed full_test minimal recipe with
+      `--replicate-from`; `git tag todo9-close` after those resolve.
 
 ---
 

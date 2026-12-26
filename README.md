@@ -11,6 +11,25 @@ References
 
 ---
 
+## Shipped capability program (TODO9 v9)
+`CapabilityManifest` + `CapabilityProgram` (`organforge/capability/program.py`)
+bind a frozen host, a zero-init injected controller, an admission gate, an
+exact computation core, and sealed receipts into one reversible capability
+program. The CLI surface delegates to the existing sealed runners:
+```bash
+organforge capability train|mount|route|execute|revert|verify|list --manifest <json>
+# CPU-only certified exact core + derivation verification:
+organforge capability execute --manifest <json> --prompt <text> --derivation <text>
+```
+The v9 result formalizes a design boundary: a ≤0.01%-of-host socket learns
+derivation format but cannot compute unseen-depth arithmetic on a frozen host
+(0 certified rollouts in 72 verifier-sampled trajectories); the hybrid program
+delegates computation to exact cores and still delivers verified answers with
+`BaseMut=0` and bit-identical revert. Oracle curricula, exact-core verifiers,
+and tamper-evident truth attacks are sealed under `artifacts/todo9/`.
+
+---
+
 ## Shipped capability (TODO8 v8)
 `ce_e2e` is the canonical capability trainer: 512 official train items, 300
 steps, rank-8 zero-init `TorchSocket(d_model, rank=8, b_init=fixed)`, full-vocab

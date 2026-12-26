@@ -1,0 +1,143 @@
+{
+  "args": {
+    "bus_layer": null,
+    "ce_lr": 0.02,
+    "ce_steps": 200,
+    "curriculum": "artifacts/todo9/t9_1_curriculum",
+    "derivation_format": "compact",
+    "device": "auto",
+    "eval_limit": 32,
+    "host": "SmolLM2-135M-Instruct",
+    "max_new": 64,
+    "output": "artifacts/todo9/t9_1_hybrid_bool",
+    "rank": 8,
+    "rl_items": 4,
+    "rl_lr": 0.005,
+    "rl_samples": 2,
+    "scale": 10.0,
+    "seed": 0,
+    "tasks": [
+      "ast_boolean"
+    ]
+  },
+  "bus_layer": 28,
+  "device": "cuda",
+  "format": "organforge-t9-1-hybrid-v1",
+  "host": "SmolLM2-135M-Instruct",
+  "tasks": {
+    "ast_boolean": {
+      "arms": {
+        "dev": {
+          "base": {
+            "accuracy": 0.0,
+            "certified_accuracy": 0.0,
+            "coverage": 0.0,
+            "n": 32,
+            "oracle_ceiling": 1.0
+          },
+          "hybrid": {
+            "accuracy": 1.0,
+            "certified_accuracy": 1.0,
+            "coverage": 0.4375,
+            "n": 32,
+            "oracle_ceiling": 1.0
+          },
+          "invariants": {
+            "base_mut_zero": true,
+            "host_grads_all_none": true
+          },
+          "null": {
+            "accuracy": 0.0,
+            "certified_accuracy": 0.0,
+            "coverage": 0.0,
+            "n": 32,
+            "oracle_ceiling": 1.0
+          },
+          "organ": {
+            "accuracy": 0.5,
+            "certified_accuracy": 0.4375,
+            "coverage": 0.4375,
+            "n": 32,
+            "oracle_ceiling": 1.0
+          },
+          "sham": {
+            "accuracy": 0.0,
+            "certified_accuracy": 0.0,
+            "coverage": 0.0,
+            "n": 32,
+            "oracle_ceiling": 1.0
+          }
+        },
+        "ood": {
+          "base": {
+            "accuracy": 0.0,
+            "certified_accuracy": 0.0,
+            "coverage": 0.0,
+            "n": 32,
+            "oracle_ceiling": 1.0
+          },
+          "hybrid": {
+            "accuracy": 1.0,
+            "certified_accuracy": 1.0,
+            "coverage": 0.15625,
+            "n": 32,
+            "oracle_ceiling": 1.0
+          },
+          "invariants": {
+            "base_mut_zero": true,
+            "host_grads_all_none": true
+          },
+          "null": {
+            "accuracy": 0.0,
+            "certified_accuracy": 0.0,
+            "coverage": 0.0,
+            "n": 32,
+            "oracle_ceiling": 1.0
+          },
+          "organ": {
+            "accuracy": 0.3125,
+            "certified_accuracy": 0.15625,
+            "coverage": 0.15625,
+            "n": 32,
+            "oracle_ceiling": 1.0
+          },
+          "sham": {
+            "accuracy": 0.0,
+            "certified_accuracy": 0.0,
+            "coverage": 0.0,
+            "n": 32,
+            "oracle_ceiling": 1.0
+          }
+        }
+      },
+      "invariants": {
+        "base_mut_zero": true,
+        "host_grads_all_none": true,
+        "host_params": 134515008,
+        "injection_rule": "per_step",
+        "params_pct_host": 0.0068512801188697105,
+        "socket_params": 9216
+      },
+      "seal": {
+        "event_id": "t9_1_hybrid-1",
+        "receipt_sha256": "627efcd3e4c8a52b900a6ba3b678e0eb1128564ddb3e7505e786f881faa8c856",
+        "run_db": "/home/me/organ/artifacts/todo9/t9_1_hybrid_bool/ast_boolean/run.db"
+      },
+      "train": {
+        "ce": {
+          "host_grads_all_none": true,
+          "host_mutated": false,
+          "loss": 0.1110062755868406,
+          "steps": 200
+        },
+        "rl": {
+          "certified_samples": 1,
+          "policy_updates": 1,
+          "rl_items": 4,
+          "rl_samples": 8,
+          "sample_certified_rate": 0.125
+        }
+      }
+    }
+  }
+}

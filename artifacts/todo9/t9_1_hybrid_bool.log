@@ -1,0 +1,7 @@
+[ast_boolean] dev organ=0.500 coverage=0.438 | ood base=0.000 organ=0.312 hybrid=1.000 coverage=0.156
+{
+  "report": "/home/me/organ/artifacts/todo9/t9_1_hybrid_bool/report.json",
+  "tasks": [
+    "ast_boolean"
+  ]
+}

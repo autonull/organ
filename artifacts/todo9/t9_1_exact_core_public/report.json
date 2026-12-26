@@ -1,0 +1,44 @@
+{
+  "bbh_boolean": {
+    "certified_accuracy": 1.0,
+    "certified_coverage": 1.0,
+    "dataset": "lukaemon/bbh:boolean_expressions:test",
+    "failure_reasons": [],
+    "failures": 0,
+    "n": 250,
+    "verifier": "dual AST + shunting-yard"
+  },
+  "format": "organforge-t9-1-exact-core-public-v1",
+  "gsm8k_full_test": {
+    "certified_accuracy": 0.913570887035633,
+    "certified_coverage": 0.9150871872630781,
+    "dataset": "openai/gsm8k:main:test",
+    "failure_reasons": [
+      {
+        "index": 13,
+        "reason": "final_mismatch"
+      },
+      {
+        "index": 14,
+        "reason": "final_mismatch"
+      },
+      {
+        "index": 24,
+        "reason": "no_annotated_steps"
+      },
+      {
+        "index": 29,
+        "reason": "final_mismatch"
+      },
+      {
+        "index": 34,
+        "reason": "final_mismatch"
+      }
+    ],
+    "failures": 112,
+    "n": 1319,
+    "verifier": "safe AST <<expr=result>> replay"
+  },
+  "receipt_sha256": "dc81ce3fb3cda86166c4dd63dc8492b480984e7585a0eeaacbd6c91dd89a0284",
+  "verdict": "HOLD"
+}

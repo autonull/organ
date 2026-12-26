@@ -1,0 +1,245 @@
+/home/me/.local/lib/python3.14/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+{
+  "accuracy": {
+    "base": 0.21875,
+    "matched_lora": 0.3125,
+    "null": 0.21875,
+    "organ": 0.3125,
+    "prompt_only": 0.203125,
+    "sham": 0.21875
+  },
+  "conditions": [
+    "base",
+    "organ",
+    "sham",
+    "null",
+    "prompt_only",
+    "matched_lora"
+  ],
+  "error_probe": null,
+  "eval_split": "confirmation",
+  "gate_margin": null,
+  "injection": {
+    "base": {
+      "eligible_requests": 128,
+      "expected_injections": 0,
+      "forward_calls": 0,
+      "injections": 0,
+      "ok": true,
+      "requests": 0,
+      "skipped_calls": 0
+    },
+    "matched_lora": {
+      "eligible_requests": 0,
+      "expected_injections": 0,
+      "forward_calls": 0,
+      "injections": 0,
+      "ok": true,
+      "requests": 0,
+      "skipped_calls": 0
+    },
+    "null": {
+      "eligible_requests": 128,
+      "expected_injections": 128,
+      "forward_calls": 256,
+      "injections": 128,
+      "ok": true,
+      "requests": 128,
+      "skipped_calls": 128
+    },
+    "organ": {
+      "eligible_requests": 128,
+      "expected_injections": 128,
+      "forward_calls": 256,
+      "injections": 128,
+      "ok": true,
+      "requests": 128,
+      "skipped_calls": 128
+    },
+    "prompt_only": {
+      "eligible_requests": 0,
+      "expected_injections": 0,
+      "forward_calls": 0,
+      "injections": 0,
+      "ok": true,
+      "requests": 0,
+      "skipped_calls": 0
+    },
+    "sham": {
+      "eligible_requests": 128,
+      "expected_injections": 128,
+      "forward_calls": 256,
+      "injections": 128,
+      "ok": true,
+      "requests": 128,
+      "skipped_calls": 128
+    }
+  },
+  "invariants": {
+    "base_mut_zero": true,
+    "gradient_isolation": true,
+    "injection_count": true,
+    "matched_lora_base_mut_zero": true,
+    "matched_lora_gradient_isolation": true,
+    "zero_init_noop": true
+  },
+  "invariants_ok": true,
+  "lift": {
+    "matched_lora": 0.09375,
+    "null": 0.0,
+    "organ": 0.09375,
+    "prompt_only": -0.015625,
+    "sham": 0.0
+  },
+  "manifest_hash": "13c0b6a50ac50fb047304d17b51aa2944e54bbacb1b0cf579c607ad6a53fcd83",
+  "matched_lora": {
+    "alpha": 4.0,
+    "base_mutated": false,
+    "host_grads_all_none": true,
+    "host_params": 134515008,
+    "lora_grad_nonzero": true,
+    "loss": 2.3007127310847864e-05,
+    "lr": 0.002,
+    "rank": 2,
+    "steps": 300,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ],
+    "trainable_params": 230400
+  },
+  "model_id": "SmolLM2-135M-Instruct",
+  "n_eval_items": 128,
+  "n_train_candidates": 512,
+  "n_train_items": 2,
+  "paired_stats": {
+    "matched_lora": {
+      "accuracy_diff": 0.09375,
+      "alpha": 0.01,
+      "base_accuracy": 0.21875,
+      "discordant_base_right_treatment_wrong": 27,
+      "discordant_base_wrong_treatment_right": 39,
+      "mcnemar_exact_p": 0.175286,
+      "n": 128,
+      "net_corrected_items": 12,
+      "significant": false,
+      "treatment_accuracy": 0.3125
+    },
+    "null": {
+      "accuracy_diff": 0.0,
+      "alpha": 0.01,
+      "base_accuracy": 0.21875,
+      "discordant_base_right_treatment_wrong": 0,
+      "discordant_base_wrong_treatment_right": 0,
+      "mcnemar_exact_p": 1.0,
+      "n": 128,
+      "net_corrected_items": 0,
+      "significant": false,
+      "treatment_accuracy": 0.21875
+    },
+    "organ": {
+      "accuracy_diff": 0.09375,
+      "alpha": 0.01,
+      "base_accuracy": 0.21875,
+      "discordant_base_right_treatment_wrong": 27,
+      "discordant_base_wrong_treatment_right": 39,
+      "mcnemar_exact_p": 0.175286,
+      "n": 128,
+      "net_corrected_items": 12,
+      "significant": false,
+      "treatment_accuracy": 0.3125
+    },
+    "prompt_only": {
+      "accuracy_diff": -0.015625,
+      "alpha": 0.01,
+      "base_accuracy": 0.21875,
+      "discordant_base_right_treatment_wrong": 25,
+      "discordant_base_wrong_treatment_right": 23,
+      "mcnemar_exact_p": 0.885433,
+      "n": 128,
+      "net_corrected_items": -2,
+      "significant": false,
+      "treatment_accuracy": 0.203125
+    },
+    "sham": {
+      "accuracy_diff": 0.0,
+      "alpha": 0.01,
+      "base_accuracy": 0.21875,
+      "discordant_base_right_treatment_wrong": 25,
+      "discordant_base_wrong_treatment_right": 25,
+      "mcnemar_exact_p": 1.0,
+      "n": 128,
+      "net_corrected_items": 0,
+      "significant": false,
+      "treatment_accuracy": 0.21875
+    }
+  },
+  "preregistration": {
+    "path": "artifacts/todo9/preregistration.md",
+    "sha256": "4aae81dad0b1f71be74db92983d14c8611d053f168dde48938e55a9552623e29"
+  },
+  "purpose": "confirmation",
+  "receipt_event_id": "experiment-1",
+  "receipt_sha256": "3b96e3bc4f2e698df0ef339d836bded174929a7565ddc3e00c314bb552b40a7d",
+  "receipt_verified": true,
+  "seeds": {
+    "dataset_order_seed": 0,
+    "generation_seed": 0,
+    "model_init_seed": 0,
+    "sham_seed": 1,
+    "socket_init_seed": 0
+  },
+  "skill_id": "hf_public_agnews_instruct",
+  "subset_accuracy": {
+    "base": {
+      "base_right_n": 28,
+      "base_right_subset": 1.0,
+      "base_wrong_n": 100,
+      "base_wrong_subset": 0.0
+    },
+    "matched_lora": {
+      "base_right_n": 28,
+      "base_right_subset": 0.03571428571428571,
+      "base_wrong_n": 100,
+      "base_wrong_subset": 0.39
+    },
+    "null": {
+      "base_right_n": 28,
+      "base_right_subset": 1.0,
+      "base_wrong_n": 100,
+      "base_wrong_subset": 0.0
+    },
+    "organ": {
+      "base_right_n": 28,
+      "base_right_subset": 0.03571428571428571,
+      "base_wrong_n": 100,
+      "base_wrong_subset": 0.39
+    },
+    "prompt_only": {
+      "base_right_n": 28,
+      "base_right_subset": 0.10714285714285714,
+      "base_wrong_n": 100,
+      "base_wrong_subset": 0.23
+    },
+    "sham": {
+      "base_right_n": 28,
+      "base_right_subset": 0.10714285714285714,
+      "base_wrong_n": 100,
+      "base_wrong_subset": 0.25
+    }
+  },
+  "train_filter": "all",
+  "train_result": {
+    "host_grads_all_none": true,
+    "host_mutated": false,
+    "loss": 1.6689286894688848e-06,
+    "socket_grad_nonzero": true,
+    "steps": 300
+  },
+  "trainer": "ce_e2e",
+  "verdict": "HOLD",
+  "wall_time_s": 100.14075227099238
+}

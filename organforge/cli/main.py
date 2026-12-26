@@ -1,6 +1,6 @@
 """organforge command-line interface (README §16; TODO M0-1 / M7-2).
 
-Subcommands: serve|verify|doctor|train|infer|mount|revert|export-bundle|verify-bundle|skill.
+Subcommands: serve|verify|doctor|train|infer|mount|revert|export-bundle|verify-bundle|skill|prove|demo|capability.
 
 `serve` starts the bundled dashboard server (:8765). `verify` runs the pure-
 stdlib CPU verifier. `doctor` prints the capability registry / doctor report
@@ -32,6 +32,7 @@ SUBCOMMANDS = (
     "skill",
     "prove",
     "demo",
+    "capability",
 )
 
 
@@ -160,6 +161,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "demo":
         from organforge.evidence.demo import _cli_demo
         return _cli_demo(remainder)
+    if args.command == "capability":
+        from organforge.cli.capability import _cli_capability
+        return _cli_capability(remainder)
     print(f"organforge {args.command}: unknown command", file=sys.stderr)
     return 2
 

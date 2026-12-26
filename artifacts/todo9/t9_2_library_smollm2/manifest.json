@@ -1,0 +1,289 @@
+{
+  "config": {
+    "bus_layer": 28,
+    "device": "auto",
+    "eval_split": "confirmation",
+    "host": "SmolLM2-135M-Instruct",
+    "manifests_dir": null,
+    "max_eval_items": 32,
+    "max_new": 2,
+    "max_train_items": 128,
+    "mixed_prompts": 120,
+    "neutral_chats": 120,
+    "output": "artifacts/todo9/t9_2_library_smollm2",
+    "rank": 8,
+    "scale": 10.0,
+    "second_rank": null,
+    "second_scale": null,
+    "seed": 0,
+    "skills": [
+      "hf_public_agnews_instruct",
+      "hf_public_trec_instruct"
+    ],
+    "train_steps": 100
+  },
+  "format": "organforge-multi-organ-v1",
+  "items": {
+    "task0": [
+      {
+        "hash": "d88e0152eea7ed26a36256737899529db0622ac1199e12e294b3bb6de024ca2c",
+        "id": "agnews-confirmation-0048"
+      },
+      {
+        "hash": "6c2441ec50e80086559ca583b404e0ca443692a677621ae645a8d3038d0083e3",
+        "id": "agnews-confirmation-0043"
+      },
+      {
+        "hash": "9d7276c629b29963e283296ec75bd7d003ac2a2c8b76e66e5fbff7f6c870565d",
+        "id": "agnews-confirmation-0108"
+      },
+      {
+        "hash": "e88dbe5e2428f08c3e4833a8d623110abae092779d21586dc06c7860ba3083ab",
+        "id": "agnews-confirmation-0072"
+      },
+      {
+        "hash": "e852056fbd4635aa28e69ee90346e790a3897484757ce99b8bdabe9338d5c7bc",
+        "id": "agnews-confirmation-0029"
+      },
+      {
+        "hash": "5c52e5c516449687027d606cd7f2d0b575562a30dbd675869a356c7fac40e5bc",
+        "id": "agnews-confirmation-0014"
+      },
+      {
+        "hash": "fbd046edd17cbb961c5a756fff6c5e5b5bf69a07815be4371b36bccd94465bf8",
+        "id": "agnews-confirmation-0054"
+      },
+      {
+        "hash": "b233aa74b7d2da1ff3a9bb4c85944e2012c0a56ff9459728c11dc118b6a79995",
+        "id": "agnews-confirmation-0023"
+      },
+      {
+        "hash": "5f38382455ac031e811d815202ff4bf1bccececb8d5d3fcc23b24dffa630cc00",
+        "id": "agnews-confirmation-0124"
+      },
+      {
+        "hash": "a40bc16d811fa3268d2a5a91be8fa905f444e01215f6500ff600a8aeca824236",
+        "id": "agnews-confirmation-0094"
+      },
+      {
+        "hash": "382e55d13da6bc97fbbe13a5890fe3f8eebb7c49fc36aa4c4c0962d343ffe34a",
+        "id": "agnews-confirmation-0010"
+      },
+      {
+        "hash": "36edda7f89003d30f774347fdf01ab8a128d4b74ed41bb1a8fb98141fc121e65",
+        "id": "agnews-confirmation-0044"
+      },
+      {
+        "hash": "e8d4fcc05a3a8c1dd20e24f8004bb1cc804d3d49b17f400fbc7c97feea26474d",
+        "id": "agnews-confirmation-0003"
+      },
+      {
+        "hash": "ebf0a3aabefc19e5f534e2d3d3f56b0451607b71684c475c6ec90150f08c4935",
+        "id": "agnews-confirmation-0049"
+      },
+      {
+        "hash": "b680e05f5a716041d70c1c0b7172e8f24e5653da382f801a0ba240d830cd1fa8",
+        "id": "agnews-confirmation-0083"
+      },
+      {
+        "hash": "14f52cc209a787bee335b251af59cfcca5ca262b00cec634974fe700f0cd34f9",
+        "id": "agnews-confirmation-0111"
+      },
+      {
+        "hash": "4fcb779c4d18de2aee1fe8e232d234b1699619360f7af816f246501cf88f56ac",
+        "id": "agnews-confirmation-0016"
+      },
+      {
+        "hash": "4519e12ba72b54f9c1ff6a3c58300501a4e891e01b5ab58d5d56fa09fb43b73c",
+        "id": "agnews-confirmation-0095"
+      },
+      {
+        "hash": "60af5f336db5b44b4e27d7d8d6bc03bee8a393815555cb0240a5fa47e19a52f6",
+        "id": "agnews-confirmation-0107"
+      },
+      {
+        "hash": "c74165980281fc09063b6b68231525aebf28b9138b170b7f85ef57238976d724",
+        "id": "agnews-confirmation-0101"
+      },
+      {
+        "hash": "81622ee69bf351764731ef6dd235c04da56791ebfa9bac98eed1865febe51f6c",
+        "id": "agnews-confirmation-0110"
+      },
+      {
+        "hash": "0435704a1ae5734a9c78c6c1cf304180b2bd39892801c9116a747bcdb49de316",
+        "id": "agnews-confirmation-0022"
+      },
+      {
+        "hash": "2a8c489b15382d9f0a10ea09734db051dff3724d38f58d4b99e20d459616c53e",
+        "id": "agnews-confirmation-0004"
+      },
+      {
+        "hash": "f60c92a1e25e01fe8aab04488faecf077719aed3b3fcecf63cc26f7ac8abb5a3",
+        "id": "agnews-confirmation-0126"
+      },
+      {
+        "hash": "432a02bcb5dd8305835c4a219d3a10236a32fd91f3876e0662b8a837e223a5e4",
+        "id": "agnews-confirmation-0025"
+      },
+      {
+        "hash": "c40cf9de0b9de5945237fe02927f77ad55f6bbbf0e2b0a8e3eae508b0b6d2a09",
+        "id": "agnews-confirmation-0002"
+      },
+      {
+        "hash": "260f58bfdd84e90f572d557794383c7048279ac34098abafe73e9c48dd20fcd1",
+        "id": "agnews-confirmation-0076"
+      },
+      {
+        "hash": "96e0214835dd0949fc12a957cb901fe3bfd300199eedeee9798d0c01e500ebe0",
+        "id": "agnews-confirmation-0067"
+      },
+      {
+        "hash": "eba787aaab83d469b906cf94b24de2102eb88414b3028231320b5834f618a4b0",
+        "id": "agnews-confirmation-0046"
+      },
+      {
+        "hash": "2f16a94e782cd1ee5abdf2135581dc1038bc00f793dde4f16fc1dad61bb76930",
+        "id": "agnews-confirmation-0052"
+      },
+      {
+        "hash": "575c961b976106e79714c70c7b246044ade4c46b37e9b6e7e685530e8126e62d",
+        "id": "agnews-confirmation-0075"
+      },
+      {
+        "hash": "6b22169d7021078731b2ee641dccc61bf3e80110087a2496c6584708b5e98c93",
+        "id": "agnews-confirmation-0085"
+      }
+    ],
+    "task1": [
+      {
+        "hash": "39206c9453f1ae78ff505c1eb42ceb1bec493f3dcb63879b325246983c8166ad",
+        "id": "trec-confirmation-0048"
+      },
+      {
+        "hash": "98cf1f9e14362e51603c6b4a566ee46b763563bd0b46e63a6e982bee4e74561f",
+        "id": "trec-confirmation-0043"
+      },
+      {
+        "hash": "dc8136a935ccc26ba9179fb3eb34b4f14c3eacea9911582ee5f5fde581a4cc64",
+        "id": "trec-confirmation-0108"
+      },
+      {
+        "hash": "4ad31f2a2d53c6aa6c33117a3c4ec8f2c4451fcdfe7e839d4d38693fa54d24c9",
+        "id": "trec-confirmation-0072"
+      },
+      {
+        "hash": "d65310602183f448e39e0ad852fecf4d3ee93120e8589b4e3c0818b54af357dc",
+        "id": "trec-confirmation-0029"
+      },
+      {
+        "hash": "ffa471016c2f117f9e3f48e6eac456f34d2168f89ec4bd3b46407cd6f1170832",
+        "id": "trec-confirmation-0014"
+      },
+      {
+        "hash": "611a78f7967c9f62feac762f6053c9174958cdb7880d1e2897ea3fc5562ec8b2",
+        "id": "trec-confirmation-0054"
+      },
+      {
+        "hash": "3bb12014f3d03ca0df4ea8b91073585c8fc905f2cbe681af7733c0b585f14c35",
+        "id": "trec-confirmation-0023"
+      },
+      {
+        "hash": "a8fa4c56e2ff86ad74ac81aa276cc31a430aed904c4b59e29517db27e41556c5",
+        "id": "trec-confirmation-0124"
+      },
+      {
+        "hash": "f72fd8ff5f45fea381b53b0e8a65b7dce43b43286f01e7086be9715c6e937ee8",
+        "id": "trec-confirmation-0094"
+      },
+      {
+        "hash": "ea0fddbf77a18cabac8e452ea34a8a0841bee3d4fc34f7987c56d57416a8c472",
+        "id": "trec-confirmation-0010"
+      },
+      {
+        "hash": "499f7d146d17378c2f58582153b88fbeb014d134ed9613abc3679389f03b93bb",
+        "id": "trec-confirmation-0044"
+      },
+      {
+        "hash": "a7b5f96b2eff037e0359bac5cba907b1f4f6902c5c6ba0bd0052362b51f607b9",
+        "id": "trec-confirmation-0003"
+      },
+      {
+        "hash": "e3bc431b9520124422ff72b7d7edcc1c85112425d7994c0a91cf5c7612ff1fb0",
+        "id": "trec-confirmation-0049"
+      },
+      {
+        "hash": "39dbda2256fb714be780f7b80ab347d3177a45cdc70cff225cd28278cdb4e519",
+        "id": "trec-confirmation-0083"
+      },
+      {
+        "hash": "dcf344fc428b007d784234af81b12f8c755ecd01e047e66afa79b27e96624718",
+        "id": "trec-confirmation-0111"
+      },
+      {
+        "hash": "c700173cb293a7f87c084f3fe9afe5c8062066e0ad2a3a11368b12310be051f9",
+        "id": "trec-confirmation-0016"
+      },
+      {
+        "hash": "8c9835300f5bff6dbce120d3a99715b3cbf872934019974c55c28f0ebc6828ee",
+        "id": "trec-confirmation-0095"
+      },
+      {
+        "hash": "e31a0055a44adcebe0acac3948276adc1c24d2fe4ba2ccfc56658e9d9413da45",
+        "id": "trec-confirmation-0107"
+      },
+      {
+        "hash": "df5b4ae800cfe1aad7f4a825ebef3e7c7dd22fafccda84df06f7608e923e2226",
+        "id": "trec-confirmation-0101"
+      },
+      {
+        "hash": "65129f44f44b33bb64e73a9bf2f9ef2b41a1659d89b1491f46eda19ac537d317",
+        "id": "trec-confirmation-0110"
+      },
+      {
+        "hash": "80c040cb3b5a7dd45c6df9ddc7f960086ca8111098d0e99e67ca41241fb8d723",
+        "id": "trec-confirmation-0022"
+      },
+      {
+        "hash": "c4a798e57b3e3e66a75bbeaac3407c97d5bf168d02105044ca3994a7df902d99",
+        "id": "trec-confirmation-0004"
+      },
+      {
+        "hash": "9b9bc060dbc3a631c1b39c35b15b21c0292748a18fc71d835fdfdd59a0b5da7e",
+        "id": "trec-confirmation-0126"
+      },
+      {
+        "hash": "0728eca55f56ced7dd9a34035f34e07beb13ea7b4ae872fb90f051af50aaadd9",
+        "id": "trec-confirmation-0025"
+      },
+      {
+        "hash": "b2f566a3ea7dfefe592e37d041aaa265007a8e617a3794d9d914a3252c75fb4e",
+        "id": "trec-confirmation-0002"
+      },
+      {
+        "hash": "b7143149387f86d83005f6b3f11c8bfec73d170add581c2e0834f815424b2fb9",
+        "id": "trec-confirmation-0076"
+      },
+      {
+        "hash": "4a47e63b5fc7cd3135de88774b8cdbf90516cffa78d615a624a5792d00ec418b",
+        "id": "trec-confirmation-0067"
+      },
+      {
+        "hash": "3a9c1cb4cd1f6f6bef68f53147d1bba608921b6742ba280c1b429b7b27449a2f",
+        "id": "trec-confirmation-0046"
+      },
+      {
+        "hash": "89555146c6756043e79e72f9e097a4a6ea117f7e3d32e63cb3d503fb0a6aeb4b",
+        "id": "trec-confirmation-0052"
+      },
+      {
+        "hash": "d8fe3ad27b339ef1437717346b4d6424384aaa64cfb3edf8ea40b00fdd871acc",
+        "id": "trec-confirmation-0075"
+      },
+      {
+        "hash": "a917fa8b2d0e68553438f207e8c4df2b86db5b84c26126a12da1b2e13926728d",
+        "id": "trec-confirmation-0085"
+      }
+    ]
+  },
+  "model_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0"
+}

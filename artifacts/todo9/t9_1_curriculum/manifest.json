@@ -1,0 +1,112 @@
+{
+  "depth_ranges": {
+    "ast_boolean": {
+      "dev": [
+        2,
+        4
+      ],
+      "ood": [
+        6,
+        9
+      ],
+      "train": [
+        2,
+        4
+      ]
+    },
+    "z4_kv_arith": {
+      "dev": [
+        2,
+        3
+      ],
+      "ood": [
+        5,
+        7
+      ],
+      "train": [
+        2,
+        3
+      ]
+    },
+    "z8_ledger": {
+      "dev": [
+        2,
+        4
+      ],
+      "ood": [
+        6,
+        10
+      ],
+      "train": [
+        2,
+        4
+      ]
+    }
+  },
+  "format": "organforge-oracle-curriculum-v1",
+  "seed": 9101,
+  "sizes": {
+    "dev": 128,
+    "ood": 400,
+    "train": 256
+  },
+  "tasks": {
+    "ast_boolean": {
+      "leakage_audit": {
+        "collisions": [],
+        "leakage_count": 0,
+        "ok": true
+      },
+      "oracle_agreement": "2_independent_oracles_all_items",
+      "path": "artifacts/todo9/t9_1_curriculum/ast_boolean.json",
+      "split_hashes": {
+        "dev": "deb384df7b7239fa6c6728066e515e3fcee4f6efd9b55cd42cbd5acbefd8914f",
+        "ood": "ed33e61b82decfe44fe2f84f4aecea6a19b3f0db3bbf8d87b7e48b061ba66244",
+        "train": "36b44faefbe7ca3d6226465bc547608fdfb6c4034aaf90078ecf50855c866871"
+      },
+      "splits": {
+        "dev": 128,
+        "ood": 400,
+        "train": 256
+      }
+    },
+    "z4_kv_arith": {
+      "leakage_audit": {
+        "collisions": [],
+        "leakage_count": 0,
+        "ok": true
+      },
+      "oracle_agreement": "2_independent_oracles_all_items",
+      "path": "artifacts/todo9/t9_1_curriculum/z4_kv_arith.json",
+      "split_hashes": {
+        "dev": "19c3f4a936161c231206f153362360f59528c58157fe79dfd712379098cef349",
+        "ood": "6a66387569aa75e6d2175a48d785c778e9d0c69c603ed3d4d0911c708bf69182",
+        "train": "4ccd3f76edd30e98b0be0e5ee63de2c2a13b5dbd379669fde7c4fe9e78a4cefd"
+      },
+      "splits": {
+        "dev": 128,
+        "ood": 400,
+        "train": 256
+      }
+    },
+    "z8_ledger": {
+      "leakage_audit": {
+        "collisions": [],
+        "leakage_count": 0,
+        "ok": true
+      },
+      "oracle_agreement": "2_independent_oracles_all_items",
+      "path": "artifacts/todo9/t9_1_curriculum/z8_ledger.json",
+      "split_hashes": {
+        "dev": "ba828591714e276d82cfde478e1cf4bec890c84baa8e922ca491f3c21a87ff1b",
+        "ood": "a0f7d43038ea5c06981319cbb69875eab2c955aaa204802b0c763a3684c991ea",
+        "train": "4f714905714a0a60a8b7b486702818764b12e19c990404007827571980e8b668"
+      },
+      "splits": {
+        "dev": 128,
+        "ood": 400,
+        "train": 256
+      }
+    }
+  }
+}
