@@ -1066,6 +1066,65 @@ class WorkbenchService:
         store_receipt(self._conn, event_id, receipt)
         return receipt.to_dict()
 
+    def serve_certified(
+        self,
+        *,
+        program: Any,
+        core_id: str,
+        prompt: str,
+        derivation: str,
+        expected: str | None = None,
+        host_fingerprint: str | None = None,
+    ) -> dict[str, Any]:
+        """Issue and seal a receipt-native certified answer (TODO10 N2).
+
+        The receipt binds derivation hash, core spec hash, host fingerprint,
+        and program digest into the live workspace event log; `organforge
+        verify <workspace.db>` checks it offline.
+        """
+        from organforge.grounding.cpr import (
+            CORE_SPECS, certify_core, core_spec_digest, sha256_canonical,
+        )
+
+        if core_id not in CORE_SPECS:
+            raise ValueError(f"Unknown exact core: {core_id!r}")
+        cert = certify_core(core_id, prompt, derivation, expected)
+        fp = host_fingerprint or (
+            next(iter(program.host_fingerprints.values()), "")
+            if hasattr(program, "host_fingerprints") else ""
+        )
+        pdig = program.program_digest() if hasattr(program, "program_digest") else ""
+        receipt: dict[str, Any] = {
+            "capability_id": getattr(program, "program_id", "capability"),
+            "core": core_id,
+            "core_id": core_id,
+            "selector_token": CORE_SPECS[core_id]["selector"],
+            "core_spec_sha256": core_spec_digest(core_id),
+            "derivation_sha256": sha256_canonical(derivation),
+            "host_fingerprint": fp,
+            "manifest_sha256": pdig,
+            "program_digest": pdig,
+            "expected": expected,
+            "answer": cert.get("answer", ""),
+            "certified": bool(cert["certified"]),
+            "reason": cert["reason"],
+        }
+        receipt["payload_sha256"] = sha256_canonical(receipt)
+        event_id = str(self.log.append("capability.certified_serve", receipt))
+        sealed = Receipt(
+            manifest_hash=receipt["payload_sha256"],
+            verdict="PASS" if receipt["certified"] else "FAIL",
+            holm_adjusted_p=None,
+            i0_report={},
+            void=False,
+            metrics={"derivation_sha256": receipt["derivation_sha256"],
+                     "core_spec_sha256": receipt["core_spec_sha256"]},
+            cost={},
+        ).seal()
+        store_receipt(self._conn, f"capability.certified_serve-{event_id}", sealed)
+        verify_receipts_table(self._conn)
+        return {**receipt, "event_id": event_id, "receipt_sha256": sealed.sha256}
+
     # ------------------------------------------------------------------ #
     # Grow
     # ------------------------------------------------------------------ #

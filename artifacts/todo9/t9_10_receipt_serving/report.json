@@ -1,0 +1,38 @@
+{
+  "cli_serve_path_ok": true,
+  "format": "organforge-t10-receipt-serving-v1",
+  "host_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "invariants": {
+    "all_receipts_certified": true,
+    "all_receipts_have_hashes": true,
+    "all_receipts_offline_verified": true,
+    "base_mut_zero": true,
+    "cli_serve_path_ok": true,
+    "negative_derivation_rejected": true,
+    "tamper_detection_100pct": true,
+    "workspace_db_offline_verify": true
+  },
+  "manifest": "artifacts/todo9/t9_9_selector_robustness/control_program_manifest.json",
+  "n_receipts": 40,
+  "program_digest": "dfc11b6b5299edde255247adc7f5341304bd82ad838f1bada661d149f46b3d86",
+  "program_id": "organforge-cpr-v10-robust",
+  "receipt_sha256": "3bed5aa09a52b97a1256d114f54dce30023526f6b52a6582d03980af0d252eb8",
+  "required_fields": [
+    "core",
+    "selector_token",
+    "core_spec_sha256",
+    "derivation_sha256",
+    "host_fingerprint",
+    "program_digest",
+    "payload_sha256",
+    "receipt_sha256",
+    "certified",
+    "answer"
+  ],
+  "tamper": {
+    "event_payload": true,
+    "receipt_sha256": true,
+    "receipt_verdict": true
+  },
+  "verdict": "PASS"
+}

@@ -298,6 +298,31 @@ def _cmd_execute(a: argparse.Namespace) -> int:
     return 0 if (core is not None and receipt.get("verified")) else 1
 
 
+def _cmd_serve(a: argparse.Namespace) -> int:
+    from organforge.runtime.service import WorkbenchService
+    from organforge.runtime.workspace import Workspace
+
+    m = _load_manifest(a.manifest)
+    if not isinstance(m, ControlProgramManifest):
+        print("capability serve: requires a v10 control-program manifest", file=sys.stderr)
+        return 1
+    core_id = a.core or m.selector_tokens.get(a.selector)
+    if not core_id:
+        print("capability serve: --core or --selector is required", file=sys.stderr)
+        return 1
+    ws_dir = Path(a.workspace or (Path(a.manifest).parent / "workspace"))
+    ws_dir.mkdir(parents=True, exist_ok=True)
+    with Workspace(ws_dir) as workspace:
+        svc = WorkbenchService(workspace=workspace)
+        receipt = svc.serve_certified(
+            program=m, core_id=core_id, prompt=a.prompt,
+            derivation=a.derivation, expected=a.expected,
+            host_fingerprint=next(iter(m.host_fingerprints.values()), ""),
+        )
+    print(json.dumps(receipt, indent=2, sort_keys=True))
+    return 0 if receipt["certified"] else 1
+
+
 def _cmd_revert(a: argparse.Namespace) -> int:
     m = _load_manifest(a.manifest)
     db = a.workspace or m.evidence.get("receipt") or m.evidence.get("workspace")
@@ -409,6 +434,15 @@ def _cli_capability(argv: list[str]) -> int:
     p.add_argument("--expected", help="trusted expected answer for gold-derivation cores")
     p.add_argument("--receipt-out", help="seal an offline-verifiable run.db receipt")
     p.set_defaults(fn=_cmd_execute)
+    p = sub.add_parser("serve")
+    _manifest_arg(p)
+    p.add_argument("--prompt", required=True)
+    p.add_argument("--derivation", required=True)
+    p.add_argument("--core")
+    p.add_argument("--selector")
+    p.add_argument("--expected")
+    p.add_argument("--workspace", help="workspace directory holding db.sqlite")
+    p.set_defaults(fn=_cmd_serve)
     p = sub.add_parser("revert")
     _manifest_arg(p)
     p.add_argument("--workspace")

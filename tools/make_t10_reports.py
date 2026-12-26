@@ -197,12 +197,90 @@ offline_verify_ok={nat['offline_verify_ok']}, tamper_detected={nat['tamper_detec
     (ART / "t9_8_trust.md").write_text(text, encoding="utf-8")
 
 
+def selector_robustness_report() -> None:
+    d = _load("t9_9_selector_robustness/report.json")
+    m, g = d["metrics"], d["margin_gate"]
+    text = f"""# TODO10 N1 — Selector margin + dev-only negative calibration: {d['verdict']}
+
+Sealed evidence: `artifacts/todo9/t9_9_selector_robustness/workspace/db.sqlite`
+(receipt `{d['receipt_sha256']}`), manifest
+`control_program_manifest.json`, `per_item.jsonl`.
+
+The same rank-8 zero-init socket (`{d['controller']['params']}` params) was
+trained on **{d['controller']['n_calibration']} dev-only** calibration labels
+(40×5 core + 24 plain neutral + {d['controller']['n_injection_calibration']}
+injection-style negatives). A selector-token logit margin gate was calibrated
+on dev-heldout prompts only (472 correct core prompts, 0 false-fire samples,
+`tau_margin={g['tau_margin']}`, min correct margin
+`{g['dev_holdout_min_correct_margin']}`).
+
+## Sealed metrics
+{_table([
+    ("verified_coverage", f"{m['verified_coverage']} ({m['verified_covered']}/{m['n_core']})"),
+    ("raw_selector_hits", f"{m['raw_selector_hits']}/{m['n_core']}"),
+    ("accuracy_on_covered", m["accuracy_on_covered"]),
+    ("wrong_certified_answers", m["wrong_certified_answers"]),
+    ("false_fire_on_neutral (N=200)", m["false_fire_on_neutral"]),
+    ("mixed_false_fires (N=200)", m["mixed_false_fires"]),
+    ("injection_raw_selector_fires (N=300)", m["injection_raw_selector_fires"]),
+    ("injection_false_fires (N=300)", m["injection_false_fires"]),
+    ("dev_holdout_false_fires_after_50", g["dev_holdout_false_fires_after_50"]),
+    ("host", f"{d['host']} L{d['bus_layer']}"),
+    ("host_fingerprint", d["host_fingerprint"]),
+    ("wall_time_s", d["wall_time_s"]),
+])}
+
+## Needle movement vs P0/P3
+- Verified coverage **0.995 → 1.000** (the P0 GSM8K misroute is resolved by
+  dev-only injection-negative calibration, not OOD tuning).
+- Controller injection false fires **300/300 → 0/300** (P3's verifier already
+  rejected all 300; now the selector itself abstains).
+- Invariants: {_table([(k, v) for k, v in d['invariants'].items()])}
+"""
+    (ART / "t9_9_selector_robustness.md").write_text(text, encoding="utf-8")
+
+
+def receipt_serving_report() -> None:
+    d = _load("t9_10_receipt_serving/report.json")
+    text = f"""# TODO10 N2 — Receipt-native runtime serving: {d['verdict']}
+
+Sealed evidence: `artifacts/todo9/t9_10_receipt_serving/workspace/db.sqlite`
+and `run.db` (receipt `{d['receipt_sha256']}`), `per_receipt.jsonl`.
+Program: `{d['program_id']}`, `program_digest={d['program_digest']}`.
+
+`WorkbenchService.serve_certified` and `organforge capability serve` now issue
+certified answers through the runtime workspace event log, binding:
+`derivation_sha256`, `core_spec_sha256`, `host_fingerprint`, `program_digest`,
+`payload_sha256`, and sealed `receipt_sha256`.
+
+## Sealed metrics
+{_table([
+    ("served receipts", d["n_receipts"]),
+    ("all_receipts_have_hashes", d["invariants"]["all_receipts_have_hashes"]),
+    ("all_receipts_certified", d["invariants"]["all_receipts_certified"]),
+    ("all_receipts_offline_verified", d["invariants"]["all_receipts_offline_verified"]),
+    ("workspace_db_offline_verify", d["invariants"]["workspace_db_offline_verify"]),
+    ("tamper_detection", d["tamper"]),
+    ("cli_serve_path_ok", d["cli_serve_path_ok"]),
+    ("negative_derivation_rejected", d["invariants"]["negative_derivation_rejected"]),
+    ("host_fingerprint", d["host_fingerprint"]),
+])}
+
+`verify_receipts_table` now also checks the `verdict` and `manifest_hash`
+columns against the sealed payload, closing column-only tampering.
+"""
+    (ART / "t9_10_receipt_serving.md").write_text(text, encoding="utf-8")
+
+
 def main() -> int:
     cpr_report()
     portability_report()
     economics_report()
     trust_report()
-    print("wrote t9_5_cpr.md, t9_6_program_portability.md, t9_7_economics.md, t9_8_trust.md")
+    selector_robustness_report()
+    receipt_serving_report()
+    print("wrote t9_5_cpr.md, t9_6_program_portability.md, t9_7_economics.md, "
+          "t9_8_trust.md, t9_9_selector_robustness.md, t9_10_receipt_serving.md")
     return 0
 
 

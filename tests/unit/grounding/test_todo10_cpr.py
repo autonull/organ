@@ -96,3 +96,64 @@ def test_delegation_receipt_tamper_detection():
     assert verify_delegation_receipt(
         receipt, **{**kwargs, "derivation": _curriculum_item("z8_ledger", 1)["compact_derivation"]}
     )["verified"] is False
+
+
+def test_receipt_column_tamper_detection(tmp_path):
+    import sqlite3
+
+    from organforge.evidence.event_log import EventLog
+    from organforge.evidence.receipts import (
+        Receipt, ReceiptError, store_receipt, verify_receipts_table,
+    )
+
+    db = tmp_path / "run.db"
+    with EventLog.open(str(db)) as log:
+        seq = log.append("serve", {"ok": True})
+        sealed = Receipt(
+            manifest_hash="a" * 16, verdict="PASS", holm_adjusted_p=None,
+            i0_report={}, void=False, metrics={}, cost={},
+        ).seal()
+        store_receipt(log._conn, f"serve-{seq}", sealed)
+    conn = sqlite3.connect(str(db))
+    verify_receipts_table(conn)
+    conn.execute("UPDATE receipts SET verdict = 'STRONG_PASS'")
+    conn.commit()
+    with pytest.raises(ReceiptError):
+        verify_receipts_table(conn)
+    conn.close()
+
+
+def test_receipt_native_serving(tmp_path):
+    import json
+
+    from organforge.capability.control_program import new_control_program
+    from organforge.runtime.service import WorkbenchService
+    from organforge.runtime.workspace import Workspace
+
+    item = _curriculum_item("z8_ledger")
+    prereg = ROOT / "artifacts" / "todo9" / "preregistration.md"
+    program = new_control_program(
+        program_id="test-serve", core_refs=list(CORE_SPECS),
+        prereg_sha256=__import__("hashlib").sha256(prereg.read_bytes()).hexdigest(),
+    )
+    program.host_fingerprints = {"SmolLM2-135M-Instruct": "fp-test"}
+    with Workspace(tmp_path / "ws") as workspace:
+        svc = WorkbenchService(workspace=workspace)
+        rec = svc.serve_certified(
+            program=program, core_id="z8_ledger", prompt=item["prompt"],
+            derivation=item["compact_derivation"], expected=item["answer"],
+        )
+        assert rec["certified"] is True
+        assert len(rec["derivation_sha256"]) == 64
+        assert rec["core_spec_sha256"] == core_spec_digest("z8_ledger")
+        assert rec["host_fingerprint"] == "fp-test"
+        assert rec["program_digest"] == program.program_digest()
+        check = verify_delegation_receipt(
+            rec, prompt=item["prompt"], derivation=item["compact_derivation"],
+            expected=item["answer"], program_digest=program.program_digest(),
+            host_fingerprint="fp-test",
+        )
+        assert check["verified"] is True
+    from organforge.evidence.verify import verify_bundle
+
+    verify_bundle(str(tmp_path / "ws" / "db.sqlite"))

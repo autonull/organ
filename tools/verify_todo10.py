@@ -17,6 +17,8 @@ EXPECTED_VERDICTS = {
     "t9_6_program_portability/summary.json": "HOLD",
     "t9_7_economics/report.json": "PASS",
     "t9_8_trust/report.json": "PASS",
+    "t9_9_selector_robustness/report.json": "PASS",
+    "t9_10_receipt_serving/report.json": "PASS",
 }
 
 

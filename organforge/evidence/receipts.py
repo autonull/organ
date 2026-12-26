@@ -115,6 +115,11 @@ def verify_receipts_table(conn: sqlite3.Connection) -> None:
     ).fetchall()
     for row in rows:
         receipt = _row_to_receipt(row)
+        if row["verdict"] != receipt.verdict or row["manifest_hash"] != receipt.manifest_hash:
+            raise ReceiptError(
+                f"receipt column mismatch at event_id={row['event_id']}: "
+                "verdict/manifest_hash column altered"
+            )
         verify_receipt(receipt)
 
 
