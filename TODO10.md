@@ -1147,15 +1147,16 @@ core and its boundaries.
 **Next session:** follow the prioritized critical path in **§10**. Do not start a
 new track without first writing its pre-registered gate/kill/budget/artifact ID
 and expected-verdict row. The critical path order is: runtime declarative
-execution + dual enforcement (W14) → natural-language routing for the 13-core
-program including `calendar_arith` (W15) → certificate cache (W16) → DSL
-iteration and remaining prompt-computable cores (W17) → external anchoring +
-key lifecycle (W18) → branching v3/DAG + authoring (W19) → certified action
-boundary for guarded tool use (W20). Continuous grammar/resource fuzzing runs
-across every wave. Existing off-path ideas (more static declarative specs that
-are never executed, more static malicious-case lists without fuzzing, cosmetic
-dashboards/adapters) are explicitly deprioritized until the critical path makes
-them safe and useful.
+execution + dual enforcement (W14) → certified tool-service interface + 13-core
+routing including `calendar_arith` (W15) → certificate cache (W16) →
+verifier-first reasoning integration + trace aggregation (W17) → DSL iteration,
+remaining prompt-computable cores, and model-assisted admission (W18) → external
+anchoring + key lifecycle (W19) → branching v3/DAG + authoring (W20) → certified
+action boundary + memory provenance (W21). Continuous grammar/resource fuzzing
+runs across every wave. Existing off-path ideas (more static declarative specs
+that are never executed, more static malicious-case lists without fuzzing,
+cosmetic dashboards/adapters) are explicitly deprioritized until the critical
+path makes them safe and useful.
 For any future revision: pre-register gate/kill/budget/artifact ID/verdict row,
 run canonical §5 commands once, and update this plan + README in the same
 commit as the sealed evidence. Do not claim unsealed metrics.
@@ -1217,7 +1218,8 @@ investment order; it claims no new sealed metrics.
 ### 10.1 Target layered architecture
 
 ```
-Interfaces      CLI | SDK | dashboard | WorkbenchService HTTP
+Interfaces      CLI | SDK | dashboard | WorkbenchService HTTP | tool protocol adapter
+Reasoner loop   LLM/planner/agent ↔ certified tool service (solve/verify/act) ↔ memory
 Routing         selector socket(s) | selector registry | consensus/unanimity | abstention
 Program plane   ControlProgramManifest v10.x
                 core_refs + selector_tokens + execution_modes + declarative_cores
@@ -1278,26 +1280,30 @@ everything else stays CPU-first.
 | Order | Wave | Investment | Why now / critical-path role | Dependencies | Pre-registered gate & kill rule | Budget |
 |---|---|---|---|---|---|---|
 | 1 | **W14 (P0)** | Runtime declarative execution + dual enforcement | Converts 10 validated DSL specs from shadow proofs into an actual programmable backend; unlocks future cores without new Python solvers; closes a correctness gap (specs currently validated but not executed by `certify_core`/service/CLI) | existing manifest/spec digests | 0 mismatches between runtime modes across systematic/generated/malformed prompts for all declarative specs; dual disagreement => abstain; legacy receipts/manifests unchanged; CLI/serve/pipeline parity; 0 malicious-spec escapes; kill on any semantic mismatch, silent fallback, or changed digest | CPU-only, <3 min |
-| 2 | **W15 (P0)** | 13-core selector/routing for `calendar_arith` (token S) + end-to-end serving evidence | A certified core with no trained route is not a shippable capability; proves the registry generalization (new token, old manifests intact) and exercises service/multi-host/signing/SLA on the new core | W14 manifest modes; existing socket trainer | 0 wrong certified, 0 selector false fires on published sets; coverage reported economically (no OOD tuning); `calendar_arith` routed and served; existing 12-core manifests unchanged; kill on any wrong certified answer or selector-map tamper | ≤10 min GPU total per probe |
-| 3 | **W16 (P1)** | E3 certificate cache | Direct serving-scale and cost win once all execution paths share one certification boundary; cache must understand spec/manifest/key identity | W14/W15 | 100% cache hits equal non-cached certified receipt output; tampered/stale/wrong-key entries rejected; invalidation on manifest/spec change; no wrong certification; offline verify unaffected; kill on any stale/tampered reuse | CPU-only, <3 min |
-| 4 | **W17 (P1)** | DSL iteration/reductions + remaining prompt-computable cores (`z4_kv_arith`, `z8_ledger`); treat `gsm8k_arith` gold-rationale certification separately | Finishes declarative coverage for prompt-computable cores and gives the DSL bounded control flow; `gsm8k_arith` is a different gold-derivation certification contract and should not distort prompt-solver semantics | W14 runtime; W16 cache keys | 0 solver/dual/certifier mismatches; bounded loop termination/proof of resource limits; malicious specs rejected; golden corpus extended; kill on any unbounded execution or semantic mismatch | CPU-only, <5 min |
-| 5 | **W18 (P1)** | External Merkle anchoring/gossip + key rotation/revocation | Makes trust portable beyond a single local DB and prepares multi-party/public deployments; can proceed in parallel with W17 after W14's receipt schema is stable | W14 receipt optional fields; existing Merkle/signing | Offline verification still works with no DB/network; fork/equivocation/rollback/wrong-key/expired-key cases rejected; rotated keys verify old receipts; kill on any unverifiable anchored receipt or offline regression | CPU-only simulated network, <5 min |
-| 6 | **W19 (P2)** | Branching v3: richer predicates, DAG fan-out/merge, bounded retry, CLI authoring | Turns pipelines from simple branches into reusable deterministic programs while preserving v1/v2 | W14, W16 | 0 wrong certified/route mismatches; every decision replayable offline; legacy v1/v2 receipts unchanged; tampered DAG/receipt rejected; kill on non-replayable decision or legacy breakage | CPU-only, <3 min |
-| 7 | **W20 (P2/frontier)** | Certified action boundary: guarded tool use / sandboxed side effects authorized by receipts | Highest product leverage once routing, cache, trust anchoring, and determinism exist: certified computation can safely authorize bounded real actions | W14–W19, existing sandbox/tools | 0 unauthorized actions; exact-once/idempotency on retry; revocation/expiry enforced; receipts bind action scope/inputs; adversarial replay/action-swap rejected; kill on any side effect without a verified bound receipt | CPU + sandbox, <5 min |
+| 2 | **W15 (P0)** | Certified tool-service interface + 13-core selector/routing for `calendar_arith` (token S) | Turns the runtime into an actual component of a reasoning system: manifest → capability cards/tool schemas, typed `solve`/`verify`/`describe` calls, abstain/fallback envelope, one-document integration loop, and trained routing for token S; proves the registry generalization | W14 manifest modes; existing socket trainer | 0 wrong certified, 0 selector false fires on published sets; coverage reported economically; `calendar_arith` routed/served; tool schema round-trips; planner integration harness improves downstream task success with zero wrong certified; existing 12-core manifests unchanged; kill on any wrong certified answer, selector-map tamper, or untyped/silent failure | ≤10 min GPU total per probe + CPU integration |
+| 3 | **W16 (P1)** | E3 certificate cache | Direct serving-scale and cost win once all execution paths share one certification boundary; cache must understand spec/manifest/key identity and expose hit/miss/stale telemetry to the reasoner | W14/W15 | 100% cache hits equal non-cached certified receipt output; tampered/stale/wrong-key entries rejected; invalidation on manifest/spec change; no wrong certification; offline verify unaffected; kill on any stale/tampered reuse | CPU-only, <3 min |
+| 4 | **W17 (P0/P1)** | Verifier-first reasoning integration + reasoning-trace aggregation | Makes OrganForge useful beyond delegation: a reasoner proposes candidate derivations/answers, certified verifiers accept/reject/abstain with exact reasons, repair loops use failures, and trace receipts aggregate into a proof-carrying response; treats `gsm8k_arith` as a gold-rationale verifier contract | W14/W15 runtime + envelope | Candidate accept/reject matches sealed oracle for all verification-capable cores; wrong acceptance = 0 over adversarial/mutated traces; abstain reasons deterministic; aggregated trace proof verifies offline; integration harness reduces downstream errors/repair cost; kill on any wrong acceptance or unverifiable trace | CPU-first, <5 min |
+| 5 | **W18 (P1)** | DSL iteration/reductions + remaining prompt-computable cores (`z4_kv_arith`, `z8_ledger`) + model-assisted core admission | Finishes declarative prompt-core coverage, gives bounded control flow, and turns LLM-generated spec proposals into safe candidates through automatic fuzz/differential-oracle/dual-path gates bounded by explicit resource limits | W14 runtime; W16 cache keys; T5-2 fuzzing | 0 solver/dual/certifier mismatches; bounded loop termination/resource proofs; malicious/fuzzed specs rejected; golden corpus extended; proposed specs cannot self-admit; kill on any unbounded execution, semantic mismatch, or changed digest | CPU-only, <5 min |
+| 6 | **W19 (P1)** | External Merkle anchoring/gossip + key rotation/revocation | Trust portability beyond one DB/host and multi-party accountability; receipt/trace roots can be anchored/witnessed while offline verification stays authoritative | W14 receipt fields; W17 trace aggregation; existing Merkle/signing | Offline verification works with no DB/network; fork/equivocation/rollback/wrong-key/expired-key cases rejected; rotated keys verify old receipts; kill on any unverifiable anchored receipt or offline regression | CPU-only simulated network, <5 min |
+| 7 | **W20 (P2)** | Branching v3: richer predicates, DAG fan-out/merge, bounded retry, CLI/API authoring | Turns pipelines into reusable deterministic reasoning subroutines; preserves v1/v2 compatibility | W14, W16, W18 | 0 wrong certified/route mismatches; every decision replayable offline; legacy v1/v2 receipts unchanged; tampered DAG/receipt rejected; kill on non-replayable decision or legacy breakage | CPU-only, <3 min |
+| 8 | **W21 (P1/P2 frontier)** | Certified action boundary + memory provenance: guarded tool use / sandboxed side effects / certified facts | Highest product leverage once verification, cache, trace aggregation, and trust anchoring exist: certified receipts scope bounded actions and memory entries, with revocation/expiry and idempotency | W14–W20, existing sandbox/tools | 0 unauthorized actions; exact-once/idempotency on retry; revocation/expiry enforced; receipts bind action scope/inputs/memory provenance; adversarial replay/action-swap rejected; kill on any side effect or trusted memory entry without a verified bound receipt | CPU + sandbox, <5 min |
 | cross-cutting | **T5-2 (ongoing)** | DSL grammar/resource fuzzing, process timeout/memory limits, adversarial interpreter tests | Hardens every new primitive; catches spec bypasses systematically rather than curated cases | runs alongside W14+ | bounded runtime/memory; no forbidden calls/imports; any escape stops release; fuzz corpus grows with each primitive | CPU-only per wave |
 
 ### 10.4 Investment allocation (research portfolio)
 
-- **~45% Runtime unification + routing (W14–W15):** highest leverage; without
-  it new cores/specs are proof artifacts, not usable capability.
-- **~20% Performance/correctness infrastructure (W16, cross-cutting fuzzing):**
-  converts correctness into cost/SLA advantage and protects the base.
-- **~15% Expressiveness + pipelines (W17, W19):** expands the space of
-  certifiable programs after runtime/cache contracts are stable.
-- **~10% Trust portability (W18):** external anchoring/key lifecycle; important
-  for deployment trust but lower immediate leverage than execution/routing.
-- **~10% Frontier action boundary (W20):** high upside, but only after the
-  certified execution/evidence spine is end-to-end; do not start early.
+- **~35% Runtime unification + certified tool-service/routing (W14–W15):**
+  highest leverage; without it new cores/specs are proof artifacts, not a usable
+  component of a reasoning system.
+- **~20% Verifier-first reasoning integration (W17):** turns the service from a
+  solver into a verifier/repair/aggregation subsystem inside a reasoner loop.
+- **~15% Performance/correctness infrastructure (W16, T5-2 fuzzing):** converts
+  correctness into cost/SLA advantage and protects the base.
+- **~15% Expressiveness + self-extension + pipelines (W18, W20):** expands the
+  space of certifiable programs after runtime/cache/verifier contracts are stable.
+- **~5% Trust portability (W19):** external anchoring/key lifecycle; important
+  for multi-party deployment but lower immediate leverage than execution.
+- **~10% Frontier certified actions + memory provenance (W21):** high upside, but
+  only after the certified execution/evidence/verifier spine is end-to-end.
 
 **Explicitly deprioritize until critical-path dependencies are met:** more static
 one-off declarative specs that do not change runtime execution; more curated
@@ -1328,6 +1334,52 @@ in pure-stdlib verifier). These become useful after W14–W16, not before.
 Start **W14** with a pre-registered gate in §4 before implementation. W14 must
 first prove runtime declarative execution in `dual` mode for all current
 declarative cores while preserving every sealed manifest/receipt. Only after W14
-passes should W15 train/serve token `S`, followed by W16 cache. W18/W17 may run
-in parallel only if both respect the same manifest/evidence contracts; W19/W20
-remain gated behind those foundations.
+passes should W15 expose the certified tool-service contract and train/serve
+token `S`, followed by W16 cache and W17 verifier-first reasoning integration.
+W18/W19 may run in parallel only if both respect the same manifest/evidence
+contracts; W20/W21 remain gated behind those foundations.
+
+### 10.7 Being useful as a component of a general reasoning system
+
+OrganForge does not need to be the reasoner. Its job is to be the **certified
+coprocessor and action/trust substrate** that a reasoner calls when precision,
+provability, cost, or safety matters. The integration design must therefore be
+explicit from W15 onward:
+
+1. **Reasoner-facing tool contract, not a research API.**
+   - `describe_capabilities(manifest)` → machine-readable capability cards
+     (schemas, example prompts, limits, coverage/abstention statistics, digests,
+     version, cost class) reusable as OpenAI/MCP-style tool definitions.
+   - `solve(capability/prompt)` = `{status: certified|abstain|error, answer,
+     derivation, receipt, spec/program digests, cost}`.
+   - `verify(candidate)` = accept/reject/abstain with exact reason and optional
+     repair hints; suitable for checking model-generated intermediate work.
+   - `execute_plan` (linear/branch/DAG) and later `act` (policy-scoped action
+     tied to a verified receipt).
+   - `replay/receipt` endpoint so a reasoner or auditor can attach proofs to its
+     answer or memory write.
+2. **Three concrete modes inside a reasoning loop.**
+   - **Delegate:** model decomposes a problem and calls a certified core for a
+     formalizable subtask (calculation, parse, query, calendar, unit conversion).
+   - **Verify/repair:** model proposes a derivation/answer; OrganForge certifies
+     the exact parts, returns structured failure reasons, and the reasoner
+     repairs or falls back.
+   - **Guard/act:** verified receipts gate bounded tool or memory operations so
+     side effects and trusted facts are proof-carrying, never model-asserted.
+3. **Memory and trace provenance.**
+   Memory entries can carry `{content, status: proposed|certified, receipt,
+   program_digest, expiry/revocation}`. A reasoning trace aggregates receipts
+   into a Merkle root so the final answer or action can present a compact,
+   independently checkable proof bundle.
+4. **Self-extension loop with verifier authority.**
+   The reasoner may propose new DSL specs/core decompositions, but admission
+   requires automatic differential testing against an independent oracle,
+   fuzzing within resource limits, dual-path agreement, digest binding, and the
+   sealed gate. The model proposes; the verifier admits.
+5. **Integration metrics are the real scoreboard.**
+   Alongside zero wrong certified answers and receipt integrity, measure
+   downstream agent task success with/without the certified service, certified
+   delegation rate, verifier interception/repair rate, abstention precision,
+   proof-carrying answer rate, latency/cost saved, and stale/revoked memory or
+   action rejects. Coverage on synthetic curricula is only a proxy; usefulness
+   inside a reasoning loop is the research outcome.
