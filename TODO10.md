@@ -1144,21 +1144,18 @@ offline verification); the §5 integrity gate PASS (280 artifacts, 685 tests, 20
 control-program manifests) and no sealed verdict changed. Waves 0–13 are
 complete; README was updated in the same commit for the new `calendar_arith`
 core and its boundaries.
-**Next session:** rev 10.18 leaves only optional expansion tracks; do not start
-one without first expanding its pre-registered gate in §4:
-1. **R4 expansion (highest leverage, highest design risk):** express the
-   remaining three curriculum cores (`z8_ledger`, `z4_kv_arith`, `gsm8k_arith`)
-   in the safe DSL, and/or admit further new cores through the DSL only with
-   independent hand-written oracles; prove solver+certifier equivalence,
-   malicious-spec rejection, unchanged existing digests, and
-   golden-corpus/dual-path coverage. Kill rule: any semantic mismatch, accepted
-   malicious spec, or changed existing digest ⇒ stop and publish exact case.
-2. **E3 certificate cache:** fold into existing components only if no new
-   schema drift, or pre-register a cache-consistency/tamper gate.
-3. **External Merkle anchoring/gossip:** optional trust extension; keep offline
-   self-contained verification working with no DB.
-4. **Branch predicate expansion:** only with replay-verifiable receipt semantics
-   and frozen corpus coverage; keep v1 linear and v2 branching formats intact.
+**Next session:** follow the prioritized critical path in **§10**. Do not start a
+new track without first writing its pre-registered gate/kill/budget/artifact ID
+and expected-verdict row. The critical path order is: runtime declarative
+execution + dual enforcement (W14) → natural-language routing for the 13-core
+program including `calendar_arith` (W15) → certificate cache (W16) → DSL
+iteration and remaining prompt-computable cores (W17) → external anchoring +
+key lifecycle (W18) → branching v3/DAG + authoring (W19) → certified action
+boundary for guarded tool use (W20). Continuous grammar/resource fuzzing runs
+across every wave. Existing off-path ideas (more static declarative specs that
+are never executed, more static malicious-case lists without fuzzing, cosmetic
+dashboards/adapters) are explicitly deprioritized until the critical path makes
+them safe and useful.
 For any future revision: pre-register gate/kill/budget/artifact ID/verdict row,
 run canonical §5 commands once, and update this plan + README in the same
 commit as the sealed evidence. Do not claim unsealed metrics.
@@ -1170,7 +1167,7 @@ the same commit as the evidence.
 ## 9. Documentation refresh plan (README.md)
 **Current state:** README.md opens with the "Shipped capability program
 (TODO10 v10)" section covering the portable certified control-program model,
-12 cores, pipelines, offline standalone/Merkle verification, Wave 2 trust
+13 cores (12 legacy sealed + new declarative `calendar_arith`), pipelines, offline standalone/Merkle verification, Wave 2 trust
 surface (Merkle inclusion receipts, multi-host unanimity, Ed25519 manifest
 signing), Wave 3 economics/scale/robustness evidence (risk–coverage–cost
 frontier, measured serving SLA + batch equivalence, NVML measured energy, noisy
@@ -1204,3 +1201,133 @@ boundaries remain explicit (P1 HOLD, coverage and false fires are economic
 metrics, no fabricated energy numbers, no host weight mutation, no arbitrary
 code execution, gated research tracks disabled); no unsupported claims; README
 stays consistent with TODO10 and the integrity gate.
+
+---
+
+## 10. Whole-system architecture and prioritized research portfolio (post-v10.18)
+
+**Why this section exists.** Waves 0–13 proved sound answer certification,
+offline receipts, trust primitives, declarative core expression, new-core
+admission, and branching pipelines. The next bottleneck is not another isolated
+core or one-off spec: it is turning the proven pieces into one operable,
+programmable, routable, cacheable, and externally trustworthy system, then using
+that system to unlock guarded action. This section sets the architecture and
+investment order; it claims no new sealed metrics.
+
+### 10.1 Target layered architecture
+
+```
+Interfaces      CLI | SDK | dashboard | WorkbenchService HTTP
+Routing         selector socket(s) | selector registry | consensus/unanimity | abstention
+Program plane   ControlProgramManifest v10.x
+                core_refs + selector_tokens + execution_modes + declarative_cores
+                + authorized_pipelines (linear/branch/DAG) + policy + key/trust roots
+Execution       CoreRuntime adapter: incumbent | declarative | dual-enforced
+                pipeline engine (linear > branch > DAG/merge/retry) + batch
+                verified-result certificate cache (E3)
+Evidence        certify_core / dual_core / derived receipts
+                receipts v1/v2 (+ optional execution_path/spec_sha/dual_check)
+                Merkle roots + proofs | Ed25519 signing | external anchoring/gossip
+                frozen golden corpora | offline standalone verifier | integrity gate
+Safety/govern    bounded DSL + resource limits + sandboxed actions + fuzzing
+                key rotation/revocation | schema versioning | prereg/verdict ledger
+```
+
+**Core architectural rule:** the manifest is the single source of program
+identity. Every execution surface (single core, pipeline, service, CLI, cache,
+action authorization) resolves through the same manifest → runtime → evidence
+path. No probe-specific side path is allowed to become a second certifier.
+
+### 10.2 Missing interfaces to build (in dependency order)
+
+1. **`CoreRuntime` declarative execution contract.** Resolve per-core execution
+   mode from manifest (`incumbent`, `declarative`, `dual`), execute the bound
+   declarative spec through `execute_declarative_core`, and in `dual` mode require
+   both incumbent and declarative agreement before certification. Extend
+   receipts optionally with `execution_path`, `spec_sha256`, and `dual_check`
+   while keeping legacy receipts valid. Expose the same path through
+   `certify_core`, `serve_certified`, `execute_authorized_pipeline`, and CLI.
+2. **Selector lifecycle contract.** A core is not end-to-end shippable until a
+   trained socket/selector selects it with zero wrong certified answers and
+   published coverage/false-fire metrics; adding token `S` requires a fresh
+   selector probe, paraphrase/noise robustness, and multi-host agreement check.
+3. **Verified-result cache contract (E3).** Key = hash of program digest, core
+   spec digest, optional declarative spec digest, prompt, derivation, expected
+   answer, and execution mode. Cache only certified artifacts, verify cache
+   integrity on load, invalidate on manifest/key/spec change, and preserve
+   offline self-contained receipt verification without requiring the cache.
+4. **Transparency anchoring/key-lifecycle contract (external Merkle).** Separate
+   `AnchorBackend` and gossip/witness interfaces; receipts remain offline
+   verifiable with embedded proofs, while optional anchoring returns external
+   inclusion evidence. Add signing-key rotation/revocation without rewriting old
+   receipts (`key_id` + trust-root snapshot).
+5. **Pipeline v3 contract.** Keep v1 linear and v2 branching receipts immutable;
+   add strictly replay-verifiable predicates (comparison/range/regex/field
+   transforms), DAG fan-out/merge semantics, bounded retries, and CLI authoring.
+6. **Certified-action contract (frontier).** A certified receipt becomes a
+   policy-scoped capability token for a guarded tool/sandbox action; cache and
+   receipts remain attached, side effects are idempotent/bounded, and
+   verification never requires trusting model output as authority.
+
+### 10.3 Prioritized critical path
+
+Priority score = user/ecosystem unlock × soundness leverage ÷ implementation
+risk and dependency depth. GPU is used only where selector training requires it;
+everything else stays CPU-first.
+
+| Order | Wave | Investment | Why now / critical-path role | Dependencies | Pre-registered gate & kill rule | Budget |
+|---|---|---|---|---|---|---|
+| 1 | **W14 (P0)** | Runtime declarative execution + dual enforcement | Converts 10 validated DSL specs from shadow proofs into an actual programmable backend; unlocks future cores without new Python solvers; closes a correctness gap (specs currently validated but not executed by `certify_core`/service/CLI) | existing manifest/spec digests | 0 mismatches between runtime modes across systematic/generated/malformed prompts for all declarative specs; dual disagreement => abstain; legacy receipts/manifests unchanged; CLI/serve/pipeline parity; 0 malicious-spec escapes; kill on any semantic mismatch, silent fallback, or changed digest | CPU-only, <3 min |
+| 2 | **W15 (P0)** | 13-core selector/routing for `calendar_arith` (token S) + end-to-end serving evidence | A certified core with no trained route is not a shippable capability; proves the registry generalization (new token, old manifests intact) and exercises service/multi-host/signing/SLA on the new core | W14 manifest modes; existing socket trainer | 0 wrong certified, 0 selector false fires on published sets; coverage reported economically (no OOD tuning); `calendar_arith` routed and served; existing 12-core manifests unchanged; kill on any wrong certified answer or selector-map tamper | ≤10 min GPU total per probe |
+| 3 | **W16 (P1)** | E3 certificate cache | Direct serving-scale and cost win once all execution paths share one certification boundary; cache must understand spec/manifest/key identity | W14/W15 | 100% cache hits equal non-cached certified receipt output; tampered/stale/wrong-key entries rejected; invalidation on manifest/spec change; no wrong certification; offline verify unaffected; kill on any stale/tampered reuse | CPU-only, <3 min |
+| 4 | **W17 (P1)** | DSL iteration/reductions + remaining prompt-computable cores (`z4_kv_arith`, `z8_ledger`); treat `gsm8k_arith` gold-rationale certification separately | Finishes declarative coverage for prompt-computable cores and gives the DSL bounded control flow; `gsm8k_arith` is a different gold-derivation certification contract and should not distort prompt-solver semantics | W14 runtime; W16 cache keys | 0 solver/dual/certifier mismatches; bounded loop termination/proof of resource limits; malicious specs rejected; golden corpus extended; kill on any unbounded execution or semantic mismatch | CPU-only, <5 min |
+| 5 | **W18 (P1)** | External Merkle anchoring/gossip + key rotation/revocation | Makes trust portable beyond a single local DB and prepares multi-party/public deployments; can proceed in parallel with W17 after W14's receipt schema is stable | W14 receipt optional fields; existing Merkle/signing | Offline verification still works with no DB/network; fork/equivocation/rollback/wrong-key/expired-key cases rejected; rotated keys verify old receipts; kill on any unverifiable anchored receipt or offline regression | CPU-only simulated network, <5 min |
+| 6 | **W19 (P2)** | Branching v3: richer predicates, DAG fan-out/merge, bounded retry, CLI authoring | Turns pipelines from simple branches into reusable deterministic programs while preserving v1/v2 | W14, W16 | 0 wrong certified/route mismatches; every decision replayable offline; legacy v1/v2 receipts unchanged; tampered DAG/receipt rejected; kill on non-replayable decision or legacy breakage | CPU-only, <3 min |
+| 7 | **W20 (P2/frontier)** | Certified action boundary: guarded tool use / sandboxed side effects authorized by receipts | Highest product leverage once routing, cache, trust anchoring, and determinism exist: certified computation can safely authorize bounded real actions | W14–W19, existing sandbox/tools | 0 unauthorized actions; exact-once/idempotency on retry; revocation/expiry enforced; receipts bind action scope/inputs; adversarial replay/action-swap rejected; kill on any side effect without a verified bound receipt | CPU + sandbox, <5 min |
+| cross-cutting | **T5-2 (ongoing)** | DSL grammar/resource fuzzing, process timeout/memory limits, adversarial interpreter tests | Hardens every new primitive; catches spec bypasses systematically rather than curated cases | runs alongside W14+ | bounded runtime/memory; no forbidden calls/imports; any escape stops release; fuzz corpus grows with each primitive | CPU-only per wave |
+
+### 10.4 Investment allocation (research portfolio)
+
+- **~45% Runtime unification + routing (W14–W15):** highest leverage; without
+  it new cores/specs are proof artifacts, not usable capability.
+- **~20% Performance/correctness infrastructure (W16, cross-cutting fuzzing):**
+  converts correctness into cost/SLA advantage and protects the base.
+- **~15% Expressiveness + pipelines (W17, W19):** expands the space of
+  certifiable programs after runtime/cache contracts are stable.
+- **~10% Trust portability (W18):** external anchoring/key lifecycle; important
+  for deployment trust but lower immediate leverage than execution/routing.
+- **~10% Frontier action boundary (W20):** high upside, but only after the
+  certified execution/evidence spine is end-to-end; do not start early.
+
+**Explicitly deprioritize until critical-path dependencies are met:** more static
+one-off declarative specs that do not change runtime execution; more curated
+malicious-spec counts without grammar fuzzing; cosmetic dashboard/adapter work;
+broad model-backend implementation; bundle full-model replay (currently skipped
+in pure-stdlib verifier). These become useful after W14–W16, not before.
+
+### 10.5 Architectural invariants for every future wave
+
+1. **One certifier path:** `certify_core` + manifest-bound runtime; never fork
+   verification per probe or CLI command.
+2. **One manifest identity:** program digest must commit to execution modes,
+   declarative spec hashes, selector mapping, pipeline authorization, and trust
+   roots; receipts must bind to that identity.
+3. **Offline-first evidence:** receipts, proofs, and cache-free verification must
+   remain self-contained; network anchoring/cache are optional accelerators.
+4. **Dual-path enforcement:** declared declarative specs are either dual-checked
+   against the incumbent or explicitly labeled declarative-only with abstention
+   on disagreement/error.
+5. **Bounded computation:** every DSL primitive, loop, pipeline retry, cache
+   key, and action policy has explicit limits and failure reasons.
+6. **Same-commit evidence/plan/README rule:** every future wave lands code,
+   sealed evidence, plan update, integrity gate, and user-facing README claims in
+   one commit; no unsealed claim.
+
+### 10.6 Next-session entry point
+
+Start **W14** with a pre-registered gate in §4 before implementation. W14 must
+first prove runtime declarative execution in `dual` mode for all current
+declarative cores while preserving every sealed manifest/receipt. Only after W14
+passes should W15 train/serve token `S`, followed by W16 cache. W18/W17 may run
+in parallel only if both respect the same manifest/evidence contracts; W19/W20
+remain gated behind those foundations.
