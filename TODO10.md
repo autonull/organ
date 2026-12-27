@@ -1,16 +1,19 @@
 # TODO10.md — OrganForge v10: Portable Certified Control Programs
 
-**Plan revision:** v10.14 (Waves 0–4 + W5–W9 declarative expansions complete; sealed state)
+**Plan revision:** v10.15 (Waves 0–4, W5–W9 declarative expansions, W10–W13,
+and W14 unified runtime + reasoner contract complete; sealed state)
 **Prepared:** 2026-12-26 · **Status:** §4 breakthrough MET; P0–P3, N1–N5, T7,
-T6, C1+C2, C5, R1, T2, T1, T3, E2, E4+E5, E1, R2, R4 pilot, R4b–R4f
-expansions sealed; 273 bundles, 671 tests, 16 control-program manifests,
-integrity gate PASS; remaining work is optional long-horizon expansion in §4.
+T6, C1+C2, C5, R1, T2, T1, T3, E2, E4+E5, E1, R2, R4 pilot, R4b–R4i
+expansions, T9_36, and T9_37 sealed; 700 tests passing (89 skipped),
+21 control-program manifests over 284 artifacts, integrity gate PASS;
+remaining work is optional long-horizon W15–W18 in §10.
 **Baseline:** `453ab6c` / TODO9 v9 (228 bundles, 593 tests) → v10.3 sealed
 state `fe8dee3` (243 bundles, 608 tests) → W0 (245 bundles, 620 tests) → W1
 (248 bundles, 634 tests) → W2 (255 bundles, 652 tests) → W3 (261 bundles, 657
 tests) → W4 (263 bundles, 660 tests) → W5 (265 bundles, 662 tests) → W6
 (267 bundles, 664 tests) → W7 (269 bundles, 666 tests) → W8 (271 bundles, 668
-tests) → W9 (273 bundles, 671 tests,
+tests) → W9 (273 bundles, 671 tests) → W13 (280 artifacts, 685 tests, 20
+manifests) → W14 `t9_36`+`t9_37` (284 artifacts, 700 tests, 21 manifests,
 `artifacts/todo9/todo10_integrity_gate.json`).
 **Scope:** `organforge/` + `tools/`. Cached hosts ≤1.5B, RTX 3080 10 GB, CPU
 fallback. **No host weight mutation; no history reinit; no prose-only claims;
@@ -76,6 +79,8 @@ with 0 wrong certified answers demonstrates the program transfers even where
 | C6 | Branching pipelines | **PASS** | Deterministic nested branches on fields/prev; 97/97 certified, 0 wrong, 0 route mismatches; 7/7 valid + 12/12 mutated frozen branch receipts; batch equals sequential; v1 linear receipts unchanged |
 | R4h | Declarative boolean cores (`ast_boolean`, `bbh_boolean`) | **PASS** | Safe boolean tokenizer + two independent evaluators + line selection; 1,214/1,214 solver matches, 1,185/1,185 dual-path matches, 600/600 valid + 4,200/4,200 mutations, 4/4 valid + 32/32 mutated golden boolean receipts, 30/30 malicious specs rejected; digests unchanged |
 | R4i+C4 | New declarative `calendar_arith` core | **PASS** | New 13th core (selector S) with hand-written oracle + pure-arithmetic dual path + DSL spec; 1,114/1,114 solver matches, 1,084/1,084 dual-path matches, 600/600 valid + 3,600/3,600 mutations, 4/4 valid + 14/14 mutated frozen receipts, 16/16 malicious specs rejected, 12 existing digests and sealed manifests unchanged |
+| T9_36 | Unified `CoreRuntime` execution modes + envelope | **PASS** | One runtime across 10 declarative specs in `incumbent`/`declarative`/`dual`: 13,387 prompts 0 cross-mode mismatches, 0 cert-mode mismatches, dual disagreement/error abstains with no fallback, 100/100 malicious specs rejected at runtime, service/pipeline/CLI parity, legacy manifests/receipts/golden corpus unchanged |
+| T9_37 | Reasoner/verifier loop + trace proofs | **PASS** | Manifest capability cards/tool schemas; 228/228 sealed-oracle replay match; 20/20 valid candidates accepted, 80/80 mutated + 8/8 adversarial rejected, 0 wrong acceptances; gsm8k gold rationale 2/2 valid/8/8 mutated; 403-entry trace verifies offline, 6/6 tamper rejected; mock success 22/22 vs baseline 2/22, repair 22/22, 0 wrong certified |
 
 Three v10 discoveries shape the remaining plan: (1) **exact cores are the
 capability boundary**, so breadth and soundness of cores dominate; (2) the
@@ -204,6 +209,8 @@ certified answer, cross-host spread.
 | C6 | `artifacts/todo9/t9_33_branching_pipelines.md` | `t9_33_branching_pipelines/report.json`, `run.db`, `control_program_manifest.json`, `cli_branch_receipt.json`, frozen `receipts/valid/` + `receipts/mutated/` |
 | R4h | `artifacts/todo9/t9_34_declarative_boolean_expansion.md` | `t9_34_declarative_boolean_expansion/report.json`, `run.db`, `workspace/db.sqlite`, `control_program_manifest.json`, frozen `receipts/valid/` + `receipts/mutated/` |
 | R4i+C4 | `artifacts/todo9/t9_35_declarative_calendar_core.md` | `t9_35_declarative_calendar_core/report.json`, `run.db`, `workspace/db.sqlite`, `control_program_manifest.json`, frozen `receipts/valid/` + `receipts/mutated/` |
+| T9_36 | `artifacts/todo9/t9_36_unified_core_runtime.md` | `t9_36_unified_core_runtime/report.json`, `run.db`, `workspace/db.sqlite`, `cli_serve_workspace/db.sqlite`, `control_program_manifest.json`, `cli_serve_receipt.json`, `cli_pipeline_receipt.json` |
+| T9_37 | `artifacts/todo9/t9_37_reasoner_verifier_loop.md` | `t9_37_reasoner_verifier_loop/report.json`, `run.db`, `trace_proof.json` |
 
 **Resolved during v10:** P0's 1/200 unverified GSM8K delegation and P3's 300/300
 selector injection fires were both resolved by N1 (1.000 coverage, 0/300 raw
@@ -815,7 +822,8 @@ python tools/verify_todo9.py
 python tools/verify_todo10.py
 
 # Certified-program surface
-organforge capability train|mount|route|execute|serve|pipeline|revert|verify|list --manifest <json>
+organforge capability train|mount|route|execute|solve|describe|serve|pipeline|revert|verify|list --manifest <json>
+organforge capability solve --manifest <json> --prompt <text> --core <core> [--mode incumbent|declarative|dual]
 organforge capability serve --manifest <json> --prompt <text> --derivation <text> --expected <ans> --receipt-json <file>
 organforge capability pipeline --manifest <json> --step "core|prompt" [--step ...] --receipt-json <file>
 organforge verify <receipt.json>
@@ -852,14 +860,16 @@ python tools/run_declarative_sql_expansion.py --output artifacts/todo9/t9_32_dec
 python tools/run_branching_pipelines.py --output artifacts/todo9/t9_33_branching_pipelines
 python tools/run_declarative_boolean_expansion.py --output artifacts/todo9/t9_34_declarative_boolean_expansion
 python tools/run_declarative_calendar_core.py --output artifacts/todo9/t9_35_declarative_calendar_core
+python tools/run_unified_core_runtime.py --output artifacts/todo9/t9_36_unified_core_runtime
+python tools/run_reasoner_verifier_loop.py --output artifacts/todo9/t9_37_reasoner_verifier_loop
 python tools/make_t10_reports.py
 ```
 
 `tools/verify_todo10.py` must gain one `EXPECTED_VERDICTS` row per new probe
 and must keep verifying all manifests and the TODO9 gate. New probe artifacts
 use sequential IDs `t9_19` onward (`t9_14`–`t9_18` are sealed); never reuse a
-sealed ID. Current sealed probe set ends at `t9_35`; future probe IDs `t9_36`–
-`t9_44` are reserved for the consolidated §10 plan.
+sealed ID. Current sealed probe set ends at `t9_37`; future probe IDs `t9_38`–
+`t9_44` are reserved for the remaining consolidated §10 plan.
 
 ---
 
@@ -1105,12 +1115,41 @@ sealed artifacts, 685 tests passed, `organforge prove` PASS, `verify_todo9` PASS
   forbidden static calls/imports, existing 12 core digests and sealed t9_16
   manifest unchanged, 20/20 served receipts verified, manifest digest
   tamper/wrong binding rejected; 10.24 s CPU.
+- **W14 T9_36** `t9_36_unified_core_runtime`: one manifest-driven
+  `CoreRuntime` executes all 10 declarative specs in `incumbent`,
+  `declarative`, and `dual` modes through certifier, service, pipeline, and
+  CLI without forking verification. Manifest `execution_modes` is bound in
+  `program_digest`; receipts gain optional `execution_path`, `spec_sha256`,
+  and `dual_check` while legacy receipts verify unchanged. 13,387
+  systematic/generated/malformed prompts had 0 cross-mode status/answer/
+  derivation mismatches; 240/240 valid derivations certified in all modes and
+  240/240 mutations rejected in all modes; forced dual disagreement and
+  tampered-spec/declarative-error dual paths abstain with no fallback;
+  100/100 malicious specs rejected at runtime with 0 escapes; service,
+  pipeline, offline, and CLI (`execute`/`solve`/`describe`/`serve`/`pipeline`)
+  parity holds with 0 wrong certified; 20 legacy manifests, 50/50 golden valid
+  receipts, and all 13 core digests unchanged; 74.79 s CPU.
+- **W14 T9_37** `t9_37_reasoner_verifier_loop`: manifest-generated capability
+  cards and tool schemas (13 cores / 4 tools, verified manifest-driven);
+  reasoner `solve`/`verify`/`replay_receipt` harness. Sealed golden corpus
+  replay matched 228/228 oracle labels (50 valid accepted, 178 mutated
+  rejected); candidate verify accepted 20/20 valid and rejected 80/80
+  derivation/answer mutations plus 8/8 adversarial candidates with 0 wrong
+  acceptances; gsm8k gold rationale accepted 2/2 valid and rejected 8/8
+  mutated with deterministic abstain reasons/repair hints; mock reasoner
+  delegation and repair both reached 22/22 vs baseline 2/22 with 0 wrong
+  certified; 403-entry domain-separated Merkle trace proof verifies offline
+  and 6/6 tamper cases reject; 1.78 s CPU.
 **Shipped surface:** `grounding/cpr.py`, `grounding/dual_core.py`,
 `grounding/declarative_core.py` (safe JSON DSL + `unit_convert`, `date_arith`, `json_query`, `regex_extract`, `py_ast_eval`, `cidr_arith`, `sql_query`, `ast_boolean`, `bbh_boolean`, and new `calendar_arith` specs),
 `grounding/exact_calendar_core.py`,
 `grounding/exact_cores_extra.py`, `grounding/exact_ops_cores.py`,
-`capability/control_program.py` (optional authorized pipelines + optional
-`declarative_cores`),
+`capability/control_program.py` (optional authorized pipelines, optional
+`declarative_cores`, optional `execution_modes`),
+`capability/runtime.py` (manifest-bound `CoreRuntime`, typed
+solve/verify/describe/replay envelope, capability cards/tool schemas),
+`capability/reasoner.py` (`ReasonerLoop`, domain-separated Merkle trace
+aggregation/verification),
 `capability/pipeline.py` (`execute_pipeline`, `execute_authorized_pipeline`,
 `execute_pipelines_batch`, `validate_pipeline_spec`, branching v2 receipts),
 `capability/consensus.py` (`select_unanimous_core`),
@@ -1120,8 +1159,8 @@ sealed artifacts, 685 tests passed, `organforge prove` PASS, `verify_todo9` PASS
 (Merkle anchors/proofs + read-only legacy verify), `evidence/verify.py`
 (standalone + pipeline + event/receipt Merkle),
 `runtime/service.py` (`serve_certified` signature policy + consensus metadata),
-`cli/capability.py` (`serve`, `pipeline`, `plan`, `sign`,
-`execute --derivation`, signature flags), `tools/t10_common.py`,
+`cli/capability.py` (`solve`, `describe`, `serve`, `pipeline`, `plan`, `sign`,
+`execute --derivation`, execution-mode and signature flags), `tools/t10_common.py`,
 `tools/t11_data.py` (distractor/noise generators), 31 probe runners,
 `make_t10_reports.py`, `verify_todo10.py`, 15 tests in
 `tests/unit/grounding/test_todo10_cpr.py`, 12 dual-core tests in
@@ -1134,26 +1173,30 @@ sealed artifacts, 685 tests passed, `organforge prove` PASS, `verify_todo9` PASS
 `tests/unit/capability/test_multi_host_agreement.py`, 2 serving-SLA tests in
 `tests/unit/capability/test_serving_sla.py`, 3 wave-3 tests in
 `tests/unit/grounding/test_todo10_wave3.py`, 23 declarative-core tests in
-`tests/unit/grounding/test_declarative_core.py`, and 4 branching-pipeline tests
-in `tests/unit/capability/test_branching_pipelines.py`.
+`tests/unit/grounding/test_declarative_core.py`, 4 branching-pipeline tests in
+`tests/unit/capability/test_branching_pipelines.py`, 11 unified-runtime tests in
+`tests/unit/capability/test_unified_runtime.py`, and 4 reasoner-loop tests in
+`tests/unit/capability/test_reasoner_loop.py`.
 ---
 ## 8. Definition of done and next-session entry point
-**W13 (v10.18) is done:** R4i/C4 is sealed as
-`t9_35_declarative_calendar_core`, reported in `make_t10_reports.py`, added to
-`verify_todo10.py`, and covered by regression tests (including frozen receipt
-offline verification); the §5 integrity gate PASS (280 artifacts, 685 tests, 20
-control-program manifests) and no sealed verdict changed. Waves 0–13 are
-complete; README was updated in the same commit for the new `calendar_arith`
-core and its boundaries.
-**Next session:** follow the consolidated **§10** plan (Waves 14–18, probes
-`t9_36`–`t9_44`). Do not start a new track without first writing its
-pre-registered gate/kill/budget/artifact ID and expected-verdict row. Critical
-path order: **W14** unified certified runtime + reasoner/verifier contract
-(T9_36–T9_37) → **W15** routed 13-core serving + certificate cache
-(T9_38–T9_39) → **W16** declarative control flow + verifier-authority
-self-extension (T9_40–T9_41) → **W17** pipeline v3/DAG + external
-anchoring/key lifecycle (T9_42–T9_43) → **W18** certified actions + memory
-provenance (T9_44). Continuous grammar/resource fuzzing is a shared harness
+**W14 (v10.15) is done:** T9_36 is sealed as `t9_36_unified_core_runtime`
+and T9_37 as `t9_37_reasoner_verifier_loop`, both reported in
+`make_t10_reports.py`, added to `verify_todo10.py`, and covered by regression
+tests (`test_unified_runtime.py`, `test_reasoner_loop.py`); the §5 integrity
+gate PASS (284 artifacts, 700 tests passing + 89 skipped, 21 control-program
+manifests) and no sealed verdict changed. Waves 0–13 + W14 are complete;
+README was updated in the same commit for the unified runtime, execution
+modes, reasoner/verifier contract, and boundaries.
+**Next session:** continue the consolidated **§10** plan with **W15** (probes
+`t9_38`–`t9_39`): routed 13-core serving including `calendar_arith` selector
+`S` with published coverage/false-fire economics, then the verified-result
+certificate cache (E3) with invalidation/stale/tamper gates. Follow with
+**W16** declarative control flow + verifier-authority self-extension
+(T9_40–T9_41), **W17** pipeline v3/DAG + external anchoring/key lifecycle
+(T9_42–T9_43), and **W18** certified actions + memory provenance (T9_44).
+Do not start a new track without first writing its pre-registered
+gate/kill/budget/artifact ID and expected-verdict row. Continuous
+grammar/resource fuzzing is a shared harness
 across all waves, not a separate phase. Off-path ideas (static declarative specs
 never executed, curated malicious counts without fuzzing, cosmetic
 dashboards/adapters, broad backend work before the contracts exist) remain
@@ -1177,9 +1220,11 @@ selector robustness), Waves 4–10 and 12 declarative cores (safe JSON DSL for
 `unit_convert`, `date_arith`, `json_query`, `regex_extract`, `py_ast_eval`,
 `cidr_arith`, `sql_query`, plus safe boolean evaluators for `ast_boolean` and
 `bbh_boolean`), Wave 11 branching pipelines (v2 replay-checked decision log),
-Wave 13 new declarative `calendar_arith` core (selector S), CLI examples,
-sealed-evidence links, and honest boundaries; the prior TODO9 section is
-retained as a prior capability layer.
+Wave 13 new declarative `calendar_arith` core (selector S), Wave 14 unified
+`CoreRuntime` execution modes + typed envelope and reasoner/verifier
+capability cards/trace proofs (T9_36–T9_37), CLI examples (`solve`,
+`describe`, `serve`, `pipeline`), sealed-evidence links, and honest
+boundaries; the prior TODO9 section is retained as a prior capability layer.
 **Refresh triggers (when README must be updated):**
 1. **Done (v10.18):** top shipped summary presents TODO10 v10, 13 cores (12 in
    legacy sealed manifests + new `calendar_arith`), offline verification, Wave
@@ -1191,10 +1236,14 @@ retained as a prior capability layer.
    Merkle inclusion receipts, multi-host unanimity, manifest signing, measured
    SLA, NVML energy, mitigated `joules=null` boundary, and safe declarative
    core specs; CLI examples and gates refreshed.
-3. **Before any external release/public demo:** perform a full README refresh
+3. **Done (v10.15):** shipped summary updated for W14 unified runtime
+   (`execution_modes`, typed solve/verify/describe envelopes, optional receipt
+   metadata) and the manifest-driven reasoner/verifier loop + Merkle trace
+   proofs; next unsealed work is W15 routing/cache.
+4. **Before any external release/public demo:** perform a full README refresh
    for public positioning: full scope, purpose, potential, architecture,
    quickstart, sealed-evidence table, metrics, and limitations.
-4. **Same-commit rule for user-facing changes:** any wave that changes shipped
+5. **Same-commit rule for user-facing changes:** any wave that changes shipped
    CLI surface, core breadth, or external claims updates README.md in the same
    commit as the sealed evidence; the plan remains the single source of truth.
 **README acceptance criteria:** every capability claim cites a sealed artifact
@@ -1251,9 +1300,9 @@ Reuse first; extend existing contracts instead of creating parallel ones.
 
 | Capability | Canonical component to extend/reuse | Consolidation / non-duplication rule |
 |---|---|---|
-| Core execution | `grounding/cpr.py` `certify_core`/`exact_answer`/`exact_derivation` + new `CoreRuntime` adapter | All execution modes (incumbent/declarative/dual) live behind this one adapter; service/pipeline/CLI/tool API call it, never re-implement |
+| Core execution | `grounding/cpr.py` `certify_core`/`exact_answer`/`exact_derivation` + `capability/runtime.py` `CoreRuntime` (W14 T9_36) | All execution modes (incumbent/declarative/dual) live behind this one adapter; service/pipeline/CLI/tool API call it, never re-implement |
 | Manifest | `capability/control_program.py` v10.x (additive optional fields only) | Commit execution modes, spec hashes, selector map, pipeline auth, policy/trust roots into `program_digest`; legacy manifests remain valid |
-| Reasoning contract | `runtime/service.py` + `cli/capability.py` + new thin `capability/tool_service.py` | One JSON result envelope and capability-card generator reused by SDK/HTTP/tool adapters and the mock reasoner harness |
+| Reasoning contract | `capability/runtime.py` envelope/cards + `capability/reasoner.py` `ReasonerLoop` (W14 T9_37) + `runtime/service.py` + `cli/capability.py` | One JSON result envelope and capability-card generator reused by SDK/HTTP/tool adapters and the mock reasoner harness |
 | Pipelines/branching | `capability/pipeline.py` | Linear v1 and branch v2 remain immutable; v3 predicates/DAG/retry extend the same decision-log replay, no new pipeline engine |
 | Verification/replay | `grounding/declarative_core.py` + existing incumbents/dual paths | One dual-enforcement path; declarative specs are checked against incumbents whenever an incumbent exists |
 | Cache (E3) | new `capability/cache.py` using existing receipts/verifier | Cache entries are verified standalone receipts keyed by program/spec/prompt/derivation/expected/mode; verify-on-load; no new certificate format |
@@ -1290,10 +1339,16 @@ README in the same commit. Budgets are CPU-first; only `t9_38` needs GPU.
 | **W17 (P1/P2)** Portable protocol + trust | **T9_43** `t9_43_external_anchor_keys` | Anchor/gossip/witness adapters (external inclusion), equivocation/rollback handling, signing-key rotation/revocation with trust-root snapshots; offline self-contained verification remains authoritative | T9_36 receipts; T9_37 trace roots; existing Merkle/signing | Offline verify works with no DB/network; fork/equivocation/rollback/wrong/expired keys rejected; rotated keys verify old receipts; anchored receipts/traces verify with trust root; kill on any unverifiable anchored artifact or offline regression | CPU-only simulated network, <5 min |
 | **W18 (P1/P2 frontier)** Certified actions + memory | **T9_44** `t9_44_certified_actions_memory` | Proof-carrying action gateway wrapping existing tools/sandbox: policy scope, expiry/revocation, idempotency/exactly-once retry, replay/action-swap rejection; memory entries with proposed/certified/revoked provenance and trace roots | T9_36–T9_43, existing sandbox/tools | 0 unauthorized actions; exact-once/idempotency enforced; revocation/expiry enforced; receipts bind action scope/inputs/memory provenance; adversarial replay/swap rejected; kill on any side effect or trusted memory write without a verified bound receipt | CPU + sandbox, <5 min |
 
-**W14 pre-registration note (next unsealed work):** implement and seal T9_36 first
-(execution modes + canonical runtime/envelope), then T9_37 (reasoner/verifier
-loop). Both must preserve every existing sealed manifest/receipt and keep the
-§5 integrity gate PASS; reject any change that weakens legacy verification.
+**W14 status (sealed, v10.15):** T9_36 `t9_36_unified_core_runtime` and T9_37
+`t9_37_reasoner_verifier_loop` are sealed PASS (`CoreRuntime` +
+`ReasonerLoop`, `execution_modes`, canonical envelope/cards, trace Merkle
+proofs, CLI `solve`/`describe`); all existing sealed manifests/receipts and the
+§5 integrity gate remain PASS. **Next unsealed work is W15:** pre-register and
+seal T9_38 (13-core routed serving for `calendar_arith` selector `S`, ≤10 min
+GPU total, published coverage/false-fire economics) and T9_39 (verified-result
+certificate cache E3, CPU <3 min, verify-on-load + invalidation/stale/tamper
+gates). Keep legacy 12-core manifests unchanged and never tune OOD/selection
+on test splits.
 
 ### 10.4 Prioritization and investment allocation
 
@@ -1376,10 +1431,14 @@ full-model bundle replay (currently skipped in pure-stdlib verifier).
 
 ### 10.7 Next-session entry point and reserved artifacts
 
-Reserve sequential probe IDs **`t9_36`–`t9_44`** (and matching runner/report
-names) for this plan; never reuse sealed `t9_14`–`t9_35`. Start **W14**: write
-the exact pre-registration in §4, implement T9_36 `tools/run_unified_runtime.py`
-and T9_37 `tools/run_reasoner_verifier_loop.py`, seal both, then proceed to W15
-(T9_38 routing, T9_39 cache). W16/W17 may run in parallel after W14 only if both
-respect the same manifest/evidence/envelope contracts; W18 starts only after
-W14–W17 pass.
+Sealed sequential probes so far extend through **`t9_37`** (`t9_36_unified_core_runtime`,
+`t9_37_reasoner_verifier_loop`); reserve **`t9_38`–`t9_44`** (and matching
+runner/report names) for the remaining plan and never reuse sealed
+`t9_14`–`t9_37`. Start **W15**: write its exact pre-registration/gate/budget
+and expected-verdict rows first; implement T9_38 (`calendar_arith` routed
+13-core serving; reuse `CoreRuntime`, service, signing order, manifest-bound
+specs; existing 12-core manifests unchanged) and T9_39 (verified-result cache
+keyed by program/core/spec/prompt/derivation/expected/mode, verify-on-load,
+invalidation on manifest/spec/key change; cache-free offline verification
+unchanged). W16/W17 may run in parallel after W15 only if both respect the same
+manifest/evidence/envelope contracts; W18 starts only after W15–W17 pass.

@@ -21,8 +21,10 @@ and manifest-assigned tokens → authorized linear or branching pipelines, `Q` �
 preregistration hash. The manifest transfers across frozen hosts — no host
 weight mutation (`BaseMut=0`), bit-identical revert.
 ```bash
-organforge capability train|mount|route|execute|serve|pipeline|plan|revert|verify|list|sign --manifest <json>
+organforge capability train|mount|route|execute|solve|describe|serve|pipeline|plan|revert|verify|list|sign --manifest <json>
 organforge capability execute --manifest <json> --prompt <text> --derivation <text>
+organforge capability solve --manifest <json> --prompt <text> --core <core> [--mode incumbent|declarative|dual]
+organforge capability describe --manifest <json>
 # verify a detached Ed25519 signature before serving (or refuse unsigned):
 organforge capability serve --manifest <json> --prompt <text> --derivation <text> \
   --expected <ans> --workspace <dir> --signature <sig.json> --public-key <pub.pem> --require-signature
@@ -31,6 +33,23 @@ organforge capability verify --manifest <json> --base-dir . --signature <sig.jso
 organforge verify <receipt.json>   # standalone offline receipt + Merkle proof
 ```
 Sealed evidence (all offline-verifiable; gate: `artifacts/todo9/todo10_integrity_gate.json`):
+- **Unified runtime + reasoner contract (Wave 14):**
+  `t9_36_unified_core_runtime.md` — one manifest-driven `CoreRuntime` executes
+  all 10 declarative specs in `incumbent`/`declarative`/`dual` modes through
+  certifier, service, pipeline, and CLI: 13,387 systematic/generated/malformed
+  prompts with 0 cross-mode mismatches, dual disagreement/error abstains with
+  no silent fallback, 100/100 malicious specs rejected at runtime, service/
+  pipeline/CLI parity with 0 wrong certified, optional receipt fields
+  (`execution_path`, `spec_sha256`, `dual_check`) while legacy manifests,
+  receipts, and 50/50 golden valid receipts remain unchanged.
+  `t9_37_reasoner_verifier_loop.md` — manifest-generated capability cards/tool
+  schemas plus delegate/verify/repair/replay harness: 228/228 sealed-oracle
+  replay labels matched, 20/20 valid candidates accepted, 80/80 mutated + 8/8
+  adversarial rejected with 0 wrong acceptances, gsm8k gold-rationale
+  verification 2/2 valid and 8/8 mutated rejected, mock reasoner 22/22
+  delegated and 22/22 repaired vs baseline 2/22 with 0 wrong certified, and a
+  403-entry domain-separated Merkle trace proof verified offline (6/6 tamper
+  cases rejected).
 - **Declarative cores (Waves 4–5):** `t9_26_declarative_core.md` — existing
   `unit_convert` expressed in a JSON-only safe DSL executed by a whitelisted
   interpreter (no eval/exec/import); 4,492/4,492 solver matches and 0
@@ -119,9 +138,13 @@ open-world code execution; the declarative surface covers only existing
 `unit_convert`, `date_arith`, `json_query`, `regex_extract`, `py_ast_eval`,
 `cidr_arith`, `sql_query`, `ast_boolean`, `bbh_boolean`, and the new
 `calendar_arith` core (expanding breadth to the remaining curriculum cores and
-admitting further declarative cores remains unsealed), and long-horizon tracks
-(certificate cache, external Merkle anchoring) remain
-unsealed; branching pipelines are sealed for deterministic field/`prev` rules
+admitting further declarative cores remains unsealed); unified runtime
+`execution_modes` cover those 10 declarative specs (the three remaining
+curriculum cores stay incumbent), and the declarative boolean certifier is
+stricter than the incumbent on compact intermediate-line derivations; W15
+routed 13-core serving and the verified-result certificate cache remain
+unsealed, as do external Merkle anchoring/key lifecycle and certified actions/
+memory; branching pipelines are sealed for deterministic field/`prev` rules
 with v2 replay-checked decision logs; gated research tracks stay disabled.
 
 ## Prior capability layer (TODO9 v9)

@@ -1301,6 +1301,95 @@ Invariants: {_table([(k, v) for k, v in d['invariants'].items()])}
     )
 
 
+def unified_core_runtime_report() -> None:
+    d = _load("t9_36_unified_core_runtime/report.json")
+    eq = d["mode_equivalence"]
+    cert = d["certification_equivalence"]
+    dual = d["dual_abstention"]
+    sec = d["security"]
+    parity = d["parity"]
+    legacy = d["legacy"]
+    man = d["manifest"]
+    text = f"""# TODO10 W14 T9_36 — Unified core runtime: {d['verdict']}
+Sealed evidence: `artifacts/todo9/t9_36_unified_core_runtime/run.db`
+(receipt `{d['receipt_sha256']}`), `workspace/db.sqlite`,
+`control_program_manifest.json`. One manifest-driven `CoreRuntime` executes
+all {len(d['declarative_cores'])} declarative specs in `incumbent`,
+`declarative`, and `dual` modes and emits typed solve/verify/describe/replay
+envelopes with optional receipt metadata (`execution_path`, `spec_sha256`,
+`dual_check`); legacy manifests, receipts, and golden corpora are unchanged.
+| check | result |
+|---|---|
+| prompts across systematic/generated/malformed | {eq['total_prompts']} |
+| cross-mode solver/status mismatches | {eq['mismatches']} |
+| certification valid / mutations checked | {cert['valid_checked']} / {cert['mutations_checked']} |
+| cross-mode certification mismatches | {cert['mismatches']} |
+| forced dual disagreement all abstain | {dual['forced_all_abstain']} |
+| tampered declarative spec dual no-fallback | {dual['tampered_spec']['no_fallback']} |
+| declarative error in dual abstains | {dual['declarative_error_dual']['abstains']} |
+| malicious specs validator / runtime rejected | {sec['validator_rejected']} / {sec['runtime_rejected']} of {sec['malicious_specs_n']} |
+| malicious-spec escapes | {len(sec['escapes'])} |
+| spec digest mismatch rejected | {sec['digest_mismatch_rejected']} |
+| legacy manifests verify | {legacy['manifests']['ok']} ({legacy['manifests']['n']}) |
+| legacy golden valid receipts verify | {legacy['golden_corpus']['verified']}/{legacy['golden_corpus']['n_valid']} |
+| legacy receipt without optional fields verifies | {legacy['legacy_receipt_without_optional_fields']} |
+| service/pipeline parity rows | {sum(1 for r in parity['service_pipeline'] if r['ok'])}/{len(parity['service_pipeline'])} |
+| CLI execute parity rows | {sum(1 for r in parity['cli_execute'] if r['ok'])}/{len(parity['cli_execute'])} |
+| CLI solve/describe/serve/pipeline parity | {parity['cli_solve_ok']}/{parity['cli_describe_ok']}/{parity['cli_serve_ok']}/{parity['cli_pipeline_ok']} |
+| wrong certified answers | {parity['wrong_certified']} |
+| manifest execution modes | {man['execution_modes']} |
+| final manifest integrity | {man.get('final_integrity', {}).get('ok')} |
+| wall time (CPU) | {d['wall_time_s']} s |
+- Program digest: `{man['program_digest']}`.
+- Core refs: {', '.join(man['core_refs'])}.
+Invariants: {_table([(k, v) for k, v in d['invariants'].items()])}
+"""
+    (ART / "t9_36_unified_core_runtime.md").write_text(
+        text, encoding="utf-8"
+    )
+
+
+def reasoner_verifier_loop_report() -> None:
+    d = _load("t9_37_reasoner_verifier_loop/report.json")
+    replay = d["sealed_oracle_replay"]
+    cand = d["candidate_verification"]
+    adv = d["adversarial"]
+    mock = d["mock_reasoner"]
+    trace = d["trace"]
+    cards = d["capability_cards"]
+    text = f"""# TODO10 W14 T9_37 — Reasoner/verifier loop: {d['verdict']}
+Sealed evidence: `artifacts/todo9/t9_37_reasoner_verifier_loop/run.db`
+(receipt `{d['receipt_sha256']}`), `trace_proof.json`. Manifest-driven
+delegate (`solve`), verify/repair (`verify(candidate)`), gsm8k gold-rationale
+verification, capability cards/tool schemas, and domain-separated Merkle trace
+aggregation are verified against sealed golden corpora.
+| check | result |
+|---|---|
+| capability cards / tool schemas | {cards['n_cores']} cores / {cards['n_tools']} tools |
+| cards generated from manifest | {cards['manifest_driven_ok']} |
+| sealed oracle replay valid / mutated match | {replay['valid_accepted']}/{replay['valid_total']} valid, {replay['mutated_rejected']}/{replay['mutated_total']} mutated |
+| sealed oracle replay mismatches | {replay['mismatches']} |
+| verify(candidate) valid accepted | {cand['valid_accepted']}/{cand['valid_checked']} |
+| verify(candidate) mutated rejected | {cand['mutated_rejected']}/{cand['mutated_checked']} |
+| verify(candidate) wrong acceptances | {cand['wrong_acceptances']} |
+| gsm8k gold rationale valid accepted | {cand['gsm8k_valid_accepted']}/{cand['gsm8k_valid_checked']} |
+| gsm8k mutated rationale rejected | {cand['gsm8k_mutated_rejected']}/{cand['gsm8k_mutated_checked']} |
+| adversarial candidates rejected | {adv['rejected']}/{adv['n']} |
+| deterministic abstain reasons | {adv['deterministic_abstain_reasons']} |
+| mock baseline success | {mock['baseline_success']}/{mock['n_eval']} |
+| mock delegation success | {mock['delegation_success']}/{mock['n_eval']} (wrong certified {mock['delegation_wrong_certified']}) |
+| mock repair success | {mock['repair_success']}/{mock['n_eval']} (intercepted {mock['repair_intercepted']}/{mock['repair_attempts']}, wrong certified {mock['repair_wrong_certified']}) |
+| trace entries / root | {trace['tree_size']} / `{trace['root']}` |
+| trace proof verifies offline | {trace['verified_offline']} |
+| trace tamper rejected | {trace['tamper_rejected']}/{trace['tamper_cases']} |
+| wall time (CPU) | {d['wall_time_s']} s |
+Invariants: {_table([(k, v) for k, v in d['invariants'].items()])}
+"""
+    (ART / "t9_37_reasoner_verifier_loop.md").write_text(
+        text, encoding="utf-8"
+    )
+
+
 def main() -> int:
     cpr_report()
     portability_report()
@@ -1333,7 +1422,9 @@ def main() -> int:
     branching_pipelines_report()
     declarative_boolean_expansion_report()
     declarative_calendar_core_report()
-    print("wrote t9_5_cpr.md through t9_35_declarative_calendar_core.md")
+    unified_core_runtime_report()
+    reasoner_verifier_loop_report()
+    print("wrote t9_5_cpr.md through t9_37_reasoner_verifier_loop.md")
     return 0
 
 

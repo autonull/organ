@@ -44,6 +44,8 @@ EXPECTED_VERDICTS = {
     "t9_33_branching_pipelines/report.json": "PASS",
     "t9_34_declarative_boolean_expansion/report.json": "PASS",
     "t9_35_declarative_calendar_core/report.json": "PASS",
+    "t9_36_unified_core_runtime/report.json": "PASS",
+    "t9_37_reasoner_verifier_loop/report.json": "PASS",
 }
 
 

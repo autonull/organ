@@ -1083,17 +1083,19 @@ class WorkbenchService:
         signature: dict[str, Any] | None = None,
         public_key: Any | None = None,
         require_signature: bool = False,
+        execution_mode: str | None = None,
     ) -> dict[str, Any]:
         """Issue and seal a receipt-native certified answer (TODO10 N2).
 
         The receipt binds derivation hash, core spec hash, host fingerprint,
         and program digest into the live workspace event log; `organforge
         verify <workspace.db>` checks it offline. Optional T1 consensus
-        metadata and T3 detached manifest-signature policy are bound before
-        any answer is certified.
+        metadata, T3 detached manifest-signature policy, and W14 execution
+        metadata are bound before any answer is certified.
         """
+        from organforge.capability.runtime import CoreRuntime
         from organforge.grounding.cpr import (
-            CORE_SPECS, certify_core, core_spec_digest, sha256_canonical,
+            CORE_SPECS, core_spec_digest, sha256_canonical,
         )
 
         signature_key_id = None
@@ -1111,7 +1113,12 @@ class WorkbenchService:
             signature_key_id = sig_res.get("key_id")
         if core_id not in CORE_SPECS:
             raise ValueError(f"Unknown exact core: {core_id!r}")
-        cert = certify_core(core_id, prompt, derivation, expected)
+        runtime = CoreRuntime(program)
+        mode = runtime.mode_for(core_id, execution_mode)
+        envelope = runtime.solve(
+            prompt, core_id=core_id, derivation=derivation,
+            expected=expected, mode=mode,
+        )
         fp = host_fingerprint or (
             next(iter(program.host_fingerprints.values()), "")
             if hasattr(program, "host_fingerprints") else ""
@@ -1128,10 +1135,17 @@ class WorkbenchService:
             "manifest_sha256": pdig,
             "program_digest": pdig,
             "expected": expected,
-            "answer": cert.get("answer", ""),
-            "certified": bool(cert["certified"]),
-            "reason": cert["reason"],
+            "answer": envelope.get("answer", ""),
+            "certified": envelope["status"] == "certified",
+            "reason": envelope["reason"],
         }
+        include_execution_meta = bool(getattr(program, "execution_modes", None))
+        if include_execution_meta or mode != "incumbent":
+            receipt["execution_path"] = envelope.get("execution_path", mode)
+        if envelope.get("spec_sha256"):
+            receipt["spec_sha256"] = envelope["spec_sha256"]
+        if envelope.get("dual_check") is not None:
+            receipt["dual_check"] = envelope["dual_check"]
         if host_fingerprints is not None:
             receipt["host_fingerprints"] = dict(host_fingerprints)
         if consensus is not None:

@@ -1,0 +1,996 @@
+{
+  "certification_equivalence": {
+    "mismatch_examples": [],
+    "mismatches": 0,
+    "mutations_checked": 240,
+    "mutations_rejected_all_modes": 240,
+    "rows": [
+      {
+        "core_id": "unit_convert",
+        "mismatches": 0,
+        "mutations_checked": 24,
+        "valid_checked": 24
+      },
+      {
+        "core_id": "date_arith",
+        "mismatches": 0,
+        "mutations_checked": 24,
+        "valid_checked": 24
+      },
+      {
+        "core_id": "json_query",
+        "mismatches": 0,
+        "mutations_checked": 24,
+        "valid_checked": 24
+      },
+      {
+        "core_id": "regex_extract",
+        "mismatches": 0,
+        "mutations_checked": 24,
+        "valid_checked": 24
+      },
+      {
+        "core_id": "py_ast_eval",
+        "mismatches": 0,
+        "mutations_checked": 24,
+        "valid_checked": 24
+      },
+      {
+        "core_id": "cidr_arith",
+        "mismatches": 0,
+        "mutations_checked": 24,
+        "valid_checked": 24
+      },
+      {
+        "core_id": "sql_query",
+        "mismatches": 0,
+        "mutations_checked": 24,
+        "valid_checked": 24
+      },
+      {
+        "core_id": "ast_boolean",
+        "mismatches": 0,
+        "mutations_checked": 24,
+        "valid_checked": 24
+      },
+      {
+        "core_id": "bbh_boolean",
+        "mismatches": 0,
+        "mutations_checked": 24,
+        "valid_checked": 24
+      },
+      {
+        "core_id": "calendar_arith",
+        "mismatches": 0,
+        "mutations_checked": 24,
+        "valid_checked": 24
+      }
+    ],
+    "valid_certified_all_modes": 240,
+    "valid_checked": 240
+  },
+  "declarative_cores": [
+    "ast_boolean",
+    "bbh_boolean",
+    "calendar_arith",
+    "cidr_arith",
+    "date_arith",
+    "json_query",
+    "py_ast_eval",
+    "regex_extract",
+    "sql_query",
+    "unit_convert"
+  ],
+  "describe": {
+    "cards_ok": true,
+    "format": "organforge-capability-card-v1",
+    "n_cores": 13,
+    "n_tools": 4
+  },
+  "dual_abstention": {
+    "declarative_error_dual": {
+      "abstains": true,
+      "answer": "",
+      "reason": "dual_mode_disagreement",
+      "status": "abstain"
+    },
+    "forced": [
+      {
+        "all_abstain": true,
+        "core_id": "unit_convert",
+        "outcomes": {
+          "declarative": {
+            "reason": "dual_core_disagreement",
+            "status": "abstain"
+          },
+          "dual": {
+            "reason": "dual_mode_rejected",
+            "status": "abstain"
+          },
+          "incumbent": {
+            "reason": "dual_core_disagreement",
+            "status": "abstain"
+          }
+        }
+      },
+      {
+        "all_abstain": true,
+        "core_id": "date_arith",
+        "outcomes": {
+          "declarative": {
+            "reason": "dual_core_disagreement",
+            "status": "abstain"
+          },
+          "dual": {
+            "reason": "dual_mode_rejected",
+            "status": "abstain"
+          },
+          "incumbent": {
+            "reason": "dual_core_disagreement",
+            "status": "abstain"
+          }
+        }
+      },
+      {
+        "all_abstain": true,
+        "core_id": "json_query",
+        "outcomes": {
+          "declarative": {
+            "reason": "dual_core_disagreement",
+            "status": "abstain"
+          },
+          "dual": {
+            "reason": "dual_mode_rejected",
+            "status": "abstain"
+          },
+          "incumbent": {
+            "reason": "dual_core_disagreement",
+            "status": "abstain"
+          }
+        }
+      },
+      {
+        "all_abstain": true,
+        "core_id": "regex_extract",
+        "outcomes": {
+          "declarative": {
+            "reason": "dual_core_disagreement",
+            "status": "abstain"
+          },
+          "dual": {
+            "reason": "dual_mode_rejected",
+            "status": "abstain"
+          },
+          "incumbent": {
+            "reason": "dual_core_disagreement",
+            "status": "abstain"
+          }
+        }
+      },
+      {
+        "all_abstain": true,
+        "core_id": "py_ast_eval",
+        "outcomes": {
+          "declarative": {
+            "reason": "dual_core_disagreement",
+            "status": "abstain"
+          },
+          "dual": {
+            "reason": "dual_mode_rejected",
+            "status": "abstain"
+          },
+          "incumbent": {
+            "reason": "dual_core_disagreement",
+            "status": "abstain"
+          }
+        }
+      },
+      {
+        "all_abstain": true,
+        "core_id": "cidr_arith",
+        "outcomes": {
+          "declarative": {
+            "reason": "dual_core_disagreement",
+            "status": "abstain"
+          },
+          "dual": {
+            "reason": "dual_mode_rejected",
+            "status": "abstain"
+          },
+          "incumbent": {
+            "reason": "dual_core_disagreement",
+            "status": "abstain"
+          }
+        }
+      },
+      {
+        "all_abstain": true,
+        "core_id": "sql_query",
+        "outcomes": {
+          "declarative": {
+            "reason": "dual_core_disagreement",
+            "status": "abstain"
+          },
+          "dual": {
+            "reason": "dual_mode_rejected",
+            "status": "abstain"
+          },
+          "incumbent": {
+            "reason": "dual_core_disagreement",
+            "status": "abstain"
+          }
+        }
+      },
+      {
+        "all_abstain": true,
+        "core_id": "ast_boolean",
+        "outcomes": {
+          "declarative": {
+            "reason": "dual_core_disagreement",
+            "status": "abstain"
+          },
+          "dual": {
+            "reason": "dual_mode_rejected",
+            "status": "abstain"
+          },
+          "incumbent": {
+            "reason": "dual_core_disagreement",
+            "status": "abstain"
+          }
+        }
+      },
+      {
+        "all_abstain": true,
+        "core_id": "bbh_boolean",
+        "outcomes": {
+          "declarative": {
+            "reason": "dual_core_disagreement",
+            "status": "abstain"
+          },
+          "dual": {
+            "reason": "dual_mode_rejected",
+            "status": "abstain"
+          },
+          "incumbent": {
+            "reason": "dual_core_disagreement",
+            "status": "abstain"
+          }
+        }
+      },
+      {
+        "all_abstain": true,
+        "core_id": "calendar_arith",
+        "outcomes": {
+          "declarative": {
+            "reason": "dual_core_disagreement",
+            "status": "abstain"
+          },
+          "dual": {
+            "reason": "dual_mode_rejected",
+            "status": "abstain"
+          },
+          "incumbent": {
+            "reason": "dual_core_disagreement",
+            "status": "abstain"
+          }
+        }
+      }
+    ],
+    "forced_all_abstain": true,
+    "tampered_spec": {
+      "core_id": "unit_convert",
+      "declarative": {
+        "answer": "",
+        "execution_path": "declarative",
+        "reason": "dual_core_disagreement",
+        "status": "abstain"
+      },
+      "dual": {
+        "answer": "",
+        "dual_check": {
+          "agreed": false,
+          "declarative_answer": "0.012427",
+          "declarative_reason": "declarative_core",
+          "incumbent_answer": "6.213712",
+          "incumbent_reason": "exact_core",
+          "reason": "dual_mode_disagreement"
+        },
+        "execution_path": "dual",
+        "reason": "dual_mode_disagreement",
+        "status": "abstain"
+      },
+      "no_fallback": true,
+      "prompt": "unit_convert value=10 from=km to=mi"
+    }
+  },
+  "format": "organforge-t10-unified-core-runtime-v1",
+  "invariants": {
+    "all_declarative_specs_bound_by_digest": true,
+    "all_declarative_specs_valid_and_safe": true,
+    "cli_describe_cards_ok": true,
+    "cli_execute_parity": true,
+    "cli_pipeline_parity_ok": true,
+    "cli_serve_standalone_verify_ok": true,
+    "cli_solve_envelope_ok": true,
+    "dual_declarative_error_abstains": true,
+    "dual_forced_disagreement_all_abstain": true,
+    "dual_tampered_spec_disagreement_no_fallback": true,
+    "existing_core_specs_digest_unchanged": true,
+    "golden_corpus_valid_receipts_verify": true,
+    "legacy_manifests_unchanged_and_verify": true,
+    "legacy_receipt_without_optional_fields_verifies": true,
+    "malicious_specs_all_rejected": true,
+    "manifest_invalid_mode_rejected": true,
+    "manifest_missing_spec_mode_rejected": true,
+    "pre_manifest_integrity_ok": true,
+    "service_pipeline_offline_parity": true,
+    "source_manifest_still_verifies": true,
+    "spec_digest_mismatch_rejected": true,
+    "workspace_db_offline_verify": true,
+    "zero_certification_mode_mismatches": true,
+    "zero_mode_solver_mismatches": true
+  },
+  "legacy": {
+    "existing_core_specs_digest_unchanged": true,
+    "golden_corpus": {
+      "failures": [],
+      "n_valid": 50,
+      "ok": true,
+      "verified": 50
+    },
+    "legacy_receipt_without_optional_fields": true,
+    "manifests": {
+      "n": 20,
+      "ok": true,
+      "rows": [
+        {
+          "ok": true,
+          "path": "artifacts/todo9/t9_11_expanded_cores/control_program_manifest.json"
+        },
+        {
+          "ok": true,
+          "path": "artifacts/todo9/t9_16_ops_cores/control_program_manifest.json"
+        },
+        {
+          "ok": true,
+          "path": "artifacts/todo9/t9_17_pipeline_planner/control_program_manifest.json"
+        },
+        {
+          "ok": true,
+          "path": "artifacts/todo9/t9_18_paraphrase_robustness/control_program_manifest.json"
+        },
+        {
+          "ok": true,
+          "path": "artifacts/todo9/t9_20_multi_host_agreement/control_program_manifest.json"
+        },
+        {
+          "ok": true,
+          "path": "artifacts/todo9/t9_22_risk_coverage/control_program_manifest.json"
+        },
+        {
+          "ok": true,
+          "path": "artifacts/todo9/t9_25_noisy_selector/control_program_manifest.json"
+        },
+        {
+          "ok": true,
+          "path": "artifacts/todo9/t9_26_declarative_core/control_program_manifest.json"
+        },
+        {
+          "ok": true,
+          "path": "artifacts/todo9/t9_27_declarative_expansion/control_program_manifest.json"
+        },
+        {
+          "ok": true,
+          "path": "artifacts/todo9/t9_28_declarative_json_expansion/control_program_manifest.json"
+        },
+        {
+          "ok": true,
+          "path": "artifacts/todo9/t9_29_declarative_regex_expansion/control_program_manifest.json"
+        },
+        {
+          "ok": true,
+          "path": "artifacts/todo9/t9_30_declarative_ast_expansion/control_program_manifest.json"
+        },
+        {
+          "ok": true,
+          "path": "artifacts/todo9/t9_31_declarative_cidr_expansion/control_program_manifest.json"
+        },
+        {
+          "ok": true,
+          "path": "artifacts/todo9/t9_32_declarative_sql_expansion/control_program_manifest.json"
+        },
+        {
+          "ok": true,
+          "path": "artifacts/todo9/t9_33_branching_pipelines/control_program_manifest.json"
+        },
+        {
+          "ok": true,
+          "path": "artifacts/todo9/t9_34_declarative_boolean_expansion/control_program_manifest.json"
+        },
+        {
+          "ok": true,
+          "path": "artifacts/todo9/t9_35_declarative_calendar_core/control_program_manifest.json"
+        },
+        {
+          "ok": true,
+          "path": "artifacts/todo9/t9_5_cpr/control_program_manifest.json"
+        },
+        {
+          "ok": true,
+          "path": "artifacts/todo9/t9_6_program_portability/control_program_manifest.json"
+        },
+        {
+          "ok": true,
+          "path": "artifacts/todo9/t9_9_selector_robustness/control_program_manifest.json"
+        }
+      ]
+    }
+  },
+  "manifest": {
+    "core_refs": [
+      "z8_ledger",
+      "z4_kv_arith",
+      "ast_boolean",
+      "bbh_boolean",
+      "gsm8k_arith",
+      "unit_convert",
+      "date_arith",
+      "json_query",
+      "py_ast_eval",
+      "regex_extract",
+      "sql_query",
+      "cidr_arith",
+      "calendar_arith"
+    ],
+    "core_specs_sha256": "6a238ccaa3a27881ebb15b6c4677037a88ddff4761b24b259e7159e4a66bac45",
+    "execution_modes": {
+      "ast_boolean": "incumbent",
+      "bbh_boolean": "dual",
+      "calendar_arith": "incumbent",
+      "cidr_arith": "dual",
+      "date_arith": "declarative",
+      "gsm8k_arith": "incumbent",
+      "json_query": "dual",
+      "py_ast_eval": "declarative",
+      "regex_extract": "incumbent",
+      "sql_query": "incumbent",
+      "unit_convert": "incumbent",
+      "z4_kv_arith": "incumbent",
+      "z8_ledger": "incumbent"
+    },
+    "final_integrity": {
+      "checks": {
+        "authorized_pipelines": true,
+        "core_refs_nonempty": true,
+        "core_specs": true,
+        "declarative_cores": true,
+        "evidence:prereg": true,
+        "evidence:receipt": true,
+        "evidence:workspace": true,
+        "execution_modes": true,
+        "gate_frozen": true,
+        "prereg_hash": true,
+        "schema": true,
+        "selector_map": true
+      },
+      "hashes": {
+        "evidence:prereg": "4aae81dad0b1f71be74db92983d14c8611d053f168dde48938e55a9552623e29",
+        "evidence:receipt": "bacf21b56508ec4a80a6eae3cdc21b5a7e2a7d35a63cb3e59826d7ec536a2052",
+        "evidence:workspace": "19fadced244333bbf63881713f636936acf3158cd8586eb069d5f9cff1d33dda"
+      },
+      "manifest_sha256": "900b4768380748d2cb0a24ae3cc5c1ab69a834b8eaaeb50924987571e41bd450",
+      "ok": true,
+      "program_digest": "891f51e50b9a8b068ed95fe6ad5b4d8e0567451ed4255a8442861badb9cc8863"
+    },
+    "mode_validation": {
+      "invalid_mode_rejected": true,
+      "missing_spec_rejected": true
+    },
+    "pre_integrity": {
+      "checks": {
+        "authorized_pipelines": true,
+        "core_refs_nonempty": true,
+        "core_specs": true,
+        "declarative_cores": true,
+        "execution_modes": true,
+        "gate_frozen": true,
+        "prereg_hash": true,
+        "schema": true,
+        "selector_map": true
+      },
+      "hashes": {},
+      "manifest_sha256": "9113134506ce2a1e11a3e8a4092c312fcd646a45f5acb883c33e197f1ab69f8b",
+      "ok": true,
+      "program_digest": "891f51e50b9a8b068ed95fe6ad5b4d8e0567451ed4255a8442861badb9cc8863"
+    },
+    "program_digest": "891f51e50b9a8b068ed95fe6ad5b4d8e0567451ed4255a8442861badb9cc8863",
+    "program_id": "organforge-cpr-v10-unified-runtime"
+  },
+  "mode_equivalence": {
+    "mismatch_examples": [],
+    "mismatches": 0,
+    "rows": [
+      {
+        "core_id": "unit_convert",
+        "mismatches": 0,
+        "n_prompts": 4492,
+        "prompts_by_category": {
+          "generated": 1000,
+          "malformed": 24,
+          "systematic": 3468
+        },
+        "solved_by_category": {
+          "generated": 1000,
+          "malformed": 8,
+          "systematic": 1260
+        },
+        "spec_sha256": "e475683b7750d22c9f20dd33145f54772a37e5486d6b551eb08ed0fe79ec2bba"
+      },
+      {
+        "core_id": "date_arith",
+        "mismatches": 0,
+        "n_prompts": 1183,
+        "prompts_by_category": {
+          "generated": 1000,
+          "malformed": 29,
+          "systematic": 154
+        },
+        "solved_by_category": {
+          "generated": 1000,
+          "malformed": 5,
+          "systematic": 154
+        },
+        "spec_sha256": "86a00d14c8da75f136a362827a0c87d69ab1df3305572535b03594fabf84104a"
+      },
+      {
+        "core_id": "json_query",
+        "mismatches": 0,
+        "n_prompts": 1144,
+        "prompts_by_category": {
+          "generated": 1000,
+          "malformed": 28,
+          "systematic": 116
+        },
+        "solved_by_category": {
+          "generated": 1000,
+          "malformed": 5,
+          "systematic": 22
+        },
+        "spec_sha256": "1ee4f9c58239a7457d1ef30e451fc8590cc8220fc9b990ee8207cda4255ce47f"
+      },
+      {
+        "core_id": "regex_extract",
+        "mismatches": 0,
+        "n_prompts": 1062,
+        "prompts_by_category": {
+          "generated": 1000,
+          "malformed": 30,
+          "systematic": 32
+        },
+        "solved_by_category": {
+          "generated": 1000,
+          "malformed": 22,
+          "systematic": 31
+        },
+        "spec_sha256": "baf806c608126841ea8c44102a4bac4cbbabb4ec15cd92c1f4f1b676fb42e765"
+      },
+      {
+        "core_id": "py_ast_eval",
+        "mismatches": 0,
+        "n_prompts": 1061,
+        "prompts_by_category": {
+          "generated": 1000,
+          "malformed": 29,
+          "systematic": 32
+        },
+        "solved_by_category": {
+          "generated": 1000,
+          "malformed": 3,
+          "systematic": 29
+        },
+        "spec_sha256": "56d2504433427bd4331dea4833901962aa11239c9b196372f2030b0f7a8bd251"
+      },
+      {
+        "core_id": "cidr_arith",
+        "mismatches": 0,
+        "n_prompts": 1070,
+        "prompts_by_category": {
+          "generated": 1000,
+          "malformed": 33,
+          "systematic": 37
+        },
+        "solved_by_category": {
+          "generated": 1000,
+          "malformed": 0,
+          "systematic": 37
+        },
+        "spec_sha256": "d39af74e908489f678d50fae3b689fffde13f6b2c98b9141a62c2c283d1b0444"
+      },
+      {
+        "core_id": "sql_query",
+        "mismatches": 0,
+        "n_prompts": 1047,
+        "prompts_by_category": {
+          "generated": 1000,
+          "malformed": 23,
+          "systematic": 24
+        },
+        "solved_by_category": {
+          "generated": 1000,
+          "malformed": 0,
+          "systematic": 24
+        },
+        "spec_sha256": "4d45d98e8b8ab15e3774ab34a16350dd8ff0818b59ba68898fb40ef4f6d3c37c"
+      },
+      {
+        "core_id": "ast_boolean",
+        "mismatches": 0,
+        "n_prompts": 652,
+        "prompts_by_category": {
+          "generated": 500,
+          "malformed": 14,
+          "systematic": 138
+        },
+        "solved_by_category": {
+          "generated": 500,
+          "malformed": 1,
+          "systematic": 138
+        },
+        "spec_sha256": "ac44243ad8229d04e4f660a955ff516e9e608e56581d53833cc7ccb9e2622bfa"
+      },
+      {
+        "core_id": "bbh_boolean",
+        "mismatches": 0,
+        "n_prompts": 562,
+        "prompts_by_category": {
+          "generated": 500,
+          "malformed": 18,
+          "systematic": 44
+        },
+        "solved_by_category": {
+          "generated": 500,
+          "malformed": 2,
+          "systematic": 44
+        },
+        "spec_sha256": "1a37870ff5b666e6fe70806456b3e76189b756b800c6b8adafceea43aad51674"
+      },
+      {
+        "core_id": "calendar_arith",
+        "mismatches": 0,
+        "n_prompts": 1114,
+        "prompts_by_category": {
+          "generated": 1050,
+          "malformed": 30,
+          "systematic": 34
+        },
+        "solved_by_category": {
+          "generated": 1050,
+          "malformed": 0,
+          "systematic": 34
+        },
+        "spec_sha256": "d12986219e91ca0e6456b9dcf1efa068060b9051b2130ec71dc9627994958092"
+      }
+    ],
+    "total_prompts": 13387
+  },
+  "modes": [
+    "incumbent",
+    "declarative",
+    "dual"
+  ],
+  "parity": {
+    "cli_describe_ok": true,
+    "cli_execute": [
+      {
+        "answer": "0",
+        "core_id": "unit_convert",
+        "execution_path": "incumbent",
+        "ok": true,
+        "rc": 0
+      },
+      {
+        "answer": "2020-01-01",
+        "core_id": "date_arith",
+        "execution_path": "declarative",
+        "ok": true,
+        "rc": 0
+      },
+      {
+        "answer": "{\"beta\":[1,{\"gamma\":2}]}",
+        "core_id": "json_query",
+        "execution_path": "dual",
+        "ok": true,
+        "rc": 0
+      },
+      {
+        "answer": "-42,7",
+        "core_id": "regex_extract",
+        "execution_path": "incumbent",
+        "ok": true,
+        "rc": 0
+      },
+      {
+        "answer": "3",
+        "core_id": "py_ast_eval",
+        "execution_path": "declarative",
+        "ok": true,
+        "rc": 0
+      },
+      {
+        "answer": "192.168.1.0",
+        "core_id": "cidr_arith",
+        "execution_path": "dual",
+        "ok": true,
+        "rc": 0
+      },
+      {
+        "answer": "[[\"Cara\",150],[\"Alice\",120],[\"Bob\",100]]",
+        "core_id": "sql_query",
+        "execution_path": "incumbent",
+        "ok": true,
+        "rc": 0
+      },
+      {
+        "answer": "False",
+        "core_id": "ast_boolean",
+        "execution_path": "incumbent",
+        "ok": true,
+        "rc": 0
+      },
+      {
+        "answer": "False",
+        "core_id": "bbh_boolean",
+        "execution_path": "dual",
+        "ok": true,
+        "rc": 0
+      },
+      {
+        "answer": "Saturday",
+        "core_id": "calendar_arith",
+        "execution_path": "incumbent",
+        "ok": true,
+        "rc": 0
+      }
+    ],
+    "cli_execute_ok": true,
+    "cli_pipeline_answer": "13.427424",
+    "cli_pipeline_ok": true,
+    "cli_serve_ok": true,
+    "cli_serve_standalone": {
+      "certificate": {
+        "answer": "Saturday",
+        "certified": true,
+        "core_id": "calendar_arith",
+        "core_spec_sha256": "2e03f630e78435ec5d976c20d3c50da81987bd104c85dbeea4644ccf6e997b26",
+        "derivation_sha256": "553e7634a47a06f424f36f3a832fc489c3507a28de76500667da6e2399eecb3a",
+        "n_steps": 0,
+        "reason": "exact_replay_certified",
+        "verifier_ref": "organforge.grounding.exact_calendar_core.certify"
+      },
+      "checks": {
+        "answer": true,
+        "core_spec_hash": true,
+        "derivation": true,
+        "derivation_hash": true,
+        "execution_path": true,
+        "host_fingerprint": true,
+        "program_digest": true,
+        "selector": true
+      },
+      "merkle": {
+        "checks": {
+          "event_hash": true,
+          "format": true,
+          "inclusion": true,
+          "leaf_hash": true,
+          "payload_sha256": true
+        },
+        "reason": "merkle_proof_verified",
+        "verified": true
+      },
+      "reason": "receipt_verified",
+      "verified": true
+    },
+    "cli_solve_ok": true,
+    "library_pipeline_answer": "13.427424",
+    "service_pipeline": [
+      {
+        "core_id": "unit_convert",
+        "has_dual_check": false,
+        "has_execution_path": true,
+        "has_spec_sha256": false,
+        "mode": "incumbent",
+        "offline_verified": true,
+        "ok": true,
+        "pipeline_certified": true,
+        "pipeline_verified": true,
+        "runtime_status": "certified",
+        "service_certified": true
+      },
+      {
+        "core_id": "date_arith",
+        "has_dual_check": false,
+        "has_execution_path": true,
+        "has_spec_sha256": true,
+        "mode": "declarative",
+        "offline_verified": true,
+        "ok": true,
+        "pipeline_certified": true,
+        "pipeline_verified": true,
+        "runtime_status": "certified",
+        "service_certified": true
+      },
+      {
+        "core_id": "json_query",
+        "has_dual_check": true,
+        "has_execution_path": true,
+        "has_spec_sha256": true,
+        "mode": "dual",
+        "offline_verified": true,
+        "ok": true,
+        "pipeline_certified": true,
+        "pipeline_verified": true,
+        "runtime_status": "certified",
+        "service_certified": true
+      },
+      {
+        "core_id": "regex_extract",
+        "has_dual_check": false,
+        "has_execution_path": true,
+        "has_spec_sha256": false,
+        "mode": "incumbent",
+        "offline_verified": true,
+        "ok": true,
+        "pipeline_certified": true,
+        "pipeline_verified": true,
+        "runtime_status": "certified",
+        "service_certified": true
+      },
+      {
+        "core_id": "py_ast_eval",
+        "has_dual_check": false,
+        "has_execution_path": true,
+        "has_spec_sha256": true,
+        "mode": "declarative",
+        "offline_verified": true,
+        "ok": true,
+        "pipeline_certified": true,
+        "pipeline_verified": true,
+        "runtime_status": "certified",
+        "service_certified": true
+      },
+      {
+        "core_id": "cidr_arith",
+        "has_dual_check": true,
+        "has_execution_path": true,
+        "has_spec_sha256": true,
+        "mode": "dual",
+        "offline_verified": true,
+        "ok": true,
+        "pipeline_certified": true,
+        "pipeline_verified": true,
+        "runtime_status": "certified",
+        "service_certified": true
+      },
+      {
+        "core_id": "sql_query",
+        "has_dual_check": false,
+        "has_execution_path": true,
+        "has_spec_sha256": false,
+        "mode": "incumbent",
+        "offline_verified": true,
+        "ok": true,
+        "pipeline_certified": true,
+        "pipeline_verified": true,
+        "runtime_status": "certified",
+        "service_certified": true
+      },
+      {
+        "core_id": "ast_boolean",
+        "has_dual_check": false,
+        "has_execution_path": true,
+        "has_spec_sha256": false,
+        "mode": "incumbent",
+        "offline_verified": true,
+        "ok": true,
+        "pipeline_certified": true,
+        "pipeline_verified": true,
+        "runtime_status": "certified",
+        "service_certified": true
+      },
+      {
+        "core_id": "bbh_boolean",
+        "has_dual_check": true,
+        "has_execution_path": true,
+        "has_spec_sha256": true,
+        "mode": "dual",
+        "offline_verified": true,
+        "ok": true,
+        "pipeline_certified": true,
+        "pipeline_verified": true,
+        "runtime_status": "certified",
+        "service_certified": true
+      },
+      {
+        "core_id": "calendar_arith",
+        "has_dual_check": false,
+        "has_execution_path": true,
+        "has_spec_sha256": false,
+        "mode": "incumbent",
+        "offline_verified": true,
+        "ok": true,
+        "pipeline_certified": true,
+        "pipeline_verified": true,
+        "runtime_status": "certified",
+        "service_certified": true
+      }
+    ],
+    "service_pipeline_ok": true,
+    "workspace_db_cli_verify": true,
+    "wrong_certified": 0
+  },
+  "receipt_sha256": "18393dbed973018895ebb868bc8e856f0caf7caa44d9087d8a8c7a73860b806a",
+  "security": {
+    "digest_mismatch_rejected": true,
+    "escapes": [],
+    "malicious_specs_n": 100,
+    "runtime_rejected": 100,
+    "validator_rejected": 100
+  },
+  "spec_digests": {
+    "ast_boolean": "ac44243ad8229d04e4f660a955ff516e9e608e56581d53833cc7ccb9e2622bfa",
+    "bbh_boolean": "1a37870ff5b666e6fe70806456b3e76189b756b800c6b8adafceea43aad51674",
+    "calendar_arith": "d12986219e91ca0e6456b9dcf1efa068060b9051b2130ec71dc9627994958092",
+    "cidr_arith": "d39af74e908489f678d50fae3b689fffde13f6b2c98b9141a62c2c283d1b0444",
+    "date_arith": "86a00d14c8da75f136a362827a0c87d69ab1df3305572535b03594fabf84104a",
+    "json_query": "1ee4f9c58239a7457d1ef30e451fc8590cc8220fc9b990ee8207cda4255ce47f",
+    "py_ast_eval": "56d2504433427bd4331dea4833901962aa11239c9b196372f2030b0f7a8bd251",
+    "regex_extract": "baf806c608126841ea8c44102a4bac4cbbabb4ec15cd92c1f4f1b676fb42e765",
+    "sql_query": "4d45d98e8b8ab15e3774ab34a16350dd8ff0818b59ba68898fb40ef4f6d3c37c",
+    "unit_convert": "e475683b7750d22c9f20dd33145f54772a37e5486d6b551eb08ed0fe79ec2bba"
+  },
+  "spec_validation": {
+    "ast_boolean": {
+      "safe": true,
+      "valid": true
+    },
+    "bbh_boolean": {
+      "safe": true,
+      "valid": true
+    },
+    "calendar_arith": {
+      "safe": true,
+      "valid": true
+    },
+    "cidr_arith": {
+      "safe": true,
+      "valid": true
+    },
+    "date_arith": {
+      "safe": true,
+      "valid": true
+    },
+    "json_query": {
+      "safe": true,
+      "valid": true
+    },
+    "py_ast_eval": {
+      "safe": true,
+      "valid": true
+    },
+    "regex_extract": {
+      "safe": true,
+      "valid": true
+    },
+    "sql_query": {
+      "safe": true,
+      "valid": true
+    },
+    "unit_convert": {
+      "safe": true,
+      "valid": true
+    }
+  },
+  "verdict": "PASS",
+  "wall_time_s": 80.747
+}

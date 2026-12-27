@@ -239,6 +239,51 @@ def _cmd_execute(a: argparse.Namespace) -> int:
             print(f"capability execute: no exact-core verifier for {core_id!r}",
                   file=sys.stderr)
             return 1
+        if isinstance(m, ControlProgramManifest):
+            from organforge.capability.runtime import CoreRuntime
+
+            runtime = CoreRuntime(m)
+            env = runtime.solve(
+                a.prompt, core_id=core_id, derivation=a.derivation,
+                expected=a.expected, mode=getattr(a, "mode", None),
+            )
+            verified = env["status"] == "certified"
+            if env.get("receipt") is not None:
+                receipt = dict(env["receipt"])
+            else:
+                receipt = {
+                    "capability_id": manifest_id,
+                    "core": core_id,
+                    "core_id": core_id,
+                    "selector_token": CORE_SPECS[core_id]["selector"],
+                    "core_spec_sha256": core_spec_digest(core_id),
+                    "derivation_sha256": sha256_canonical(a.derivation),
+                    "host_fingerprint": host_fp,
+                    "manifest_sha256": program_digest,
+                    "program_digest": program_digest,
+                    "expected": a.expected,
+                    "answer": "",
+                    "certified": False,
+                    "reason": env.get("reason", "not_certified"),
+                    "execution_path": env.get("execution_path", "incumbent"),
+                    "extracted_answer": "",
+                }
+                if env.get("spec_sha256"):
+                    receipt["spec_sha256"] = env["spec_sha256"]
+                if env.get("dual_check") is not None:
+                    receipt["dual_check"] = env["dual_check"]
+                receipt["receipt_sha256"] = sha256_canonical(receipt)
+            receipt["program_core_specs_sha256"] = m.verifier.get("core_specs_sha256", "")
+            receipt["extracted_answer"] = (
+                extract_answer(core_id, a.derivation)
+                if verified and core_id in ("z8_ledger", "z4_kv_arith", "ast_boolean")
+                else (env["answer"] if verified else "")
+            )
+            if a.receipt_out:
+                _seal_receipt_bundle(Path(a.receipt_out), receipt, verified)
+                receipt["receipt_bundle"] = str(a.receipt_out)
+            print(json.dumps(receipt, indent=2, sort_keys=True))
+            return 0 if verified else 1
         expected = (
             a.expected if a.expected is not None
             else _exact_core(core_id)(a.prompt)["answer"]
@@ -298,6 +343,33 @@ def _cmd_execute(a: argparse.Namespace) -> int:
     return 0 if (core is not None and receipt.get("verified")) else 1
 
 
+def _cmd_solve(a: argparse.Namespace) -> int:
+    from organforge.capability.runtime import CoreRuntime
+
+    m = _load_manifest(a.manifest)
+    if not isinstance(m, ControlProgramManifest):
+        print("capability solve: requires a v10 control-program manifest", file=sys.stderr)
+        return 1
+    core_id = a.core or m.selector_tokens.get(a.selector)
+    if not core_id:
+        print("capability solve: --core or --selector is required", file=sys.stderr)
+        return 1
+    env = CoreRuntime(m).solve(
+        a.prompt, core_id=core_id, derivation=a.derivation,
+        expected=a.expected, mode=a.mode,
+    )
+    print(json.dumps(env, indent=2, sort_keys=True))
+    return 0 if env["status"] == "certified" else 1
+
+
+def _cmd_describe(a: argparse.Namespace) -> int:
+    from organforge.capability.runtime import describe_capabilities
+
+    m = _load_manifest(a.manifest)
+    print(json.dumps(describe_capabilities(m), indent=2, sort_keys=True))
+    return 0
+
+
 def _cmd_serve(a: argparse.Namespace) -> int:
     from organforge.capability.signing import (
         load_public_key, load_signature, verify_manifest_signature,
@@ -336,6 +408,7 @@ def _cmd_serve(a: argparse.Namespace) -> int:
                 host_fingerprint=next(iter(m.host_fingerprints.values()), ""),
                 signature=signature_doc, public_key=public_key,
                 require_signature=a.require_signature,
+                execution_mode=getattr(a, "mode", None),
             )
         except PermissionError as exc:
             print(f"capability serve: {exc}", file=sys.stderr)
@@ -567,8 +640,22 @@ def _cli_capability(argv: list[str]) -> int:
     p.add_argument("--core", help="exact core id for v10 control-program manifests")
     p.add_argument("--selector", help="one-token selector for v10 control-program manifests")
     p.add_argument("--expected", help="trusted expected answer for gold-derivation cores")
+    p.add_argument("--mode", choices=["incumbent", "declarative", "dual"],
+                   help="override manifest execution mode")
     p.add_argument("--receipt-out", help="seal an offline-verifiable run.db receipt")
     p.set_defaults(fn=_cmd_execute)
+    p = sub.add_parser("solve")
+    _manifest_arg(p)
+    p.add_argument("--prompt", required=True)
+    p.add_argument("--core")
+    p.add_argument("--selector")
+    p.add_argument("--derivation")
+    p.add_argument("--expected")
+    p.add_argument("--mode", choices=["incumbent", "declarative", "dual"])
+    p.set_defaults(fn=_cmd_solve)
+    p = sub.add_parser("describe")
+    _manifest_arg(p)
+    p.set_defaults(fn=_cmd_describe)
     p = sub.add_parser("serve")
     _manifest_arg(p)
     p.add_argument("--prompt", required=True)
@@ -582,6 +669,8 @@ def _cli_capability(argv: list[str]) -> int:
     p.add_argument("--public-key", help="pinned Ed25519 public key PEM for signature verification")
     p.add_argument("--require-signature", action="store_true",
                    help="refuse unsigned manifests when serving")
+    p.add_argument("--mode", choices=["incumbent", "declarative", "dual"],
+                   help="override manifest execution mode")
     p.set_defaults(fn=_cmd_serve)
     p = sub.add_parser("pipeline")
     _manifest_arg(p)

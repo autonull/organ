@@ -25,6 +25,7 @@ from organforge.grounding.t9_verifier import certify as certify_curriculum
 
 ABSTAIN_TOKEN = "Q"
 ABSTAIN_CORE = "QUIET_HOST"
+VALID_EXECUTION_MODES = ("incumbent", "declarative", "dual")
 _EXACT_ERRORS = (ValueError, KeyError, IndexError, SyntaxError, TypeError, ArithmeticError)
 
 CORE_SPECS: dict[str, dict[str, Any]] = {
@@ -303,10 +304,35 @@ def certify_core(
     }
 
 
+def validate_execution_metadata(
+    record: dict[str, Any], *, expected_spec_sha256: str | None = None
+) -> dict[str, bool]:
+    """Validate optional execution metadata without breaking legacy receipts."""
+    checks: dict[str, bool] = {}
+    if "execution_path" in record:
+        checks["execution_path"] = record.get("execution_path") in VALID_EXECUTION_MODES
+    if "spec_sha256" in record:
+        value = record.get("spec_sha256")
+        format_ok = bool(
+            isinstance(value, str) and len(value) == 64
+            and all(ch in "0123456789abcdef" for ch in value)
+        )
+        checks["spec_sha256_format"] = format_ok
+        if expected_spec_sha256 is not None:
+            checks["spec_sha256"] = format_ok and value == expected_spec_sha256
+    if "dual_check" in record:
+        dual = record.get("dual_check")
+        checks["dual_check"] = bool(
+            isinstance(dual, dict) and dual.get("agreed") is True
+        )
+    return checks
+
+
 def verify_delegation_receipt(receipt: dict[str, Any], *, prompt: str,
                               derivation: str, expected: str | None = None,
                               program_digest: str | None = None,
-                              host_fingerprint: str | None = None) -> dict[str, Any]:
+                              host_fingerprint: str | None = None,
+                              expected_spec_sha256: str | None = None) -> dict[str, Any]:
     """Offline-verify a delegation receipt, including semantic tamper checks."""
     core_id = str(receipt.get("core_id", ""))
     checks: dict[str, bool] = {}
@@ -318,6 +344,9 @@ def verify_delegation_receipt(receipt: dict[str, Any], *, prompt: str,
     checks["derivation_hash"] = receipt.get("derivation_sha256") == sha256_canonical(derivation)
     checks["selector"] = receipt.get("selector_token") == CORE_SPECS[core_id]["selector"]
     checks["answer"] = str(receipt.get("answer", "")) == str(cert.get("answer", "")) and bool(cert["certified"])
+    checks.update(validate_execution_metadata(
+        receipt, expected_spec_sha256=expected_spec_sha256
+    ))
     if program_digest is not None:
         checks["program_digest"] = receipt.get("program_digest") == program_digest
     if host_fingerprint is not None:
@@ -333,6 +362,7 @@ def verify_delegation_receipt(receipt: dict[str, Any], *, prompt: str,
 
 __all__ = [
     "ABSTAIN_CORE", "ABSTAIN_TOKEN", "CORE_SPECS", "SELECTOR_TO_CORE",
-    "certify_core", "core_spec_digest", "core_specs_digest", "exact_answer",
-    "exact_derivation", "sha256_canonical", "verify_delegation_receipt",
+    "VALID_EXECUTION_MODES", "certify_core", "core_spec_digest",
+    "core_specs_digest", "exact_answer", "exact_derivation", "sha256_canonical",
+    "validate_execution_metadata", "verify_delegation_receipt",
 ]

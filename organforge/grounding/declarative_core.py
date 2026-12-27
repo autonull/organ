@@ -2200,13 +2200,35 @@ def calendar_arith_declarative_spec() -> dict[str, Any]:
     }
 
 
+DECLARATIVE_SPEC_FACTORIES = {
+    "unit_convert": unit_convert_declarative_spec,
+    "date_arith": date_arith_declarative_spec,
+    "json_query": json_query_declarative_spec,
+    "regex_extract": regex_extract_declarative_spec,
+    "py_ast_eval": py_ast_eval_declarative_spec,
+    "cidr_arith": cidr_arith_declarative_spec,
+    "sql_query": sql_query_declarative_spec,
+    "ast_boolean": ast_boolean_declarative_spec,
+    "bbh_boolean": bbh_boolean_declarative_spec,
+    "calendar_arith": calendar_arith_declarative_spec,
+}
+
+
+def default_declarative_spec(core_id: str) -> dict[str, Any]:
+    factory = DECLARATIVE_SPEC_FACTORIES.get(core_id)
+    if factory is None:
+        raise ValueError(f"no declarative spec for core: {core_id!r}")
+    return factory()
+
+
 __all__ = [
-    "FORMAT", "DslRuntimeError", "ast_boolean_declarative_spec",
-    "bbh_boolean_declarative_spec", "calendar_arith_declarative_spec",
-    "cidr_arith_declarative_spec",
+    "DECLARATIVE_SPEC_FACTORIES", "FORMAT", "DslRuntimeError",
+    "ast_boolean_declarative_spec", "bbh_boolean_declarative_spec",
+    "calendar_arith_declarative_spec", "cidr_arith_declarative_spec",
     "date_arith_declarative_spec", "declarative_certify",
-    "declarative_spec_digest", "execute_declarative_core",
-    "json_query_declarative_spec", "py_ast_eval_declarative_spec",
-    "regex_extract_declarative_spec", "sql_query_declarative_spec",
-    "unit_convert_declarative_spec", "validate_declarative_spec",
+    "declarative_spec_digest", "default_declarative_spec",
+    "execute_declarative_core", "json_query_declarative_spec",
+    "py_ast_eval_declarative_spec", "regex_extract_declarative_spec",
+    "sql_query_declarative_spec", "unit_convert_declarative_spec",
+    "validate_declarative_spec",
 ]

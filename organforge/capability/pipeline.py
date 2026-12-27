@@ -13,7 +13,7 @@ import re
 from typing import Any
 
 from organforge.grounding.cpr import (
-    CORE_SPECS, certify_core, exact_answer, exact_derivation, sha256_canonical,
+    CORE_SPECS, certify_core, sha256_canonical, validate_execution_metadata,
 )
 
 DEFAULT_AUTHORIZED_PIPELINES: dict[str, dict[str, Any]] = {
@@ -279,7 +279,7 @@ def execute_pipeline(
     records: list[dict[str, Any]] = []
     prev: str | None = None
     for i, step in enumerate(steps):
-        record, reason = _execute_step(step, prev, i)
+        record, reason = _execute_step(program, step, prev, i)
         if reason is not None:
             return _failed(program, pdig, hfp, records, reason)
         records.append(record)
@@ -302,8 +302,10 @@ def execute_pipeline(
 
 
 def _execute_step(
-    step: dict[str, Any], prev: str | None, index: int
+    program: Any, step: dict[str, Any], prev: str | None, index: int
 ) -> tuple[dict[str, Any] | None, str | None]:
+    from organforge.capability.runtime import CoreRuntime
+
     core_id = str(step["core"])
     if core_id not in CORE_SPECS:
         return None, f"unknown_core:{core_id}"
@@ -311,31 +313,43 @@ def _execute_step(
     prompt = template.replace("{prev}", prev) if prev is not None else template
     gold = step.get("expected")
     derivation = step.get("derivation")
-    try:
-        expected = gold or exact_answer(
-            core_id, prompt, derivation=derivation, gold_answer=gold
-        )
-        if derivation is None:
-            derivation = exact_derivation(
-                core_id, prompt, derivation=None, gold_answer=expected
-            )
-        cert = certify_core(core_id, prompt, derivation, str(expected))
-    except (ValueError, KeyError, IndexError, SyntaxError, TypeError, ArithmeticError) as exc:
-        return None, f"step_error:{type(exc).__name__}"
-    if not cert["certified"]:
-        return None, f"step_{index}_not_certified:{cert['reason']}"
-    return {
+    runtime = CoreRuntime(program)
+    mode = runtime.mode_for(core_id)
+    env = runtime.solve(
+        prompt, core_id=core_id,
+        derivation=derivation if isinstance(derivation, str) else None,
+        expected=str(gold) if gold is not None else None,
+        mode=mode,
+    )
+    if env["status"] != "certified":
+        reason = str(env.get("reason", "not_certified"))
+        if (env["status"] == "error" or reason.startswith("exact_core_error")
+                or reason.startswith("declarative_error")
+                or reason in {"missing_gold_answer", "unknown_core"}):
+            return None, f"step_error:{reason}"
+        return None, f"step_{index}_not_certified:{reason}"
+    cert = env
+    final_derivation = str(env["derivation"])
+    record: dict[str, Any] = {
         "index": index,
         "core": core_id,
         "selector": CORE_SPECS[core_id]["selector"],
         "prompt": prompt,
-        "derivation": derivation,
-        "derivation_sha256": sha256_canonical(derivation),
+        "derivation": final_derivation,
+        "derivation_sha256": sha256_canonical(final_derivation),
         "core_spec_sha256": cert["core_spec_sha256"],
-        "expected": str(expected),
+        "expected": str(env.get("receipt", {}).get("expected") or env["answer"]),
         "answer": str(cert["answer"]),
         "certified": True,
-    }, None
+    }
+    include_meta = bool(getattr(program, "execution_modes", None))
+    if include_meta or mode != "incumbent":
+        record["execution_path"] = env.get("execution_path", mode)
+    if env.get("spec_sha256"):
+        record["spec_sha256"] = env["spec_sha256"]
+    if env.get("dual_check") is not None:
+        record["dual_check"] = env["dual_check"]
+    return record, None
 
 
 def _failed(program: Any, pdig: str, hfp: str,
@@ -439,6 +453,8 @@ def verify_pipeline_receipt(receipt: dict[str, Any]) -> dict[str, Any]:
         checks[f"step_{i}_answer"] = (
             str(step.get("answer", "")) == str(cert.get("answer", ""))
         )
+        for meta_key, meta_ok in validate_execution_metadata(step).items():
+            checks[f"step_{i}_{meta_key}"] = meta_ok
         prev = str(step.get("answer", ""))
     if fmt == PIPELINE_RECEIPT_V2 or "chained_derivation" in receipt:
         checks["chained_derivation"] = (
@@ -618,7 +634,7 @@ def _execute_branch_nodes(
                 finally:
                     branch_stack.pop()
             else:
-                record, reason = _execute_step(node, prev, len(records))
+                record, reason = _execute_step(program, node, prev, len(records))
                 if reason is not None:
                     raise _BranchFailure(reason)
                 records.append(record)

@@ -16,7 +16,7 @@ from typing import Any
 
 from organforge.grounding.cpr import (
     ABSTAIN_CORE, ABSTAIN_TOKEN, CORE_SPECS, SELECTOR_TO_CORE,
-    core_specs_digest, sha256_canonical,
+    VALID_EXECUTION_MODES, core_specs_digest, sha256_canonical,
 )
 from organforge.grounding.declarative_core import (
     declarative_spec_digest, validate_declarative_spec,
@@ -59,6 +59,7 @@ class ControlProgramManifest:
     metadata: dict[str, Any] = field(default_factory=dict)
     authorized_pipelines: dict[str, dict[str, Any]] = field(default_factory=dict)
     declarative_cores: dict[str, dict[str, Any]] = field(default_factory=dict)
+    execution_modes: dict[str, str] = field(default_factory=dict)
 
     def portable_core(self) -> dict[str, Any]:
         """Host-independent identity of the program."""
@@ -73,6 +74,8 @@ class ControlProgramManifest:
             core["authorized_pipelines"] = self.authorized_pipelines
         if self.declarative_cores:
             core["declarative_cores"] = self.declarative_cores
+        if self.execution_modes:
+            core["execution_modes"] = self.execution_modes
         return core
 
     def program_digest(self) -> str:
@@ -82,7 +85,10 @@ class ControlProgramManifest:
         return sha256_canonical(self.to_dict())
 
     def to_dict(self) -> dict[str, Any]:
-        return asdict(self)
+        raw = asdict(self)
+        if not raw.get("execution_modes"):
+            raw.pop("execution_modes", None)
+        return raw
 
     def to_json(self, indent: int = 2) -> str:
         return json.dumps(self.to_dict(), sort_keys=True, indent=indent)
@@ -118,6 +124,7 @@ class ControlProgramManifest:
             metadata=dict(raw.get("metadata") or {}),
             authorized_pipelines=dict(raw.get("authorized_pipelines") or {}),
             declarative_cores=dict(raw.get("declarative_cores") or {}),
+            execution_modes=dict(raw.get("execution_modes") or {}),
         )
 
     @classmethod
@@ -185,6 +192,16 @@ class ControlProgramManifest:
             if entry["spec_sha256"] != declarative_spec_digest(spec):
                 declarative_ok = False
         checks["declarative_cores"] = declarative_ok
+        execution_ok = isinstance(self.execution_modes, dict)
+        if execution_ok:
+            for core_id, mode in self.execution_modes.items():
+                if core_id not in CORE_SPECS or core_id not in self.core_refs:
+                    execution_ok = False
+                if mode not in VALID_EXECUTION_MODES:
+                    execution_ok = False
+                if mode in ("declarative", "dual") and core_id not in self.declarative_cores:
+                    execution_ok = False
+        checks["execution_modes"] = execution_ok
         checks["prereg_hash"] = len(self.prereg_sha256) == 64
         checks["schema"] = self.schema_version == SCHEMA_VERSION
         return {
@@ -199,7 +216,8 @@ class ControlProgramManifest:
 def new_control_program(*, program_id: str, core_refs: list[str],
                         prereg_sha256: str,
                         authorized_pipelines: dict[str, dict[str, Any]] | None = None,
-                        declarative_cores: dict[str, dict[str, Any]] | None = None
+                        declarative_cores: dict[str, dict[str, Any]] | None = None,
+                        execution_modes: dict[str, str] | None = None,
                         ) -> ControlProgramManifest:
     pipelines = dict(authorized_pipelines or {})
     selector_tokens = {
@@ -229,6 +247,7 @@ def new_control_program(*, program_id: str, core_refs: list[str],
         receipt_sha256="0" * 64,
         authorized_pipelines=pipelines,
         declarative_cores=dict(declarative_cores or {}),
+        execution_modes=dict(execution_modes or {}),
     )
 
 
