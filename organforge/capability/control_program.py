@@ -18,6 +18,9 @@ from organforge.grounding.cpr import (
     ABSTAIN_CORE, ABSTAIN_TOKEN, CORE_SPECS, SELECTOR_TO_CORE,
     core_specs_digest, sha256_canonical,
 )
+from organforge.grounding.declarative_core import (
+    declarative_spec_digest, validate_declarative_spec,
+)
 
 SCHEMA_VERSION = "v10.1"
 DEFAULT_GATE = {
@@ -54,6 +57,7 @@ class ControlProgramManifest:
     host_fingerprints: dict[str, str] = field(default_factory=dict)
     metadata: dict[str, Any] = field(default_factory=dict)
     authorized_pipelines: dict[str, dict[str, Any]] = field(default_factory=dict)
+    declarative_cores: dict[str, dict[str, Any]] = field(default_factory=dict)
 
     def portable_core(self) -> dict[str, Any]:
         """Host-independent identity of the program."""
@@ -66,6 +70,8 @@ class ControlProgramManifest:
         }
         if self.authorized_pipelines:
             core["authorized_pipelines"] = self.authorized_pipelines
+        if self.declarative_cores:
+            core["declarative_cores"] = self.declarative_cores
         return core
 
     def program_digest(self) -> str:
@@ -110,6 +116,7 @@ class ControlProgramManifest:
             host_fingerprints=dict(raw.get("host_fingerprints") or {}),
             metadata=dict(raw.get("metadata") or {}),
             authorized_pipelines=dict(raw.get("authorized_pipelines") or {}),
+            declarative_cores=dict(raw.get("declarative_cores") or {}),
         )
 
     @classmethod
@@ -160,6 +167,24 @@ class ControlProgramManifest:
         checks["core_specs"] = (self.verifier.get("core_specs_sha256") == core_specs_digest(self.core_refs))
         checks["core_refs_nonempty"] = len(self.core_refs) >= 4
         checks["gate_frozen"] = all(self.gate.get(k) == v for k, v in DEFAULT_GATE.items())
+        declarative_ok = True
+        for core_id, entry in self.declarative_cores.items():
+            if core_id not in CORE_SPECS or core_id not in self.core_refs:
+                declarative_ok = False
+                continue
+            if not isinstance(entry, dict) or set(entry) != {"spec", "spec_sha256"}:
+                declarative_ok = False
+                continue
+            spec = entry["spec"]
+            if not isinstance(spec, dict) or spec.get("core_id") != core_id:
+                declarative_ok = False
+                continue
+            if not validate_declarative_spec(spec)["valid"]:
+                declarative_ok = False
+                continue
+            if entry["spec_sha256"] != declarative_spec_digest(spec):
+                declarative_ok = False
+        checks["declarative_cores"] = declarative_ok
         checks["prereg_hash"] = len(self.prereg_sha256) == 64
         checks["schema"] = self.schema_version == SCHEMA_VERSION
         return {
@@ -173,7 +198,8 @@ class ControlProgramManifest:
 
 def new_control_program(*, program_id: str, core_refs: list[str],
                         prereg_sha256: str,
-                        authorized_pipelines: dict[str, dict[str, Any]] | None = None
+                        authorized_pipelines: dict[str, dict[str, Any]] | None = None,
+                        declarative_cores: dict[str, dict[str, Any]] | None = None
                         ) -> ControlProgramManifest:
     pipelines = dict(authorized_pipelines or {})
     selector_tokens = {
@@ -202,6 +228,7 @@ def new_control_program(*, program_id: str, core_refs: list[str],
         prereg_sha256=prereg_sha256,
         receipt_sha256="0" * 64,
         authorized_pipelines=pipelines,
+        declarative_cores=dict(declarative_cores or {}),
     )
 
 

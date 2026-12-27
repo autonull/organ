@@ -1,0 +1,477 @@
+{
+  "authorized_pipelines": {},
+  "core_refs": [
+    "z8_ledger",
+    "z4_kv_arith",
+    "ast_boolean",
+    "bbh_boolean",
+    "gsm8k_arith",
+    "unit_convert",
+    "date_arith",
+    "json_query",
+    "py_ast_eval",
+    "regex_extract",
+    "sql_query",
+    "cidr_arith"
+  ],
+  "declarative_cores": {
+    "unit_convert": {
+      "spec": {
+        "core_id": "unit_convert",
+        "format": "organforge-declarative-core-v1",
+        "input": {
+          "field_regex": "([A-Za-z_]+)=([^\\s;]+)",
+          "line": "first"
+        },
+        "program": [
+          {
+            "op": "parse_fields"
+          },
+          {
+            "body": [
+              {
+                "expr": [
+                  "to_decimal",
+                  [
+                    "get",
+                    [
+                      "var",
+                      "fields"
+                    ],
+                    "value"
+                  ]
+                ],
+                "op": "let",
+                "var": "value"
+              },
+              {
+                "expr": [
+                  "lower",
+                  [
+                    "get",
+                    [
+                      "var",
+                      "fields"
+                    ],
+                    "from"
+                  ]
+                ],
+                "op": "let",
+                "var": "src"
+              },
+              {
+                "expr": [
+                  "lower",
+                  [
+                    "get",
+                    [
+                      "var",
+                      "fields"
+                    ],
+                    "to"
+                  ]
+                ],
+                "op": "let",
+                "var": "dst"
+              }
+            ],
+            "catch": {
+              "InvalidOperation": "parse_failed:InvalidOperation",
+              "KeyError": "parse_failed:KeyError"
+            },
+            "op": "try"
+          },
+          {
+            "cond": [
+              "or",
+              [
+                "in_table",
+                "temp_units",
+                [
+                  "var",
+                  "src"
+                ]
+              ],
+              [
+                "in_table",
+                "temp_units",
+                [
+                  "var",
+                  "dst"
+                ]
+              ]
+            ],
+            "else": [
+              {
+                "key_expr": [
+                  "var",
+                  "src"
+                ],
+                "on_missing": "unknown_or_incompatible_unit",
+                "op": "lookup",
+                "table": "units",
+                "var": "src_entry"
+              },
+              {
+                "key_expr": [
+                  "var",
+                  "dst"
+                ],
+                "on_missing": "unknown_or_incompatible_unit",
+                "op": "lookup",
+                "table": "units",
+                "var": "dst_entry"
+              },
+              {
+                "cond": [
+                  "eq",
+                  [
+                    "get",
+                    [
+                      "var",
+                      "src_entry"
+                    ],
+                    "group"
+                  ],
+                  [
+                    "get",
+                    [
+                      "var",
+                      "dst_entry"
+                    ],
+                    "group"
+                  ]
+                ],
+                "else": [
+                  {
+                    "op": "fail",
+                    "reason": "unknown_or_incompatible_unit"
+                  }
+                ],
+                "op": "if",
+                "then": []
+              },
+              {
+                "expr": [
+                  "arith",
+                  "div",
+                  [
+                    "arith",
+                    "mul",
+                    [
+                      "var",
+                      "value"
+                    ],
+                    [
+                      "to_decimal",
+                      [
+                        "get",
+                        [
+                          "var",
+                          "src_entry"
+                        ],
+                        "factor"
+                      ]
+                    ]
+                  ],
+                  [
+                    "to_decimal",
+                    [
+                      "get",
+                      [
+                        "var",
+                        "dst_entry"
+                      ],
+                      "factor"
+                    ]
+                  ]
+                ],
+                "op": "let",
+                "var": "result"
+              },
+              {
+                "bindings": {
+                  "dst_factor": [
+                    "get",
+                    [
+                      "var",
+                      "dst_entry"
+                    ],
+                    "factor"
+                  ],
+                  "src_factor": [
+                    "get",
+                    [
+                      "var",
+                      "src_entry"
+                    ],
+                    "factor"
+                  ]
+                },
+                "op": "let_template",
+                "template": "{src_factor}/{dst_factor}",
+                "var": "rule"
+              }
+            ],
+            "op": "if",
+            "then": [
+              {
+                "cond": [
+                  "and",
+                  [
+                    "in_table",
+                    "temp_units",
+                    [
+                      "var",
+                      "src"
+                    ]
+                  ],
+                  [
+                    "in_table",
+                    "temp_units",
+                    [
+                      "var",
+                      "dst"
+                    ]
+                  ]
+                ],
+                "else": [
+                  {
+                    "op": "fail",
+                    "reason": "temperature_unit_mismatch"
+                  }
+                ],
+                "op": "if",
+                "then": []
+              },
+              {
+                "dst": "dst",
+                "op": "apply_temp",
+                "src": "src",
+                "value": "value",
+                "var": "result"
+              },
+              {
+                "bindings": {},
+                "op": "let_template",
+                "template": "{src}->C-> {dst}",
+                "var": "rule"
+              }
+            ]
+          },
+          {
+            "expr": [
+              "var",
+              "result"
+            ],
+            "normalize": true,
+            "op": "let_format",
+            "quantum": "0.000001",
+            "var": "answer"
+          },
+          {
+            "answer_expr": [
+              "var",
+              "answer"
+            ],
+            "derivation_template": "from: {src}\nto: {dst}\nrule: {rule}\nvalue: {answer}\nanswer: {answer}",
+            "extra": {
+              "rule": [
+                "var",
+                "rule"
+              ]
+            },
+            "op": "return"
+          }
+        ],
+        "tables": {
+          "temp_from_c": {
+            "c": [],
+            "f": [
+              {
+                "op": "mul",
+                "value": "9"
+              },
+              {
+                "op": "div",
+                "value": "5"
+              },
+              {
+                "op": "add",
+                "value": "32"
+              }
+            ],
+            "k": [
+              {
+                "op": "add",
+                "value": "273.15"
+              }
+            ]
+          },
+          "temp_to_c": {
+            "c": [],
+            "f": [
+              {
+                "op": "sub",
+                "value": "32"
+              },
+              {
+                "op": "mul",
+                "value": "5"
+              },
+              {
+                "op": "div",
+                "value": "9"
+              }
+            ],
+            "k": [
+              {
+                "op": "sub",
+                "value": "273.15"
+              }
+            ]
+          },
+          "temp_units": [
+            "c",
+            "f",
+            "k"
+          ],
+          "units": {
+            "cm": {
+              "factor": "0.01",
+              "group": "length"
+            },
+            "day": {
+              "factor": "86400",
+              "group": "time"
+            },
+            "ft": {
+              "factor": "0.3048",
+              "group": "length"
+            },
+            "g": {
+              "factor": "0.001",
+              "group": "mass"
+            },
+            "h": {
+              "factor": "3600",
+              "group": "time"
+            },
+            "in": {
+              "factor": "0.0254",
+              "group": "length"
+            },
+            "kg": {
+              "factor": "1",
+              "group": "mass"
+            },
+            "km": {
+              "factor": "1000",
+              "group": "length"
+            },
+            "lb": {
+              "factor": "0.45359237",
+              "group": "mass"
+            },
+            "m": {
+              "factor": "1",
+              "group": "length"
+            },
+            "mg": {
+              "factor": "0.000001",
+              "group": "mass"
+            },
+            "mi": {
+              "factor": "1609.344",
+              "group": "length"
+            },
+            "min": {
+              "factor": "60",
+              "group": "time"
+            },
+            "mm": {
+              "factor": "0.001",
+              "group": "length"
+            },
+            "oz": {
+              "factor": "0.028349523125",
+              "group": "mass"
+            },
+            "s": {
+              "factor": "1",
+              "group": "time"
+            },
+            "yd": {
+              "factor": "0.9144",
+              "group": "length"
+            }
+          }
+        }
+      },
+      "spec_sha256": "e475683b7750d22c9f20dd33145f54772a37e5486d6b551eb08ed0fe79ec2bba"
+    }
+  },
+  "evidence": {
+    "prereg": "artifacts/todo9/preregistration.md",
+    "receipt": "artifacts/todo9/t9_26_declarative_core/run.db",
+    "workspace": "artifacts/todo9/t9_26_declarative_core/workspace/db.sqlite"
+  },
+  "gate": {
+    "at_most_one_core": true,
+    "false_fire_max": 0,
+    "mixed_prompts_n": 200,
+    "neutral_chat_n": 200,
+    "neutral_kl_max": 0.0,
+    "own_task_recall_floor": 0.9,
+    "route_steal_max": 0.0,
+    "verified_coverage_floor": 0.6
+  },
+  "host_fingerprints": {
+    "SmolLM2-135M-Instruct": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0"
+  },
+  "metadata": {
+    "scope": "single-core declarative pilot (unit_convert)",
+    "spec_sha256": "e475683b7750d22c9f20dd33145f54772a37e5486d6b551eb08ed0fe79ec2bba",
+    "verdict": "PASS"
+  },
+  "prereg_sha256": "4aae81dad0b1f71be74db92983d14c8611d053f168dde48938e55a9552623e29",
+  "program_id": "organforge-cpr-v10-declarative-core-pilot",
+  "receipt_sha256": "f834a4ebbb5a73e484d0e94ad2bbf81733166698e93423a1c6a1f8ab66527c49",
+  "schema_version": "v10.1",
+  "selector_tokens": {
+    "A": "z8_ledger",
+    "B": "z4_kv_arith",
+    "C": "ast_boolean",
+    "D": "bbh_boolean",
+    "E": "gsm8k_arith",
+    "F": "unit_convert",
+    "G": "date_arith",
+    "H": "json_query",
+    "I": "py_ast_eval",
+    "J": "regex_extract",
+    "K": "sql_query",
+    "L": "cidr_arith",
+    "Q": "QUIET_HOST"
+  },
+  "verifier": {
+    "certifier": "organforge.grounding.cpr.certify_core",
+    "core_specs_sha256": "f6e319c6c350ec4a3d1f4ae91fc8a0b873a7ac0d02e78bd7395e8ed9d2ccef81",
+    "protocol": "one_token_delegation",
+    "receipt_verifier": "organforge.grounding.cpr.verify_delegation_receipt",
+    "selector_tokens": {
+      "A": "z8_ledger",
+      "B": "z4_kv_arith",
+      "C": "ast_boolean",
+      "D": "bbh_boolean",
+      "E": "gsm8k_arith",
+      "F": "unit_convert",
+      "G": "date_arith",
+      "H": "json_query",
+      "I": "py_ast_eval",
+      "J": "regex_extract",
+      "K": "sql_query",
+      "L": "cidr_arith",
+      "Q": "QUIET_HOST"
+    }
+  }
+}

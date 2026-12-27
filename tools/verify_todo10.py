@@ -34,6 +34,7 @@ EXPECTED_VERDICTS = {
     "t9_23_serving_sla/report.json": "PASS",
     "t9_24_measured_energy/report.json": "PASS",
     "t9_25_noisy_selector/report.json": "PASS",
+    "t9_26_declarative_core/report.json": "PASS",
 }
 
 

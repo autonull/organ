@@ -1,0 +1,657 @@
+"""Safe declarative core DSL (TODO10 W4 R4 scoped pilot).
+
+A declarative core is a JSON-only specification executed by this fixed,
+whitelisted interpreter. There is no `eval`, `exec`, import, attribute access,
+or filesystem/network access; unknown operations and malformed specs are
+rejected before execution. The pilot expresses `unit_convert` declaratively and
+is compared against the existing hand-written solver/certifier without changing
+any existing CORE_SPECS entry or core spec digest.
+"""
+
+from __future__ import annotations
+
+import re
+from decimal import Decimal, InvalidOperation
+from typing import Any
+
+from organforge.grounding.cpr import sha256_canonical
+
+FORMAT = "organforge-declarative-core-v1"
+_ALLOWED_ERRORS = {"KeyError", "InvalidOperation", "ValueError", "ZeroDivisionError"}
+_IDENT = re.compile(r"^[A-Za-z][A-Za-z0-9_]*$")
+_TEMPLATE_VAR = re.compile(r"\{([A-Za-z][A-Za-z0-9_]*)\}")
+
+
+class DslRuntimeError(Exception):
+    """Runtime failure raised by an expression/statement and mapped by spec."""
+
+    def __init__(self, kind: str, detail: str = ""):
+        super().__init__(f"{kind}:{detail}")
+        self.kind = kind
+
+
+def _is_ident(value: Any) -> bool:
+    return isinstance(value, str) and len(value) <= 64 and bool(_IDENT.match(value))
+
+
+def _json_data_safe(value: Any, depth: int = 0) -> bool:
+    if depth > 12:
+        return False
+    if value is None or isinstance(value, (str, int, bool)):
+        return len(value) <= 4096 if isinstance(value, str) else True
+    if isinstance(value, list):
+        return len(value) <= 512 and all(_json_data_safe(v, depth + 1) for v in value)
+    if isinstance(value, dict):
+        return (
+            len(value) <= 512
+            and all(
+                isinstance(k, str) and len(k) <= 128
+                and _json_data_safe(v, depth + 1)
+                for k, v in value.items()
+            )
+        )
+    return False
+
+
+def _template_ok(template: Any) -> bool:
+    if not isinstance(template, str) or len(template) > 4096:
+        return False
+    stripped = _TEMPLATE_VAR.sub("", template)
+    return "{" not in stripped and "}" not in stripped
+
+
+def _validate_expr(expr: Any, tables: dict[str, Any], errors: list[str],
+                   depth: int = 0) -> None:
+    if depth > 32:
+        errors.append("expression_depth_exceeded")
+        return
+    if not isinstance(expr, list) or not expr or not isinstance(expr[0], str):
+        errors.append("expression_must_be_tagged_list")
+        return
+    tag = expr[0]
+    if tag == "var":
+        if len(expr) != 2 or not _is_ident(expr[1]):
+            errors.append("invalid_var_expression")
+    elif tag == "literal":
+        if len(expr) != 2 or not _json_data_safe(expr[1]):
+            errors.append("invalid_literal_expression")
+    elif tag == "get":
+        if len(expr) != 3 or not isinstance(expr[2], str) or len(expr[2]) > 128:
+            errors.append("invalid_get_expression")
+        else:
+            _validate_expr(expr[1], tables, errors, depth + 1)
+    elif tag == "to_decimal":
+        if len(expr) != 2:
+            errors.append("invalid_to_decimal_expression")
+        else:
+            _validate_expr(expr[1], tables, errors, depth + 1)
+    elif tag == "lower":
+        if len(expr) != 2:
+            errors.append("invalid_lower_expression")
+        else:
+            _validate_expr(expr[1], tables, errors, depth + 1)
+    elif tag == "arith":
+        if len(expr) != 4 or expr[1] not in {"add", "sub", "mul", "div"}:
+            errors.append("invalid_arith_expression")
+        else:
+            _validate_expr(expr[2], tables, errors, depth + 1)
+            _validate_expr(expr[3], tables, errors, depth + 1)
+    elif tag in {"eq", "and", "or"}:
+        if len(expr) != 3:
+            errors.append(f"invalid_{tag}_expression")
+        else:
+            _validate_expr(expr[1], tables, errors, depth + 1)
+            _validate_expr(expr[2], tables, errors, depth + 1)
+    elif tag == "in_table":
+        if (len(expr) != 3 or not isinstance(expr[1], str)
+                or expr[1] not in tables):
+            errors.append("invalid_in_table_expression")
+        else:
+            _validate_expr(expr[2], tables, errors, depth + 1)
+    elif tag == "template":
+        if len(expr) != 3 or not _template_ok(expr[1]) or not isinstance(expr[2], dict):
+            errors.append("invalid_template_expression")
+            return
+        for name, sub in expr[2].items():
+            if not _is_ident(name):
+                errors.append("invalid_template_binding")
+            else:
+                _validate_expr(sub, tables, errors, depth + 1)
+    else:
+        errors.append(f"unknown_expression_tag:{tag}")
+
+
+def _validate_statement(stmt: Any, tables: dict[str, Any], errors: list[str],
+                        depth: int = 0) -> int:
+    if depth > 32 or not isinstance(stmt, dict):
+        errors.append("statement_must_be_dict")
+        return 0
+    op = stmt.get("op")
+    allowed_keys = {
+        "parse_fields": {"op"},
+        "let": {"op", "var", "expr"},
+        "let_template": {"op", "var", "template", "bindings"},
+        "lookup": {"op", "var", "table", "key_expr", "on_missing"},
+        "apply_temp": {"op", "var", "src", "dst", "value"},
+        "let_format": {"op", "var", "expr", "quantum", "normalize"},
+        "if": {"op", "cond", "then", "else"},
+        "try": {"op", "body", "catch"},
+        "fail": {"op", "reason"},
+        "return": {"op", "answer_expr", "derivation_template", "extra"},
+    }
+    if op not in allowed_keys:
+        errors.append(f"unknown_statement_op:{op}")
+        return 0
+    extra_keys = set(stmt) - allowed_keys[op]
+    if extra_keys:
+        errors.append(f"unexpected_statement_keys:{op}:{sorted(extra_keys)}")
+    count = 1
+    if op == "parse_fields":
+        return count
+    if op == "let":
+        if not _is_ident(stmt.get("var")):
+            errors.append("invalid_let_var")
+        _validate_expr(stmt.get("expr"), tables, errors)
+    elif op == "let_template":
+        if not _is_ident(stmt.get("var")) or not _template_ok(stmt.get("template")):
+            errors.append("invalid_let_template")
+        bindings = stmt.get("bindings")
+        if not isinstance(bindings, dict):
+            errors.append("invalid_let_template_bindings")
+        else:
+            for name, sub in bindings.items():
+                if not _is_ident(name):
+                    errors.append("invalid_template_binding")
+                else:
+                    _validate_expr(sub, tables, errors)
+    elif op == "lookup":
+        if (not _is_ident(stmt.get("var"))
+                or stmt.get("table") not in tables
+                or not isinstance(stmt.get("on_missing"), str)):
+            errors.append("invalid_lookup")
+        _validate_expr(stmt.get("key_expr"), tables, errors)
+    elif op == "apply_temp":
+        if (not all(_is_ident(stmt.get(k)) for k in ("var", "src", "dst", "value"))
+                or not isinstance(tables.get("temp_to_c"), dict)
+                or not isinstance(tables.get("temp_from_c"), dict)):
+            errors.append("invalid_apply_temp")
+    elif op == "let_format":
+        if (not _is_ident(stmt.get("var"))
+                or not isinstance(stmt.get("quantum"), str)
+                or not isinstance(stmt.get("normalize"), bool)):
+            errors.append("invalid_let_format")
+        else:
+            try:
+                Decimal(stmt["quantum"])
+            except InvalidOperation:
+                errors.append("invalid_format_quantum")
+        _validate_expr(stmt.get("expr"), tables, errors)
+    elif op == "if":
+        _validate_expr(stmt.get("cond"), tables, errors)
+        for branch in ("then", "else"):
+            body = stmt.get(branch, [])
+            if not isinstance(body, list):
+                errors.append(f"invalid_if_{branch}")
+            else:
+                for child in body:
+                    count += _validate_statement(child, tables, errors, depth + 1)
+    elif op == "try":
+        body = stmt.get("body")
+        catch = stmt.get("catch")
+        if not isinstance(body, list) or not isinstance(catch, dict):
+            errors.append("invalid_try")
+        else:
+            if not catch or any(
+                k not in _ALLOWED_ERRORS or not isinstance(v, str)
+                for k, v in catch.items()
+            ):
+                errors.append("invalid_try_catch")
+            for child in body:
+                count += _validate_statement(child, tables, errors, depth + 1)
+    elif op == "fail":
+        if not isinstance(stmt.get("reason"), str) or not stmt.get("reason"):
+            errors.append("invalid_fail_reason")
+    elif op == "return":
+        if not _template_ok(stmt.get("derivation_template")):
+            errors.append("invalid_return_template")
+        _validate_expr(stmt.get("answer_expr"), tables, errors)
+        extra = stmt.get("extra", {})
+        if not isinstance(extra, dict):
+            errors.append("invalid_return_extra")
+        else:
+            for name, sub in extra.items():
+                if not _is_ident(name):
+                    errors.append("invalid_return_extra_name")
+                else:
+                    _validate_expr(sub, tables, errors)
+    return count
+
+
+def validate_declarative_spec(spec: Any) -> dict[str, Any]:
+    """Validate a declarative spec against the fixed safe DSL whitelist."""
+    errors: list[str] = []
+    if not isinstance(spec, dict):
+        return {"valid": False, "errors": ["spec_must_be_dict"], "n_statements": 0}
+    allowed_top = {"format", "core_id", "input", "tables", "program"}
+    if set(spec) != allowed_top:
+        errors.append(
+            f"top_level_keys_invalid:missing={sorted(allowed_top - set(spec))}:"
+            f"extra={sorted(set(spec) - allowed_top)}"
+        )
+    if spec.get("format") != FORMAT:
+        errors.append("format_mismatch")
+    if not _is_ident(spec.get("core_id")):
+        errors.append("invalid_core_id")
+    inp = spec.get("input")
+    if (not isinstance(inp, dict) or set(inp) != {"line", "field_regex"}
+            or inp.get("line") != "first"
+            or not isinstance(inp.get("field_regex"), str)
+            or len(inp.get("field_regex", "")) > 512):
+        errors.append("invalid_input")
+    else:
+        try:
+            re.compile(inp["field_regex"])
+        except re.error:
+            errors.append("invalid_field_regex")
+    tables = spec.get("tables")
+    if not isinstance(tables, dict) or not tables:
+        errors.append("invalid_tables")
+        tables = {}
+    else:
+        for name, value in tables.items():
+            if not _is_ident(name) or not _json_data_safe(value):
+                errors.append(f"invalid_table:{name}")
+    program = spec.get("program")
+    count = 0
+    if not isinstance(program, list) or not program or len(program) > 256:
+        errors.append("invalid_program")
+    else:
+        for stmt in program:
+            count += _validate_statement(stmt, tables, errors)
+    safe = not errors
+    return {
+        "valid": safe,
+        "safe": safe,
+        "errors": errors,
+        "n_statements": count,
+        "operations_whitelisted": safe,
+        "no_eval_exec_import": True,
+    }
+
+
+def declarative_spec_digest(spec: Any) -> str:
+    return sha256_canonical(spec)
+
+
+def _render_template(template: str, values: dict[str, Any]) -> str:
+    def _replace(match: re.Match[str]) -> str:
+        name = match.group(1)
+        if name not in values:
+            raise DslRuntimeError("KeyError", f"template:{name}")
+        return str(values[name])
+    return _TEMPLATE_VAR.sub(_replace, template)
+
+
+def _to_decimal(value: Any) -> Decimal:
+    if isinstance(value, Decimal):
+        return value
+    try:
+        return Decimal(str(value))
+    except (InvalidOperation, ValueError, TypeError) as exc:
+        raise DslRuntimeError("InvalidOperation", str(exc)) from exc
+
+
+def _eval_expr(expr: Any, env: dict[str, Any], tables: dict[str, Any]) -> Any:
+    tag = expr[0]
+    if tag == "var":
+        name = expr[1]
+        if name not in env:
+            raise DslRuntimeError("KeyError", f"var:{name}")
+        return env[name]
+    if tag == "literal":
+        return expr[1]
+    if tag == "get":
+        obj = _eval_expr(expr[1], env, tables)
+        key = expr[2]
+        if not isinstance(obj, dict) or key not in obj:
+            raise DslRuntimeError("KeyError", f"key:{key}")
+        return obj[key]
+    if tag == "to_decimal":
+        return _to_decimal(_eval_expr(expr[1], env, tables))
+    if tag == "lower":
+        value = _eval_expr(expr[1], env, tables)
+        if not isinstance(value, str):
+            raise DslRuntimeError("ValueError", "lower_non_string")
+        return value.lower()
+    if tag == "arith":
+        op = expr[1]
+        left = _to_decimal(_eval_expr(expr[2], env, tables))
+        right = _to_decimal(_eval_expr(expr[3], env, tables))
+        if op == "add":
+            return left + right
+        if op == "sub":
+            return left - right
+        if op == "mul":
+            return left * right
+        if op == "div":
+            if right == 0:
+                raise DslRuntimeError("ZeroDivisionError", "division_by_zero")
+            return left / right
+        raise DslRuntimeError("ValueError", f"unknown_arith:{op}")
+    if tag == "eq":
+        return _eval_expr(expr[1], env, tables) == _eval_expr(expr[2], env, tables)
+    if tag == "and":
+        return bool(_eval_expr(expr[1], env, tables)
+                    and _eval_expr(expr[2], env, tables))
+    if tag == "or":
+        return bool(_eval_expr(expr[1], env, tables)
+                    or _eval_expr(expr[2], env, tables))
+    if tag == "in_table":
+        table = tables.get(expr[1])
+        value = _eval_expr(expr[2], env, tables)
+        if isinstance(table, dict):
+            return value in table
+        if isinstance(table, list):
+            return value in table
+        return False
+    if tag == "template":
+        bindings = {
+            name: _eval_expr(sub, env, tables)
+            for name, sub in expr[2].items()
+        }
+        return _render_template(expr[1], {**env, **bindings})
+    raise DslRuntimeError("ValueError", f"unknown_expr:{tag}")
+
+
+def _apply_temp_ops(value: Decimal, ops: list[dict[str, Any]]) -> Decimal:
+    cur = value
+    for step in ops:
+        op = str(step.get("op"))
+        amount = _to_decimal(step.get("value"))
+        if op == "add":
+            cur = cur + amount
+        elif op == "sub":
+            cur = cur - amount
+        elif op == "mul":
+            cur = cur * amount
+        elif op == "div":
+            if amount == 0:
+                raise DslRuntimeError("ZeroDivisionError", "temp_division_by_zero")
+            cur = cur / amount
+        else:
+            raise DslRuntimeError("ValueError", f"unknown_temp_op:{op}")
+    return cur
+
+
+def _exec_statement(stmt: dict[str, Any], env: dict[str, Any],
+                    tables: dict[str, Any], first_line: str) -> dict[str, Any] | None:
+    op = stmt["op"]
+    if op == "parse_fields":
+        fields = dict(re.findall(tables.get("__field_regex__", ""), first_line))
+        env["fields"] = fields
+        return None
+    if op == "let":
+        env[stmt["var"]] = _eval_expr(stmt["expr"], env, tables)
+        return None
+    if op == "let_template":
+        bindings = {
+            name: _eval_expr(sub, env, tables)
+            for name, sub in stmt["bindings"].items()
+        }
+        env[stmt["var"]] = _render_template(
+            stmt["template"], {**env, **bindings}
+        )
+        return None
+    if op == "lookup":
+        table = tables.get(stmt["table"])
+        key = _eval_expr(stmt["key_expr"], env, tables)
+        if not isinstance(table, dict) or key not in table:
+            return {"solved": False, "reason": stmt["on_missing"]}
+        env[stmt["var"]] = table[key]
+        return None
+    if op == "apply_temp":
+        src = env[stmt["src"]]
+        dst = env[stmt["dst"]]
+        value = _to_decimal(env[stmt["value"]])
+        to_c = tables["temp_to_c"].get(src)
+        from_c = tables["temp_from_c"].get(dst)
+        if not isinstance(to_c, list) or not isinstance(from_c, list):
+            raise DslRuntimeError("KeyError", "temp_unit")
+        cur = _apply_temp_ops(value, to_c)
+        cur = _apply_temp_ops(cur, from_c)
+        env[stmt["var"]] = cur
+        return None
+    if op == "let_format":
+        value = _to_decimal(_eval_expr(stmt["expr"], env, tables))
+        rounded = value.quantize(Decimal(stmt["quantum"]))
+        env[stmt["var"]] = format(
+            rounded.normalize() if stmt["normalize"] else rounded, "f"
+        )
+        return None
+    if op == "if":
+        cond = bool(_eval_expr(stmt["cond"], env, tables))
+        branch = stmt.get("then" if cond else "else", [])
+        for child in branch:
+            result = _exec_statement(child, env, tables, first_line)
+            if result is not None:
+                return result
+        return None
+    if op == "try":
+        try:
+            for child in stmt["body"]:
+                result = _exec_statement(child, env, tables, first_line)
+                if result is not None:
+                    return result
+        except DslRuntimeError as exc:
+            if exc.kind in stmt["catch"]:
+                return {"solved": False, "reason": stmt["catch"][exc.kind]}
+            raise
+        return None
+    if op == "fail":
+        return {"solved": False, "reason": stmt["reason"]}
+    if op == "return":
+        answer = _eval_expr(stmt["answer_expr"], env, tables)
+        derivation = _render_template(stmt["derivation_template"], env)
+        result = {
+            "solved": True,
+            "answer": str(answer),
+            "derivation": derivation,
+        }
+        extra = stmt.get("extra", {})
+        for name, sub in extra.items():
+            result[name] = _eval_expr(sub, env, tables)
+        return result
+    raise DslRuntimeError("ValueError", f"unknown_statement:{op}")
+
+
+def execute_declarative_core(spec: dict[str, Any], prompt: str) -> dict[str, Any]:
+    """Execute a validated declarative spec on a prompt."""
+    validation = validate_declarative_spec(spec)
+    if not validation["valid"]:
+        raise ValueError(f"Invalid declarative core spec: {validation['errors']}")
+    lines = prompt.splitlines()
+    first_line = lines[0]
+    tables = dict(spec["tables"])
+    tables["__field_regex__"] = spec["input"]["field_regex"]
+    env: dict[str, Any] = {}
+    for stmt in spec["program"]:
+        result = _exec_statement(stmt, env, tables, first_line)
+        if result is not None:
+            return result
+    raise DslRuntimeError("ValueError", "program_fell_through")
+
+
+def declarative_certify(spec: dict[str, Any], prompt: str, derivation: str,
+                        expected: str) -> dict[str, Any]:
+    """Replay a declarative core and verify key/value derivation steps."""
+    res = execute_declarative_core(spec, prompt)
+    base = {"reason": "derivation_rejected", "certified": False, "answer": expected}
+    if not res["solved"] or str(res["answer"]).strip() != str(expected).strip():
+        return {**base, "reason": "expected_answer_mismatch"}
+    lines = {
+        ln.split(":", 1)[0].strip(): ln.split(":", 1)[1].strip()
+        for ln in derivation.splitlines() if ":" in ln
+    }
+    expected_lines = {
+        ln.split(":", 1)[0].strip(): ln.split(":", 1)[1].strip()
+        for ln in res["derivation"].splitlines() if ":" in ln
+    }
+    ok = (
+        lines.get("answer", "") == str(expected).strip()
+        and all(lines.get(k) == v for k, v in expected_lines.items())
+    )
+    return {
+        "reason": "exact_replay_certified" if ok else "derivation_rejected",
+        "certified": ok,
+        "answer": str(expected).strip(),
+    }
+
+
+def unit_convert_declarative_spec() -> dict[str, Any]:
+    """Declarative expression of the existing `unit_convert` exact core."""
+    return {
+        "format": FORMAT,
+        "core_id": "unit_convert",
+        "input": {"line": "first", "field_regex": r"([A-Za-z_]+)=([^\s;]+)"},
+        "tables": {
+            "units": {
+                "m": {"group": "length", "factor": "1"},
+                "km": {"group": "length", "factor": "1000"},
+                "cm": {"group": "length", "factor": "0.01"},
+                "mm": {"group": "length", "factor": "0.001"},
+                "mi": {"group": "length", "factor": "1609.344"},
+                "ft": {"group": "length", "factor": "0.3048"},
+                "in": {"group": "length", "factor": "0.0254"},
+                "yd": {"group": "length", "factor": "0.9144"},
+                "kg": {"group": "mass", "factor": "1"},
+                "g": {"group": "mass", "factor": "0.001"},
+                "mg": {"group": "mass", "factor": "0.000001"},
+                "lb": {"group": "mass", "factor": "0.45359237"},
+                "oz": {"group": "mass", "factor": "0.028349523125"},
+                "s": {"group": "time", "factor": "1"},
+                "min": {"group": "time", "factor": "60"},
+                "h": {"group": "time", "factor": "3600"},
+                "day": {"group": "time", "factor": "86400"},
+            },
+            "temp_units": ["c", "f", "k"],
+            "temp_to_c": {
+                "c": [],
+                "f": [
+                    {"op": "sub", "value": "32"},
+                    {"op": "mul", "value": "5"},
+                    {"op": "div", "value": "9"},
+                ],
+                "k": [{"op": "sub", "value": "273.15"}],
+            },
+            "temp_from_c": {
+                "c": [],
+                "f": [
+                    {"op": "mul", "value": "9"},
+                    {"op": "div", "value": "5"},
+                    {"op": "add", "value": "32"},
+                ],
+                "k": [{"op": "add", "value": "273.15"}],
+            },
+        },
+        "program": [
+            {"op": "parse_fields"},
+            {
+                "op": "try",
+                "catch": {
+                    "KeyError": "parse_failed:KeyError",
+                    "InvalidOperation": "parse_failed:InvalidOperation",
+                },
+                "body": [
+                    {"op": "let", "var": "value",
+                     "expr": ["to_decimal", ["get", ["var", "fields"], "value"]]},
+                    {"op": "let", "var": "src",
+                     "expr": ["lower", ["get", ["var", "fields"], "from"]]},
+                    {"op": "let", "var": "dst",
+                     "expr": ["lower", ["get", ["var", "fields"], "to"]]},
+                ],
+            },
+            {
+                "op": "if",
+                "cond": [
+                    "or",
+                    ["in_table", "temp_units", ["var", "src"]],
+                    ["in_table", "temp_units", ["var", "dst"]],
+                ],
+                "then": [
+                    {
+                        "op": "if",
+                        "cond": [
+                            "and",
+                            ["in_table", "temp_units", ["var", "src"]],
+                            ["in_table", "temp_units", ["var", "dst"]],
+                        ],
+                        "then": [],
+                        "else": [{"op": "fail",
+                                  "reason": "temperature_unit_mismatch"}],
+                    },
+                    {"op": "apply_temp", "var": "result", "src": "src",
+                     "dst": "dst", "value": "value"},
+                    {"op": "let_template", "var": "rule",
+                     "template": "{src}->C-> {dst}", "bindings": {}},
+                ],
+                "else": [
+                    {"op": "lookup", "var": "src_entry", "table": "units",
+                     "key_expr": ["var", "src"],
+                     "on_missing": "unknown_or_incompatible_unit"},
+                    {"op": "lookup", "var": "dst_entry", "table": "units",
+                     "key_expr": ["var", "dst"],
+                     "on_missing": "unknown_or_incompatible_unit"},
+                    {
+                        "op": "if",
+                        "cond": [
+                            "eq",
+                            ["get", ["var", "src_entry"], "group"],
+                            ["get", ["var", "dst_entry"], "group"],
+                        ],
+                        "then": [],
+                        "else": [{"op": "fail",
+                                  "reason": "unknown_or_incompatible_unit"}],
+                    },
+                    {
+                        "op": "let",
+                        "var": "result",
+                        "expr": [
+                            "arith", "div",
+                            ["arith", "mul", ["var", "value"],
+                             ["to_decimal",
+                              ["get", ["var", "src_entry"], "factor"]]],
+                            ["to_decimal",
+                             ["get", ["var", "dst_entry"], "factor"]],
+                        ],
+                    },
+                    {
+                        "op": "let_template",
+                        "var": "rule",
+                        "template": "{src_factor}/{dst_factor}",
+                        "bindings": {
+                            "src_factor": ["get", ["var", "src_entry"], "factor"],
+                            "dst_factor": ["get", ["var", "dst_entry"], "factor"],
+                        },
+                    },
+                ],
+            },
+            {"op": "let_format", "var": "answer", "expr": ["var", "result"],
+             "quantum": "0.000001", "normalize": True},
+            {
+                "op": "return",
+                "answer_expr": ["var", "answer"],
+                "derivation_template": (
+                    "from: {src}\nto: {dst}\nrule: {rule}\n"
+                    "value: {answer}\nanswer: {answer}"
+                ),
+                "extra": {"rule": ["var", "rule"]},
+            },
+        ],
+    }
+
+
+__all__ = [
+    "FORMAT", "DslRuntimeError", "declarative_certify",
+    "declarative_spec_digest", "execute_declarative_core",
+    "unit_convert_declarative_spec", "validate_declarative_spec",
+]

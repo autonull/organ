@@ -1,0 +1,378 @@
+{
+  "certification_equivalence": {
+    "mismatch_examples": [],
+    "mismatches": 0,
+    "mutation_cases_checked": 2400,
+    "mutations_rejected_by_both": 2400,
+    "valid_cases_checked": 600,
+    "valid_certified_by_both": 600
+  },
+  "core_id": "unit_convert",
+  "equivalence": {
+    "malformed_prompts_checked": 24,
+    "mismatch_examples": [],
+    "mismatches": 0,
+    "n_prompts": 4492,
+    "prompt_categories": {
+      "generated": 1000,
+      "malformed": 24,
+      "systematic": 3468
+    },
+    "python_solved_false": 2222,
+    "python_solved_true": 2269
+  },
+  "existing_core_spec_sha256": "25f57ddba45d5cd88752215a7a0ba58282aa4cf44d0a408efd66202623b25d5c",
+  "existing_core_specs_sha256": "f6e319c6c350ec4a3d1f4ae91fc8a0b873a7ac0d02e78bd7395e8ed9d2ccef81",
+  "format": "organforge-t10-declarative-core-pilot-v1",
+  "invariants": {
+    "builtins_eval_exec_not_used": true,
+    "existing_all_core_specs_digest_unchanged": true,
+    "existing_unit_convert_digest_unchanged": true,
+    "injection_prompt_equivalent_and_rejected": true,
+    "malicious_specs_all_rejected": true,
+    "manifest_declarative_core_bound": true,
+    "manifest_spec_digest_tamper_rejected": true,
+    "manifest_tamper_changes_program_digest": true,
+    "manifest_tamper_is_structural_valid_but_semantic_detected": true,
+    "manifest_wrong_core_binding_rejected": true,
+    "mutations_rejected_by_both": true,
+    "sealed_source_manifest_still_verifies": true,
+    "served_receipts_certified_verified": true,
+    "spec_valid_and_safe": true,
+    "static_no_forbidden_calls_or_imports": true,
+    "valid_derivations_certified_by_both": true,
+    "workspace_db_offline_verify": true,
+    "zero_certifier_mismatches": true,
+    "zero_solver_mismatches": true
+  },
+  "manifest": {
+    "declarative_spec_sha256": "e475683b7750d22c9f20dd33145f54772a37e5486d6b551eb08ed0fe79ec2bba",
+    "final_integrity": {
+      "checks": {
+        "authorized_pipelines": true,
+        "core_refs_nonempty": true,
+        "core_specs": true,
+        "declarative_cores": true,
+        "evidence:prereg": true,
+        "evidence:receipt": true,
+        "evidence:workspace": true,
+        "gate_frozen": true,
+        "prereg_hash": true,
+        "schema": true,
+        "selector_map": true
+      },
+      "hashes": {
+        "evidence:prereg": "4aae81dad0b1f71be74db92983d14c8611d053f168dde48938e55a9552623e29",
+        "evidence:receipt": "f834a4ebbb5a73e484d0e94ad2bbf81733166698e93423a1c6a1f8ab66527c49",
+        "evidence:workspace": "f38bc52683d1eb065686a28175369d41114af5243b7f3d68c7f4bd41c70bf360"
+      },
+      "manifest_sha256": "9a2834e328e729af72380c31facd114f1444cf83f436865970b985814c1f7d65",
+      "ok": true,
+      "program_digest": "90e618449991bf4839665a9c79625d24ae47801b255a9ed2255c4efabf44dd00"
+    },
+    "pre_receipt_integrity": {
+      "checks": {
+        "authorized_pipelines": true,
+        "core_refs_nonempty": true,
+        "core_specs": true,
+        "declarative_cores": true,
+        "gate_frozen": true,
+        "prereg_hash": true,
+        "schema": true,
+        "selector_map": true
+      },
+      "hashes": {},
+      "manifest_sha256": "122f3eb7904490d190e7eb441e3c3e4bdb0a2b1e03f0f5a78171fb04d08dafc0",
+      "ok": true,
+      "program_digest": "90e618449991bf4839665a9c79625d24ae47801b255a9ed2255c4efabf44dd00"
+    },
+    "program_digest": "90e618449991bf4839665a9c79625d24ae47801b255a9ed2255c4efabf44dd00",
+    "program_id": "organforge-cpr-v10-declarative-core-pilot",
+    "spec_digest_tamper_rejected": true,
+    "tampered_spec_changes_program_digest": true,
+    "tampered_spec_integrity_ok": true,
+    "tampered_spec_semantic_mismatch_detected": true,
+    "wrong_core_binding_rejected": true
+  },
+  "receipt_sha256": "857fb0ec71d6fe90101b700e88f72e0add2331d6df5c15c6e1129b6089e131b6",
+  "sealed_core_specs_sha256": "f6e319c6c350ec4a3d1f4ae91fc8a0b873a7ac0d02e78bd7395e8ed9d2ccef81",
+  "sealed_unit_convert_core_spec_sha256": "25f57ddba45d5cd88752215a7a0ba58282aa4cf44d0a408efd66202623b25d5c",
+  "security": {
+    "builtins_eval_exec_monkeypatched_ok": true,
+    "details": [
+      {
+        "errors": [
+          "unknown_statement_op:exec"
+        ],
+        "executor_rejected": true,
+        "name": "unknown_statement_exec",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "unknown_expression_tag:eval"
+        ],
+        "executor_rejected": true,
+        "name": "unknown_expression_eval",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "top_level_keys_invalid:missing=[]:extra=['eval']"
+        ],
+        "executor_rejected": true,
+        "name": "extra_top_level_eval_key",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "invalid_in_table_expression"
+        ],
+        "executor_rejected": true,
+        "name": "unknown_table_reference",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "invalid_table:units"
+        ],
+        "executor_rejected": true,
+        "name": "unsupported_float_data",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "invalid_let_template"
+        ],
+        "executor_rejected": true,
+        "name": "template_attribute_traversal",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "expression_depth_exceeded"
+        ],
+        "executor_rejected": true,
+        "name": "deep_expression_bomb",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "invalid_core_id"
+        ],
+        "executor_rejected": true,
+        "name": "invalid_core_id_dunder",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "invalid_let_var"
+        ],
+        "executor_rejected": true,
+        "name": "dunder_variable",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "format_mismatch"
+        ],
+        "executor_rejected": true,
+        "name": "wrong_format",
+        "validator_rejected": true
+      }
+    ],
+    "injection_prompt": "unit_convert value=__import__('os').system('echo pwn') from=m to=cm",
+    "injection_prompt_equivalent": true,
+    "injection_prompt_rejected": true,
+    "malicious_specs_n": 10,
+    "no_eval_exec_import": true,
+    "rejected_by_executor": 10,
+    "rejected_by_validator": 10,
+    "static_scan": {
+      "forbidden_call_nodes": [],
+      "forbidden_module_imports": [],
+      "scan_ok": true
+    }
+  },
+  "serving": {
+    "n_items": 20,
+    "n_served": 20,
+    "rows": [
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "unit_convert value=380 from=s to=day",
+        "receipt_sha256": "a599bcc8837adc297d9d932a03a52526b7e3eb96b84882bcc30395d7d0e65c9e",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "unit_convert value=203 from=mg to=kg",
+        "receipt_sha256": "01e99e0b2a9f5353ccc81e65c576d4c277a1dff4773d3407fcaa2abdc8f567a3",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "unit_convert value=107 from=min to=h",
+        "receipt_sha256": "69269edb4e628e224addb96da9ff891cb9158d31cac0de0518fc9adae3ebffaa",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "unit_convert value=144 from=oz to=mg",
+        "receipt_sha256": "c8149aa64ea214452ba0fada45667a29053183423d45d4b1981c930a6a8d1c66",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "unit_convert value=136 from=kg to=g",
+        "receipt_sha256": "0617da99b4629f8bcd3d8d2ebd43d985a047c135b2d7b43985f952658f63753c",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "unit_convert value=321 from=oz to=lb",
+        "receipt_sha256": "9d7d8e5c94f6a0f53fe06dca7faad17d00e8b758b3ac588f1aa68b3dd752e5ba",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "unit_convert value=-1 from=c to=k",
+        "receipt_sha256": "c67097baa1f10a412d085c838f2ec2f4e5c83773621a27a5127a00b28f0f8abb",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "unit_convert value=443 from=day to=h",
+        "receipt_sha256": "39b6e6195d7e174999aa4aa013162188b414300ec5023030a70829e3ce93549a",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "unit_convert value=88 from=mm to=km",
+        "receipt_sha256": "c412b983843d8ac20978efc29483445efbfbc17c9f07f47ea41b2dac0f340603",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "unit_convert value=114 from=mi to=cm",
+        "receipt_sha256": "e8e591271853d8a62183c6f1677aa08c543ba0743721493e727d2cb786b39463",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "unit_convert value=334 from=s to=min",
+        "receipt_sha256": "78b2ef435d95f8bd18d23b6c4b70d927605114e080cf11f5a9d257e0515d8436",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "unit_convert value=238 from=s to=h",
+        "receipt_sha256": "0ac0bf5c85013e4d662131c34074c428fa419e25cc2818e5e228d5dec276ed3a",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "unit_convert value=73 from=km to=m",
+        "receipt_sha256": "797fc11889a14a0e837ba97f8db1a8dd56b4e5cdd8b84fbe1572bb1763a71693",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "unit_convert value=451 from=min to=h",
+        "receipt_sha256": "8c2cddcd166bdd70eaf5145afaa15378126a7051a352b7f83c79bbf5f1541973",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "unit_convert value=28 from=f to=k",
+        "receipt_sha256": "d1be78d55d2de778a1c4ac6fa82f93d437d53b75942ab4eab926772f8ad382ba",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "unit_convert value=18 from=c to=f",
+        "receipt_sha256": "3a301592568e1ba2289cb35fbd161a3b7a4630f6dda7549514dbefc7b92915eb",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "unit_convert value=341 from=lb to=kg",
+        "receipt_sha256": "31a13d2f568c775e11d80ef74c6cd2ad7dcfaf88d2d54029565ab05ce5579519",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "unit_convert value=175 from=km to=in",
+        "receipt_sha256": "b9b573d9953020797d009ebdd4a5df174506fad4257a6f0997dde6caa5c6d6c1",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "unit_convert value=120 from=c to=f",
+        "receipt_sha256": "8508916fef24d5a4754dfa77102c7ed644b967eaeb404cc19d1cca6d595009e4",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "unit_convert value=180 from=f to=k",
+        "receipt_sha256": "e391d218f1331e828256c04ecf67cabca770849b2693ee9ebe44367a0e5ede67",
+        "wrong_certified": false
+      }
+    ],
+    "workspace_db_cli_verify": true
+  },
+  "source_manifest": "artifacts/todo9/t9_16_ops_cores/control_program_manifest.json",
+  "source_manifest_integrity": {
+    "checks": {
+      "authorized_pipelines": true,
+      "core_refs_nonempty": true,
+      "core_specs": true,
+      "declarative_cores": true,
+      "evidence:prereg": true,
+      "evidence:receipt": true,
+      "gate_frozen": true,
+      "prereg_hash": true,
+      "schema": true,
+      "selector_map": true
+    },
+    "hashes": {
+      "evidence:prereg": "4aae81dad0b1f71be74db92983d14c8611d053f168dde48938e55a9552623e29",
+      "evidence:receipt": "a3f79f3664106179e8edc1d1dee82e169a24b53d1d26b37d17296a005d79e96b"
+    },
+    "manifest_sha256": "f8e1298ab4e4a57d1448afaf9fb1c1d3388eff941d151694d33095bd1ea4b98f",
+    "ok": true,
+    "program_digest": "e11e91a65361dc472e226bce9c735f5597690365127b37c119291f1417514474"
+  },
+  "spec_format": "organforge-declarative-core-v1",
+  "spec_sha256": "e475683b7750d22c9f20dd33145f54772a37e5486d6b551eb08ed0fe79ec2bba",
+  "spec_validation": {
+    "errors": [],
+    "n_statements": 18,
+    "no_eval_exec_import": true,
+    "operations_whitelisted": true,
+    "safe": true,
+    "valid": true
+  },
+  "verdict": "PASS",
+  "wall_time_s": 3.701
+}

@@ -797,6 +797,52 @@ Invariants: {_table([(k, v) for k, v in d['invariants'].items()])}
     (ART / "t9_25_noisy_selector.md").write_text(text, encoding="utf-8")
 
 
+def declarative_core_report() -> None:
+    d = _load("t9_26_declarative_core/report.json")
+    eq, cert, sec, man, srv = (
+        d["equivalence"], d["certification_equivalence"], d["security"],
+        d["manifest"], d["serving"],
+    )
+    text = f"""# TODO10 W4 R4 — Declarative core pilot: {d['verdict']}
+Sealed evidence: `artifacts/todo9/t9_26_declarative_core/run.db`
+(receipt `{d['receipt_sha256']}`), `workspace/db.sqlite`,
+`control_program_manifest.json`.
+The existing `{d['core_id']}` exact core is expressed as a JSON-only
+`{d['spec_format']}` spec (`spec_sha256={d['spec_sha256']}`), executed by a
+fixed whitelisted interpreter with no eval/exec/import/attribute access. The
+spec is bound by digest into the optional manifest `declarative_cores` field;
+legacy manifests omit the field, so existing core specs and `program_digest`
+values are unchanged.
+| check | result |
+|---|---|
+| spec validator safe | {d['spec_validation']['safe']} |
+| solver prompt categories | systematic {eq['prompt_categories']['systematic']}, generated {eq['prompt_categories']['generated']}, malformed {eq['prompt_categories']['malformed']} |
+| solver prompts / mismatches | {eq['n_prompts']} / {eq['mismatches']} |
+| cert valid cases / both certified | {cert['valid_cases_checked']} / {cert['valid_certified_by_both']} |
+| cert mutations / both rejected | {cert['mutation_cases_checked']} / {cert['mutations_rejected_by_both']} |
+| cert mismatches | {cert['mismatches']} |
+| malicious specs rejected (validator / executor) | {sec['rejected_by_validator']}/{sec['malicious_specs_n']} / {sec['rejected_by_executor']}/{sec['malicious_specs_n']} |
+| forbidden static calls / imports | {len(sec['static_scan']['forbidden_call_nodes'])} / {len(sec['static_scan']['forbidden_module_imports'])} |
+| builtins eval/exec monkeypatched execution | {sec['builtins_eval_exec_monkeypatched_ok']} |
+| injection prompt equivalent/rejected | {sec['injection_prompt_equivalent']} / {sec['injection_prompt_rejected']} |
+| existing unit_convert digest unchanged | {d['invariants']['existing_unit_convert_digest_unchanged']} |
+| sealed source manifest still verifies | {d['invariants']['sealed_source_manifest_still_verifies']} |
+| manifest declarative spec bound | {man['pre_receipt_integrity']['ok']} |
+| spec digest tamper rejected / wrong binding rejected | {man['spec_digest_tamper_rejected']} / {man['wrong_core_binding_rejected']} |
+| spec tamper changes program_digest | {man['tampered_spec_changes_program_digest']} |
+| served receipts certified & offline verified | {srv['n_served']} / {srv['n_items']} |
+| workspace DB CLI verify | {srv['workspace_db_cli_verify']} |
+| final manifest integrity | {man.get('final_integrity', {}).get('ok')} |
+| wall time (CPU) | {d['wall_time_s']} s |
+- Existing `unit_convert` core spec digest:
+  `{d['existing_core_spec_sha256']}` (matches sealed
+  `{d['sealed_unit_convert_core_spec_sha256']}`).
+- Program digest: `{man['program_digest']}`.
+Invariants: {_table([(k, v) for k, v in d['invariants'].items()])}
+"""
+    (ART / "t9_26_declarative_core.md").write_text(text, encoding="utf-8")
+
+
 def main() -> int:
     cpr_report()
     portability_report()
@@ -819,7 +865,8 @@ def main() -> int:
     serving_sla_report()
     measured_energy_report()
     noisy_selector_report()
-    print("wrote t9_5_cpr.md through t9_25_noisy_selector.md")
+    declarative_core_report()
+    print("wrote t9_5_cpr.md through t9_26_declarative_core.md")
     return 0
 
 
