@@ -1,32 +1,36 @@
-References
-- https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/index.html
-- https://github.com/autonull/senars12/blob/main/TODO.organ.md
-
 # OrganForge — Cognition Workbench
-## Final Development Specification v1.0 · Implementable · Self-Contained
 
-**Orientation.** OrganForge is a research system for coupling a small language
-model to external procedures whose outputs can be checked. The model handles
-language, planning, and interaction. Separate components handle routing,
-computation, verification, memory, and evidence. Keeping those roles distinct
-makes it possible to test whether the combined system performs better than the
-model alone, and to identify which component produced any measured change.
+OrganForge couples a small language model to capabilities that can be selected,
+executed, checked, and audited independently of the model's generated text. The
+model handles language, planning, and interaction. OrganForge handles routing,
+computation, verification, bounded tools, memory, and evidence. A request can
+therefore return a certified exact answer, a statistical prediction, a bounded
+action result, or an abstention, with its evidence class stated explicitly.
 
-**Current basis.** The shipped TODO10 and TODO11 layers provide portable
-control-program manifests, exact computation cores, replayable derivations,
-offline receipts, pipelines, adapters, and separately evaluated learned skills.
-Exact answers require independent replay and agreement. Learned-skill outputs
-remain statistical evidence and are not represented as certified answers.
+The portable unit is a manifest-bound control program. The manifest identifies
+the host interface, exact cores, declarative specifications, learned skills,
+pipelines, routing and abstention policies, trust roots, and package lineage.
+One runtime interprets the manifest: it selects a capability, executes it under
+policy, verifies the result where certification is claimed, and returns a typed
+envelope containing the result, derivation or provenance, receipt, status, and
+cost.
 
-**Planned direction.** TODO12 proposes a further layer in which tasks can be
-compiled into candidate capabilities, admitted only after independent
-verification, packaged and routed under explicit policy, and improved from
-verified traces over repeated episodes. This is a testable design hypothesis.
-It is not implemented capability, and it makes no measured performance claim.
+Exact computation is deterministic and replayable. Independent paths must agree
+before an answer is certified; disagreement or error produces abstention rather
+than a substituted guess. Learned skills follow a different rule. Their outputs
+are statistical predictions, evaluated against appropriate controls, and are
+never represented as certified answers. This separation expands the set of
+checkable tasks a small model can delegate without weakening what certification
+means.
 
-**In one sentence.** OrganForge studies whether small language models become
-more useful and reliable when generation is coupled to verifiable computation,
-bounded learned skills, and auditable evidence.
+The complete architecture extends this core with a capability compiler, signed
+portable packages, reversible host adaptation, composition-aware routing,
+horizon memory, verifier-admitted induction, staged autonomy, sandboxed
+structured tools, and concurrent serving. Verified execution traces can propose
+new capabilities, tests, policies, or package revisions, but admission requires
+independent oracle, differential, dual-path, fuzz, and control evidence.
+Rejected candidates remain recorded, so failures strengthen later evaluation
+without entering the live capability set.
 
 ---
 
@@ -232,18 +236,13 @@ BFCL/τ-bench remain deferred; `calendar_arith` uses selector `S` and
 `z4_kv_arith`/`z8_ledger` now have bounded declarative specs; no sealed TODO9/
 TODO10 verdict changed and all legacy manifests/receipts verify unchanged.
 
-## Planned direction: capability operating system and verified flywheel (TODO12 v12)
+## Capability operating system and verified flywheel
 
-**Status:** design direction only. The TODO12 program has not been
-pre-registered, implemented, or sealed, and this section makes no performance
-claim. The detailed plan is in `TODO12.md`.
-
-“Capability operating system” is a descriptive metaphor for one shared layer
-that coordinates capabilities for a small language model. The model supplies
-language, planning, and interaction. The OrganForge manifest and runtime supply
-routing, exact computation, verification, bounded tools, memory, and evidence.
-These outputs remain distinct: generated text, statistical predictions, and
-exact certified answers use the same interface but carry different evidence.
+The capability operating system is the shared control layer above the host
+model. It compiles tasks into candidate capabilities, admits them through
+independent verification, packages admitted capabilities for portable execution,
+routes requests under explicit policy, and converts verified traces into later
+candidates.
 
 ### 🧬 Relationship to CORTEX
 
@@ -259,71 +258,64 @@ and methodological influence, not runtime dependency or transfer of results.
 | 🧩 **Living modular brain** | Compose compact organs or modules through a shared bus | Compose a frozen host, selector socket, exact cores, pipelines, learned skills, actions, and memory under one manifest/runtime | Multi-arm composition remains gated until controls demonstrate benefit |
 | 🧭 **Know vs. say** | Distinguish internal competence, verbal output, assisted performance, and actual intervention effects | Separate exact-certified answers from statistical predictions and test them with base, sham, null, prompt-only, and matched controls | Fluent output and tool-assisted success are not evidence of unaided model competence |
 | 🧾 **Receipts on modest hardware** | Make claims reproducible and auditable on ordinary local equipment | Use standalone receipts, Merkle proofs, signatures, frozen panels, and integrity gates that can be checked without a database or network | A receipt proves the recorded artifact and claim scope; it does not enlarge that scope |
-| 🔁 **Self-bootstrapping** | Learn from traces, consolidation, and compounding verified experience | Convert only verified development traces into candidates, then admit, package, route, revoke, or roll them back through verifier authority | Proposed v12 mechanism; no self-admission and no sealed-test leakage |
+| 🔁 **Self-bootstrapping** | Learn from traces, consolidation, and compounding verified experience | Convert only verified development traces into candidates, then admit, package, route, revoke, or roll them back through verifier authority | No self-admission and no sealed-test leakage |
 | ⚖️ **Claims audit** | Public errata identify risks such as assisted-vs-unaided ambiguity, hidden-test selection, missed preregistered targets, and integrity-only evidence | Respond with preregistration, frozen splits, explicit kill rules, negative-result records, and HOLD as a valid outcome | CORTEX results are not OrganForge results and are not imported as evidence |
 | 🚧 **Independence** | Cross-check concepts without coupling implementations | OrganForge implements its own manifest, runtime, exact cores, evidence, and gates; no CORTEX runtime import | Inspiration does not imply endorsement, equivalence, or shared performance claims |
 
-The proposed v12 architecture has five mutually reinforcing elements:
+The capability operating system comprises five mechanisms:
 
-1. 🧭 **Verifier-authority capability compiler.** A task or capability description
-   may be compiled into candidate specifications, pipelines, routing policies,
-   adapters, or bounded tool definitions. Compilation produces a candidate;
-   independent verification determines whether that candidate may be admitted.
-   The model may propose a capability program, but it does not admit its own
-   proposal.
+1. 🧭 **Verifier-authority capability compiler.** The compiler converts a task
+   description into candidate specifications, pipelines, routing policies,
+   adapters, or bounded tool definitions. Independent verification admits,
+   rejects, or revokes each candidate. The model proposes capability programs;
+   it does not admit its own proposals.
 
-2. 📦 **Signed portable capability packages.** A capability can be represented as a
+2. 📦 **Signed portable capability packages.** Each admitted capability is a
    versioned package containing its manifest, specifications, verifier
-   references, policies, provenance, licensing information, and checksums. The
-   intended lifecycle is offline install, verification, update, and revocation
-   across compatible hosts. A package distributes an existing certified program;
-   it does not create a second certification mechanism.
+   references, policies, provenance, licensing information, and checksums.
+   Packages support offline install, verification, update, and revocation
+   across compatible hosts. A package distributes a certified program; it does
+   not create a second certification mechanism.
 
-3. 🎛️ **Measured routing, composition, and restraint.** Exact cores, pipelines,
-   learned skills, cache entries, and sandboxed tools can be selected through a
-   common runtime interface. Multi-arm composition, cost-aware routing, and
-   learned abstention are treated as hypotheses requiring pre-registered
-   controls and held-out evaluation. Failure to demonstrate a benefit preserves
-   the simpler one-active-arm behavior.
+3. 🎛️ **Measured routing, composition, and restraint.** One runtime interface
+   selects exact cores, pipelines, learned skills, cache entries, and sandboxed
+   tools. Routing decisions are recorded with their cost and evidence class.
+   Composition and cost-aware routing operate only under admitted policies;
+   otherwise the runtime falls back to one active capability or abstention.
 
-4. 🔁 **Verified flywheel hypothesis:** interaction traces can improve future
-   capability when—and only when—the traces are verified and the resulting
-   candidates pass independent admission. The proposed flywheel is:
+4. 🔁 **Verified flywheel.** Execution produces runtime, action, memory, cache,
+   and cost traces. Verified traces generate candidate capabilities, tests,
+   routing policies, or package refinements, which pass through the same
+   compiler and promotion path as new tasks:
 
    ```text
-   sealed seed capabilities
-     -> runtime, action, memory, cache, and cost traces
+   admitted capabilities
+     -> execution traces and failure records
      -> candidate capability, test, routing policy, or package refinement
      -> independent oracle, dual-path, fuzz, and control evaluation
      -> promoted, rejected, or revoked capability package
      -> refreshed router, adapters, memory, and regression corpus
-     -> later episodes under the same evidence rules
    ```
 
-   Rejected and negative outcomes remain part of the record. They prevent
-   repeated unsupported proposals, provide regression evidence, and make
-   revocation or rollback auditable. Candidate generation is restricted to
-   development and confirmation data; sealed evaluation panels remain isolated.
+   Rejected and negative outcomes remain in the record. They prevent repeated
+   unsupported proposals, provide regression evidence, and make revocation or
+   rollback auditable. Candidate generation uses development and confirmation
+   data only; sealed evaluation panels remain isolated.
 
-5. 🛡️ **Bounded adaptation and agency.** Reversible host adaptation, portable
-   execution across a measured host matrix, sandboxed structured tools, staged
-   autonomy, and wild grounding are possible extensions, not assumptions. Each
-   requires explicit policy scope, resource bounds, provenance, revocation or
-   rollback, and offline verification. Exact certification remains independent
-   of statistical adaptation and of non-replayable environmental outputs.
+5. 🛡️ **Bounded adaptation and agency.** Host adaptation is reversible and
+   recorded by weight-diff digest. Sandboxed structured tools and staged
+   autonomy operate under explicit policy scope, resource bounds, provenance,
+   revocation or rollback, and offline verification. Wild grounding is confined
+   to the same policy boundary. Exact certification remains independent of
+   statistical adaptation and of non-replayable environmental outputs.
 
-🧫 These directions could increase useful capability per parameter and per unit
-of hardware cost without attributing the gain to the host model alone. That is
-the testable proposition: a small model connected to a verified capability layer may
-solve a broader set of checkable tasks more reliably than the same model without
-that layer. Evaluation must therefore isolate the contribution of the model, the
-capability program, routing, memory, adaptation, and tools rather than report
-only an aggregate score.
+🧫 The system isolates the contribution of the host model, capability program,
+routing, memory, adaptation, and tools. Aggregate task success alone is not
+interpreted as model improvement.
 
-🚦 The non-negotiable boundaries remain unchanged. Exact answers require
-replay-verified derivations and independent agreement. Statistical predictions
-are never represented as certified answers. Verification remains available
-offline. Evaluation data used for sealed claims is not used for candidate
+🚦 Exact answers require replay-verified derivations and independent agreement.
+Statistical predictions are never represented as certified answers. Verification
+remains available offline. Sealed evaluation data is not used for candidate
 generation or threshold tuning. Unsupported mechanisms remain disabled, and
 negative or inconclusive results are reported as such.
 
