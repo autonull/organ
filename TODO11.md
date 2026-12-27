@@ -419,3 +419,5 @@ cores through the same manifest/runtime/admission contracts.
    simultaneous composition promotion, learned abstention/error-probe
    promotion, wild grounding, unattended autonomy, additional model backends,
    dashboard polish, and longer-horizon memory/retrieval. HOLD remains valid.
+   Draft next-cycle plan: `TODO12.md` (planned `t9_45`–`t9_50`; no v12 probe is
+   pre-registered or executed yet).
