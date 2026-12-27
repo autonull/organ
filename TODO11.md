@@ -419,8 +419,8 @@ cores through the same manifest/runtime/admission contracts.
    simultaneous composition promotion, learned abstention/error-probe
    promotion, wild grounding, unattended autonomy, additional model backends,
    dashboard polish, and longer-horizon memory/retrieval. HOLD remains valid.
-   Expanded next-cycle plan: `TODO12.md` v12.3 (planned `t9_45`–`t9_53`,
-   Capability OS framing with promotion/compiler/packages, conditioned
-   relaxations for reversible adaptation, bounded agency, federation and
-   structured domains, final close; no v12 probe is pre-registered or executed
-   yet).
+   Expanded next-cycle plan: `TODO12.md` v12.4 (planned `t9_45`–`t9_51`,
+   flagship Capability OS critical path: compiler → public proof → portable
+   package/adaptation → composition/meta-router → verified memory/induction →
+   bounded structured agency → concurrent close; no v12 probe is pre-registered
+   or executed yet).
