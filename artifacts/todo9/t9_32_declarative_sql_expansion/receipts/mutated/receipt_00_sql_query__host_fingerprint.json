@@ -1,0 +1,18 @@
+{
+  "answer": "[[\"green\",259],[\"blue\",96],[\"red\",30]]",
+  "capability_id": "organforge-cpr-v10-declarative-sql-expansion",
+  "certified": true,
+  "core": "sql_query",
+  "core_id": "sql_query",
+  "core_spec_sha256": "a840bb6633719fc2602a98e9a983ea6e9080ee32e8b76cfa31c4bf5607320d6b",
+  "derivation": "query: SELECT team, SUM(score) AS total FROM students GROUP BY team ORDER BY total DESC, team ASC\ncolumns: [\"team\",\"total\"]\nrows: [[\"green\",259],[\"blue\",96],[\"red\",30]]\nanswer: [[\"green\",259],[\"blue\",96],[\"red\",30]]",
+  "derivation_sha256": "ec7e27ccb2a4f8b722fdec38d3862497d7b2b2abcb006a7b3d6f2272d02a0f8a",
+  "expected": "[[\"green\",259],[\"blue\",96],[\"red\",30]]",
+  "host_fingerprint": "tampered-host",
+  "manifest_sha256": "911e15d74327a237a035986d6a157eb0d3c6b6779e573992cbb5a2c0d9805079",
+  "program_digest": "911e15d74327a237a035986d6a157eb0d3c6b6779e573992cbb5a2c0d9805079",
+  "prompt": "sql_query table=students\nrows: [{\"id\":1,\"name\":\"Eve32\",\"score\":82,\"team\":\"green\"},{\"id\":2,\"name\":\"Gina33\",\"score\":44,\"team\":\"blue\"},{\"id\":3,\"name\":\"Alice34\",\"score\":30,\"team\":\"red\"},{\"id\":4,\"name\":\"Bob35\",\"score\":84,\"team\":\"green\"},{\"id\":5,\"name\":\"Bob36\",\"score\":52,\"team\":\"blue\"},{\"id\":6,\"name\":\"Iris37\",\"score\":93,\"team\":\"green\"}]\nquery: SELECT team, SUM(score) AS total FROM students GROUP BY team ORDER BY total DESC, team ASC",
+  "reason": "exact_replay_certified",
+  "receipt_sha256": "cc886a08a7fdd69a19f67ec23a7d3f434baa9ae239b4383404649bc6feedf25d",
+  "selector_token": "K"
+}

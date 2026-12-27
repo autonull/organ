@@ -57,6 +57,11 @@ Sealed evidence (all offline-verifiable; gate: `artifacts/todo9/todo10_integrity
   1,037/1,037 dual-path matches, 3,000/3,000 mutations rejected, frozen
   offline receipts 2/2 valid and 7/7 mutated rejected, 12/12 malicious specs
   rejected, existing digests unchanged.
+  `t9_32_declarative_sql_expansion.md` adds whitelisted in-memory read-only
+  SQLite and payload parsing primitives for existing `sql_query`: 1,047/1,047
+  solver matches, 1,024/1,024 dual-path matches, 4,800/4,800 mutations
+  rejected, frozen offline receipts 2/2 valid and 7/7 mutated rejected, 12/12
+  malicious specs rejected, existing digests unchanged.
 - **Economics, scale, robustness (Wave 3):** `t9_22_risk_coverage.md` —
   dev-only margin sweep over 12 cores: 0 wrong certified across all 12
   thresholds, accuracy on covered 1.000, published coverage/cost frontier
@@ -89,8 +94,8 @@ energy covers NVML-observed GPU arms only, with no fabricated estimates and
 `joules=null` for CPU-only delegation; no host weight mutation; no arbitrary
 open-world code execution; the declarative surface covers only existing
 `unit_convert`, `date_arith`, `json_query`, `regex_extract`, `py_ast_eval`,
-and `cidr_arith` (expanding breadth to further cores and admitting new
-declarative cores remains unsealed), and long-horizon tracks (branching
+`cidr_arith`, and `sql_query` (expanding breadth to further cores and admitting
+new declarative cores remains unsealed), and long-horizon tracks (branching
 pipelines, calendar/recurrence, certificate cache, external Merkle anchoring)
 remain unsealed; gated research tracks stay disabled.
 

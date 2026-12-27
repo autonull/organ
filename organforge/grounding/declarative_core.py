@@ -14,6 +14,7 @@ import datetime
 import ipaddress
 import json
 import re
+import sqlite3
 from decimal import Decimal, InvalidOperation
 from fractions import Fraction
 from typing import Any
@@ -27,6 +28,24 @@ _ALLOWED_ERRORS = {
     "EvaluatorDisagreement",
 }
 _IDENT = re.compile(r"^[A-Za-z][A-Za-z0-9_]*$")
+_SQL_IDENT = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
+_SQL_WRITE_ACTIONS = {
+    getattr(sqlite3, name) for name in (
+        "SQLITE_INSERT", "SQLITE_UPDATE", "SQLITE_DELETE", "SQLITE_CREATE_INDEX",
+        "SQLITE_CREATE_TABLE", "SQLITE_CREATE_TEMP_INDEX", "SQLITE_CREATE_TEMP_TABLE",
+        "SQLITE_CREATE_TEMP_TRIGGER", "SQLITE_CREATE_TEMP_VIEW", "SQLITE_CREATE_TRIGGER",
+        "SQLITE_CREATE_VIEW", "SQLITE_DROP_INDEX", "SQLITE_DROP_TABLE",
+        "SQLITE_DROP_TEMP_INDEX", "SQLITE_DROP_TEMP_TABLE", "SQLITE_DROP_TEMP_TRIGGER",
+        "SQLITE_DROP_TEMP_VIEW", "SQLITE_DROP_TRIGGER", "SQLITE_DROP_VIEW",
+        "SQLITE_ALTER_TABLE", "SQLITE_REINDEX", "SQLITE_ANALYZE", "SQLITE_CREATE_VTABLE",
+        "SQLITE_DROP_VTABLE", "SQLITE_ATTACH", "SQLITE_DETACH", "SQLITE_PRAGMA",
+    ) if hasattr(sqlite3, name)
+}
+_SQL_ALLOWED_ACTIONS = {
+    getattr(sqlite3, name) for name in (
+        "SQLITE_SELECT", "SQLITE_READ", "SQLITE_FUNCTION", "SQLITE_RECURSIVE",
+    ) if hasattr(sqlite3, name)
+}
 _TEMPLATE_VAR = re.compile(r"\{([A-Za-z][A-Za-z0-9_]*)\}")
 
 
@@ -179,6 +198,13 @@ def _validate_expr(expr: Any, tables: dict[str, Any], errors: list[str],
         else:
             _validate_expr(expr[1], tables, errors, depth + 1)
             _validate_expr(expr[2], tables, errors, depth + 1)
+    elif tag == "sql_exec":
+        if len(expr) != 4:
+            errors.append("invalid_sql_exec_expression")
+        else:
+            _validate_expr(expr[1], tables, errors, depth + 1)
+            _validate_expr(expr[2], tables, errors, depth + 1)
+            _validate_expr(expr[3], tables, errors, depth + 1)
     elif tag == "arith":
         if len(expr) != 4 or expr[1] not in {"add", "sub", "mul", "div"}:
             errors.append("invalid_arith_expression")
@@ -219,6 +245,7 @@ def _validate_statement(stmt: Any, tables: dict[str, Any], errors: list[str],
     allowed_keys = {
         "parse_fields": {"op"},
         "parse_payload": {"op", "var", "prefix"},
+        "parse_optional_payload": {"op", "var", "prefix"},
         "let": {"op", "var", "expr"},
         "let_template": {"op", "var", "template", "bindings"},
         "lookup": {"op", "var", "table", "key_expr", "on_missing"},
@@ -244,6 +271,12 @@ def _validate_statement(stmt: Any, tables: dict[str, Any], errors: list[str],
                 or not isinstance(prefix, str) or not prefix
                 or len(prefix) > 32 or "\n" in prefix or "\r" in prefix):
             errors.append("invalid_parse_payload")
+    elif op == "parse_optional_payload":
+        prefix = stmt.get("prefix")
+        if (not _is_ident(stmt.get("var"))
+                or not isinstance(prefix, str) or not prefix
+                or len(prefix) > 32 or "\n" in prefix or "\r" in prefix):
+            errors.append("invalid_parse_optional_payload")
     elif op == "let":
         if not _is_ident(stmt.get("var")):
             errors.append("invalid_let_var")
@@ -340,14 +373,16 @@ def validate_declarative_spec(spec: Any) -> dict[str, Any]:
         errors.append("invalid_core_id")
     inp = spec.get("input")
     required_input = {"line", "field_regex"}
-    allowed_input = {"line", "field_regex", "strip_nonempty"}
+    allowed_input = {"line", "field_regex", "strip_nonempty", "empty_line_ok"}
     if (not isinstance(inp, dict)
             or not required_input <= set(inp) <= allowed_input
             or inp.get("line") != "first"
             or not isinstance(inp.get("field_regex"), str)
             or len(inp.get("field_regex", "")) > 512
             or ("strip_nonempty" in inp
-                and not isinstance(inp["strip_nonempty"], bool))):
+                and not isinstance(inp["strip_nonempty"], bool))
+            or ("empty_line_ok" in inp
+                and not isinstance(inp["empty_line_ok"], bool))):
         errors.append("invalid_input")
     else:
         try:
@@ -648,6 +683,64 @@ def _safe_arith_eval(expr: str) -> dict[str, str]:
     }
 
 
+def _safe_sql_exec(table: Any, rows_raw: Any, query: Any) -> dict[str, str]:
+    if (not isinstance(table, str) or not table
+            or rows_raw is not None and not isinstance(rows_raw, str)
+            or query is not None and not isinstance(query, str)):
+        raise DslRuntimeError("ValueError", "invalid_sql_input")
+    if rows_raw is None or query is None:
+        raise DslRuntimeError("ValueError", "missing_rows_or_query")
+    try:
+        rows = json.loads(rows_raw)
+    except json.JSONDecodeError as exc:
+        raise DslRuntimeError("JSONDecodeError", "invalid_json") from exc
+    if not isinstance(rows, list) or not rows or not all(
+        isinstance(row, dict) for row in rows
+    ):
+        raise DslRuntimeError("ValueError", "invalid_sql_rows")
+    if not query or ";" in query or not re.match(r"(?is)^\s*(SELECT|WITH)\b", query):
+        raise DslRuntimeError("ValueError", "only_select_allowed")
+    if not _SQL_IDENT.match(table):
+        raise DslRuntimeError("ValueError", "invalid_table")
+    columns = list(rows[0])
+    for column in columns:
+        if not _SQL_IDENT.match(str(column)):
+            raise DslRuntimeError("ValueError", "invalid_column")
+    if any(list(row) != columns for row in rows):
+        raise DslRuntimeError("ValueError", "mixed_columns")
+    conn = sqlite3.connect(":memory:")
+    try:
+        col_defs = ", ".join(f'"{c}"' for c in columns)
+        conn.execute(f'CREATE TABLE "{table}" ({col_defs})')
+        placeholders = ", ".join("?" for _ in columns)
+        conn.executemany(
+            f'INSERT INTO "{table}" VALUES ({placeholders})',
+            [[row[c] for c in columns] for row in rows],
+        )
+
+        def authorizer(action: int, arg1, arg2, dbname, source) -> int:  # noqa: ANN001
+            if action in _SQL_ALLOWED_ACTIONS:
+                return sqlite3.SQLITE_OK
+            return sqlite3.SQLITE_DENY
+
+        conn.set_authorizer(authorizer)
+        try:
+            cursor = conn.execute(query)
+            result_columns = [d[0] for d in (cursor.description or [])]
+            result_rows = [list(row) for row in cursor.fetchall()]
+        except sqlite3.DatabaseError as exc:
+            raise DslRuntimeError("ValueError", f"sql_rejected:{exc}") from exc
+    finally:
+        conn.set_authorizer(None)
+        conn.close()
+    return {
+        "columns": json.dumps(
+            result_columns, separators=(",", ":"), ensure_ascii=False
+        ),
+        "rows": json.dumps(result_rows, separators=(",", ":"), ensure_ascii=False),
+    }
+
+
 def _eval_expr(expr: Any, env: dict[str, Any], tables: dict[str, Any]) -> Any:
     tag = expr[0]
     if tag == "var":
@@ -874,6 +967,12 @@ def _eval_expr(expr: Any, env: dict[str, Any], tables: dict[str, Any]) -> Any:
             for key in sorted(data)
             if key != skip
         )
+    if tag == "sql_exec":
+        return _safe_sql_exec(
+            _eval_expr(expr[1], env, tables),
+            _eval_expr(expr[2], env, tables),
+            _eval_expr(expr[3], env, tables),
+        )
     raise DslRuntimeError("ValueError", f"unknown_expr:{tag}")
 
 
@@ -911,6 +1010,14 @@ def _exec_statement(stmt: dict[str, Any], env: dict[str, Any],
                 env[stmt["var"]] = line[len(prefix):].strip()
                 return None
         env[stmt["var"]] = ""
+        return None
+    if op == "parse_optional_payload":
+        prefix = stmt["prefix"]
+        env[stmt["var"]] = None
+        for line in tables.get("__lines__", [first_line])[1:]:
+            if line.startswith(prefix):
+                env[stmt["var"]] = line[len(prefix):].strip()
+                break
         return None
     if op == "let":
         env[stmt["var"]] = _eval_expr(stmt["expr"], env, tables)
@@ -994,7 +1101,10 @@ def execute_declarative_core(spec: dict[str, Any], prompt: str) -> dict[str, Any
     lines = prompt.splitlines()
     if spec["input"].get("strip_nonempty"):
         lines = [line.strip() for line in lines if line.strip()]
-    first_line = lines[0]
+    if not lines and spec["input"].get("empty_line_ok"):
+        first_line = ""
+    else:
+        first_line = lines[0]
     tables = dict(spec["tables"])
     tables["__field_regex__"] = spec["input"]["field_regex"]
     tables["__lines__"] = lines
@@ -1499,11 +1609,62 @@ def cidr_arith_declarative_spec() -> dict[str, Any]:
     }
 
 
+def sql_query_declarative_spec() -> dict[str, Any]:
+    """Declarative expression of the existing `sql_query` exact core."""
+    return {
+        "format": FORMAT,
+        "core_id": "sql_query",
+        "input": {
+            "line": "first",
+            "field_regex": r"([A-Za-z_]+)=([^\s;]+)",
+            "strip_nonempty": True,
+            "empty_line_ok": True,
+        },
+        "tables": {
+            "constants": {"error_prefix": "sql_error:"},
+        },
+        "program": [
+            {"op": "parse_fields"},
+            {"op": "parse_optional_payload", "var": "rows_raw", "prefix": "rows:"},
+            {"op": "parse_optional_payload", "var": "query", "prefix": "query:"},
+            {
+                "op": "try",
+                "catch": {
+                    "KeyError": "sql_error:KeyError",
+                    "TypeError": "sql_error:TypeError",
+                    "JSONDecodeError": "sql_error:JSONDecodeError",
+                    "ValueError": "sql_error:ValueError",
+                },
+                "body": [
+                    {"op": "let", "var": "table",
+                     "expr": ["get_or", ["var", "fields"], "table",
+                              ["literal", ""]]},
+                    {"op": "let", "var": "result",
+                     "expr": ["sql_exec", ["var", "table"],
+                              ["var", "rows_raw"], ["var", "query"]]},
+                    {"op": "let", "var": "columns",
+                     "expr": ["get", ["var", "result"], "columns"]},
+                    {"op": "let", "var": "answer",
+                     "expr": ["get", ["var", "result"], "rows"]},
+                    {
+                        "op": "return",
+                        "answer_expr": ["var", "answer"],
+                        "derivation_template": (
+                            "query: {query}\ncolumns: {columns}\n"
+                            "rows: {answer}\nanswer: {answer}"
+                        ),
+                    },
+                ],
+            },
+        ],
+    }
+
+
 __all__ = [
     "FORMAT", "DslRuntimeError", "cidr_arith_declarative_spec",
     "date_arith_declarative_spec", "declarative_certify",
     "declarative_spec_digest", "execute_declarative_core",
     "json_query_declarative_spec", "py_ast_eval_declarative_spec",
-    "regex_extract_declarative_spec", "unit_convert_declarative_spec",
-    "validate_declarative_spec",
+    "regex_extract_declarative_spec", "sql_query_declarative_spec",
+    "unit_convert_declarative_spec", "validate_declarative_spec",
 ]

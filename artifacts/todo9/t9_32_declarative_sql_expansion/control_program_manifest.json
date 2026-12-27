@@ -1,0 +1,193 @@
+{
+  "authorized_pipelines": {},
+  "core_refs": [
+    "z8_ledger",
+    "z4_kv_arith",
+    "ast_boolean",
+    "bbh_boolean",
+    "gsm8k_arith",
+    "unit_convert",
+    "date_arith",
+    "json_query",
+    "py_ast_eval",
+    "regex_extract",
+    "sql_query",
+    "cidr_arith"
+  ],
+  "declarative_cores": {
+    "sql_query": {
+      "spec": {
+        "core_id": "sql_query",
+        "format": "organforge-declarative-core-v1",
+        "input": {
+          "empty_line_ok": true,
+          "field_regex": "([A-Za-z_]+)=([^\\s;]+)",
+          "line": "first",
+          "strip_nonempty": true
+        },
+        "program": [
+          {
+            "op": "parse_fields"
+          },
+          {
+            "op": "parse_optional_payload",
+            "prefix": "rows:",
+            "var": "rows_raw"
+          },
+          {
+            "op": "parse_optional_payload",
+            "prefix": "query:",
+            "var": "query"
+          },
+          {
+            "body": [
+              {
+                "expr": [
+                  "get_or",
+                  [
+                    "var",
+                    "fields"
+                  ],
+                  "table",
+                  [
+                    "literal",
+                    ""
+                  ]
+                ],
+                "op": "let",
+                "var": "table"
+              },
+              {
+                "expr": [
+                  "sql_exec",
+                  [
+                    "var",
+                    "table"
+                  ],
+                  [
+                    "var",
+                    "rows_raw"
+                  ],
+                  [
+                    "var",
+                    "query"
+                  ]
+                ],
+                "op": "let",
+                "var": "result"
+              },
+              {
+                "expr": [
+                  "get",
+                  [
+                    "var",
+                    "result"
+                  ],
+                  "columns"
+                ],
+                "op": "let",
+                "var": "columns"
+              },
+              {
+                "expr": [
+                  "get",
+                  [
+                    "var",
+                    "result"
+                  ],
+                  "rows"
+                ],
+                "op": "let",
+                "var": "answer"
+              },
+              {
+                "answer_expr": [
+                  "var",
+                  "answer"
+                ],
+                "derivation_template": "query: {query}\ncolumns: {columns}\nrows: {answer}\nanswer: {answer}",
+                "op": "return"
+              }
+            ],
+            "catch": {
+              "JSONDecodeError": "sql_error:JSONDecodeError",
+              "KeyError": "sql_error:KeyError",
+              "TypeError": "sql_error:TypeError",
+              "ValueError": "sql_error:ValueError"
+            },
+            "op": "try"
+          }
+        ],
+        "tables": {
+          "constants": {
+            "error_prefix": "sql_error:"
+          }
+        }
+      },
+      "spec_sha256": "4d45d98e8b8ab15e3774ab34a16350dd8ff0818b59ba68898fb40ef4f6d3c37c"
+    }
+  },
+  "evidence": {
+    "prereg": "artifacts/todo9/preregistration.md",
+    "receipt": "artifacts/todo9/t9_32_declarative_sql_expansion/run.db",
+    "workspace": "artifacts/todo9/t9_32_declarative_sql_expansion/workspace/db.sqlite"
+  },
+  "gate": {
+    "at_most_one_core": true,
+    "false_fire_max": 0,
+    "mixed_prompts_n": 200,
+    "neutral_chat_n": 200,
+    "neutral_kl_max": 0.0,
+    "own_task_recall_floor": 0.9,
+    "route_steal_max": 0.0,
+    "verified_coverage_floor": 0.6
+  },
+  "host_fingerprints": {
+    "SmolLM2-135M-Instruct": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0"
+  },
+  "metadata": {
+    "scope": "declarative expansion (sql_query)",
+    "spec_sha256": "4d45d98e8b8ab15e3774ab34a16350dd8ff0818b59ba68898fb40ef4f6d3c37c",
+    "verdict": "PASS"
+  },
+  "prereg_sha256": "4aae81dad0b1f71be74db92983d14c8611d053f168dde48938e55a9552623e29",
+  "program_id": "organforge-cpr-v10-declarative-sql-expansion",
+  "receipt_sha256": "3f30f161e14e33c3d4c5ef9be1d5f86e534f698289664bd45e427a5a5120fc21",
+  "schema_version": "v10.1",
+  "selector_tokens": {
+    "A": "z8_ledger",
+    "B": "z4_kv_arith",
+    "C": "ast_boolean",
+    "D": "bbh_boolean",
+    "E": "gsm8k_arith",
+    "F": "unit_convert",
+    "G": "date_arith",
+    "H": "json_query",
+    "I": "py_ast_eval",
+    "J": "regex_extract",
+    "K": "sql_query",
+    "L": "cidr_arith",
+    "Q": "QUIET_HOST"
+  },
+  "verifier": {
+    "certifier": "organforge.grounding.cpr.certify_core",
+    "core_specs_sha256": "f6e319c6c350ec4a3d1f4ae91fc8a0b873a7ac0d02e78bd7395e8ed9d2ccef81",
+    "protocol": "one_token_delegation",
+    "receipt_verifier": "organforge.grounding.cpr.verify_delegation_receipt",
+    "selector_tokens": {
+      "A": "z8_ledger",
+      "B": "z4_kv_arith",
+      "C": "ast_boolean",
+      "D": "bbh_boolean",
+      "E": "gsm8k_arith",
+      "F": "unit_convert",
+      "G": "date_arith",
+      "H": "json_query",
+      "I": "py_ast_eval",
+      "J": "regex_extract",
+      "K": "sql_query",
+      "L": "cidr_arith",
+      "Q": "QUIET_HOST"
+    }
+  }
+}

@@ -1,0 +1,429 @@
+{
+  "certification_equivalence": {
+    "mismatch_examples": [],
+    "mismatches": 0,
+    "mutation_cases_checked": 4800,
+    "mutations_rejected_by_both": 4800,
+    "valid_cases_checked": 600,
+    "valid_certified_by_both": 600
+  },
+  "core_id": "sql_query",
+  "equivalence": {
+    "dual_path_checked": 1024,
+    "dual_path_mismatch_examples": [],
+    "dual_path_mismatches": 0,
+    "malformed_prompts_checked": 23,
+    "mismatch_examples": [],
+    "mismatches": 0,
+    "n_prompts": 1047,
+    "prompt_categories": {
+      "generated": 1000,
+      "malformed": 23,
+      "systematic": 24
+    },
+    "python_solved_false": 23,
+    "python_solved_true": 1024
+  },
+  "existing_core_spec_sha256": "a840bb6633719fc2602a98e9a983ea6e9080ee32e8b76cfa31c4bf5607320d6b",
+  "existing_core_specs_sha256": "f6e319c6c350ec4a3d1f4ae91fc8a0b873a7ac0d02e78bd7395e8ed9d2ccef81",
+  "format": "organforge-t10-declarative-sql-expansion-v1",
+  "golden_corpus": {
+    "frozen_core_covered": true,
+    "mutated_rejected": 7,
+    "mutations": [
+      "expected_change",
+      "answer_change",
+      "derivation_hash",
+      "core_spec_hash",
+      "host_fingerprint",
+      "expected_answer_rehashed",
+      "derivation_rehashed"
+    ],
+    "n_mutated": 7,
+    "n_valid": 2,
+    "ok": true,
+    "valid_verified": 2
+  },
+  "invariants": {
+    "builtins_eval_exec_not_used": true,
+    "existing_all_core_specs_digest_unchanged": true,
+    "existing_cidr_arith_digest_unchanged": true,
+    "existing_date_arith_digest_unchanged": true,
+    "existing_json_query_digest_unchanged": true,
+    "existing_py_ast_eval_digest_unchanged": true,
+    "existing_regex_extract_digest_unchanged": true,
+    "existing_sql_query_digest_unchanged": true,
+    "existing_unit_convert_digest_unchanged": true,
+    "golden_corpus_cli_verify": true,
+    "golden_corpus_sql_receipts_frozen_verified": true,
+    "injection_prompt_equivalent_and_rejected": true,
+    "malicious_specs_all_rejected": true,
+    "manifest_declarative_core_bound": true,
+    "manifest_spec_digest_tamper_rejected": true,
+    "manifest_tamper_changes_program_digest": true,
+    "manifest_tamper_is_structural_valid_but_semantic_detected": true,
+    "manifest_wrong_core_binding_rejected": true,
+    "mutations_rejected_by_both": true,
+    "sealed_source_manifest_still_verifies": true,
+    "served_receipts_certified_verified": true,
+    "spec_valid_and_safe": true,
+    "static_no_forbidden_calls_or_imports": true,
+    "valid_derivations_certified_by_both": true,
+    "workspace_db_offline_verify": true,
+    "zero_certifier_mismatches": true,
+    "zero_dual_path_mismatches": true,
+    "zero_solver_mismatches": true
+  },
+  "manifest": {
+    "declarative_spec_sha256": "4d45d98e8b8ab15e3774ab34a16350dd8ff0818b59ba68898fb40ef4f6d3c37c",
+    "final_integrity": {
+      "checks": {
+        "authorized_pipelines": true,
+        "core_refs_nonempty": true,
+        "core_specs": true,
+        "declarative_cores": true,
+        "evidence:prereg": true,
+        "evidence:receipt": true,
+        "evidence:workspace": true,
+        "gate_frozen": true,
+        "prereg_hash": true,
+        "schema": true,
+        "selector_map": true
+      },
+      "hashes": {
+        "evidence:prereg": "4aae81dad0b1f71be74db92983d14c8611d053f168dde48938e55a9552623e29",
+        "evidence:receipt": "3f30f161e14e33c3d4c5ef9be1d5f86e534f698289664bd45e427a5a5120fc21",
+        "evidence:workspace": "037c15faeec9498f51a2533ab2a41187d78881d4e6da04d27ff8f5c0c92f909c"
+      },
+      "manifest_sha256": "f39f0173ec4ba4d9f3230e8d6a814854b45207fe55ac6dae0c90213b89cdf8f2",
+      "ok": true,
+      "program_digest": "911e15d74327a237a035986d6a157eb0d3c6b6779e573992cbb5a2c0d9805079"
+    },
+    "pre_receipt_integrity": {
+      "checks": {
+        "authorized_pipelines": true,
+        "core_refs_nonempty": true,
+        "core_specs": true,
+        "declarative_cores": true,
+        "gate_frozen": true,
+        "prereg_hash": true,
+        "schema": true,
+        "selector_map": true
+      },
+      "hashes": {},
+      "manifest_sha256": "63aab614b6c19fdf60ca19b67360136e8dab2f586488c70839d291dda3ae2bfe",
+      "ok": true,
+      "program_digest": "911e15d74327a237a035986d6a157eb0d3c6b6779e573992cbb5a2c0d9805079"
+    },
+    "program_digest": "911e15d74327a237a035986d6a157eb0d3c6b6779e573992cbb5a2c0d9805079",
+    "program_id": "organforge-cpr-v10-declarative-sql-expansion",
+    "spec_digest_tamper_rejected": true,
+    "tampered_spec_changes_program_digest": true,
+    "tampered_spec_integrity_ok": true,
+    "tampered_spec_semantic_mismatch_detected": true,
+    "wrong_core_binding_rejected": true
+  },
+  "receipt_sha256": "ba415fa5bb5697ee57245883d9020bf3d8d4298dae1b1ba1ed316ac7764152fe",
+  "sealed_cidr_arith_core_spec_sha256": "74f2cf7a78d368e21221c24e19765999b26946f071e9d56edbd3edbcff0f738c",
+  "sealed_core_specs_sha256": "f6e319c6c350ec4a3d1f4ae91fc8a0b873a7ac0d02e78bd7395e8ed9d2ccef81",
+  "sealed_date_arith_core_spec_sha256": "03e4ef343c408a6fc6c2156e27e602af8e51f10e88907158157bce7a23e3a9d4",
+  "sealed_json_query_core_spec_sha256": "bc7c2d77ace477691c2ace4d3456e521f8e48a247397542dccc0cfc34af56d77",
+  "sealed_py_ast_eval_core_spec_sha256": "3e2b793c7d996d359d096b9d63677512d31d0c705cd0c61ff5a9233fa3d85bb1",
+  "sealed_regex_extract_core_spec_sha256": "e409e93dfb4917f1f0ebf7aa55e0ba14e7a77ee196af51f22a7a2c54e607d708",
+  "sealed_sql_query_core_spec_sha256": "a840bb6633719fc2602a98e9a983ea6e9080ee32e8b76cfa31c4bf5607320d6b",
+  "sealed_unit_convert_core_spec_sha256": "25f57ddba45d5cd88752215a7a0ba58282aa4cf44d0a408efd66202623b25d5c",
+  "security": {
+    "builtins_eval_exec_monkeypatched_ok": true,
+    "details": [
+      {
+        "errors": [
+          "unknown_statement_op:exec"
+        ],
+        "executor_rejected": true,
+        "name": "unknown_statement_exec",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "unknown_expression_tag:eval"
+        ],
+        "executor_rejected": true,
+        "name": "unknown_expression_eval",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "top_level_keys_invalid:missing=[]:extra=['eval']"
+        ],
+        "executor_rejected": true,
+        "name": "extra_top_level_eval_key",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "invalid_in_table_expression"
+        ],
+        "executor_rejected": true,
+        "name": "unknown_table_reference",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "invalid_table:constants"
+        ],
+        "executor_rejected": true,
+        "name": "unsupported_float_data",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "invalid_return_template"
+        ],
+        "executor_rejected": true,
+        "name": "template_attribute_traversal",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "expression_depth_exceeded"
+        ],
+        "executor_rejected": true,
+        "name": "deep_expression_bomb",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "invalid_core_id"
+        ],
+        "executor_rejected": true,
+        "name": "invalid_core_id_dunder",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "invalid_let_var"
+        ],
+        "executor_rejected": true,
+        "name": "dunder_variable",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "format_mismatch"
+        ],
+        "executor_rejected": true,
+        "name": "wrong_format",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "invalid_sql_exec_expression"
+        ],
+        "executor_rejected": true,
+        "name": "invalid_sql_exec_arity",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "invalid_get_expression"
+        ],
+        "executor_rejected": true,
+        "name": "invalid_get_arity",
+        "validator_rejected": true
+      }
+    ],
+    "injection_prompt": "sql_query table=t\nrows: [{\"a\":1}]\nquery: SELECT * FROM t; DROP TABLE t",
+    "injection_prompt_equivalent": true,
+    "injection_prompt_rejected": true,
+    "malicious_specs_n": 12,
+    "no_eval_exec_import": true,
+    "rejected_by_executor": 12,
+    "rejected_by_validator": 12,
+    "static_scan": {
+      "forbidden_call_nodes": [],
+      "forbidden_module_imports": [],
+      "scan_ok": true
+    }
+  },
+  "serving": {
+    "n_items": 20,
+    "n_served": 20,
+    "rows": [
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "sql_query table=students\nrows: [{\"id\":1,\"name\":\"Eve32\",\"score\":82,\"team\":\"green\"},{\"id\":2,\"name\":\"Gina33\",\"score\":44,\"team\":\"blue\"},{\"id\":3,\"name\":\"Alice34\",\"score\":30,\"team\":\"red\"},{\"id\":4,\"name\":\"Bob35\",\"score\":84,\"team\":\"green\"},{\"id\":5,\"name\":\"Bob36\",\"score\":52,\"team\":\"blue\"},{\"id\":6,\"name\":\"Iris37\",\"score\":93,\"team\":\"green\"}]\nquery: SELECT team, SUM(score) AS total FROM students GROUP BY team ORDER BY total DESC, team ASC",
+        "receipt_sha256": "4cd33102fd9d7c2d59a6d1d8779fda8fbfd2dc94ff95509f9e6daac421d301a6",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "sql_query table=students\nrows: [{\"id\":1,\"name\":\"Mona33\",\"score\":30,\"team\":\"blue\"},{\"id\":2,\"name\":\"Hugo34\",\"score\":71,\"team\":\"blue\"},{\"id\":3,\"name\":\"Finn35\",\"score\":74,\"team\":\"green\"},{\"id\":4,\"name\":\"Iris36\",\"score\":32,\"team\":\"blue\"},{\"id\":5,\"name\":\"Mona37\",\"score\":99,\"team\":\"red\"},{\"id\":6,\"name\":\"Eve38\",\"score\":67,\"team\":\"green\"},{\"id\":7,\"name\":\"Dan39\",\"score\":33,\"team\":\"green\"},{\"id\":8,\"name\":\"Kate40\",\"score\":74,\"team\":\"green\"},{\"id\":9,\"name\":\"Gina41\",\"score\":35,\"team\":\"blue\"},{\"id\":10,\"name\":\"Hugo42\",\"score\":78,\"team\":\"red\"},{\"id\":11,\"name\":\"Jack43\",\"score\":66,\"team\":\"red\"},{\"id\":12,\"name\":\"Alice44\",\"score\":78,\"team\":\"blue\"}]\nquery: SELECT name, score FROM students WHERE score >= 57 ORDER BY score DESC, name ASC",
+        "receipt_sha256": "e9707a810b2953f422b7a7c311bc6f4526fcb7bd780c2ae5130ca1bcac5f5fa8",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "sql_query table=students\nrows: [{\"id\":1,\"name\":\"Liam34\",\"score\":33,\"team\":\"green\"},{\"id\":2,\"name\":\"Finn35\",\"score\":56,\"team\":\"red\"},{\"id\":3,\"name\":\"Pia36\",\"score\":90,\"team\":\"green\"},{\"id\":4,\"name\":\"Liam37\",\"score\":99,\"team\":\"green\"},{\"id\":5,\"name\":\"Bob38\",\"score\":34,\"team\":\"green\"},{\"id\":6,\"name\":\"Dan39\",\"score\":53,\"team\":\"green\"},{\"id\":7,\"name\":\"Noah40\",\"score\":40,\"team\":\"red\"},{\"id\":8,\"name\":\"Gina41\",\"score\":41,\"team\":\"red\"},{\"id\":9,\"name\":\"Iris42\",\"score\":100,\"team\":\"green\"},{\"id\":10,\"name\":\"Dan43\",\"score\":69,\"team\":\"green\"}]\nquery: SELECT team, COUNT(*) AS n FROM students GROUP BY team ORDER BY team ASC",
+        "receipt_sha256": "535e0dc67a307777f22429887ca97e81a3221c1229834020058b8134505235fb",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "sql_query table=employees\nrows: [{\"dept\":\"sales\",\"id\":1,\"name\":\"Gina12\",\"salary\":102},{\"dept\":\"eng\",\"id\":2,\"name\":\"Gina13\",\"salary\":136},{\"dept\":\"hr\",\"id\":3,\"name\":\"Dan14\",\"salary\":174},{\"dept\":\"ops\",\"id\":4,\"name\":\"Finn15\",\"salary\":122},{\"dept\":\"hr\",\"id\":5,\"name\":\"Jack16\",\"salary\":130},{\"dept\":\"ops\",\"id\":6,\"name\":\"Iris17\",\"salary\":84},{\"dept\":\"eng\",\"id\":7,\"name\":\"Noah18\",\"salary\":191},{\"dept\":\"ops\",\"id\":8,\"name\":\"Eve19\",\"salary\":176},{\"dept\":\"ops\",\"id\":9,\"name\":\"Cara20\",\"salary\":78}]\nquery: SELECT name FROM employees WHERE name LIKE 'G%' ORDER BY name ASC",
+        "receipt_sha256": "489a0e665002cdbb7e752ce177dd8e96071df26adee791ee14fb5aa41527f8ac",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "sql_query table=students\nrows: [{\"id\":1,\"name\":\"Noah36\",\"score\":97,\"team\":\"red\"},{\"id\":2,\"name\":\"Noah37\",\"score\":47,\"team\":\"green\"},{\"id\":3,\"name\":\"Alice38\",\"score\":63,\"team\":\"green\"},{\"id\":4,\"name\":\"Finn39\",\"score\":43,\"team\":\"red\"},{\"id\":5,\"name\":\"Hugo40\",\"score\":39,\"team\":\"green\"},{\"id\":6,\"name\":\"Pia41\",\"score\":52,\"team\":\"green\"}]\nquery: SELECT name FROM students WHERE name LIKE 'A%' ORDER BY name ASC",
+        "receipt_sha256": "ff51ad526e4643c3aea824bc7b4f0f2a6f46dbaf8cc67708b533f8e1638b3136",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "sql_query table=students\nrows: [{\"id\":1,\"name\":\"Mona37\",\"score\":88,\"team\":\"green\"},{\"id\":2,\"name\":\"Owen38\",\"score\":95,\"team\":\"red\"},{\"id\":3,\"name\":\"Gina39\",\"score\":59,\"team\":\"green\"},{\"id\":4,\"name\":\"Noah40\",\"score\":81,\"team\":\"green\"},{\"id\":5,\"name\":\"Owen41\",\"score\":50,\"team\":\"red\"},{\"id\":6,\"name\":\"Owen42\",\"score\":98,\"team\":\"green\"},{\"id\":7,\"name\":\"Owen43\",\"score\":69,\"team\":\"green\"},{\"id\":8,\"name\":\"Mona44\",\"score\":67,\"team\":\"green\"},{\"id\":9,\"name\":\"Alice45\",\"score\":49,\"team\":\"green\"}]\nquery: SELECT team, COUNT(*) AS n FROM students GROUP BY team ORDER BY team ASC",
+        "receipt_sha256": "304d48c69357037b5a0109953b675c8eee619630784d87aae176db1fa0e5609d",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "sql_query table=students\nrows: [{\"id\":1,\"name\":\"Finn38\",\"score\":83,\"team\":\"red\"},{\"id\":2,\"name\":\"Alice39\",\"score\":34,\"team\":\"green\"},{\"id\":3,\"name\":\"Finn40\",\"score\":78,\"team\":\"red\"},{\"id\":4,\"name\":\"Iris41\",\"score\":46,\"team\":\"red\"},{\"id\":5,\"name\":\"Gina42\",\"score\":69,\"team\":\"green\"},{\"id\":6,\"name\":\"Bob43\",\"score\":46,\"team\":\"green\"},{\"id\":7,\"name\":\"Gina44\",\"score\":55,\"team\":\"red\"},{\"id\":8,\"name\":\"Gina45\",\"score\":38,\"team\":\"blue\"},{\"id\":9,\"name\":\"Owen46\",\"score\":66,\"team\":\"green\"},{\"id\":10,\"name\":\"Liam47\",\"score\":41,\"team\":\"blue\"},{\"id\":11,\"name\":\"Bob48\",\"score\":84,\"team\":\"blue\"},{\"id\":12,\"name\":\"Mona49\",\"score\":34,\"team\":\"red\"}]\nquery: SELECT team, COUNT(*) AS n FROM students GROUP BY team ORDER BY team ASC",
+        "receipt_sha256": "42071e9dd0672b12fc09555818668c7a6ad41bb785bafe6853f731b3cf65b128",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "sql_query table=students\nrows: [{\"id\":1,\"name\":\"Hugo39\",\"score\":92,\"team\":\"green\"},{\"id\":2,\"name\":\"Pia40\",\"score\":39,\"team\":\"blue\"},{\"id\":3,\"name\":\"Liam41\",\"score\":75,\"team\":\"blue\"},{\"id\":4,\"name\":\"Gina42\",\"score\":67,\"team\":\"green\"},{\"id\":5,\"name\":\"Liam43\",\"score\":63,\"team\":\"green\"},{\"id\":6,\"name\":\"Alice44\",\"score\":72,\"team\":\"blue\"}]\nquery: SELECT name, score FROM students WHERE score >= 68 ORDER BY score DESC, name ASC",
+        "receipt_sha256": "37ead485a704c6e0809c5c0b9903c438cbc04b4a089f22492d9f6c9c0ee2d917",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "sql_query table=employees\nrows: [{\"dept\":\"ops\",\"id\":1,\"name\":\"Owen17\",\"salary\":90},{\"dept\":\"ops\",\"id\":2,\"name\":\"Owen18\",\"salary\":184},{\"dept\":\"hr\",\"id\":3,\"name\":\"Liam19\",\"salary\":219},{\"dept\":\"sales\",\"id\":4,\"name\":\"Pia20\",\"salary\":116},{\"dept\":\"eng\",\"id\":5,\"name\":\"Iris21\",\"salary\":107},{\"dept\":\"sales\",\"id\":6,\"name\":\"Gina22\",\"salary\":123},{\"dept\":\"sales\",\"id\":7,\"name\":\"Liam23\",\"salary\":63},{\"dept\":\"eng\",\"id\":8,\"name\":\"Dan24\",\"salary\":58}]\nquery: SELECT dept, MIN(salary) AS low, MAX(salary) AS high FROM employees GROUP BY dept ORDER BY dept ASC",
+        "receipt_sha256": "1b8ab24ae18e2b0f076a0f81e5cc5f82c7cefed827c806e0dc30a3413394dc87",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "sql_query table=employees\nrows: [{\"dept\":\"hr\",\"id\":1,\"name\":\"Noah18\",\"salary\":43},{\"dept\":\"sales\",\"id\":2,\"name\":\"Mona19\",\"salary\":79},{\"dept\":\"hr\",\"id\":3,\"name\":\"Bob20\",\"salary\":141},{\"dept\":\"eng\",\"id\":4,\"name\":\"Eve21\",\"salary\":107},{\"dept\":\"ops\",\"id\":5,\"name\":\"Noah22\",\"salary\":83},{\"dept\":\"hr\",\"id\":6,\"name\":\"Kate23\",\"salary\":44},{\"dept\":\"hr\",\"id\":7,\"name\":\"Gina24\",\"salary\":206},{\"dept\":\"eng\",\"id\":8,\"name\":\"Pia25\",\"salary\":195},{\"dept\":\"eng\",\"id\":9,\"name\":\"Eve26\",\"salary\":156}]\nquery: SELECT COUNT(*) AS n FROM employees WHERE salary >= 112",
+        "receipt_sha256": "3a2c381f4314b85eb19a71827d57ede9e16b242d2bbecf6ced8427eab2ff9ec3",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "sql_query table=employees\nrows: [{\"dept\":\"hr\",\"id\":1,\"name\":\"Bob19\",\"salary\":103},{\"dept\":\"hr\",\"id\":2,\"name\":\"Owen20\",\"salary\":155},{\"dept\":\"ops\",\"id\":3,\"name\":\"Owen21\",\"salary\":211},{\"dept\":\"eng\",\"id\":4,\"name\":\"Gina22\",\"salary\":113},{\"dept\":\"sales\",\"id\":5,\"name\":\"Eve23\",\"salary\":188},{\"dept\":\"hr\",\"id\":6,\"name\":\"Noah24\",\"salary\":66},{\"dept\":\"ops\",\"id\":7,\"name\":\"Cara25\",\"salary\":126}]\nquery: SELECT dept, MIN(salary) AS low, MAX(salary) AS high FROM employees GROUP BY dept ORDER BY dept ASC",
+        "receipt_sha256": "53e1829698d0131d0e0cccc4a76cf08f3ab7fd43d8d83e78e321369b01e498fa",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "sql_query table=employees\nrows: [{\"dept\":\"sales\",\"id\":1,\"name\":\"Mona20\",\"salary\":63},{\"dept\":\"hr\",\"id\":2,\"name\":\"Pia21\",\"salary\":101},{\"dept\":\"hr\",\"id\":3,\"name\":\"Bob22\",\"salary\":69},{\"dept\":\"hr\",\"id\":4,\"name\":\"Liam23\",\"salary\":43},{\"dept\":\"ops\",\"id\":5,\"name\":\"Finn24\",\"salary\":42},{\"dept\":\"eng\",\"id\":6,\"name\":\"Gina25\",\"salary\":215},{\"dept\":\"ops\",\"id\":7,\"name\":\"Owen26\",\"salary\":106},{\"dept\":\"eng\",\"id\":8,\"name\":\"Liam27\",\"salary\":43},{\"dept\":\"ops\",\"id\":9,\"name\":\"Pia28\",\"salary\":109},{\"dept\":\"eng\",\"id\":10,\"name\":\"Bob29\",\"salary\":50},{\"dept\":\"sales\",\"id\":11,\"name\":\"Alice30\",\"salary\":48},{\"dept\":\"eng\",\"id\":12,\"name\":\"Liam31\",\"salary\":159}]\nquery: SELECT dept, COUNT(*) AS n FROM employees GROUP BY dept ORDER BY dept ASC",
+        "receipt_sha256": "1006fba4d7f4e4b71365f4ab37b268d913e027745453f318822e8acbaf02e229",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "sql_query table=students\nrows: [{\"id\":1,\"name\":\"Noah44\",\"score\":94,\"team\":\"blue\"},{\"id\":2,\"name\":\"Eve45\",\"score\":34,\"team\":\"red\"},{\"id\":3,\"name\":\"Mona46\",\"score\":94,\"team\":\"red\"},{\"id\":4,\"name\":\"Finn47\",\"score\":57,\"team\":\"red\"},{\"id\":5,\"name\":\"Noah48\",\"score\":73,\"team\":\"blue\"},{\"id\":6,\"name\":\"Finn49\",\"score\":51,\"team\":\"red\"},{\"id\":7,\"name\":\"Finn50\",\"score\":36,\"team\":\"green\"},{\"id\":8,\"name\":\"Bob51\",\"score\":81,\"team\":\"red\"},{\"id\":9,\"name\":\"Cara52\",\"score\":97,\"team\":\"green\"},{\"id\":10,\"name\":\"Hugo53\",\"score\":98,\"team\":\"red\"}]\nquery: SELECT name, score FROM students WHERE score >= 65 ORDER BY score DESC, name ASC",
+        "receipt_sha256": "86d66f48c7e03d17e2d49f7a877c425db1318d57d5310c8050209b6787f1a62c",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "sql_query table=employees\nrows: [{\"dept\":\"eng\",\"id\":1,\"name\":\"Hugo22\",\"salary\":165},{\"dept\":\"eng\",\"id\":2,\"name\":\"Noah23\",\"salary\":44},{\"dept\":\"ops\",\"id\":3,\"name\":\"Gina24\",\"salary\":148},{\"dept\":\"ops\",\"id\":4,\"name\":\"Hugo25\",\"salary\":198},{\"dept\":\"ops\",\"id\":5,\"name\":\"Kate26\",\"salary\":179},{\"dept\":\"eng\",\"id\":6,\"name\":\"Kate27\",\"salary\":158}]\nquery: SELECT name, salary FROM employees WHERE salary >= 95 ORDER BY salary DESC, name ASC",
+        "receipt_sha256": "eb083823ab73e6069d887f7ca6000abe3e250b4edd77c941f78f1d521d532554",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "sql_query table=students\nrows: [{\"id\":1,\"name\":\"Hugo46\",\"score\":98,\"team\":\"red\"},{\"id\":2,\"name\":\"Kate47\",\"score\":31,\"team\":\"green\"},{\"id\":3,\"name\":\"Kate48\",\"score\":85,\"team\":\"blue\"},{\"id\":4,\"name\":\"Noah49\",\"score\":95,\"team\":\"green\"},{\"id\":5,\"name\":\"Cara50\",\"score\":100,\"team\":\"blue\"},{\"id\":6,\"name\":\"Pia51\",\"score\":71,\"team\":\"red\"},{\"id\":7,\"name\":\"Bob52\",\"score\":50,\"team\":\"green\"},{\"id\":8,\"name\":\"Bob53\",\"score\":36,\"team\":\"blue\"},{\"id\":9,\"name\":\"Owen54\",\"score\":86,\"team\":\"blue\"}]\nquery: SELECT COUNT(*) AS n FROM students WHERE score >= 53",
+        "receipt_sha256": "45890c537fa7b439d90429a080617db186e9b0423dc1d47e2f682a0640ae9ad3",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "sql_query table=employees\nrows: [{\"dept\":\"eng\",\"id\":1,\"name\":\"Eve24\",\"salary\":54},{\"dept\":\"ops\",\"id\":2,\"name\":\"Jack25\",\"salary\":99},{\"dept\":\"sales\",\"id\":3,\"name\":\"Liam26\",\"salary\":70},{\"dept\":\"eng\",\"id\":4,\"name\":\"Hugo27\",\"salary\":196},{\"dept\":\"sales\",\"id\":5,\"name\":\"Dan28\",\"salary\":108},{\"dept\":\"hr\",\"id\":6,\"name\":\"Dan29\",\"salary\":81},{\"dept\":\"hr\",\"id\":7,\"name\":\"Alice30\",\"salary\":82},{\"dept\":\"sales\",\"id\":8,\"name\":\"Noah31\",\"salary\":61},{\"dept\":\"hr\",\"id\":9,\"name\":\"Cara32\",\"salary\":124},{\"dept\":\"hr\",\"id\":10,\"name\":\"Eve33\",\"salary\":94},{\"dept\":\"sales\",\"id\":11,\"name\":\"Finn34\",\"salary\":59},{\"dept\":\"eng\",\"id\":12,\"name\":\"Noah35\",\"salary\":143}]\nquery: SELECT dept, COUNT(*) AS n FROM employees GROUP BY dept ORDER BY dept ASC",
+        "receipt_sha256": "3c2f659e197da15211024d881b4ee4e0ff67004aea0aa7309b2b1ba53147bc3b",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "sql_query table=employees\nrows: [{\"dept\":\"eng\",\"id\":1,\"name\":\"Owen25\",\"salary\":125},{\"dept\":\"hr\",\"id\":2,\"name\":\"Dan26\",\"salary\":140},{\"dept\":\"eng\",\"id\":3,\"name\":\"Liam27\",\"salary\":211},{\"dept\":\"eng\",\"id\":4,\"name\":\"Dan28\",\"salary\":51},{\"dept\":\"hr\",\"id\":5,\"name\":\"Cara29\",\"salary\":76},{\"dept\":\"eng\",\"id\":6,\"name\":\"Alice30\",\"salary\":117},{\"dept\":\"sales\",\"id\":7,\"name\":\"Iris31\",\"salary\":201},{\"dept\":\"eng\",\"id\":8,\"name\":\"Finn32\",\"salary\":65},{\"dept\":\"hr\",\"id\":9,\"name\":\"Cara33\",\"salary\":141}]\nquery: SELECT dept, SUM(salary) AS total FROM employees GROUP BY dept ORDER BY total DESC, dept ASC",
+        "receipt_sha256": "d9d33167f33ae3af721de286ad4f5adf9624f5440d852bd7b1294a4bcf615705",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "sql_query table=employees\nrows: [{\"dept\":\"eng\",\"id\":1,\"name\":\"Mona26\",\"salary\":174},{\"dept\":\"sales\",\"id\":2,\"name\":\"Noah27\",\"salary\":98},{\"dept\":\"ops\",\"id\":3,\"name\":\"Kate28\",\"salary\":136},{\"dept\":\"sales\",\"id\":4,\"name\":\"Mona29\",\"salary\":110},{\"dept\":\"sales\",\"id\":5,\"name\":\"Owen30\",\"salary\":119}]\nquery: SELECT name, salary FROM employees WHERE salary >= 179 ORDER BY salary DESC, name ASC",
+        "receipt_sha256": "9160138a4ce45b287a97019d1f1c024aa63819cac2b6eb2743f8ad40872329fe",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "sql_query table=students\nrows: [{\"id\":1,\"name\":\"Pia50\",\"score\":90,\"team\":\"blue\"},{\"id\":2,\"name\":\"Mona51\",\"score\":47,\"team\":\"red\"},{\"id\":3,\"name\":\"Liam52\",\"score\":74,\"team\":\"red\"},{\"id\":4,\"name\":\"Cara53\",\"score\":91,\"team\":\"green\"},{\"id\":5,\"name\":\"Hugo54\",\"score\":100,\"team\":\"blue\"}]\nquery: SELECT name FROM students WHERE name LIKE 'C%' ORDER BY name ASC",
+        "receipt_sha256": "6e339c91151ef3198d076b45e9b7779caa3275b650a6ebf61895dbea5aeea399",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "sql_query table=students\nrows: [{\"id\":1,\"name\":\"Mona51\",\"score\":73,\"team\":\"red\"},{\"id\":2,\"name\":\"Cara52\",\"score\":57,\"team\":\"blue\"},{\"id\":3,\"name\":\"Pia53\",\"score\":59,\"team\":\"red\"},{\"id\":4,\"name\":\"Bob54\",\"score\":94,\"team\":\"blue\"},{\"id\":5,\"name\":\"Iris55\",\"score\":46,\"team\":\"blue\"},{\"id\":6,\"name\":\"Cara56\",\"score\":44,\"team\":\"green\"},{\"id\":7,\"name\":\"Gina57\",\"score\":34,\"team\":\"blue\"},{\"id\":8,\"name\":\"Owen58\",\"score\":49,\"team\":\"red\"}]\nquery: SELECT COUNT(*) AS n FROM students WHERE score >= 73",
+        "receipt_sha256": "47c0e2e8665046edb31730e2013a73a86fd6e3bde480f237fd74c593a4ac6087",
+        "wrong_certified": false
+      }
+    ],
+    "workspace_db_cli_verify": true
+  },
+  "source_manifest": "artifacts/todo9/t9_16_ops_cores/control_program_manifest.json",
+  "source_manifest_integrity": {
+    "checks": {
+      "authorized_pipelines": true,
+      "core_refs_nonempty": true,
+      "core_specs": true,
+      "declarative_cores": true,
+      "evidence:prereg": true,
+      "evidence:receipt": true,
+      "gate_frozen": true,
+      "prereg_hash": true,
+      "schema": true,
+      "selector_map": true
+    },
+    "hashes": {
+      "evidence:prereg": "4aae81dad0b1f71be74db92983d14c8611d053f168dde48938e55a9552623e29",
+      "evidence:receipt": "a3f79f3664106179e8edc1d1dee82e169a24b53d1d26b37d17296a005d79e96b"
+    },
+    "manifest_sha256": "f8e1298ab4e4a57d1448afaf9fb1c1d3388eff941d151694d33095bd1ea4b98f",
+    "ok": true,
+    "program_digest": "e11e91a65361dc472e226bce9c735f5597690365127b37c119291f1417514474"
+  },
+  "spec_format": "organforge-declarative-core-v1",
+  "spec_sha256": "4d45d98e8b8ab15e3774ab34a16350dd8ff0818b59ba68898fb40ef4f6d3c37c",
+  "spec_validation": {
+    "errors": [],
+    "n_statements": 9,
+    "no_eval_exec_import": true,
+    "operations_whitelisted": true,
+    "safe": true,
+    "valid": true
+  },
+  "verdict": "PASS",
+  "wall_time_s": 9.094
+}

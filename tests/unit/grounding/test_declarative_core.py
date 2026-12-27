@@ -22,6 +22,7 @@ from organforge.grounding.declarative_core import (
     json_query_declarative_spec,
     py_ast_eval_declarative_spec,
     regex_extract_declarative_spec,
+    sql_query_declarative_spec,
     unit_convert_declarative_spec,
     validate_declarative_spec,
 )
@@ -522,6 +523,98 @@ def test_declarative_cidr_rejects_malicious_spec_and_binds_manifest():
 def test_declarative_cidr_frozen_receipts_verify_offline():
     root = Path(__file__).resolve().parents[3]
     receipts = root / "artifacts/todo9/t9_31_declarative_cidr_expansion/receipts"
+    valid = sorted((receipts / "valid").glob("*.json"))
+    mutated = sorted((receipts / "mutated").glob("*.json"))
+    assert len(valid) == 2
+    assert len(mutated) == 7
+    for path in valid:
+        assert verify_standalone_receipt(path)["verified"] is True
+    for path in mutated:
+        with pytest.raises(ReceiptError):
+            verify_standalone_receipt(path)
+
+
+def test_declarative_sql_query_matches_incumbent_and_dual_path():
+    spec = sql_query_declarative_spec()
+    validation = validate_declarative_spec(spec)
+    assert validation["valid"] is True
+    assert validation["safe"] is True
+    assert validation["no_eval_exec_import"] is True
+    rows = '[{"id":1,"dept":"eng","score":90},{"id":2,"dept":"ops","score":70}]'
+    prompts = [
+        f"sql_query table=t\nrows: {rows}\nquery: SELECT id FROM t ORDER BY id ASC",
+        f"sql_query table=t\nrows: {rows}\nquery: SELECT dept, COUNT(*) AS n FROM t GROUP BY dept ORDER BY dept ASC",
+        f"sql_query table=t\nrows: {rows}\nquery: SELECT id, score FROM t WHERE score >= 80 ORDER BY score DESC",
+        f"sql_query table=t\nrows: {rows}\nquery: SELECT SUM(score) AS total FROM t",
+        "",
+        "sql_query table=t",
+        "sql_query table=t\nrows: notjson\nquery: SELECT id FROM t",
+        "sql_query table=t\nrows: []\nquery: SELECT id FROM t",
+        "sql_query table=t\nrows: [{\"1a\":1}]\nquery: SELECT * FROM t",
+        f"sql_query table=t\nrows: {rows}\nquery: DROP TABLE t",
+        f"sql_query table=t\nrows: {rows}\nquery: SELECT id FROM t; DROP TABLE t",
+        f"sql_query table=t\nrows: {rows}\nquery: SELECT missing FROM t",
+    ]
+    for prompt in prompts:
+        incumbent = OPS_SOLVERS["sql_query"](prompt)
+        declarative = execute_declarative_core(spec, prompt)
+        assert declarative == incumbent
+        if incumbent["solved"]:
+            dual = dual_answer("sql_query", prompt)
+            assert dual["solved"] is True
+            assert dual["answer"] == incumbent["answer"]
+    prompt = f"sql_query table=t\nrows: {rows}\nquery: SELECT id FROM t ORDER BY id ASC"
+    derivation = OPS_SOLVERS["sql_query"](prompt)["derivation"]
+    expected = OPS_SOLVERS["sql_query"](prompt)["answer"]
+    assert declarative_certify(spec, prompt, derivation, expected) == certify_ops(
+        "sql_query", prompt, derivation, expected
+    )
+    bad = derivation.replace("answer: [[1],[2]]", "answer: [[9]]")
+    assert declarative_certify(spec, prompt, bad, expected)["certified"] is False
+
+
+def test_declarative_sql_rejects_malicious_spec_and_binds_manifest():
+    spec = sql_query_declarative_spec()
+    for expr in (
+        ["sql_exec", ["literal", "t"], ["literal", "[]"], ["literal", "x"],
+         ["literal", "extra"]],
+        ["sql_exec", ["literal", "t"]],
+        ["eval", ["literal", "1+1"]],
+    ):
+        bad = copy.deepcopy(spec)
+        bad["program"][3]["body"][1]["expr"] = expr
+        assert validate_declarative_spec(bad)["valid"] is False
+    bad_template = copy.deepcopy(spec)
+    bad_template["program"][3]["body"][4]["derivation_template"] = "{0.__class__}"
+    assert validate_declarative_spec(bad_template)["valid"] is False
+    bad_input = copy.deepcopy(spec)
+    bad_input["input"]["empty_line_ok"] = "yes"
+    assert validate_declarative_spec(bad_input)["valid"] is False
+    spec_sha = declarative_spec_digest(spec)
+    cores = [
+        "z8_ledger", "z4_kv_arith", "ast_boolean", "bbh_boolean",
+        "gsm8k_arith", "unit_convert", "date_arith", "json_query",
+        "py_ast_eval", "regex_extract", "sql_query", "cidr_arith",
+    ]
+    declared = new_control_program(
+        program_id="sql-declared", core_refs=cores, prereg_sha256="0" * 64,
+        declarative_cores={
+            "sql_query": {"spec": spec, "spec_sha256": spec_sha}
+        },
+    )
+    assert declared.verify_integrity()["ok"] is True
+    tampered = ControlProgramManifest.from_dict({
+        **declared.to_dict(),
+        "declarative_cores": {
+            "sql_query": {"spec": spec, "spec_sha256": "0" * 64}
+        },
+    })
+    assert tampered.verify_integrity()["checks"]["declarative_cores"] is False
+
+
+def test_declarative_sql_frozen_receipts_verify_offline():
+    root = Path(__file__).resolve().parents[3]
+    receipts = root / "artifacts/todo9/t9_32_declarative_sql_expansion/receipts"
     valid = sorted((receipts / "valid").glob("*.json"))
     mutated = sorted((receipts / "mutated").glob("*.json"))
     assert len(valid) == 2
