@@ -1,0 +1,488 @@
+{
+  "authorized_pipelines": {},
+  "core_refs": [
+    "z8_ledger",
+    "z4_kv_arith",
+    "ast_boolean",
+    "bbh_boolean",
+    "gsm8k_arith",
+    "unit_convert",
+    "date_arith",
+    "json_query",
+    "py_ast_eval",
+    "regex_extract",
+    "sql_query",
+    "cidr_arith",
+    "calendar_arith"
+  ],
+  "declarative_cores": {
+    "calendar_arith": {
+      "spec": {
+        "core_id": "calendar_arith",
+        "format": "organforge-declarative-core-v1",
+        "input": {
+          "empty_line_ok": true,
+          "field_regex": "([A-Za-z_]+)=([^\\s;]+)",
+          "line": "first"
+        },
+        "program": [
+          {
+            "op": "parse_fields"
+          },
+          {
+            "body": [
+              {
+                "expr": [
+                  "get_or",
+                  [
+                    "var",
+                    "fields"
+                  ],
+                  "op",
+                  [
+                    "literal",
+                    ""
+                  ]
+                ],
+                "op": "let",
+                "var": "op"
+              },
+              {
+                "cond": [
+                  "eq",
+                  [
+                    "var",
+                    "op"
+                  ],
+                  [
+                    "literal",
+                    "weekday"
+                  ]
+                ],
+                "else": [
+                  {
+                    "cond": [
+                      "eq",
+                      [
+                        "var",
+                        "op"
+                      ],
+                      [
+                        "literal",
+                        "month_days"
+                      ]
+                    ],
+                    "else": [
+                      {
+                        "cond": [
+                          "eq",
+                          [
+                            "var",
+                            "op"
+                          ],
+                          [
+                            "literal",
+                            "add_business_days"
+                          ]
+                        ],
+                        "else": [
+                          {
+                            "cond": [
+                              "eq",
+                              [
+                                "var",
+                                "op"
+                              ],
+                              [
+                                "literal",
+                                "next_weekday"
+                              ]
+                            ],
+                            "else": [
+                              {
+                                "cond": [
+                                  "eq",
+                                  [
+                                    "var",
+                                    "op"
+                                  ],
+                                  [
+                                    "literal",
+                                    "nth_weekday"
+                                  ]
+                                ],
+                                "else": [
+                                  {
+                                    "cond": [
+                                      "eq",
+                                      [
+                                        "var",
+                                        "op"
+                                      ],
+                                      [
+                                        "literal",
+                                        "month_shift"
+                                      ]
+                                    ],
+                                    "else": [
+                                      {
+                                        "cond": [
+                                          "eq",
+                                          [
+                                            "var",
+                                            "op"
+                                          ],
+                                          [
+                                            "literal",
+                                            "recurrence"
+                                          ]
+                                        ],
+                                        "else": [
+                                          {
+                                            "op": "fail",
+                                            "reason": "unknown_op"
+                                          }
+                                        ],
+                                        "op": "if",
+                                        "then": [
+                                          {
+                                            "expr": [
+                                              "join",
+                                              [
+                                                "literal",
+                                                ","
+                                              ],
+                                              [
+                                                "date_recurrence",
+                                                [
+                                                  "get",
+                                                  [
+                                                    "var",
+                                                    "fields"
+                                                  ],
+                                                  "start"
+                                                ],
+                                                [
+                                                  "get",
+                                                  [
+                                                    "var",
+                                                    "fields"
+                                                  ],
+                                                  "rule"
+                                                ],
+                                                [
+                                                  "get_or",
+                                                  [
+                                                    "var",
+                                                    "fields"
+                                                  ],
+                                                  "interval",
+                                                  [
+                                                    "literal",
+                                                    "1"
+                                                  ]
+                                                ],
+                                                [
+                                                  "get",
+                                                  [
+                                                    "var",
+                                                    "fields"
+                                                  ],
+                                                  "count"
+                                                ]
+                                              ]
+                                            ],
+                                            "op": "let",
+                                            "var": "result"
+                                          }
+                                        ]
+                                      }
+                                    ],
+                                    "op": "if",
+                                    "then": [
+                                      {
+                                        "expr": [
+                                          "month_shift",
+                                          [
+                                            "get",
+                                            [
+                                              "var",
+                                              "fields"
+                                            ],
+                                            "date"
+                                          ],
+                                          [
+                                            "get",
+                                            [
+                                              "var",
+                                              "fields"
+                                            ],
+                                            "months"
+                                          ]
+                                        ],
+                                        "op": "let",
+                                        "var": "result"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "op": "if",
+                                "then": [
+                                  {
+                                    "expr": [
+                                      "nth_weekday",
+                                      [
+                                        "get",
+                                        [
+                                          "var",
+                                          "fields"
+                                        ],
+                                        "year"
+                                      ],
+                                      [
+                                        "get",
+                                        [
+                                          "var",
+                                          "fields"
+                                        ],
+                                        "month"
+                                      ],
+                                      [
+                                        "get",
+                                        [
+                                          "var",
+                                          "fields"
+                                        ],
+                                        "weekday"
+                                      ],
+                                      [
+                                        "get",
+                                        [
+                                          "var",
+                                          "fields"
+                                        ],
+                                        "n"
+                                      ]
+                                    ],
+                                    "op": "let",
+                                    "var": "result"
+                                  }
+                                ]
+                              }
+                            ],
+                            "op": "if",
+                            "then": [
+                              {
+                                "expr": [
+                                  "next_weekday",
+                                  [
+                                    "get",
+                                    [
+                                      "var",
+                                      "fields"
+                                    ],
+                                    "date"
+                                  ],
+                                  [
+                                    "get",
+                                    [
+                                      "var",
+                                      "fields"
+                                    ],
+                                    "weekday"
+                                  ]
+                                ],
+                                "op": "let",
+                                "var": "result"
+                              }
+                            ]
+                          }
+                        ],
+                        "op": "if",
+                        "then": [
+                          {
+                            "expr": [
+                              "add_business_days",
+                              [
+                                "get",
+                                [
+                                  "var",
+                                  "fields"
+                                ],
+                                "start"
+                              ],
+                              [
+                                "get",
+                                [
+                                  "var",
+                                  "fields"
+                                ],
+                                "days"
+                              ]
+                            ],
+                            "op": "let",
+                            "var": "result"
+                          }
+                        ]
+                      }
+                    ],
+                    "op": "if",
+                    "then": [
+                      {
+                        "expr": [
+                          "month_days",
+                          [
+                            "get",
+                            [
+                              "var",
+                              "fields"
+                            ],
+                            "year"
+                          ],
+                          [
+                            "get",
+                            [
+                              "var",
+                              "fields"
+                            ],
+                            "month"
+                          ]
+                        ],
+                        "op": "let",
+                        "var": "result"
+                      }
+                    ]
+                  }
+                ],
+                "op": "if",
+                "then": [
+                  {
+                    "expr": [
+                      "date_weekday",
+                      [
+                        "get",
+                        [
+                          "var",
+                          "fields"
+                        ],
+                        "date"
+                      ]
+                    ],
+                    "op": "let",
+                    "var": "result"
+                  }
+                ]
+              },
+              {
+                "expr": [
+                  "sorted_kv_text",
+                  [
+                    "var",
+                    "fields"
+                  ],
+                  [
+                    "literal",
+                    "op"
+                  ]
+                ],
+                "op": "let",
+                "var": "other_fields"
+              },
+              {
+                "answer_expr": [
+                  "var",
+                  "result"
+                ],
+                "derivation_template": "op: {op}\n{other_fields}\nresult: {result}\nanswer: {result}",
+                "op": "return"
+              }
+            ],
+            "catch": {
+              "KeyError": "calendar_error:KeyError",
+              "TypeError": "calendar_error:TypeError",
+              "ValueError": "calendar_error:ValueError"
+            },
+            "op": "try"
+          }
+        ],
+        "tables": {
+          "ops": [
+            "weekday",
+            "month_days",
+            "add_business_days",
+            "next_weekday",
+            "nth_weekday",
+            "month_shift",
+            "recurrence"
+          ]
+        }
+      },
+      "spec_sha256": "d12986219e91ca0e6456b9dcf1efa068060b9051b2130ec71dc9627994958092"
+    }
+  },
+  "evidence": {
+    "prereg": "artifacts/todo9/preregistration.md",
+    "receipt": "artifacts/todo9/t9_35_declarative_calendar_core/run.db",
+    "workspace": "artifacts/todo9/t9_35_declarative_calendar_core/workspace/db.sqlite"
+  },
+  "gate": {
+    "at_most_one_core": true,
+    "false_fire_max": 0,
+    "mixed_prompts_n": 200,
+    "neutral_chat_n": 200,
+    "neutral_kl_max": 0.0,
+    "own_task_recall_floor": 0.9,
+    "route_steal_max": 0.0,
+    "verified_coverage_floor": 0.6
+  },
+  "host_fingerprints": {
+    "SmolLM2-135M-Instruct": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0"
+  },
+  "metadata": {
+    "scope": "new declarative calendar/recurrence core",
+    "spec_sha256": "d12986219e91ca0e6456b9dcf1efa068060b9051b2130ec71dc9627994958092",
+    "verdict": "PASS"
+  },
+  "prereg_sha256": "4aae81dad0b1f71be74db92983d14c8611d053f168dde48938e55a9552623e29",
+  "program_id": "organforge-cpr-v10-declarative-calendar-core",
+  "receipt_sha256": "113a676997ac26fc4b0a4ceef2849244fe447dc3b76bbac41a4a44dc632eab58",
+  "schema_version": "v10.1",
+  "selector_tokens": {
+    "A": "z8_ledger",
+    "B": "z4_kv_arith",
+    "C": "ast_boolean",
+    "D": "bbh_boolean",
+    "E": "gsm8k_arith",
+    "F": "unit_convert",
+    "G": "date_arith",
+    "H": "json_query",
+    "I": "py_ast_eval",
+    "J": "regex_extract",
+    "K": "sql_query",
+    "L": "cidr_arith",
+    "Q": "QUIET_HOST",
+    "S": "calendar_arith"
+  },
+  "verifier": {
+    "certifier": "organforge.grounding.cpr.certify_core",
+    "core_specs_sha256": "6a238ccaa3a27881ebb15b6c4677037a88ddff4761b24b259e7159e4a66bac45",
+    "protocol": "one_token_delegation",
+    "receipt_verifier": "organforge.grounding.cpr.verify_delegation_receipt",
+    "selector_tokens": {
+      "A": "z8_ledger",
+      "B": "z4_kv_arith",
+      "C": "ast_boolean",
+      "D": "bbh_boolean",
+      "E": "gsm8k_arith",
+      "F": "unit_convert",
+      "G": "date_arith",
+      "H": "json_query",
+      "I": "py_ast_eval",
+      "J": "regex_extract",
+      "K": "sql_query",
+      "L": "cidr_arith",
+      "Q": "QUIET_HOST",
+      "S": "calendar_arith"
+    }
+  }
+}

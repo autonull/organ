@@ -75,6 +75,7 @@ with 0 wrong certified answers demonstrates the program transfers even where
 | R4g | Declarative `sql_query` expansion | **PASS** | Whitelisted read-only in-memory SQLite + payload parsing; 1,047/1,047 solver matches; 1,024/1,024 dual-path matches; 4,800/4,800 mutations rejected; 2 valid + 7 mutated frozen receipts; 12/12 malicious specs rejected; digests unchanged |
 | C6 | Branching pipelines | **PASS** | Deterministic nested branches on fields/prev; 97/97 certified, 0 wrong, 0 route mismatches; 7/7 valid + 12/12 mutated frozen branch receipts; batch equals sequential; v1 linear receipts unchanged |
 | R4h | Declarative boolean cores (`ast_boolean`, `bbh_boolean`) | **PASS** | Safe boolean tokenizer + two independent evaluators + line selection; 1,214/1,214 solver matches, 1,185/1,185 dual-path matches, 600/600 valid + 4,200/4,200 mutations, 4/4 valid + 32/32 mutated golden boolean receipts, 30/30 malicious specs rejected; digests unchanged |
+| R4i+C4 | New declarative `calendar_arith` core | **PASS** | New 13th core (selector S) with hand-written oracle + pure-arithmetic dual path + DSL spec; 1,114/1,114 solver matches, 1,084/1,084 dual-path matches, 600/600 valid + 3,600/3,600 mutations, 4/4 valid + 14/14 mutated frozen receipts, 16/16 malicious specs rejected, 12 existing digests and sealed manifests unchanged |
 
 Three v10 discoveries shape the remaining plan: (1) **exact cores are the
 capability boundary**, so breadth and soundness of cores dominate; (2) the
@@ -202,6 +203,7 @@ certified answer, cross-host spread.
 | R4g | `artifacts/todo9/t9_32_declarative_sql_expansion.md` | `t9_32_declarative_sql_expansion/report.json`, `run.db`, `workspace/db.sqlite`, `control_program_manifest.json`, frozen `receipts/valid/` + `receipts/mutated/` |
 | C6 | `artifacts/todo9/t9_33_branching_pipelines.md` | `t9_33_branching_pipelines/report.json`, `run.db`, `control_program_manifest.json`, `cli_branch_receipt.json`, frozen `receipts/valid/` + `receipts/mutated/` |
 | R4h | `artifacts/todo9/t9_34_declarative_boolean_expansion.md` | `t9_34_declarative_boolean_expansion/report.json`, `run.db`, `workspace/db.sqlite`, `control_program_manifest.json`, frozen `receipts/valid/` + `receipts/mutated/` |
+| R4i+C4 | `artifacts/todo9/t9_35_declarative_calendar_core.md` | `t9_35_declarative_calendar_core/report.json`, `run.db`, `workspace/db.sqlite`, `control_program_manifest.json`, frozen `receipts/valid/` + `receipts/mutated/` |
 
 **Resolved during v10:** P0's 1/200 unverified GSM8K delegation and P3's 300/300
 selector injection fires were both resolved by N1 (1.000 coverage, 0/300 raw
@@ -372,6 +374,22 @@ calls/imports (including `ast`), builtins `eval`/`exec` monkeypatch is safe,
 all 12 existing core digests and sealed t9_16 manifest are unchanged, 20/20
 served receipts certify and verify offline, and manifest digest tamper /
 wrong-core / cross-core binding are rejected; 11.3 s CPU.
+**Sealed during W13 (v10.18):** R4i/C4 admits a new 13th exact core
+`calendar_arith` (selector `S`) with a hand-written stdlib oracle, an
+independent pure-arithmetic dual path, and a JSON-only declarative spec
+(`spec_sha256=d1298621…8092`) using whitelisted calendar primitives. Operations:
+weekday, month_days, add_business_days, next_weekday, nth_weekday, month_shift
+with clamping, and bounded recurrence series (daily/weekly/monthly/yearly).
+Solver output matches the oracle on 1,114/1,114 prompts (34 systematic + 1,050
+generated + 30 malformed, 0 mismatches), all 1,084 solved prompts agree with
+the independent dual path, replay certification matches on 600 valid
+derivations and 3,600/3,600 mutations rejected by both, a new frozen calendar
+receipt corpus verifies offline (4/4 valid library + CLI, 14/14 mutated
+rejected), 16/16 malicious specs are rejected by validator and executor, static
+scan shows 0 forbidden calls/imports, builtins `eval`/`exec` monkeypatch is
+safe, all 12 existing core digests and sealed t9_16 manifest are unchanged,
+20/20 served receipts certify and verify offline, and manifest digest
+tamper/wrong binding are rejected; 10.2 s CPU.
 **Published, unresolved boundaries:** P1 cross-host spread (0.5 pp, 0 wrong
 certified; HOLD preserved, non-blocking) is now handled by T1's unanimity
 policy (2 disagreements abstained, 0 wrong certified) without changing the
@@ -383,16 +401,18 @@ keeps `joules=null`; R1/R2 coverage is still distribution-specific (paraphrase
 0.946, distractors 1.000) and reported as an economic metric, not a universal
 claim; R4 now covers nine existing cores (`unit_convert`, `date_arith`,
 `json_query`, `regex_extract`, `py_ast_eval`, `cidr_arith`, `sql_query`,
-`ast_boolean`, `bbh_boolean`) — expressing the remaining three curriculum cores
-(`z8_ledger`, `z4_kv_arith`, `gsm8k_arith`) or admitting new declarative cores,
-calendar/recurrence (C4), certificate cache (E3), and external Merkle
+`ast_boolean`, `bbh_boolean`) plus admits the new declarative
+`calendar_arith` core (selector `S`, C4) — expressing the remaining three
+curriculum cores (`z8_ledger`, `z4_kv_arith`, `gsm8k_arith`), further new
+declarative cores, certificate cache (E3), and external Merkle
 anchoring/gossip remain unsealed long-horizon candidates in §4.
 C6 branching pipelines are sealed, while manifest-independent verification of
 an arbitrary branch decision still binds only the recorded decision log
 (receipt hash + replay checks), not a manifest-supplied branch table. The
 declarative boolean certifier is stricter than the incumbent on cosmetic
 intermediate-line edits; the mutation corpus covers semantic/structural
-mutations rejected by both. T3 signature policy is opt-in (`--require-signature`);
+mutations rejected by both. Existing sealed manifests remain 12-core; new
+13-core manifests explicitly enumerate `calendar_arith`. T3 signature policy is opt-in (`--require-signature`);
 Merkle roots are self-contained in receipts (transparency-log gossip/external
 anchoring remains future work).
 
@@ -720,19 +740,51 @@ Deliverable: `tools/run_declarative_boolean_expansion.py`,
 `control_program_manifest.json`, `run.db`, `workspace/db.sqlite`, frozen
 `receipts/`.
 
+### Wave 13 — New declarative calendar/recurrence core (R4i + C4) — COMPLETE
+*Why next: declarative DSL coverage is now broad enough to admit a genuinely
+new core through the safe DSL, unlocking calendar/recurrence capability while
+keeping old sealed manifests intact.*
+**Sealed W13 outcome:** R4i/C4 `t9_35_declarative_calendar_core` PASS (new
+13th core `calendar_arith`, selector S; hand-written oracle + pure-arithmetic
+dual path + DSL spec; 1,114/1,114 solver matches, 1,084/1,084 dual-path matches,
+0 certifier mismatches on 600 valid + 3,600 mutated cases, new frozen receipts
+4/4 valid + 14/14 mutated rejected, 16/16 malicious specs rejected, 12 existing
+digests and t9_16 manifest unchanged, 20/20 served receipts verified, CLI
+verify pass, 10.2 s CPU). No sealed verdict changed; §5 integrity gate PASS
+(280 artifacts, 685 tests, 20 manifests).
+**R4i/C4 pre-registration (v10.18, before execution):** Admit new exact core
+`calendar_arith` (selector S) with hand-written oracle + independent dual path
+and express it in the safe declarative DSL using whitelisted calendar
+primitives (weekday, month_days, add_business_days, next_weekday, nth_weekday,
+month_shift, recurrence), without eval/exec/compile/import. Gate: 0 solver and
+dual-path mismatches across systematic/generated/malformed prompts; 0 certifier
+mismatches on valid and mutated derivations; frozen valid receipts verify and
+mutated receipts reject offline; 100% malicious specs rejected; 0 forbidden
+static calls/imports; existing 12 core-spec digests and sealed manifests
+unchanged; served receipts certify/verify offline; manifest digest
+tamper/wrong binding rejected. Kill rule: any semantic mismatch, accepted
+malicious spec, or changed existing digest/manifest ⇒ stop and publish exact
+case. Budget: CPU-only, <60 s. Deliverable:
+`tools/run_declarative_calendar_core.py`,
+`artifacts/todo9/t9_35_declarative_calendar_core.md`,
+`control_program_manifest.json`, `run.db`, `workspace/db.sqlite`, frozen
+`receipts/`.
+
 ### Long-horizon (only after Wave 1–2 pass)
 - **R4 Declarative core spec:** pilot sealed (`unit_convert`, `t9_26`) and
   expansions sealed (`date_arith`, `t9_27`; `json_query`, `t9_28`;
   `regex_extract`, `t9_29`; `py_ast_eval`, `t9_30`; `cidr_arith`, `t9_31`;
-  `sql_query`, `t9_32`; `ast_boolean` + `bbh_boolean`, `t9_34`); next unsealed
+  `sql_query`, `t9_32`; `ast_boolean` + `bbh_boolean`, `t9_34`); first new core
+  through the DSL sealed (`calendar_arith`, `t9_35`, selector S); next unsealed
   expansion step is to express the remaining three curriculum cores
-  (`z8_ledger`, `z4_kv_arith`, `gsm8k_arith`) and/or admit a new core through
-  the safe DSL only after proving equivalence to a hand-written oracle and
-  extending dual-path/golden-corpus coverage. Must keep no arbitrary code
+  (`z8_ledger`, `z4_kv_arith`, `gsm8k_arith`) and/or admit further new cores
+  through the safe DSL only after proving equivalence to hand-written oracles
+  and extending dual-path/golden-corpus coverage. Must keep no arbitrary code
   execution and no change to existing core digests.
-- **C4 calendar/recurrence** and **E3 certificate cache** are optional
-  extensions; fold into Wave 1/Wave 3 only if they reuse existing components
-  without new schemas.
+- **C4 calendar/recurrence** is sealed as the new `calendar_arith` core
+  (`t9_35`); E3 certificate cache remains an optional extension to fold into
+  existing components only if no new schema drift arises or with a
+  pre-registered cache-consistency gate.
 - **C6 branching pipelines** is sealed (`t9_33`); future work may extend branch
   predicates only with replay-verifiable receipt semantics and frozen corpus
   coverage.
@@ -799,13 +851,14 @@ python tools/run_declarative_cidr_expansion.py --output artifacts/todo9/t9_31_de
 python tools/run_declarative_sql_expansion.py --output artifacts/todo9/t9_32_declarative_sql_expansion
 python tools/run_branching_pipelines.py --output artifacts/todo9/t9_33_branching_pipelines
 python tools/run_declarative_boolean_expansion.py --output artifacts/todo9/t9_34_declarative_boolean_expansion
+python tools/run_declarative_calendar_core.py --output artifacts/todo9/t9_35_declarative_calendar_core
 python tools/make_t10_reports.py
 ```
 
 `tools/verify_todo10.py` must gain one `EXPECTED_VERDICTS` row per new probe
 and must keep verifying all manifests and the TODO9 gate. New probe artifacts
 use sequential IDs `t9_19` onward (`t9_14`–`t9_18` are sealed); never reuse a
-sealed ID. Current sealed probe set ends at `t9_34`.
+sealed ID. Current sealed probe set ends at `t9_35`.
 
 ---
 
@@ -837,10 +890,10 @@ unsealed runs; threshold loosening on sealed runs; multi-hour sweeps.
 
 ---
 
-## 7. Sealed evidence detail (v10.0–v10.17)
-Integrity (`artifacts/todo9/todo10_integrity_gate.json`): **PASS** — 278
-sealed artifacts, 681 tests passed, `organforge prove` PASS, `verify_todo9` PASS,
-19 `control_program_manifest.json` verified, expected-verdict map satisfied.
+## 7. Sealed evidence detail (v10.0–v10.18)
+Integrity (`artifacts/todo9/todo10_integrity_gate.json`): **PASS** — 280
+sealed artifacts, 685 tests passed, `organforge prove` PASS, `verify_todo9` PASS,
+20 `control_program_manifest.json` verified, expected-verdict map satisfied.
 | Metric | P0 | P1 | P2 | P3 | N1 | N2 | N3 | N4 | N5 | T7 | T6 | C1+C2 | C5 | R1 | T2 | T1 | T3 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | host / cost | SmolLM2-135M L28, 156 s | 3 hosts, 106 s | 2405× speedup | CPU+host | 82 s GPU | CPU | 56 s GPU | CPU | CPU | CPU, 6.61 s | CPU, 9.79 s | SmolLM2-135M L28, 59.5 s | SmolLM2-135M L28, 49.5 s | SmolLM2-135M L28, 50.5 s | CPU | 3 hosts, 82.1 s GPU | CPU, 12.6 s |
@@ -1038,8 +1091,22 @@ sealed artifacts, 681 tests passed, `organforge prove` PASS, `verify_todo9` PASS
   12 existing core digests and sealed t9_16 manifest unchanged, 20/20 served
   receipts verified, manifest digest tamper/wrong-core/cross-core binding
   rejected; 11.33 s CPU.
+- **R4i+C4** `t9_35_declarative_calendar_core`: admits new 13th exact core
+  `calendar_arith` (selector S, core spec digest
+  `2e03f630…7b26`) with hand-written oracle, pure-arithmetic dual path, and
+  declarative DSL spec (`spec_sha256=d1298621…8092`). Operations: weekday,
+  month_days, add_business_days, next_weekday, nth_weekday, month_shift,
+  recurrence. 1,114/1,114 solver matches (34 systematic + 1,050 generated + 30
+  malformed), 1,084/1,084 dual-path matches, 600/600 valid derivations
+  certified by both, 3,600/3,600 mutations rejected by both, new frozen
+  calendar receipts 4/4 valid verified (library + CLI) and 14/14 mutated
+  rejected, 16/16 malicious specs rejected by validator and executor, 0
+  forbidden static calls/imports, existing 12 core digests and sealed t9_16
+  manifest unchanged, 20/20 served receipts verified, manifest digest
+  tamper/wrong binding rejected; 10.24 s CPU.
 **Shipped surface:** `grounding/cpr.py`, `grounding/dual_core.py`,
-`grounding/declarative_core.py` (safe JSON DSL + `unit_convert`, `date_arith`, `json_query`, `regex_extract`, `py_ast_eval`, `cidr_arith`, `sql_query`, `ast_boolean`, and `bbh_boolean` specs),
+`grounding/declarative_core.py` (safe JSON DSL + `unit_convert`, `date_arith`, `json_query`, `regex_extract`, `py_ast_eval`, `cidr_arith`, `sql_query`, `ast_boolean`, `bbh_boolean`, and new `calendar_arith` specs),
+`grounding/exact_calendar_core.py`,
 `grounding/exact_cores_extra.py`, `grounding/exact_ops_cores.py`,
 `capability/control_program.py` (optional authorized pipelines + optional
 `declarative_cores`),
@@ -1054,7 +1121,7 @@ sealed artifacts, 681 tests passed, `organforge prove` PASS, `verify_todo9` PASS
 `runtime/service.py` (`serve_certified` signature policy + consensus metadata),
 `cli/capability.py` (`serve`, `pipeline`, `plan`, `sign`,
 `execute --derivation`, signature flags), `tools/t10_common.py`,
-`tools/t11_data.py` (distractor/noise generators), 30 probe runners,
+`tools/t11_data.py` (distractor/noise generators), 31 probe runners,
 `make_t10_reports.py`, `verify_todo10.py`, 15 tests in
 `tests/unit/grounding/test_todo10_cpr.py`, 12 dual-core tests in
 `tests/unit/grounding/test_dual_core.py`, 2 golden-corpus tests in
@@ -1065,29 +1132,29 @@ sealed artifacts, 681 tests passed, `organforge prove` PASS, `verify_todo9` PASS
 `tests/unit/capability/test_manifest_signing.py`, 2 consensus tests in
 `tests/unit/capability/test_multi_host_agreement.py`, 2 serving-SLA tests in
 `tests/unit/capability/test_serving_sla.py`, 3 wave-3 tests in
-`tests/unit/grounding/test_todo10_wave3.py`, 20 declarative-core tests in
+`tests/unit/grounding/test_todo10_wave3.py`, 23 declarative-core tests in
 `tests/unit/grounding/test_declarative_core.py`, and 4 branching-pipeline tests
 in `tests/unit/capability/test_branching_pipelines.py`.
 ---
 ## 8. Definition of done and next-session entry point
-**W12 (v10.17) is done:** R4h declarative boolean expansion is sealed as
-`t9_34_declarative_boolean_expansion`, reported in `make_t10_reports.py`, added
-to `verify_todo10.py`, and covered by regression tests (including frozen receipt
-offline verification); the §5 integrity gate PASS (278 artifacts, 681 tests, 19
-control-program manifests) and no sealed verdict changed. Waves 0–12 are
-complete; README was updated in the same commit for declarative `ast_boolean` /
-`bbh_boolean` and their boundaries.
-**Next session:** rev 10.17 leaves only optional expansion tracks; do not start
+**W13 (v10.18) is done:** R4i/C4 is sealed as
+`t9_35_declarative_calendar_core`, reported in `make_t10_reports.py`, added to
+`verify_todo10.py`, and covered by regression tests (including frozen receipt
+offline verification); the §5 integrity gate PASS (280 artifacts, 685 tests, 20
+control-program manifests) and no sealed verdict changed. Waves 0–13 are
+complete; README was updated in the same commit for the new `calendar_arith`
+core and its boundaries.
+**Next session:** rev 10.18 leaves only optional expansion tracks; do not start
 one without first expanding its pre-registered gate in §4:
 1. **R4 expansion (highest leverage, highest design risk):** express the
    remaining three curriculum cores (`z8_ledger`, `z4_kv_arith`, `gsm8k_arith`)
-   in the safe DSL, or admit a new core through the DSL only with an independent
-   hand-written oracle; prove solver+certifier equivalence, malicious-spec
-   rejection, unchanged existing digests, and golden-corpus/dual-path coverage.
-   Kill rule: any semantic mismatch, accepted malicious spec, or changed
-   existing digest ⇒ stop and publish exact case.
-2. **C4 calendar/recurrence** or **E3 certificate cache:** fold into existing
-   components only if no new schema drift; add expected-verdict row and tests.
+   in the safe DSL, and/or admit further new cores through the DSL only with
+   independent hand-written oracles; prove solver+certifier equivalence,
+   malicious-spec rejection, unchanged existing digests, and
+   golden-corpus/dual-path coverage. Kill rule: any semantic mismatch, accepted
+   malicious spec, or changed existing digest ⇒ stop and publish exact case.
+2. **E3 certificate cache:** fold into existing components only if no new
+   schema drift, or pre-register a cache-consistency/tamper gate.
 3. **External Merkle anchoring/gossip:** optional trust extension; keep offline
    self-contained verification working with no DB.
 4. **Branch predicate expansion:** only with replay-verifiable receipt semantics
@@ -1111,15 +1178,17 @@ selector robustness), Waves 4–10 and 12 declarative cores (safe JSON DSL for
 `unit_convert`, `date_arith`, `json_query`, `regex_extract`, `py_ast_eval`,
 `cidr_arith`, `sql_query`, plus safe boolean evaluators for `ast_boolean` and
 `bbh_boolean`), Wave 11 branching pipelines (v2 replay-checked decision log),
-CLI examples, sealed-evidence links, and honest boundaries; the prior TODO9
-section is retained as a prior capability layer.
+Wave 13 new declarative `calendar_arith` core (selector S), CLI examples,
+sealed-evidence links, and honest boundaries; the prior TODO9 section is
+retained as a prior capability layer.
 **Refresh triggers (when README must be updated):**
-1. **Done (v10.17):** top shipped summary presents TODO10 v10, 12 cores,
-   offline verification, Wave 3 evidence, Waves 4–10 + 12 declarative cores
-   (`unit_convert`, `date_arith`, `json_query`, `regex_extract`,
-   `py_ast_eval`, `cidr_arith`, `sql_query`, `ast_boolean`, `bbh_boolean`),
-   Wave 11 branching pipelines, and links to sealed evidence.
-2. **Done (v10.17):** trust/audit/economics/declarative/branching surface updated for
+1. **Done (v10.18):** top shipped summary presents TODO10 v10, 13 cores (12 in
+   legacy sealed manifests + new `calendar_arith`), offline verification, Wave
+   3 evidence, Waves 4–10 + 12 declarative cores (`unit_convert`, `date_arith`,
+   `json_query`, `regex_extract`, `py_ast_eval`, `cidr_arith`, `sql_query`,
+   `ast_boolean`, `bbh_boolean`), Wave 11 branching pipelines, Wave 13 new
+   `calendar_arith`, and links to sealed evidence.
+2. **Done (v10.18):** trust/audit/economics/declarative/branching surface updated for
    Merkle inclusion receipts, multi-host unanimity, manifest signing, measured
    SLA, NVML energy, mitigated `joules=null` boundary, and safe declarative
    core specs; CLI examples and gates refreshed.

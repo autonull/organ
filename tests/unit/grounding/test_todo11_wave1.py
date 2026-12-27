@@ -70,6 +70,15 @@ def test_paraphrase_wrappers_preserve_certification_for_all_cores():
             "prompt": item["prompt"], "derivation": item["derivation"],
             "expected": item["gold_answer"],
         })
+    from organforge.grounding.exact_calendar_core import solve as solve_calendar
+
+    calendar_prompt = "calendar_arith op=month_shift date=2026-01-31 months=1"
+    calendar_res = solve_calendar(calendar_prompt)
+    samples.setdefault("calendar_arith", {
+        "prompt": calendar_prompt,
+        "derivation": calendar_res["derivation"],
+        "expected": calendar_res["answer"],
+    })
     for core in CORE_SPECS:
         sample = samples[core]
         for template in PARAPHRASE_HELDOUT_TEMPLATES:

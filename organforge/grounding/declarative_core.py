@@ -10,6 +10,7 @@ any existing CORE_SPECS entry or core spec digest.
 
 from __future__ import annotations
 
+import calendar
 import datetime
 import ipaddress
 import json
@@ -192,7 +193,7 @@ def _validate_expr(expr: Any, tables: dict[str, Any], errors: list[str],
         else:
             _validate_expr(expr[1], tables, errors, depth + 1)
             _validate_expr(expr[2], tables, errors, depth + 1)
-    elif tag in {"ip_to_int", "ip_version"}:
+    elif tag in {"date_weekday", "ip_to_int", "ip_version"}:
         if len(expr) != 2:
             errors.append(f"invalid_{tag}_expression")
         else:
@@ -210,6 +211,20 @@ def _validate_expr(expr: Any, tables: dict[str, Any], errors: list[str],
             _validate_expr(expr[1], tables, errors, depth + 1)
             _validate_expr(expr[2], tables, errors, depth + 1)
             _validate_expr(expr[3], tables, errors, depth + 1)
+    elif tag in {
+        "month_days", "add_business_days", "next_weekday", "month_shift",
+    }:
+        if len(expr) != 3:
+            errors.append(f"invalid_{tag}_expression")
+        else:
+            _validate_expr(expr[1], tables, errors, depth + 1)
+            _validate_expr(expr[2], tables, errors, depth + 1)
+    elif tag in {"nth_weekday", "date_recurrence"}:
+        if len(expr) != 5:
+            errors.append(f"invalid_{tag}_expression")
+        else:
+            for sub in expr[1:]:
+                _validate_expr(sub, tables, errors, depth + 1)
     elif tag == "arith":
         if len(expr) != 4 or expr[1] not in {"add", "sub", "mul", "div"}:
             errors.append("invalid_arith_expression")
@@ -863,6 +878,118 @@ def _safe_bool_eval(expr: Any) -> dict[str, str]:
     }
 
 
+_CALENDAR_WEEKDAYS = [
+    "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday",
+    "Sunday",
+]
+_CALENDAR_WEEKDAY_INDEX = {
+    name.lower(): i for i, name in enumerate(_CALENDAR_WEEKDAYS)
+}
+_MAX_BUSINESS_DAYS = 10000
+
+
+def _calendar_weekday_index(value: Any) -> int:
+    if not isinstance(value, str):
+        raise DslRuntimeError("ValueError", "invalid_weekday")
+    key = value.strip().lower()
+    if key not in _CALENDAR_WEEKDAY_INDEX:
+        raise DslRuntimeError("ValueError", "invalid_weekday")
+    return _CALENDAR_WEEKDAY_INDEX[key]
+
+
+def _calendar_year_month(year_raw: Any, month_raw: Any) -> tuple[int, int]:
+    year = _to_int(year_raw)
+    month = _to_int(month_raw)
+    if not (1 <= year <= 9999) or not (1 <= month <= 12):
+        raise DslRuntimeError("ValueError", "year_or_month_out_of_range")
+    return year, month
+
+
+def _calendar_add_business_days(start_raw: Any, days_raw: Any) -> str:
+    current = _to_date(start_raw)
+    days = _to_int(days_raw)
+    if abs(days) > _MAX_BUSINESS_DAYS:
+        raise DslRuntimeError("ValueError", "business_days_out_of_range")
+    step = 1 if days >= 0 else -1
+    remaining = abs(days)
+    while remaining > 0:
+        current += datetime.timedelta(days=step)
+        if current.weekday() < 5:
+            remaining -= 1
+    return current.isoformat()
+
+
+def _calendar_next_weekday(date_raw: Any, weekday_raw: Any) -> str:
+    current = _to_date(date_raw)
+    target = _calendar_weekday_index(weekday_raw)
+    delta = (target - current.weekday()) % 7
+    if delta == 0:
+        delta = 7
+    return (current + datetime.timedelta(days=delta)).isoformat()
+
+
+def _calendar_nth_weekday(
+    year_raw: Any, month_raw: Any, weekday_raw: Any, n_raw: Any
+) -> str:
+    year, month = _calendar_year_month(year_raw, month_raw)
+    target = _calendar_weekday_index(weekday_raw)
+    n = _to_int(n_raw)
+    if n < 1:
+        raise DslRuntimeError("ValueError", "nth_weekday_must_be_positive")
+    first = datetime.date(year, month, 1)
+    offset = (target - first.weekday()) % 7
+    day = 1 + offset + 7 * (n - 1)
+    if day > calendar.monthrange(year, month)[1]:
+        raise DslRuntimeError("ValueError", "nth_weekday_out_of_month")
+    return datetime.date(year, month, day).isoformat()
+
+
+def _calendar_month_shift(date_raw: Any, months_raw: Any) -> str:
+    base = _to_date(date_raw)
+    months = _to_int(months_raw)
+    total = base.year * 12 + (base.month - 1) + months
+    year, month_zero = divmod(total, 12)
+    month = month_zero + 1
+    if not (1 <= year <= 9999):
+        raise DslRuntimeError("ValueError", "shifted_year_out_of_range")
+    day = min(base.day, calendar.monthrange(year, month)[1])
+    return datetime.date(year, month, day).isoformat()
+
+
+def _calendar_recurrence(
+    start_raw: Any, rule_raw: Any, interval_raw: Any, count_raw: Any
+) -> list[str]:
+    start = _to_date(start_raw)
+    if not isinstance(rule_raw, str):
+        raise DslRuntimeError("ValueError", "invalid_recurrence_rule")
+    rule = rule_raw.strip().lower()
+    if rule not in {"daily", "weekly", "monthly", "yearly"}:
+        raise DslRuntimeError("ValueError", "invalid_recurrence_rule")
+    interval = _to_int(interval_raw)
+    count = _to_int(count_raw)
+    if not (1 <= interval <= 1000) or not (1 <= count <= 100):
+        raise DslRuntimeError("ValueError", "recurrence_bounds")
+    dates: list[str] = []
+    for index in range(count):
+        if rule == "daily":
+            dates.append(
+                (start + datetime.timedelta(days=interval * index)).isoformat()
+            )
+        elif rule == "weekly":
+            dates.append(
+                (start + datetime.timedelta(days=7 * interval * index)).isoformat()
+            )
+        elif rule == "monthly":
+            dates.append(_calendar_month_shift(
+                start.isoformat(), interval * index
+            ))
+        else:
+            dates.append(_calendar_month_shift(
+                start.isoformat(), 12 * interval * index
+            ))
+    return dates
+
+
 def _safe_sql_exec(table: Any, rows_raw: Any, query: Any) -> dict[str, str]:
     if (not isinstance(table, str) or not table
             or rows_raw is not None and not isinstance(rows_raw, str)
@@ -960,6 +1087,45 @@ def _eval_expr(expr: Any, env: dict[str, Any], tables: dict[str, Any]) -> Any:
         start = _to_date(_eval_expr(expr[1], env, tables))
         end = _to_date(_eval_expr(expr[2], env, tables))
         return (end - start).days
+    if tag == "date_weekday":
+        return _CALENDAR_WEEKDAYS[_to_date(
+            _eval_expr(expr[1], env, tables)
+        ).weekday()]
+    if tag == "month_days":
+        year, month = _calendar_year_month(
+            _eval_expr(expr[1], env, tables),
+            _eval_expr(expr[2], env, tables),
+        )
+        return calendar.monthrange(year, month)[1]
+    if tag == "add_business_days":
+        return _calendar_add_business_days(
+            _eval_expr(expr[1], env, tables),
+            _eval_expr(expr[2], env, tables),
+        )
+    if tag == "next_weekday":
+        return _calendar_next_weekday(
+            _eval_expr(expr[1], env, tables),
+            _eval_expr(expr[2], env, tables),
+        )
+    if tag == "nth_weekday":
+        return _calendar_nth_weekday(
+            _eval_expr(expr[1], env, tables),
+            _eval_expr(expr[2], env, tables),
+            _eval_expr(expr[3], env, tables),
+            _eval_expr(expr[4], env, tables),
+        )
+    if tag == "month_shift":
+        return _calendar_month_shift(
+            _eval_expr(expr[1], env, tables),
+            _eval_expr(expr[2], env, tables),
+        )
+    if tag == "date_recurrence":
+        return _calendar_recurrence(
+            _eval_expr(expr[1], env, tables),
+            _eval_expr(expr[2], env, tables),
+            _eval_expr(expr[3], env, tables),
+            _eval_expr(expr[4], env, tables),
+        )
     if tag == "arith":
         op = expr[1]
         left = _to_decimal(_eval_expr(expr[2], env, tables))
@@ -1940,9 +2106,104 @@ def bbh_boolean_declarative_spec() -> dict[str, Any]:
     })
 
 
+def calendar_arith_declarative_spec() -> dict[str, Any]:
+    """Declarative expression of the calendar/recurrence core."""
+    branches: list[tuple[str, Any]] = [
+        ("weekday", ["date_weekday", ["get", ["var", "fields"], "date"]]),
+        ("month_days", [
+            "month_days",
+            ["get", ["var", "fields"], "year"],
+            ["get", ["var", "fields"], "month"],
+        ]),
+        ("add_business_days", [
+            "add_business_days",
+            ["get", ["var", "fields"], "start"],
+            ["get", ["var", "fields"], "days"],
+        ]),
+        ("next_weekday", [
+            "next_weekday",
+            ["get", ["var", "fields"], "date"],
+            ["get", ["var", "fields"], "weekday"],
+        ]),
+        ("nth_weekday", [
+            "nth_weekday",
+            ["get", ["var", "fields"], "year"],
+            ["get", ["var", "fields"], "month"],
+            ["get", ["var", "fields"], "weekday"],
+            ["get", ["var", "fields"], "n"],
+        ]),
+        ("month_shift", [
+            "month_shift",
+            ["get", ["var", "fields"], "date"],
+            ["get", ["var", "fields"], "months"],
+        ]),
+        ("recurrence", [
+            "join", ["literal", ","],
+            ["date_recurrence",
+             ["get", ["var", "fields"], "start"],
+             ["get", ["var", "fields"], "rule"],
+             ["get_or", ["var", "fields"], "interval", ["literal", "1"]],
+             ["get", ["var", "fields"], "count"]],
+        ]),
+    ]
+
+    def branch(index: int) -> list[dict[str, Any]]:
+        if index >= len(branches):
+            return [{"op": "fail", "reason": "unknown_op"}]
+        name, expr = branches[index]
+        return [{
+            "op": "if",
+            "cond": ["eq", ["var", "op"], ["literal", name]],
+            "then": [{"op": "let", "var": "result", "expr": expr}],
+            "else": branch(index + 1),
+        }]
+
+    return {
+        "format": FORMAT,
+        "core_id": "calendar_arith",
+        "input": {
+            "line": "first",
+            "field_regex": r"([A-Za-z_]+)=([^\s;]+)",
+            "empty_line_ok": True,
+        },
+        "tables": {
+            "ops": [name for name, _ in branches],
+        },
+        "program": [
+            {"op": "parse_fields"},
+            {
+                "op": "try",
+                "catch": {
+                    "KeyError": "calendar_error:KeyError",
+                    "ValueError": "calendar_error:ValueError",
+                    "TypeError": "calendar_error:TypeError",
+                },
+                "body": [
+                    {"op": "let", "var": "op",
+                     "expr": ["get_or", ["var", "fields"], "op",
+                              ["literal", ""]]},
+                    *branch(0),
+                    {"op": "let", "var": "other_fields",
+                     "expr": ["sorted_kv_text", ["var", "fields"],
+                              ["literal", "op"]]},
+                    {
+                        "op": "return",
+                        "answer_expr": ["var", "result"],
+                        "derivation_template": (
+                            "op: {op}\n{other_fields}\n"
+                            "result: {result}\nanswer: {result}"
+                        ),
+                    },
+                ],
+            },
+        ],
+    }
+
+
 __all__ = [
     "FORMAT", "DslRuntimeError", "ast_boolean_declarative_spec",
-    "bbh_boolean_declarative_spec", "cidr_arith_declarative_spec",
+    "bbh_boolean_declarative_spec", "calendar_arith_declarative_spec",
+    "cidr_arith_declarative_spec",
     "date_arith_declarative_spec", "declarative_certify",
     "declarative_spec_digest", "execute_declarative_core",
     "json_query_declarative_spec", "py_ast_eval_declarative_spec",

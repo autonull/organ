@@ -12,10 +12,11 @@ from organforge.capability.control_program import (
 )
 from organforge.evidence.receipts import ReceiptError
 from organforge.evidence.verify import verify_standalone_receipt
-from organforge.grounding.cpr import certify_core, core_spec_digest
+from organforge.grounding.cpr import CORE_SPECS, certify_core, core_spec_digest
 from organforge.grounding.declarative_core import (
     ast_boolean_declarative_spec,
     bbh_boolean_declarative_spec,
+    calendar_arith_declarative_spec,
     cidr_arith_declarative_spec,
     date_arith_declarative_spec,
     declarative_certify,
@@ -776,6 +777,111 @@ def test_declarative_boolean_rejects_malicious_spec_and_binds_manifest():
 def test_declarative_boolean_frozen_receipts_verify_offline():
     root = Path(__file__).resolve().parents[3]
     receipts = root / "artifacts/todo9/t9_34_declarative_boolean_expansion/receipts"
+    valid = sorted((receipts / "valid").glob("*.json"))
+    mutated = sorted((receipts / "mutated").glob("*.json"))
+    assert len(valid) == 4
+    assert len(mutated) == 14
+    for path in valid:
+        assert verify_standalone_receipt(path)["verified"] is True
+    for path in mutated:
+        with pytest.raises(ReceiptError):
+            verify_standalone_receipt(path)
+
+
+def test_declarative_calendar_core_matches_oracle_and_dual_path():
+    from organforge.grounding.exact_calendar_core import certify, solve
+
+    spec = calendar_arith_declarative_spec()
+    validation = validate_declarative_spec(spec)
+    assert validation["valid"] is True
+    assert validation["safe"] is True
+    assert validation["no_eval_exec_import"] is True
+    prompts = [
+        "calendar_arith op=weekday date=2026-12-26",
+        "calendar_arith op=weekday date=2024-02-29",
+        "calendar_arith op=month_days year=2024 month=2",
+        "calendar_arith op=month_days year=1900 month=2",
+        "calendar_arith op=add_business_days start=2026-12-24 days=3",
+        "calendar_arith op=add_business_days start=2026-12-26 days=-1",
+        "calendar_arith op=add_business_days start=2026-12-26 days=0",
+        "calendar_arith op=next_weekday date=2026-12-26 weekday=Monday",
+        "calendar_arith op=next_weekday date=2026-12-21 weekday=Monday",
+        "calendar_arith op=nth_weekday year=2026 month=12 weekday=Monday n=3",
+        "calendar_arith op=month_shift date=2026-01-31 months=1",
+        "calendar_arith op=month_shift date=2024-02-29 months=12",
+        "calendar_arith op=month_shift date=2026-03-31 months=-1",
+        "calendar_arith op=recurrence start=2026-01-31 rule=monthly count=3",
+        "calendar_arith op=recurrence start=2026-12-26 rule=weekly interval=2 count=3",
+        "calendar_arith op=recurrence start=2026-02-28 rule=yearly count=2",
+        "calendar_arith op=weekday date=bad",
+        "calendar_arith op=month_days year=2026 month=13",
+        "calendar_arith op=nth_weekday year=2026 month=12 weekday=Monday n=6",
+        "calendar_arith op=month_shift date=2026-01-31 months=99999999",
+        "calendar_arith op=recurrence start=2026-01-01 rule=hourly count=3",
+        "calendar_arith op=unknown date=2026-01-01",
+        "",
+    ]
+    for prompt in prompts:
+        incumbent = solve(prompt)
+        declarative = execute_declarative_core(spec, prompt)
+        assert declarative == incumbent
+        if incumbent["solved"]:
+            dual = dual_answer("calendar_arith", prompt)
+            assert dual["solved"] is True
+            assert dual["answer"] == incumbent["answer"]
+            assert certify(prompt, incumbent["derivation"],
+                           incumbent["answer"])["certified"] is True
+            assert declarative_certify(
+                spec, prompt, incumbent["derivation"],
+                incumbent["answer"],
+            )["certified"] is True
+    prompt = "calendar_arith op=recurrence start=2026-01-31 rule=monthly count=3"
+    derivation = solve(prompt)["derivation"]
+    expected = solve(prompt)["answer"]
+    bad = derivation.replace("answer: ", "answer: X")
+    assert declarative_certify(spec, prompt, bad, expected)["certified"] is False
+    assert certify(prompt, bad, expected)["certified"] is False
+    bad2 = derivation.replace("result: ", "result: X")
+    assert declarative_certify(spec, prompt, bad2, expected)["certified"] is False
+
+
+def test_declarative_calendar_rejects_malicious_spec_and_binds_manifest():
+    spec = calendar_arith_declarative_spec()
+    for expr in (
+        ["date_weekday"],
+        ["month_shift", ["literal", "x"]],
+        ["nth_weekday", ["literal", "x"]],
+        ["date_recurrence"],
+        ["eval", ["literal", "1+1"]],
+    ):
+        bad = copy.deepcopy(spec)
+        bad["program"][1]["body"][0]["expr"] = expr
+        assert validate_declarative_spec(bad)["valid"] is False
+    bad_template = copy.deepcopy(spec)
+    bad_template["program"][1]["body"][3]["derivation_template"] = "{0.__class__}"
+    assert validate_declarative_spec(bad_template)["valid"] is False
+    spec_sha = declarative_spec_digest(spec)
+    cores = list(CORE_SPECS)
+    declared = new_control_program(
+        program_id="calendar-declared", core_refs=cores,
+        prereg_sha256="0" * 64,
+        declarative_cores={
+            "calendar_arith": {"spec": spec, "spec_sha256": spec_sha}
+        },
+    )
+    assert declared.verify_integrity()["ok"] is True
+    tampered = ControlProgramManifest.from_dict({
+        **declared.to_dict(),
+        "declarative_cores": {
+            "calendar_arith": {"spec": spec, "spec_sha256": "0" * 64}
+        },
+    })
+    assert tampered.verify_integrity()["checks"]["declarative_cores"] is False
+
+
+def test_declarative_calendar_frozen_receipts_verify_offline():
+    root = Path(__file__).resolve().parents[3]
+    receipts = root / "artifacts/todo9/t9_35_declarative_calendar_core/receipts"
     valid = sorted((receipts / "valid").glob("*.json"))
     mutated = sorted((receipts / "mutated").glob("*.json"))
     assert len(valid) == 4

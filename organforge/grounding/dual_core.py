@@ -771,7 +771,174 @@ def _dual_cidr_arith(prompt: str) -> str:
     raise ValueError(f"unknown op: {op}")
 
 
+_CALENDAR_NAMES = [
+    "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday",
+    "Sunday",
+]
+_CALENDAR_NAME_INDEX = {name.lower(): i for i, name in enumerate(_CALENDAR_NAMES)}
+
+
+def _dual_calendar_civil_to_days(year: int, month: int, day: int) -> int:
+    y = year - (1 if month <= 2 else 0)
+    era = (y if y >= 0 else y - 399) // 400
+    yoe = y - era * 400
+    shifted_month = month - 3 if month > 2 else month + 9
+    doy = (153 * shifted_month + 2) // 5 + day - 1
+    doe = yoe * 365 + yoe // 4 - yoe // 100 + doy
+    return era * 146097 + doe - 719468
+
+
+def _dual_calendar_days_to_civil(days: int) -> tuple[int, int, int]:
+    z = days + 719468
+    era = (z if z >= 0 else z - 146096) // 146097
+    doe = z - era * 146097
+    yoe = (doe - doe // 1460 + doe // 36524 - doe // 146096) // 365
+    year = yoe + era * 400
+    doy = doe - (365 * yoe + yoe // 4 - yoe // 100)
+    mp = (5 * doy + 2) // 153
+    day = doy - (153 * mp + 2) // 5 + 1
+    month = mp + (3 if mp < 10 else -9)
+    if month <= 2:
+        year += 1
+    return year, month, day
+
+
+def _dual_calendar_month_days(year: int, month: int) -> int:
+    if not (1 <= year <= 9999) or not (1 <= month <= 12):
+        raise ValueError("year or month out of range")
+    if month == 2:
+        leap = year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)
+        return 29 if leap else 28
+    if month in (4, 6, 9, 11):
+        return 30
+    return 31
+
+
+def _dual_calendar_parse_date(text: str) -> tuple[int, int, int]:
+    m = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", str(text).strip())
+    if not m:
+        raise ValueError("invalid date")
+    year, month, day = int(m.group(1)), int(m.group(2)), int(m.group(3))
+    if not (1 <= year <= 9999) or not (1 <= month <= 12):
+        raise ValueError("date out of range")
+    if day < 1 or day > _dual_calendar_month_days(year, month):
+        raise ValueError("day out of range")
+    return year, month, day
+
+
+def _dual_calendar_format_date(year: int, month: int, day: int) -> str:
+    if not (1 <= year <= 9999):
+        raise ValueError("year out of range")
+    _dual_calendar_month_days(year, month)
+    if day < 1 or day > _dual_calendar_month_days(year, month):
+        raise ValueError("day out of range")
+    return f"{year:04d}-{month:02d}-{day:02d}"
+
+
+def _dual_calendar_weekday_index(text: str) -> int:
+    key = str(text).strip().lower()
+    if key not in _CALENDAR_NAME_INDEX:
+        raise ValueError("invalid weekday")
+    return _CALENDAR_NAME_INDEX[key]
+
+
+def _dual_calendar_month_shift(date_text: str, months: int) -> str:
+    year, month, day = _dual_calendar_parse_date(date_text)
+    total = year * 12 + (month - 1) + months
+    year, month_zero = divmod(total, 12)
+    month = month_zero + 1
+    if not (1 <= year <= 9999):
+        raise ValueError("shifted year out of range")
+    day = min(day, _dual_calendar_month_days(year, month))
+    return _dual_calendar_format_date(year, month, day)
+
+
+def _dual_calendar_arith(prompt: str) -> str:
+    lines = prompt.splitlines()
+    first = lines[0] if lines else ""
+    fields = dict(re.findall(r"([A-Za-z_]+)=([^\s;]+)", first))
+    op = fields.get("op", "")
+    if op == "weekday":
+        year, month, day = _dual_calendar_parse_date(fields["date"])
+        days = _dual_calendar_civil_to_days(year, month, day)
+        return _CALENDAR_NAMES[(days + 3) % 7]
+    if op == "month_days":
+        year, month = int(fields["year"]), int(fields["month"])
+        return str(_dual_calendar_month_days(year, month))
+    if op == "add_business_days":
+        year, month, day = _dual_calendar_parse_date(fields["start"])
+        days = int(fields["days"])
+        if abs(days) > 10000:
+            raise ValueError("business days out of range")
+        current = _dual_calendar_civil_to_days(year, month, day)
+        step = 1 if days >= 0 else -1
+        remaining = abs(days)
+        while remaining > 0:
+            current += step
+            if (current + 3) % 7 < 5:
+                remaining -= 1
+        return _dual_calendar_format_date(*_dual_calendar_days_to_civil(current))
+    if op == "next_weekday":
+        year, month, day = _dual_calendar_parse_date(fields["date"])
+        current_days = _dual_calendar_civil_to_days(year, month, day)
+        target = _dual_calendar_weekday_index(fields["weekday"])
+        current_weekday = (current_days + 3) % 7
+        delta = (target - current_weekday) % 7
+        if delta == 0:
+            delta = 7
+        return _dual_calendar_format_date(
+            *_dual_calendar_days_to_civil(current_days + delta)
+        )
+    if op == "nth_weekday":
+        year, month = int(fields["year"]), int(fields["month"])
+        target = _dual_calendar_weekday_index(fields["weekday"])
+        n = int(fields["n"])
+        if n < 1:
+            raise ValueError("nth weekday must be positive")
+        first_days = _dual_calendar_civil_to_days(year, month, 1)
+        offset = (target - (first_days + 3) % 7) % 7
+        day = 1 + offset + 7 * (n - 1)
+        if day > _dual_calendar_month_days(year, month):
+            raise ValueError("nth weekday out of month")
+        return _dual_calendar_format_date(year, month, day)
+    if op == "month_shift":
+        return _dual_calendar_month_shift(fields["date"], int(fields["months"]))
+    if op == "recurrence":
+        start = _dual_calendar_parse_date(fields["start"])
+        rule = fields["rule"].strip().lower()
+        interval = int(fields.get("interval", "1"))
+        count = int(fields["count"])
+        if rule not in {"daily", "weekly", "monthly", "yearly"}:
+            raise ValueError("invalid recurrence rule")
+        if not (1 <= interval <= 1000) or not (1 <= count <= 100):
+            raise ValueError("recurrence bounds")
+        start_days = _dual_calendar_civil_to_days(*start)
+        dates: list[str] = []
+        for index in range(count):
+            if rule == "daily":
+                dates.append(_dual_calendar_format_date(
+                    *_dual_calendar_days_to_civil(start_days + interval * index)
+                ))
+            elif rule == "weekly":
+                dates.append(_dual_calendar_format_date(
+                    *_dual_calendar_days_to_civil(
+                        start_days + 7 * interval * index
+                    )
+                ))
+            elif rule == "monthly":
+                dates.append(_dual_calendar_month_shift(
+                    fields["start"], interval * index
+                ))
+            else:
+                dates.append(_dual_calendar_month_shift(
+                    fields["start"], 12 * interval * index
+                ))
+        return ",".join(dates)
+    raise ValueError(f"unknown op: {op!r}")
+
+
 _DUAL_PATHS = {
+    "calendar_arith": _dual_calendar_arith,
     "z8_ledger": _dual_z8_ledger,
     "z4_kv_arith": _dual_z4_kv_arith,
     "ast_boolean": _dual_ast_boolean,

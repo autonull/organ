@@ -278,7 +278,7 @@ PARAPHRASE_HELDOUT_TEMPLATES = [
      "suffix": "\nKeep the response focused on the exact answer."},
 ]
 _FIRST_LINE_CORES = {
-    "z8_ledger", "z4_kv_arith", *EXTRA_CORES, *OPS_CORES,
+    "z8_ledger", "z4_kv_arith", *EXTRA_CORES, *OPS_CORES, "calendar_arith",
 }
 
 

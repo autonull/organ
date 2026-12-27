@@ -18,6 +18,15 @@ def _receipt_for(core: str) -> dict:
         receipt = json.loads(path.read_text(encoding="utf-8"))
         if receipt.get("core_id") == core:
             return receipt
+    if core == "calendar_arith":
+        from organforge.grounding.exact_calendar_core import solve
+
+        prompt = "calendar_arith op=month_shift date=2026-01-31 months=1"
+        res = solve(prompt)
+        return {
+            "prompt": prompt, "derivation": res["derivation"],
+            "expected": res["answer"],
+        }
     from tools.t11_data import ops_items
 
     for item in ops_items(1, 0):

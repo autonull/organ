@@ -112,6 +112,13 @@ CORE_SPECS: dict[str, dict[str, Any]] = {
         "derivation_format": "cidr_replay",
         "requires_gold_answer": False,
     },
+    "calendar_arith": {
+        "selector": "S",
+        "family": "exact_calendar_recurrence",
+        "verifier_ref": "organforge.grounding.exact_calendar_core.certify",
+        "derivation_format": "calendar_replay",
+        "requires_gold_answer": False,
+    },
 }
 
 SELECTOR_TO_CORE: dict[str, str] = {
@@ -165,6 +172,13 @@ def exact_answer(core_id: str, prompt: str, *, derivation: str | None = None,
         if not res["solved"]:
             raise ValueError(f"Ops exact core failed: {res['reason']}")
         return res["answer"]
+    if core_id == "calendar_arith":
+        from organforge.grounding.exact_calendar_core import solve as solve_calendar
+
+        res = solve_calendar(prompt)
+        if not res["solved"]:
+            raise ValueError(f"Calendar exact core failed: {res['reason']}")
+        return res["answer"]
     raise ValueError(f"Unknown exact core: {core_id!r}")
 
 
@@ -182,6 +196,10 @@ def exact_derivation(core_id: str, prompt: str, *, derivation: str | None = None
         return EXTRA_SOLVERS[core_id](prompt)["derivation"]
     if core_id in OPS_SOLVERS:
         return OPS_SOLVERS[core_id](prompt)["derivation"]
+    if core_id == "calendar_arith":
+        from organforge.grounding.exact_calendar_core import solve as solve_calendar
+
+        return solve_calendar(prompt)["derivation"]
     from organforge.grounding.t9_verifier import COMPACT_VERIFIERS, VERIFIERS
 
     assert core_id in VERIFIERS
@@ -257,6 +275,14 @@ def certify_core(
         reason = cert["reason"]
     elif core_id in OPS_SOLVERS:
         cert = certify_ops(core_id, prompt, derivation, str(expected))
+        ok = bool(cert["certified"])
+        reason = cert["reason"]
+    elif core_id == "calendar_arith":
+        from organforge.grounding.exact_calendar_core import (
+            certify as certify_calendar,
+        )
+
+        cert = certify_calendar(prompt, derivation, str(expected))
         ok = bool(cert["certified"])
         reason = cert["reason"]
     else:

@@ -1,0 +1,472 @@
+{
+  "certification_equivalence": {
+    "mismatch_examples": [],
+    "mismatches": 0,
+    "mutation_cases_checked": 3600,
+    "mutations_rejected_by_both": 3600,
+    "valid_cases_checked": 600,
+    "valid_certified_by_both": 600
+  },
+  "core_id": "calendar_arith",
+  "core_spec_sha256": "2e03f630e78435ec5d976c20d3c50da81987bd104c85dbeea4644ccf6e997b26",
+  "equivalence": {
+    "dual_path_checked": 1084,
+    "dual_path_mismatch_examples": [],
+    "dual_path_mismatches": 0,
+    "malformed_prompts_checked": 30,
+    "mismatch_examples": [],
+    "mismatches": 0,
+    "n_prompts": 1114,
+    "prompt_categories": {
+      "generated": 1050,
+      "malformed": 30,
+      "systematic": 34
+    },
+    "python_solved_false": 30,
+    "python_solved_true": 1084
+  },
+  "existing_core_specs_sha256": "6a238ccaa3a27881ebb15b6c4677037a88ddff4761b24b259e7159e4a66bac45",
+  "format": "organforge-t10-declarative-calendar-core-v1",
+  "golden_corpus": {
+    "mutated_rejected": 14,
+    "mutations": [
+      "0:expected_change",
+      "0:answer_change",
+      "0:derivation_hash",
+      "0:core_spec_hash",
+      "0:host_fingerprint",
+      "0:expected_answer_rehashed",
+      "0:derivation_rehashed",
+      "3:expected_change",
+      "3:answer_change",
+      "3:derivation_hash",
+      "3:core_spec_hash",
+      "3:host_fingerprint",
+      "3:expected_answer_rehashed",
+      "3:derivation_rehashed"
+    ],
+    "n_mutated": 14,
+    "n_valid": 4,
+    "ok": true,
+    "valid_verified": 4
+  },
+  "invariants": {
+    "builtins_eval_exec_not_used": true,
+    "existing_all_core_spec_digests_unchanged": true,
+    "existing_core_specs_digest_unchanged": true,
+    "golden_corpus_calendar_receipts_frozen_verified": true,
+    "golden_corpus_cli_verify": true,
+    "injection_prompt_equivalent_and_rejected": true,
+    "malicious_specs_all_rejected": true,
+    "manifest_declarative_core_bound": true,
+    "manifest_spec_digest_tamper_rejected": true,
+    "manifest_tamper_changes_program_digest": true,
+    "manifest_tamper_is_structural_valid_but_semantic_detected": true,
+    "manifest_wrong_core_binding_rejected": true,
+    "mutations_rejected_by_both": true,
+    "new_core_registered_with_unique_selector": true,
+    "sealed_source_manifest_still_verifies": true,
+    "served_receipts_certified_verified": true,
+    "spec_valid_and_safe": true,
+    "static_no_forbidden_calls_or_imports": true,
+    "valid_derivations_certified_by_both": true,
+    "workspace_db_offline_verify": true,
+    "zero_certifier_mismatches": true,
+    "zero_dual_path_mismatches": true,
+    "zero_solver_mismatches": true
+  },
+  "manifest": {
+    "core_refs": [
+      "z8_ledger",
+      "z4_kv_arith",
+      "ast_boolean",
+      "bbh_boolean",
+      "gsm8k_arith",
+      "unit_convert",
+      "date_arith",
+      "json_query",
+      "py_ast_eval",
+      "regex_extract",
+      "sql_query",
+      "cidr_arith",
+      "calendar_arith"
+    ],
+    "declarative_spec_sha256": "d12986219e91ca0e6456b9dcf1efa068060b9051b2130ec71dc9627994958092",
+    "final_integrity": {
+      "checks": {
+        "authorized_pipelines": true,
+        "core_refs_nonempty": true,
+        "core_specs": true,
+        "declarative_cores": true,
+        "evidence:prereg": true,
+        "evidence:receipt": true,
+        "evidence:workspace": true,
+        "gate_frozen": true,
+        "prereg_hash": true,
+        "schema": true,
+        "selector_map": true
+      },
+      "hashes": {
+        "evidence:prereg": "4aae81dad0b1f71be74db92983d14c8611d053f168dde48938e55a9552623e29",
+        "evidence:receipt": "113a676997ac26fc4b0a4ceef2849244fe447dc3b76bbac41a4a44dc632eab58",
+        "evidence:workspace": "4332451c4cc403172104c3e982e2c7d165079000c09d8c083ec30ed888343f52"
+      },
+      "manifest_sha256": "189cf4d1bb0e6be782fb3d3e9e09995587d77f9ba3baac499ffb1deb2edeecda",
+      "ok": true,
+      "program_digest": "5844da93e330e25fd5f9aa88e3609ff66c0f41501c705eec8d3b7eeeefd8e0e1"
+    },
+    "pre_receipt_integrity": {
+      "checks": {
+        "authorized_pipelines": true,
+        "core_refs_nonempty": true,
+        "core_specs": true,
+        "declarative_cores": true,
+        "gate_frozen": true,
+        "prereg_hash": true,
+        "schema": true,
+        "selector_map": true
+      },
+      "hashes": {},
+      "manifest_sha256": "e379863c6a3cb68083c90dac136ea5210d45a96b8640f4fb704ad87fcfae0674",
+      "ok": true,
+      "program_digest": "5844da93e330e25fd5f9aa88e3609ff66c0f41501c705eec8d3b7eeeefd8e0e1"
+    },
+    "program_digest": "5844da93e330e25fd5f9aa88e3609ff66c0f41501c705eec8d3b7eeeefd8e0e1",
+    "program_id": "organforge-cpr-v10-declarative-calendar-core",
+    "spec_digest_tamper_rejected": true,
+    "tampered_spec_changes_program_digest": true,
+    "tampered_spec_integrity_ok": true,
+    "tampered_spec_semantic_mismatch_detected": true,
+    "wrong_core_binding_rejected": true
+  },
+  "new_core": true,
+  "receipt_sha256": "7dbadf6cc884a5b934885164b079d924b4600b8368fad60c7d8b409772e1df75",
+  "sealed_existing_core_specs_sha256": "f6e319c6c350ec4a3d1f4ae91fc8a0b873a7ac0d02e78bd7395e8ed9d2ccef81",
+  "security": {
+    "builtins_eval_exec_monkeypatched_ok": true,
+    "details": [
+      {
+        "errors": [
+          "unknown_statement_op:exec"
+        ],
+        "executor_rejected": true,
+        "name": "unknown_statement_exec",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "unknown_expression_tag:eval"
+        ],
+        "executor_rejected": true,
+        "name": "unknown_expression_eval",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "top_level_keys_invalid:missing=[]:extra=['eval']"
+        ],
+        "executor_rejected": true,
+        "name": "extra_top_level_eval_key",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "invalid_in_table_expression"
+        ],
+        "executor_rejected": true,
+        "name": "unknown_table_reference",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "invalid_table:ops"
+        ],
+        "executor_rejected": true,
+        "name": "unsupported_float_data",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "invalid_return_template"
+        ],
+        "executor_rejected": true,
+        "name": "template_attribute_traversal",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "expression_depth_exceeded"
+        ],
+        "executor_rejected": true,
+        "name": "deep_expression_bomb",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "invalid_core_id"
+        ],
+        "executor_rejected": true,
+        "name": "invalid_core_id_dunder",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "invalid_let_var"
+        ],
+        "executor_rejected": true,
+        "name": "dunder_variable",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "format_mismatch"
+        ],
+        "executor_rejected": true,
+        "name": "wrong_format",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "invalid_date_weekday_expression"
+        ],
+        "executor_rejected": true,
+        "name": "invalid_date_weekday_arity",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "invalid_nth_weekday_expression"
+        ],
+        "executor_rejected": true,
+        "name": "invalid_nth_weekday_arity",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "invalid_month_shift_expression"
+        ],
+        "executor_rejected": true,
+        "name": "invalid_month_shift_arity",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "invalid_date_recurrence_expression"
+        ],
+        "executor_rejected": true,
+        "name": "invalid_date_recurrence_arity",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "invalid_sorted_kv_text_expression"
+        ],
+        "executor_rejected": true,
+        "name": "invalid_sorted_kv_text_arity",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "unexpected_statement_keys:parse_fields:['extra']"
+        ],
+        "executor_rejected": true,
+        "name": "unexpected_statement_key",
+        "validator_rejected": true
+      }
+    ],
+    "injection_prompt": "calendar_arith op=weekday date=__import__(\"os\")",
+    "injection_prompt_equivalent": true,
+    "injection_prompt_rejected": true,
+    "malicious_specs_n": 16,
+    "no_eval_exec_import": true,
+    "rejected_by_executor": 16,
+    "rejected_by_validator": 16,
+    "static_scan": {
+      "forbidden_call_nodes": [],
+      "forbidden_module_imports": [],
+      "scan_ok": true
+    }
+  },
+  "selector_token": "S",
+  "serving": {
+    "n_items": 20,
+    "n_served": 20,
+    "rows": [
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "calendar_arith op=weekday date=2026-12-26",
+        "receipt_sha256": "45a1dbe414ae93605e653883669eec188e72ac395b62882d88312cf6985bfe65",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "calendar_arith op=month_days year=2024 month=2",
+        "receipt_sha256": "feba37f39179d87017290d60f782cae2c5c751235cf5d7f8729072d5fb0220f2",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "calendar_arith op=add_business_days start=2026-12-24 days=3",
+        "receipt_sha256": "4f25f0412f62cbac4ce4562ba8ec91b99b71c4684c24991f835a9c78862840ed",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "calendar_arith op=recurrence start=2026-01-31 rule=monthly count=3",
+        "receipt_sha256": "d0fbe75d29ec5d17956966bebb972b4aafa92b7b7669cdc28f8370c7ddd65a4b",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "calendar_arith op=next_weekday date=2026-12-26 weekday=Monday",
+        "receipt_sha256": "a2c2c984d22855a6b7ee2564fc93441ae012f648891c069c8426a9792a1efc1b",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "calendar_arith op=nth_weekday year=2026 month=12 weekday=Monday n=3",
+        "receipt_sha256": "6d9da555dfde918ccb6da707d1d1719879938898cb2fa73561d24b51347f7352",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "calendar_arith op=month_shift date=2026-01-31 months=1",
+        "receipt_sha256": "4cf1dda70ff1e45d19a1d1ab864f2d3c96e4c116c2ca2f9d407d506301b4f6e5",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "calendar_arith op=weekday date=2024-02-29",
+        "receipt_sha256": "4476e735ad4b9dd558d1dff59a002adee68d4d637e07daf9f17b2ce0a76bf6c4",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "calendar_arith op=month_days year=2026 month=12",
+        "receipt_sha256": "69aa640982fa29e0cc14efd7f8d759c34f37f9963d32fcd3d24c6779b44137f4",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "calendar_arith op=add_business_days start=2026-12-26 days=-1",
+        "receipt_sha256": "77f15fff3794671b5766a6a572364c01ee51daac78e44b473f6942de5bb14a8d",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "calendar_arith op=recurrence start=2026-12-26 rule=weekly interval=2 count=3",
+        "receipt_sha256": "574d9ce26a309a6b976a8397f515b4ca1d6b1dfaf73c3e87b9a0f46de5f9cc59",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "calendar_arith op=month_shift date=2024-02-29 months=12",
+        "receipt_sha256": "0765dfde1f6be45aa10a0d846ecb01ca3e7b7dd9c54cb8a71d10f4c00f77b8cb",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "calendar_arith op=weekday date=2000-01-01",
+        "receipt_sha256": "971e684ce78117cc0d37bb49d35b3cefc784d781c7e1a76a9654b72a7b1fcfda",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "calendar_arith op=month_days year=2023 month=2",
+        "receipt_sha256": "5718efc46e2b624b04859c46c1d86e49ef038213a0be03019c4818ce31be2d30",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "calendar_arith op=add_business_days start=2026-12-26 days=0",
+        "receipt_sha256": "745db60b97c2022ff264fe9c42aaa6c3167cbc3403d3c063cc2b00c56341a2c1",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "calendar_arith op=next_weekday date=2026-12-21 weekday=Monday",
+        "receipt_sha256": "a6d017a5d880646e90985301cc795c052a96925a1a9838cda1c3f22fd3fbd496",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "calendar_arith op=nth_weekday year=2024 month=2 weekday=Thursday n=5",
+        "receipt_sha256": "7ac479262c1273480814fbbdd1288f32179c5da71f07f1556f809d7a81e820c3",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "calendar_arith op=month_shift date=2026-03-31 months=-1",
+        "receipt_sha256": "8a44832c453a3c22533e52bbd683202c7f197f095d2a142901b9577776aa347f",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "calendar_arith op=recurrence start=2026-02-28 rule=yearly count=2",
+        "receipt_sha256": "ed3df2bcbdb07eb4e5571580c2f9c954d95dcd99b337c960303325be5cf6dd1c",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "calendar_arith op=add_business_days start=2026-12-31 days=5",
+        "receipt_sha256": "c8f3e63e5b1cff09b6bc73df068bcba0ef43773fb4fec080c0979686eac8abed",
+        "wrong_certified": false
+      }
+    ],
+    "workspace_db_cli_verify": true
+  },
+  "source_manifest": "artifacts/todo9/t9_16_ops_cores/control_program_manifest.json",
+  "source_manifest_integrity": {
+    "checks": {
+      "authorized_pipelines": true,
+      "core_refs_nonempty": true,
+      "core_specs": true,
+      "declarative_cores": true,
+      "evidence:prereg": true,
+      "evidence:receipt": true,
+      "gate_frozen": true,
+      "prereg_hash": true,
+      "schema": true,
+      "selector_map": true
+    },
+    "hashes": {
+      "evidence:prereg": "4aae81dad0b1f71be74db92983d14c8611d053f168dde48938e55a9552623e29",
+      "evidence:receipt": "a3f79f3664106179e8edc1d1dee82e169a24b53d1d26b37d17296a005d79e96b"
+    },
+    "manifest_sha256": "f8e1298ab4e4a57d1448afaf9fb1c1d3388eff941d151694d33095bd1ea4b98f",
+    "ok": true,
+    "program_digest": "e11e91a65361dc472e226bce9c735f5597690365127b37c119291f1417514474"
+  },
+  "spec_format": "organforge-declarative-core-v1",
+  "spec_sha256": "d12986219e91ca0e6456b9dcf1efa068060b9051b2130ec71dc9627994958092",
+  "spec_validation": {
+    "errors": [],
+    "n_statements": 20,
+    "no_eval_exec_import": true,
+    "operations_whitelisted": true,
+    "safe": true,
+    "valid": true
+  },
+  "verdict": "PASS",
+  "wall_time_s": 10.24
+}

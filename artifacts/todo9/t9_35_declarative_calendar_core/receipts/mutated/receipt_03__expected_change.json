@@ -1,0 +1,18 @@
+{
+  "answer": "2026-01-31,2026-02-28,2026-03-31",
+  "capability_id": "organforge-cpr-v10-declarative-calendar-core",
+  "certified": true,
+  "core": "calendar_arith",
+  "core_id": "calendar_arith",
+  "core_spec_sha256": "2e03f630e78435ec5d976c20d3c50da81987bd104c85dbeea4644ccf6e997b26",
+  "derivation": "op: recurrence\ncount: 3\nrule: monthly\nstart: 2026-01-31\nresult: 2026-01-31,2026-02-28,2026-03-31\nanswer: 2026-01-31,2026-02-28,2026-03-31",
+  "derivation_sha256": "ce1847e7a9bb70e1ad26e1c324a8386fc0d3396af3ed275f640258c568610186",
+  "expected": "999999",
+  "host_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "manifest_sha256": "5844da93e330e25fd5f9aa88e3609ff66c0f41501c705eec8d3b7eeeefd8e0e1",
+  "program_digest": "5844da93e330e25fd5f9aa88e3609ff66c0f41501c705eec8d3b7eeeefd8e0e1",
+  "prompt": "calendar_arith op=recurrence start=2026-01-31 rule=monthly count=3",
+  "reason": "exact_replay_certified",
+  "receipt_sha256": "eca99bb1e0dfdddf4ae1033e2ff2d6f1a29f9c584f897dfc9b79c0bd0466e292",
+  "selector_token": "S"
+}

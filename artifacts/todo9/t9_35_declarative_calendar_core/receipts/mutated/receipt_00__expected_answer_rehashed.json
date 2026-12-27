@@ -1,0 +1,18 @@
+{
+  "answer": "999999",
+  "capability_id": "organforge-cpr-v10-declarative-calendar-core",
+  "certified": true,
+  "core": "calendar_arith",
+  "core_id": "calendar_arith",
+  "core_spec_sha256": "2e03f630e78435ec5d976c20d3c50da81987bd104c85dbeea4644ccf6e997b26",
+  "derivation": "op: weekday\ndate: 2026-12-26\nresult: Saturday\nanswer: Saturday",
+  "derivation_sha256": "553e7634a47a06f424f36f3a832fc489c3507a28de76500667da6e2399eecb3a",
+  "expected": "999999",
+  "host_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "manifest_sha256": "5844da93e330e25fd5f9aa88e3609ff66c0f41501c705eec8d3b7eeeefd8e0e1",
+  "program_digest": "5844da93e330e25fd5f9aa88e3609ff66c0f41501c705eec8d3b7eeeefd8e0e1",
+  "prompt": "calendar_arith op=weekday date=2026-12-26",
+  "reason": "exact_replay_certified",
+  "receipt_sha256": "3e67804f7a167f80da1e8c163334266fc66ae05504951f4c420200716e58354c",
+  "selector_token": "S"
+}

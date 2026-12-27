@@ -1,7 +1,7 @@
 {
   "checks": {
     "artifacts": {
-      "checked": 278,
+      "checked": 280,
       "failed": 0,
       "ok": true
     },
@@ -74,6 +74,10 @@
         },
         {
           "ok": true,
+          "path": "artifacts/todo9/t9_35_declarative_calendar_core/control_program_manifest.json"
+        },
+        {
+          "ok": true,
           "path": "artifacts/todo9/t9_5_cpr/control_program_manifest.json"
         },
         {
@@ -94,7 +98,7 @@
     },
     "pytest": {
       "ok": true,
-      "tail": "681 passed, 89 skipped in 79.10s (0:01:19)"
+      "tail": "685 passed, 89 skipped in 74.62s (0:01:14)"
     },
     "sealed_verdicts": {
       "ok": true,
@@ -220,6 +224,11 @@
           "ok": true
         },
         "t9_34_declarative_boolean_expansion/report.json": {
+          "actual": "PASS",
+          "expected": "PASS",
+          "ok": true
+        },
+        "t9_35_declarative_calendar_core/report.json": {
           "actual": "PASS",
           "expected": "PASS",
           "ok": true

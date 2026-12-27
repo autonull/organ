@@ -14,8 +14,9 @@ References
 ## Shipped capability program (TODO10 v10)
 The portable unit of capability is a **certified control program**: a tiny
 rank-8 zero-init socket (≤0.01% of the host) emits one selector token (`A..L`
-→ 12 exact cores, `M/N/O` and manifest-assigned tokens → authorized linear or
-branching pipelines, `Q` → `QUIET_HOST`); exact cores compute and certify every answer; a host-agnostic
+→ 12 legacy exact cores, `S` → new declarative `calendar_arith` core, `M/N/O`
+and manifest-assigned tokens → authorized linear or branching pipelines, `Q` →
+`QUIET_HOST`); exact cores compute and certify every answer; a host-agnostic
 `ControlProgramManifest` binds core refs, selector map, gate, verifier, and
 preregistration hash. The manifest transfers across frozen hosts — no host
 weight mutation (`BaseMut=0`), bit-identical revert.
@@ -69,6 +70,13 @@ Sealed evidence (all offline-verifiable; gate: `artifacts/todo9/todo10_integrity
   mutations rejected, existing boolean golden receipts 4/4 valid and 32/32
   mutated rejected, frozen offline receipts 4/4 valid and 14/14 mutated
   rejected, 30/30 malicious specs rejected, existing digests unchanged.
+  `t9_35_declarative_calendar_core.md` admits a new 13th exact core
+  `calendar_arith` (selector S) with hand-written oracle, independent
+  pure-arithmetic dual path, and DSL spec for weekday, month lengths, business
+  days, next/nth weekday, clamped month shift, and recurrence: 1,114/1,114
+  solver matches, 1,084/1,084 dual-path matches, 3,600/3,600 mutations rejected,
+  frozen offline receipts 4/4 valid and 14/14 mutated rejected, 16/16 malicious
+  specs rejected, existing 12 core digests and sealed manifests unchanged.
 - **Branching pipelines (Wave 11):** `t9_33_branching_pipelines.md` adds
   manifest-authorized deterministic nested branches over fields or the previous
   certified answer (`equals`/`prefix`/`in`, depth ≤4, ≤64 nodes); 97/97 branch
@@ -98,9 +106,10 @@ Sealed evidence (all offline-verifiable; gate: `artifacts/todo9/todo10_integrity
   signatures via the audited `cryptography` dependency; wrong key and
   tampered digest/manifest/signature/public key rejected; unsigned serving
   refused when policy requires.
-- **Certified capability (Waves 0–1):** 12 exact cores, authorized pipelines,
-  golden receipt corpus, dual independent core paths, ops cores, planner, and
-  held-out paraphrase robustness in `t9_5_cpr.md`–`t9_18_paraphrase_robustness.md`.
+- **Certified capability (Waves 0–1):** 12 legacy exact cores (plus the new
+  `calendar_arith` core), authorized pipelines, golden receipt corpus, dual
+  independent core paths, ops cores, planner, and held-out paraphrase
+  robustness in `t9_5_cpr.md`–`t9_18_paraphrase_robustness.md`.
 Honest boundaries remain explicit: P1 HOLD (0.5 pp per-host selector spread)
 is preserved; coverage and false-fire rates are reported economic metrics
 (paraphrase 0.946, distractors 1.000 on sealed distributions only); measured
@@ -108,10 +117,10 @@ energy covers NVML-observed GPU arms only, with no fabricated estimates and
 `joules=null` for CPU-only delegation; no host weight mutation; no arbitrary
 open-world code execution; the declarative surface covers only existing
 `unit_convert`, `date_arith`, `json_query`, `regex_extract`, `py_ast_eval`,
-`cidr_arith`, `sql_query`, `ast_boolean`, and `bbh_boolean` (expanding breadth
-to the remaining curriculum cores and admitting new declarative cores remains
-unsealed), and long-horizon tracks
-(calendar/recurrence, certificate cache, external Merkle anchoring) remain
+`cidr_arith`, `sql_query`, `ast_boolean`, `bbh_boolean`, and the new
+`calendar_arith` core (expanding breadth to the remaining curriculum cores and
+admitting further declarative cores remains unsealed), and long-horizon tracks
+(certificate cache, external Merkle anchoring) remain
 unsealed; branching pipelines are sealed for deterministic field/`prev` rules
 with v2 replay-checked decision logs; gated research tracks stay disabled.
 
