@@ -10,6 +10,7 @@ any existing CORE_SPECS entry or core spec digest.
 
 from __future__ import annotations
 
+import datetime
 import re
 from decimal import Decimal, InvalidOperation
 from typing import Any
@@ -90,6 +91,17 @@ def _validate_expr(expr: Any, tables: dict[str, Any], errors: list[str],
             errors.append("invalid_lower_expression")
         else:
             _validate_expr(expr[1], tables, errors, depth + 1)
+    elif tag == "parse_date":
+        if len(expr) != 2:
+            errors.append("invalid_parse_date_expression")
+        else:
+            _validate_expr(expr[1], tables, errors, depth + 1)
+    elif tag in {"date_add", "date_sub", "date_diff"}:
+        if len(expr) != 3:
+            errors.append(f"invalid_{tag}_expression")
+        else:
+            _validate_expr(expr[1], tables, errors, depth + 1)
+            _validate_expr(expr[2], tables, errors, depth + 1)
     elif tag == "arith":
         if len(expr) != 4 or expr[1] not in {"add", "sub", "mul", "div"}:
             errors.append("invalid_arith_expression")
@@ -301,6 +313,28 @@ def _to_decimal(value: Any) -> Decimal:
         raise DslRuntimeError("InvalidOperation", str(exc)) from exc
 
 
+def _to_date(value: Any) -> datetime.date:
+    if isinstance(value, datetime.date) and not isinstance(value, datetime.datetime):
+        return value
+    if not isinstance(value, str):
+        raise DslRuntimeError("ValueError", "date_non_string")
+    try:
+        return datetime.date.fromisoformat(value)
+    except ValueError as exc:
+        raise DslRuntimeError("ValueError", "invalid_date") from exc
+
+
+def _to_int(value: Any) -> int:
+    if isinstance(value, bool):
+        raise DslRuntimeError("ValueError", "int_from_bool")
+    if isinstance(value, int):
+        return value
+    try:
+        return int(str(value).strip())
+    except ValueError as exc:
+        raise DslRuntimeError("ValueError", "invalid_int") from exc
+
+
 def _eval_expr(expr: Any, env: dict[str, Any], tables: dict[str, Any]) -> Any:
     tag = expr[0]
     if tag == "var":
@@ -323,6 +357,17 @@ def _eval_expr(expr: Any, env: dict[str, Any], tables: dict[str, Any]) -> Any:
         if not isinstance(value, str):
             raise DslRuntimeError("ValueError", "lower_non_string")
         return value.lower()
+    if tag == "parse_date":
+        return _to_date(_eval_expr(expr[1], env, tables))
+    if tag in {"date_add", "date_sub"}:
+        base = _to_date(_eval_expr(expr[1], env, tables))
+        days = _to_int(_eval_expr(expr[2], env, tables))
+        delta = datetime.timedelta(days=days)
+        return base + delta if tag == "date_add" else base - delta
+    if tag == "date_diff":
+        start = _to_date(_eval_expr(expr[1], env, tables))
+        end = _to_date(_eval_expr(expr[2], env, tables))
+        return (end - start).days
     if tag == "arith":
         op = expr[1]
         left = _to_decimal(_eval_expr(expr[2], env, tables))
@@ -650,8 +695,94 @@ def unit_convert_declarative_spec() -> dict[str, Any]:
     }
 
 
+def date_arith_declarative_spec() -> dict[str, Any]:
+    """Declarative expression of the existing `date_arith` exact core."""
+    return {
+        "format": FORMAT,
+        "core_id": "date_arith",
+        "input": {"line": "first", "field_regex": r"([A-Za-z_]+)=([^\s;]+)"},
+        "tables": {
+            "ops": ["days_between", "add_days", "sub_days"],
+        },
+        "program": [
+            {"op": "parse_fields"},
+            {
+                "op": "try",
+                "catch": {
+                    "KeyError": "parse_failed:KeyError",
+                    "ValueError": "parse_failed:ValueError",
+                },
+                "body": [
+                    {"op": "let", "var": "start",
+                     "expr": ["parse_date",
+                              ["get", ["var", "fields"], "start"]]},
+                    {"op": "let", "var": "op",
+                     "expr": ["get", ["var", "fields"], "op"]},
+                    {
+                        "op": "if",
+                        "cond": ["in_table", "ops", ["var", "op"]],
+                        "then": [
+                            {
+                                "op": "if",
+                                "cond": ["eq", ["var", "op"],
+                                         ["literal", "days_between"]],
+                                "then": [
+                                    {"op": "let", "var": "end",
+                                     "expr": ["parse_date",
+                                              ["get", ["var", "fields"],
+                                               "end"]]},
+                                    {"op": "let", "var": "result",
+                                     "expr": ["date_diff", ["var", "start"],
+                                              ["var", "end"]]},
+                                    {"op": "let", "var": "value_str",
+                                     "expr": ["get", ["var", "fields"],
+                                              "end"]},
+                                ],
+                                "else": [
+                                    {"op": "let", "var": "value_str",
+                                     "expr": ["get", ["var", "fields"],
+                                              "value"]},
+                                    {
+                                        "op": "if",
+                                        "cond": ["eq", ["var", "op"],
+                                                 ["literal", "add_days"]],
+                                        "then": [
+                                            {"op": "let", "var": "result",
+                                             "expr": ["date_add",
+                                                      ["var", "start"],
+                                                      ["var", "value_str"]]},
+                                        ],
+                                        "else": [
+                                            {"op": "let", "var": "result",
+                                             "expr": ["date_sub",
+                                                      ["var", "start"],
+                                                      ["var", "value_str"]]},
+                                        ],
+                                    },
+                                ],
+                            },
+                        ],
+                        "else": [{"op": "fail", "reason": "unknown_op"}],
+                    },
+                    {"op": "let_template", "var": "answer",
+                     "template": "{result}", "bindings": {}},
+                    {
+                        "op": "return",
+                        "answer_expr": ["var", "answer"],
+                        "derivation_template": (
+                            "start: {start}\nop: {op}\nvalue: {value_str}\n"
+                            "result: {result}\nanswer: {answer}"
+                        ),
+                    },
+                ],
+            },
+        ],
+    }
+
+
 __all__ = [
-    "FORMAT", "DslRuntimeError", "declarative_certify",
-    "declarative_spec_digest", "execute_declarative_core",
-    "unit_convert_declarative_spec", "validate_declarative_spec",
+    "FORMAT", "DslRuntimeError", "date_arith_declarative_spec",
+    "declarative_certify", "declarative_spec_digest",
+    "execute_declarative_core", "unit_convert_declarative_spec",
+    "validate_declarative_spec",
 ]

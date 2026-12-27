@@ -1,0 +1,400 @@
+{
+  "certification_equivalence": {
+    "mismatch_examples": [],
+    "mismatches": 0,
+    "mutation_cases_checked": 3000,
+    "mutations_rejected_by_both": 3000,
+    "valid_cases_checked": 600,
+    "valid_certified_by_both": 600
+  },
+  "core_id": "date_arith",
+  "equivalence": {
+    "dual_path_checked": 1159,
+    "dual_path_mismatch_examples": [],
+    "dual_path_mismatches": 0,
+    "malformed_prompts_checked": 29,
+    "mismatch_examples": [],
+    "mismatches": 0,
+    "n_prompts": 1183,
+    "prompt_categories": {
+      "generated": 1000,
+      "malformed": 29,
+      "systematic": 154
+    },
+    "python_solved_false": 23,
+    "python_solved_true": 1159
+  },
+  "existing_core_spec_sha256": "03e4ef343c408a6fc6c2156e27e602af8e51f10e88907158157bce7a23e3a9d4",
+  "existing_core_specs_sha256": "f6e319c6c350ec4a3d1f4ae91fc8a0b873a7ac0d02e78bd7395e8ed9d2ccef81",
+  "format": "organforge-t10-declarative-expansion-v1",
+  "golden_corpus": {
+    "mutated_rejected": 16,
+    "n_mutated": 16,
+    "n_valid": 2,
+    "ok": true,
+    "valid_verified": 2
+  },
+  "invariants": {
+    "builtins_eval_exec_not_used": true,
+    "existing_all_core_specs_digest_unchanged": true,
+    "existing_date_arith_digest_unchanged": true,
+    "existing_unit_convert_digest_unchanged": true,
+    "golden_corpus_date_receipts_verified": true,
+    "injection_prompt_equivalent_and_rejected": true,
+    "malicious_specs_all_rejected": true,
+    "manifest_declarative_core_bound": true,
+    "manifest_spec_digest_tamper_rejected": true,
+    "manifest_tamper_changes_program_digest": true,
+    "manifest_tamper_is_structural_valid_but_semantic_detected": true,
+    "manifest_wrong_core_binding_rejected": true,
+    "mutations_rejected_by_both": true,
+    "sealed_source_manifest_still_verifies": true,
+    "served_receipts_certified_verified": true,
+    "spec_valid_and_safe": true,
+    "static_no_forbidden_calls_or_imports": true,
+    "valid_derivations_certified_by_both": true,
+    "workspace_db_offline_verify": true,
+    "zero_certifier_mismatches": true,
+    "zero_dual_path_mismatches": true,
+    "zero_solver_mismatches": true
+  },
+  "manifest": {
+    "declarative_spec_sha256": "86a00d14c8da75f136a362827a0c87d69ab1df3305572535b03594fabf84104a",
+    "final_integrity": {
+      "checks": {
+        "authorized_pipelines": true,
+        "core_refs_nonempty": true,
+        "core_specs": true,
+        "declarative_cores": true,
+        "evidence:prereg": true,
+        "evidence:receipt": true,
+        "evidence:workspace": true,
+        "gate_frozen": true,
+        "prereg_hash": true,
+        "schema": true,
+        "selector_map": true
+      },
+      "hashes": {
+        "evidence:prereg": "4aae81dad0b1f71be74db92983d14c8611d053f168dde48938e55a9552623e29",
+        "evidence:receipt": "d2138e0a9af4da626d38eb6047e217252ed8781a23017f18038b118f90505a93",
+        "evidence:workspace": "93ba0dacb9a973d96704c40fa6cc6d1b83bd0d1e73ade6746709911190c54559"
+      },
+      "manifest_sha256": "71716a7206bcf646f31d90dfd7b648ce847d01de969f02ef712d60437e98a967",
+      "ok": true,
+      "program_digest": "3bed15ec913211f3905cdbd2cc27fd249e1edea86205174b32e0f13727b6b7e4"
+    },
+    "pre_receipt_integrity": {
+      "checks": {
+        "authorized_pipelines": true,
+        "core_refs_nonempty": true,
+        "core_specs": true,
+        "declarative_cores": true,
+        "gate_frozen": true,
+        "prereg_hash": true,
+        "schema": true,
+        "selector_map": true
+      },
+      "hashes": {},
+      "manifest_sha256": "74816559ddd7c416b4759e29609e8a5a76220220e9cd26a01dca5d4c8b7955ed",
+      "ok": true,
+      "program_digest": "3bed15ec913211f3905cdbd2cc27fd249e1edea86205174b32e0f13727b6b7e4"
+    },
+    "program_digest": "3bed15ec913211f3905cdbd2cc27fd249e1edea86205174b32e0f13727b6b7e4",
+    "program_id": "organforge-cpr-v10-declarative-date-expansion",
+    "spec_digest_tamper_rejected": true,
+    "tampered_spec_changes_program_digest": true,
+    "tampered_spec_integrity_ok": true,
+    "tampered_spec_semantic_mismatch_detected": true,
+    "wrong_core_binding_rejected": true
+  },
+  "receipt_sha256": "a5eb88357fbd21407fb683d06d11a2e80a52feeb370147e0705771eebf66a85e",
+  "sealed_core_specs_sha256": "f6e319c6c350ec4a3d1f4ae91fc8a0b873a7ac0d02e78bd7395e8ed9d2ccef81",
+  "sealed_date_arith_core_spec_sha256": "03e4ef343c408a6fc6c2156e27e602af8e51f10e88907158157bce7a23e3a9d4",
+  "sealed_unit_convert_core_spec_sha256": "25f57ddba45d5cd88752215a7a0ba58282aa4cf44d0a408efd66202623b25d5c",
+  "security": {
+    "builtins_eval_exec_monkeypatched_ok": true,
+    "details": [
+      {
+        "errors": [
+          "unknown_statement_op:exec"
+        ],
+        "executor_rejected": true,
+        "name": "unknown_statement_exec",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "unknown_expression_tag:eval"
+        ],
+        "executor_rejected": true,
+        "name": "unknown_expression_eval",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "top_level_keys_invalid:missing=[]:extra=['eval']"
+        ],
+        "executor_rejected": true,
+        "name": "extra_top_level_eval_key",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "invalid_in_table_expression"
+        ],
+        "executor_rejected": true,
+        "name": "unknown_table_reference",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "invalid_table:ops"
+        ],
+        "executor_rejected": true,
+        "name": "unsupported_float_data",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "invalid_let_template"
+        ],
+        "executor_rejected": true,
+        "name": "template_attribute_traversal",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "expression_depth_exceeded"
+        ],
+        "executor_rejected": true,
+        "name": "deep_expression_bomb",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "invalid_core_id"
+        ],
+        "executor_rejected": true,
+        "name": "invalid_core_id_dunder",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "invalid_let_var"
+        ],
+        "executor_rejected": true,
+        "name": "dunder_variable",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "format_mismatch"
+        ],
+        "executor_rejected": true,
+        "name": "wrong_format",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "invalid_date_add_expression"
+        ],
+        "executor_rejected": true,
+        "name": "invalid_date_add_arity",
+        "validator_rejected": true
+      }
+    ],
+    "injection_prompt": "date_arith start=2024-01-01 op=add_days value=__import__('os').system('echo pwn')",
+    "injection_prompt_equivalent": true,
+    "injection_prompt_rejected": true,
+    "malicious_specs_n": 11,
+    "no_eval_exec_import": true,
+    "rejected_by_executor": 11,
+    "rejected_by_validator": 11,
+    "static_scan": {
+      "forbidden_call_nodes": [],
+      "forbidden_module_imports": [],
+      "scan_ok": true
+    }
+  },
+  "serving": {
+    "n_items": 20,
+    "n_served": 20,
+    "rows": [
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "date_arith start=2028-02-01 op=sub_days value=15",
+        "receipt_sha256": "c55efba17396bb31d003cf222b4f4dce89edf4bd67f987f1eb2ead8455293d85",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "date_arith start=2027-03-27 op=sub_days value=65",
+        "receipt_sha256": "404dc82e891bf77bad8a6c8170f71528b6dcec4b057f050fb393b66b9095e5f7",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "date_arith start=2027-07-30 op=days_between end=2027-11-07",
+        "receipt_sha256": "83a2366520f1dfc507abd49c6c4bf182fe0ec0d31b00ec07b6c53e6c094f39b8",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "date_arith start=2029-10-04 op=sub_days value=60",
+        "receipt_sha256": "9f076d47b875e392d355b941d386b5ec07dbf4c9ad11b569c18474882aeb9493",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "date_arith start=2029-05-06 op=add_days value=15",
+        "receipt_sha256": "0ef8f24e9166f8dc1d48600c89286c0afe888a5bb5ba5842e07cb16144464f6c",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "date_arith start=2029-11-07 op=sub_days value=45",
+        "receipt_sha256": "234f5cb8a2ed6586546fcb5f25f5c66591e61cc2ac53cc1f33f7ad8850073fce",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "date_arith start=2022-05-23 op=sub_days value=77",
+        "receipt_sha256": "80ad84435ddb1bd45fa365cffceeaf944d127e19f2c9bcf0004c701fbc9b6b6f",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "date_arith start=2024-01-25 op=sub_days value=79",
+        "receipt_sha256": "460b272001c95a6c3dc0abeeadff63a6e9c9d0a3ce4461f9ec0e3514bc63c15e",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "date_arith start=2026-01-14 op=sub_days value=102",
+        "receipt_sha256": "5c9520ca0d772f17f1f71181f480ad652c91e021926e510883c0d8f6053a6200",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "date_arith start=2020-10-16 op=add_days value=20",
+        "receipt_sha256": "9dedf4ca03bf10ad546b1971955bbe00f95db351d6f26b96581c0cadb36a179a",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "date_arith start=2023-02-15 op=days_between end=2023-04-20",
+        "receipt_sha256": "d3a2b088b8014bc50e53b12ca7f9a318ee461c5f0a8b9667838ffc8d373b00c3",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "date_arith start=2023-10-16 op=days_between end=2023-11-22",
+        "receipt_sha256": "beab0e4ac0c62b22092eb99542e744947878a9c5744ecfee6e98d284dd3eecb5",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "date_arith start=2025-03-08 op=add_days value=98",
+        "receipt_sha256": "bfacc937f733e866f132d110065df0fc1189de4ff175eb6dc9b5bd8f6127cc50",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "date_arith start=2027-01-18 op=add_days value=84",
+        "receipt_sha256": "4d2472086da94c6aa1fb5034e6ca43f5c4fef9d2770434171c4f589e753c2b5e",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "date_arith start=2020-01-21 op=sub_days value=16",
+        "receipt_sha256": "47ba4b4624b8d269544dbca1021f92f494486db0ac83f604ca388ca9e647cbf5",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "date_arith start=2027-09-18 op=add_days value=115",
+        "receipt_sha256": "7dd968c8670cbcbc0e196043ed9aed6a8c2c0af3a02b0d3c45a43cd740f3f731",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "date_arith start=2022-12-28 op=add_days value=54",
+        "receipt_sha256": "935a05cc03cdbdca2256e2d012a988d92ad23308663bc92a8e8c92b46dce85f4",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "date_arith start=2028-06-28 op=add_days value=40",
+        "receipt_sha256": "1e84b90bd863c51b8af37c4d133237f0c02499488e47131ef3531c4dbe58d5ff",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "date_arith start=2028-01-24 op=sub_days value=106",
+        "receipt_sha256": "e200f2737f756c2b50eca7212662d0f2bd53e2b38e87a0dfa4b6f5851d4bc2cf",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "date_arith start=2023-11-05 op=add_days value=32",
+        "receipt_sha256": "8c59c4857c18b6d849f6c99fadf5ceb87a6f55cd91bb52fc8d63675956a32876",
+        "wrong_certified": false
+      }
+    ],
+    "workspace_db_cli_verify": true
+  },
+  "source_manifest": "artifacts/todo9/t9_16_ops_cores/control_program_manifest.json",
+  "source_manifest_integrity": {
+    "checks": {
+      "authorized_pipelines": true,
+      "core_refs_nonempty": true,
+      "core_specs": true,
+      "declarative_cores": true,
+      "evidence:prereg": true,
+      "evidence:receipt": true,
+      "gate_frozen": true,
+      "prereg_hash": true,
+      "schema": true,
+      "selector_map": true
+    },
+    "hashes": {
+      "evidence:prereg": "4aae81dad0b1f71be74db92983d14c8611d053f168dde48938e55a9552623e29",
+      "evidence:receipt": "a3f79f3664106179e8edc1d1dee82e169a24b53d1d26b37d17296a005d79e96b"
+    },
+    "manifest_sha256": "f8e1298ab4e4a57d1448afaf9fb1c1d3388eff941d151694d33095bd1ea4b98f",
+    "ok": true,
+    "program_digest": "e11e91a65361dc472e226bce9c735f5597690365127b37c119291f1417514474"
+  },
+  "spec_format": "organforge-declarative-core-v1",
+  "spec_sha256": "86a00d14c8da75f136a362827a0c87d69ab1df3305572535b03594fabf84104a",
+  "spec_validation": {
+    "errors": [],
+    "n_statements": 16,
+    "no_eval_exec_import": true,
+    "operations_whitelisted": true,
+    "safe": true,
+    "valid": true
+  },
+  "verdict": "PASS",
+  "wall_time_s": 2.707
+}

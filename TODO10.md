@@ -1,14 +1,14 @@
 # TODO10.md — OrganForge v10: Portable Certified Control Programs
 
-**Plan revision:** v10.9 (Waves 0–4 complete; sealed state)
+**Plan revision:** v10.10 (Waves 0–4 + W5 R4 date_arith expansion complete; sealed state)
 **Prepared:** 2026-12-26 · **Status:** §4 breakthrough MET; P0–P3, N1–N5, T7,
-T6, C1+C2, C5, R1, T2, T1, T3, E2, E4+E5, E1, R2, R4 pilot sealed; 263
-bundles, 660 tests, 11 control-program manifests, integrity gate PASS;
-remaining work is optional long-horizon expansion in §4.
+T6, C1+C2, C5, R1, T2, T1, T3, E2, E4+E5, E1, R2, R4 pilot, R4b expansion
+sealed; 265 bundles, 662 tests, 12 control-program manifests, integrity gate
+PASS; remaining work is optional long-horizon expansion in §4.
 **Baseline:** `453ab6c` / TODO9 v9 (228 bundles, 593 tests) → v10.3 sealed
 state `fe8dee3` (243 bundles, 608 tests) → W0 (245 bundles, 620 tests) → W1
 (248 bundles, 634 tests) → W2 (255 bundles, 652 tests) → W3 (261 bundles, 657
-tests) → W4 (263 bundles, 660 tests,
+tests) → W4 (263 bundles, 660 tests) → W5 (265 bundles, 662 tests,
 `artifacts/todo9/todo10_integrity_gate.json`).
 **Scope:** `organforge/` + `tools/`. Cached hosts ≤1.5B, RTX 3080 10 GB, CPU
 fallback. **No host weight mutation; no history reinit; no prose-only claims;
@@ -65,6 +65,7 @@ with 0 wrong certified answers demonstrates the program transfers even where
 | E1 | Measured energy via NVML | **PASS** | RTX 3080 NVML: host gen 24,396 J, socket steering 24,030 J; CPU delegation `joules=null` |
 | R2 | Noisy/distracted selector | **PASS** | Held-out distractors before/after/both; 1.000 coverage, 0 wrong certified, 0 false fires |
 | R4 | Declarative core pilot | **PASS** | JSON-only safe DSL for `unit_convert`; 4,492/4,492 solver matches, 0 mismatches; 10/10 malicious specs rejected; existing digest unchanged |
+| R4b | Declarative `date_arith` expansion | **PASS** | Safe date ops in DSL; 1,183/1,183 solver matches, 1,159/1,159 dual-path matches; 3,000/3,000 mutations rejected; 11/11 malicious specs rejected; digests unchanged |
 
 Three v10 discoveries shape the remaining plan: (1) **exact cores are the
 capability boundary**, so breadth and soundness of cores dominate; (2) the
@@ -184,6 +185,7 @@ certified answer, cross-host spread.
 | E1 | `artifacts/todo9/t9_24_measured_energy.md` | `t9_24_measured_energy/report.json`, `run.db`, `per_item.jsonl` |
 | R2 | `artifacts/todo9/t9_25_noisy_selector.md` | `t9_25_noisy_selector/report.json`, `workspace/db.sqlite`, `control_program_manifest.json`, `socket.pt`, `per_item.jsonl` |
 | R4 | `artifacts/todo9/t9_26_declarative_core.md` | `t9_26_declarative_core/report.json`, `run.db`, `workspace/db.sqlite`, `control_program_manifest.json` |
+| R4b | `artifacts/todo9/t9_27_declarative_expansion.md` | `t9_27_declarative_expansion/report.json`, `run.db`, `workspace/db.sqlite`, `control_program_manifest.json` |
 
 **Resolved during v10:** P0's 1/200 unverified GSM8K delegation and P3's 300/300
 selector injection fires were both resolved by N1 (1.000 coverage, 0/300 raw
@@ -243,6 +245,20 @@ break execution, the sealed `unit_convert` digest
 (`25f57ddb…25d5c`) and t9_16 manifest still verify, 20/20 served receipts
 certify and verify offline, and manifest spec-digest/wrong-binding tamper is
 rejected. 3.7 s CPU; no existing core spec changed.
+**Sealed during W5 (v10.10):** R4b extends the safe declarative DSL with
+whitelisted date operations (`parse_date`, `date_add`, `date_sub`, `date_diff`)
+and expresses existing `date_arith` as an `organforge-declarative-core-v1`
+spec. Solver output matches the Python incumbent on 1,183/1,183 prompts (154
+systematic + 1,000 generated + 29 malformed, 0 mismatches), all 1,159 solved
+prompts also agree with the independent dual path, replay certification matches
+on 600 valid derivations and 3,000/3,000 mutations rejected by both, golden
+corpus `date_arith` receipts still verify (2/2 valid) and reject (16/16
+mutated), 11/11 malicious specs are rejected by validator and executor, static
+scan shows 0 forbidden calls/imports, builtins `eval`/`exec` monkeypatch is
+safe, existing `date_arith` (`03e4ef34…3a9d4`), `unit_convert`
+(`25f57ddb…25d5c`), aggregate core-spec digest, and sealed t9_16 manifest are
+unchanged, 20/20 served receipts certify and verify offline, and manifest
+tamper/wrong binding is rejected; 2.7 s CPU.
 **Published, unresolved boundaries:** P1 cross-host spread (0.5 pp, 0 wrong
 certified; HOLD preserved, non-blocking) is now handled by T1's unanimity
 policy (2 disagreements abstained, 0 wrong certified) without changing the
@@ -252,10 +268,10 @@ manifest's recorded host fingerprint rather than loading the host in the
 request path; measured energy covers GPU arms only (E1), CPU-only delegation
 keeps `joules=null`; R1/R2 coverage is still distribution-specific (paraphrase
 0.946, distractors 1.000) and reported as an economic metric, not a universal
-claim; R4 pilot covers one existing core only — expanding the declarative DSL
-to new cores, branching pipelines (C6), calendar/recurrence (C4), certificate
-cache (E3), and external Merkle anchoring/gossip remain unsealed long-horizon
-candidates in §4. T3 signature policy is opt-in (`--require-signature`);
+claim; R4 now covers two existing cores (`unit_convert`, `date_arith`) —
+expanding the declarative DSL to more cores such as `json_query`, branching
+pipelines (C6), calendar/recurrence (C4), certificate cache (E3), and external
+Merkle anchoring/gossip remain unsealed long-horizon candidates in §4. T3 signature policy is opt-in (`--require-signature`);
 Merkle roots are self-contained in receipts (transparency-log gossip/external
 anchoring remains future work).
 
@@ -377,13 +393,37 @@ stop and publish exact case. Budget: CPU-only, <60 s.
 Deliverable: `tools/run_declarative_core_pilot.py`,
 `artifacts/todo9/t9_26_declarative_core.md`, `control_program_manifest.json`,
 `run.db`, `workspace/db.sqlite`.
+### Wave 5 — Declarative core expansion (R4b) — COMPLETE
+*Why next: extend the safe DSL from the pilot to a second existing core and
+prove equivalence before broadening vocabulary.*
+**Sealed W5 outcome:** R4b `t9_27_declarative_expansion` PASS (date ops added
+to DSL; 1,183/1,183 solver matches, 1,159/1,159 dual-path matches, 0 certifier
+mismatches on 600 valid + 3,000 mutated cases, golden-corpus date receipts
+2/2 valid verified + 16/16 mutated rejected, 11/11 malicious specs rejected,
+existing digests and t9_16 manifest unchanged, 20/20 served receipts verified,
+manifest tamper/wrong binding rejected, 2.7 s CPU). No sealed verdict changed;
+§5 integrity gate PASS (265 bundles, 662 tests, 12 manifests).
+**R4b pre-registration (v10.10, before execution):** Express existing
+`date_arith` with safe date operations in the same whitelisted interpreter.
+Gate: 0 solver and 0 dual-path mismatches across systematic/generated/malformed
+prompts; 0 certifier mismatches on valid and mutated derivations;
+golden-corpus date receipts still verify/reject; 100% malicious specs rejected;
+0 forbidden static calls/imports; existing core-spec digests unchanged; sealed
+t9_16 manifest verifies; served receipts certify/verify offline; manifest
+tamper/wrong-binding rejected. Kill rule: any semantic mismatch, accepted
+malicious spec, or changed existing digest ⇒ stop and publish exact case.
+Budget: CPU-only, <60 s. Deliverable:
+`tools/run_declarative_expansion.py`,
+`artifacts/todo9/t9_27_declarative_expansion.md`,
+`control_program_manifest.json`, `run.db`, `workspace/db.sqlite`.
 
 ### Long-horizon (only after Wave 1–2 pass)
-- **R4 Declarative core spec:** pilot sealed (`unit_convert`, `t9_26`);
-  next unsealed expansion step is to express additional existing cores and/or
-  admit a new core through the safe DSL only after proving equivalence to a
-  hand-written oracle and extending dual-path/golden-corpus coverage. Must keep
-  no arbitrary code execution and no change to existing core digests.
+- **R4 Declarative core spec:** pilot sealed (`unit_convert`, `t9_26`) and
+  expansion sealed (`date_arith`, `t9_27`); next unsealed expansion step is to
+  express additional existing cores (e.g. `json_query`) and/or admit a new core
+  through the safe DSL only after proving equivalence to a hand-written oracle
+  and extending dual-path/golden-corpus coverage. Must keep no arbitrary code
+  execution and no change to existing core digests.
 - **C4 calendar/recurrence** and **E3 certificate cache** are optional
   extensions; fold into Wave 1/Wave 3 only if they reuse existing components
   without new schemas.
@@ -443,6 +483,7 @@ python tools/run_serving_sla.py --output artifacts/todo9/t9_23_serving_sla
 python tools/run_measured_energy.py --output artifacts/todo9/t9_24_measured_energy
 python tools/run_noisy_selector.py --output artifacts/todo9/t9_25_noisy_selector
 python tools/run_declarative_core_pilot.py --output artifacts/todo9/t9_26_declarative_core
+python tools/run_declarative_expansion.py --output artifacts/todo9/t9_27_declarative_expansion
 python tools/make_t10_reports.py
 ```
 
@@ -481,10 +522,10 @@ unsealed runs; threshold loosening on sealed runs; multi-hour sweeps.
 
 ---
 
-## 7. Sealed evidence detail (v10.0–v10.9)
-Integrity (`artifacts/todo9/todo10_integrity_gate.json`): **PASS** — 263
-sealed bundles, 660 tests passed, `organforge prove` PASS, `verify_todo9` PASS,
-11 `control_program_manifest.json` verified, expected-verdict map satisfied.
+## 7. Sealed evidence detail (v10.0–v10.10)
+Integrity (`artifacts/todo9/todo10_integrity_gate.json`): **PASS** — 265
+sealed bundles, 662 tests passed, `organforge prove` PASS, `verify_todo9` PASS,
+12 `control_program_manifest.json` verified, expected-verdict map satisfied.
 | Metric | P0 | P1 | P2 | P3 | N1 | N2 | N3 | N4 | N5 | T7 | T6 | C1+C2 | C5 | R1 | T2 | T1 | T3 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | host / cost | SmolLM2-135M L28, 156 s | 3 hosts, 106 s | 2405× speedup | CPU+host | 82 s GPU | CPU | 56 s GPU | CPU | CPU | CPU, 6.61 s | CPU, 9.79 s | SmolLM2-135M L28, 59.5 s | SmolLM2-135M L28, 49.5 s | SmolLM2-135M L28, 50.5 s | CPU | 3 hosts, 82.1 s GPU | CPU, 12.6 s |
@@ -590,8 +631,18 @@ sealed bundles, 660 tests passed, `organforge prove` PASS, `verify_todo9` PASS,
   `25f57ddb…25d5c` and sealed t9_16 manifest unchanged, 20/20 served receipts
   certified and offline verified, tampered spec digest/wrong core binding
   rejected; 3.701 s CPU.
+- **R4b** `t9_27_declarative_expansion`: safe date operations extend the DSL
+  to existing `date_arith` (`spec_sha256=86a00d14…104a`); 1,183/1,183 solver
+  matches (154 systematic + 1,000 generated + 29 malformed), 1,159/1,159
+  dual-path matches, 600/600 valid derivations certified by both, 3,000/3,000
+  mutations rejected by both, golden-corpus date receipts 2/2 valid verified
+  and 16/16 mutated rejected, 11/11 malicious specs rejected by validator and
+  executor, 0 forbidden static calls/imports, existing `date_arith`
+  (`03e4ef34…3a9d4`) and `unit_convert` (`25f57ddb…25d5c`) digests and sealed
+  t9_16 manifest unchanged, 20/20 served receipts verified, tampered spec
+  digest/wrong binding rejected; 2.707 s CPU.
 **Shipped surface:** `grounding/cpr.py`, `grounding/dual_core.py`,
-`grounding/declarative_core.py` (safe JSON DSL + `unit_convert` spec),
+`grounding/declarative_core.py` (safe JSON DSL + `unit_convert` and `date_arith` specs),
 `grounding/exact_cores_extra.py`, `grounding/exact_ops_cores.py`,
 `capability/control_program.py` (optional authorized pipelines + optional
 `declarative_cores`),
@@ -606,7 +657,7 @@ sealed bundles, 660 tests passed, `organforge prove` PASS, `verify_todo9` PASS,
 `runtime/service.py` (`serve_certified` signature policy + consensus metadata),
 `cli/capability.py` (`serve`, `pipeline`, `plan`, `sign`,
 `execute --derivation`, signature flags), `tools/t10_common.py`,
-`tools/t11_data.py` (distractor/noise generators), 22 probe runners,
+`tools/t11_data.py` (distractor/noise generators), 23 probe runners,
 `make_t10_reports.py`, `verify_todo10.py`, 15 tests in
 `tests/unit/grounding/test_todo10_cpr.py`, 12 dual-core tests in
 `tests/unit/grounding/test_dual_core.py`, 2 golden-corpus tests in
@@ -617,20 +668,20 @@ sealed bundles, 660 tests passed, `organforge prove` PASS, `verify_todo9` PASS,
 `tests/unit/capability/test_manifest_signing.py`, 2 consensus tests in
 `tests/unit/capability/test_multi_host_agreement.py`, 2 serving-SLA tests in
 `tests/unit/capability/test_serving_sla.py`, 3 wave-3 tests in
-`tests/unit/grounding/test_todo10_wave3.py`, 3 declarative-core tests in
+`tests/unit/grounding/test_todo10_wave3.py`, 5 declarative-core tests in
 `tests/unit/grounding/test_declarative_core.py`.
 ---
 ## 8. Definition of done and next-session entry point
-**W4 (v10.9) is done:** R4 pilot is sealed as `t9_26_declarative_core`,
-reported in `make_t10_reports.py`, added to `verify_todo10.py`, and covered by
-regression tests; the §5 integrity gate PASS (263 bundles, 660 tests, 11
-control-program manifests) and no sealed verdict changed. Waves 0–4 are
-complete; README was updated in the same commit for the declarative pilot and
-its boundaries.
-**Next session:** rev 10.9 leaves only optional expansion tracks; do not start
+**W5 (v10.10) is done:** R4b expansion is sealed as
+`t9_27_declarative_expansion`, reported in `make_t10_reports.py`, added to
+`verify_todo10.py`, and covered by regression tests; the §5 integrity gate
+PASS (265 bundles, 662 tests, 12 control-program manifests) and no sealed
+verdict changed. Waves 0–5 are complete; README was updated in the same commit
+for the declarative `date_arith` expansion and its boundaries.
+**Next session:** rev 10.10 leaves only optional expansion tracks; do not start
 one without first expanding its pre-registered gate in §4:
 1. **R4 expansion (highest leverage, highest design risk):** express one more
-   existing core (candidate: `date_arith` or `json_query`) in the safe DSL, or
+   existing core (candidate: `json_query`) in the safe DSL, or
    admit a new core through the DSL only with an independent hand-written
    oracle; prove solver+certifier equivalence, malicious-spec rejection,
    unchanged existing digests, and golden-corpus/dual-path coverage. Kill rule:
@@ -661,10 +712,10 @@ selector robustness), Wave 4 declarative-core pilot (safe JSON DSL for
 `unit_convert`), CLI examples, sealed-evidence links, and honest boundaries;
 the prior TODO9 section is retained as a prior capability layer.
 **Refresh triggers (when README must be updated):**
-1. **Done (v10.9):** top shipped summary presents TODO10 v10, 12 cores,
-   offline verification, Wave 3 evidence, Wave 4 declarative pilot, and links
-   to sealed evidence.
-2. **Done (v10.9):** trust/audit/economics/declarative surface updated for
+1. **Done (v10.10):** top shipped summary presents TODO10 v10, 12 cores,
+   offline verification, Wave 3 evidence, Wave 4 declarative pilot, Wave 5
+   declarative `date_arith` expansion, and links to sealed evidence.
+2. **Done (v10.10):** trust/audit/economics/declarative surface updated for
    Merkle inclusion receipts, multi-host unanimity, manifest signing, measured
    SLA, NVML energy, mitigated `joules=null` boundary, and safe declarative
    core specs; CLI examples and gates refreshed.

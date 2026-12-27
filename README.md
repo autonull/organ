@@ -30,11 +30,15 @@ organforge capability verify --manifest <json> --base-dir . --signature <sig.jso
 organforge verify <receipt.json>   # standalone offline receipt + Merkle proof
 ```
 Sealed evidence (all offline-verifiable; gate: `artifacts/todo9/todo10_integrity_gate.json`):
-- **Declarative core pilot (Wave 4):** `t9_26_declarative_core.md` — existing
+- **Declarative cores (Waves 4–5):** `t9_26_declarative_core.md` — existing
   `unit_convert` expressed in a JSON-only safe DSL executed by a whitelisted
   interpreter (no eval/exec/import); 4,492/4,492 solver matches and 0
   certifier mismatches, 10/10 malicious specs rejected, existing core digests
   unchanged, spec bound by digest in optional `manifest.declarative_cores`.
+  `t9_27_declarative_expansion.md` extends the DSL with safe date operations
+  for existing `date_arith`: 1,183/1,183 solver matches, 1,159/1,159 dual-path
+  matches, 3,000/3,000 mutations rejected, golden-corpus date receipts still
+  verify, 11/11 malicious specs rejected, existing digests unchanged.
 - **Economics, scale, robustness (Wave 3):** `t9_22_risk_coverage.md` —
   dev-only margin sweep over 12 cores: 0 wrong certified across all 12
   thresholds, accuracy on covered 1.000, published coverage/cost frontier
@@ -65,11 +69,12 @@ is preserved; coverage and false-fire rates are reported economic metrics
 (paraphrase 0.946, distractors 1.000 on sealed distributions only); measured
 energy covers NVML-observed GPU arms only, with no fabricated estimates and
 `joules=null` for CPU-only delegation; no host weight mutation; no arbitrary
-open-world code execution; the declarative pilot covers only existing
-`unit_convert` (expanding breadth and adding new declarative cores remains
-unsealed), and long-horizon tracks (branching pipelines, calendar/recurrence,
-certificate cache, external Merkle anchoring) remain unsealed; gated research
-tracks stay disabled.
+open-world code execution; the declarative surface covers only existing
+`unit_convert` and `date_arith` (expanding breadth to other cores, e.g.
+`json_query`, and admitting new declarative cores remains unsealed), and
+long-horizon tracks (branching pipelines, calendar/recurrence, certificate
+cache, external Merkle anchoring) remain unsealed; gated research tracks stay
+disabled.
 
 ## Prior capability layer (TODO9 v9)
 `CapabilityManifest` + `CapabilityProgram` (`organforge/capability/program.py`)

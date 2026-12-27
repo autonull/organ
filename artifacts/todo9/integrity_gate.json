@@ -1,7 +1,7 @@
 {
   "checks": {
     "artifacts": {
-      "checked": 263,
+      "checked": 265,
       "failed": 0,
       "ok": true
     },
@@ -30,7 +30,7 @@
     },
     "pytest": {
       "ok": true,
-      "tail": "660 passed, 89 skipped in 74.88s (0:01:14)"
+      "tail": "662 passed, 89 skipped in 82.58s (0:01:22)"
     }
   },
   "overall": "PASS"
