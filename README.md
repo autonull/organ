@@ -3,12 +3,19 @@
 OrganForge connects a small language model to tools and procedures that can be
 checked separately from generated text.
 
-The model writes, plans, and interacts with the user. OrganForge routes each
-request to a selected capability, runs it under policy, checks exact results,
-and records evidence for the result.
+For an arithmetic or calendar request, a tiny selector chooses an exact core.
+The core computes the answer and a derivation. Independent checks replay that
+derivation before the answer is accepted. For a classification request, a
+learned skill may propose a label. That label remains a statistical prediction,
+not a certified answer. If checking fails, the system abstains instead of
+guessing.
 
-If checking fails, the system abstains instead of guessing. Learned predictions
-are labelled statistical. They are not presented as certified answers.
+The design developed in stages. It began with small reversible skills trained
+on frozen models. Those skills could steer tasks such as classification, but
+they could not reliably perform exact unseen computation. Computation therefore
+moved to external exact cores, and capability moved into portable manifests
+that can be reused across frozen hosts. Learned skills and exact cores were
+then combined under one runtime, while keeping their evidence rules separate.
 
 **Implemented.** Portable manifests, exact cores, replayable derivations,
 offline receipts, pipelines, verified cache, adapters, trust anchors, certified
