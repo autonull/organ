@@ -255,7 +255,8 @@ HOLD never upgrades to PASS.
 
 **Current v12 progress:** drafting only. No wave is implemented or sealed.
 README framing refreshed qualitatively for the Capability OS/flywheel direction,
-including the CORTEX lineage section; no specific v12 results are claimed.
+including a newcomer-oriented opening, the CORTEX lineage section, and
+evidence-class boundaries; no specific v12 results are claimed.
 
 | Wave / probe | Status | Sealed evidence | Intended result |
 |---|---|---|---|

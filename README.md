@@ -5,9 +5,28 @@ References
 # OrganForge — Cognition Workbench
 ## Final Development Specification v1.0 · Implementable · Self-Contained
 
-**Status of this revision.** v1.0 closes every gap from the v0.1 audit (G1–G7). It is **complete and implementable for the deliverable product**: a turnkey, auditable skill-growth workbench on the checkable fraction, with *guided* autonomy as the default. The research-dependent capabilities (simultaneous multi-organ composition, fully unattended arbitrary-skill induction) are **fully specified but gated behind pre-registered acceptance tests** and shipped disabled. This is how the spec becomes honest *and* complete: nothing is hand-waved, and nothing unproven is enabled by default.
+**Orientation.** OrganForge is a research system for coupling a small language
+model to external procedures whose outputs can be checked. The model handles
+language, planning, and interaction. Separate components handle routing,
+computation, verification, memory, and evidence. Keeping those roles distinct
+makes it possible to test whether the combined system performs better than the
+model alone, and to identify which component produced any measured change.
 
-**Product in one sentence.** Load any model → train verified skills from chosen or self-generated data → tune performance/architecture → run guarded inference — every gain receipt-sealed, every change reversible, the base model provably untouched, all on one modest machine.
+**Current basis.** The shipped TODO10 and TODO11 layers provide portable
+control-program manifests, exact computation cores, replayable derivations,
+offline receipts, pipelines, adapters, and separately evaluated learned skills.
+Exact answers require independent replay and agreement. Learned-skill outputs
+remain statistical evidence and are not represented as certified answers.
+
+**Planned direction.** TODO12 proposes a further layer in which tasks can be
+compiled into candidate capabilities, admitted only after independent
+verification, packaged and routed under explicit policy, and improved from
+verified traces over repeated episodes. This is a testable design hypothesis.
+It is not implemented capability, and it makes no measured performance claim.
+
+**In one sentence.** OrganForge studies whether small language models become
+more useful and reliable when generation is coupled to verifiable computation,
+bounded learned skills, and auditable evidence.
 
 ---
 
@@ -219,13 +238,12 @@ TODO10 verdict changed and all legacy manifests/receipts verify unchanged.
 pre-registered, implemented, or sealed, and this section makes no performance
 claim. The detailed plan is in `TODO12.md`.
 
-OrganForge can be framed as a **capability operating system** for small language
-models on modest hardware. In this framing, the host model supplies language,
-planning, and interaction; the OrganForge manifest/runtime layer supplies exact
-computation, verification, skill routing, bounded tools, memory, evidence, and
-trust. The scientific premise is separability: language-model output, learned
-statistical predictions, and exact certified computation are related through a
-common interface but are not interchangeable forms of evidence.
+“Capability operating system” is a descriptive metaphor for one shared layer
+that coordinates capabilities for a small language model. The model supplies
+language, planning, and interaction. The OrganForge manifest and runtime supply
+routing, exact computation, verification, bounded tools, memory, and evidence.
+These outputs remain distinct: generated text, statistical predictions, and
+exact certified answers use the same interface but carry different evidence.
 
 ### 🧬 Relationship to CORTEX
 
@@ -367,7 +385,7 @@ is frozen for v8; `b_init="random"` is legacy.
 1. **Frozen host by default** — skill training never mutates base weights (`BaseMut=0`).
 2. **Spec, not repo** — depend on the bus contract; vendor reference code (MIT) for cross-check only; no runtime import of CORTEX/SeNARS.
 3. **Generic seams** — `ModelAdapter`/`Core`/`Organ`/`Mind` are protocols.
-4. **Ratchets are the product** — independent verifier, gated admission, firewall, bounded budget, reversibility.
+4. **Ratchets are central mechanisms** — independent verifier, gated admission, firewall, bounded budget, reversibility.
 5. **Honest boundaries are features** — HOLD is valid; scope limits are surfaced in the UI.
 
 **Deliverable scope (ships enabled)**
