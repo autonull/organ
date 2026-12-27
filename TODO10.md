@@ -5,8 +5,10 @@ and W14 unified runtime + reasoner contract complete; sealed state)
 **Prepared:** 2026-12-26 · **Status:** §4 breakthrough MET; P0–P3, N1–N5, T7,
 T6, C1+C2, C5, R1, T2, T1, T3, E2, E4+E5, E1, R2, R4 pilot, R4b–R4i
 expansions, T9_36, and T9_37 sealed; 700 tests passing (89 skipped),
-21 control-program manifests over 284 artifacts, integrity gate PASS;
-remaining work is optional long-horizon W15–W18 in §10.
+21 control-program manifests over 284 artifacts, integrity gate PASS.
+**Close update (2026-12-27):** unsealed §10 rollout W15–W18 was superseded and
+completed under TODO11 as sealed PASS probes `t9_38`–`t9_44`; no TODO10 W15–W18
+work remains (see `TODO11.md` §0.1 and TODO11 gate).
 **Baseline:** `453ab6c` / TODO9 v9 (228 bundles, 593 tests) → v10.3 sealed
 state `fe8dee3` (243 bundles, 608 tests) → W0 (245 bundles, 620 tests) → W1
 (248 bundles, 634 tests) → W2 (255 bundles, 652 tests) → W3 (261 bundles, 657
@@ -413,6 +415,10 @@ claim; R4 now covers nine existing cores (`unit_convert`, `date_arith`,
 curriculum cores (`z8_ledger`, `z4_kv_arith`, `gsm8k_arith`), further new
 declarative cores, certificate cache (E3), and external Merkle
 anchoring/gossip remain unsealed long-horizon candidates in §4.
+*TODO11 close update:* `z8_ledger` and `z4_kv_arith` declarative specs, the
+verified-result cache (E3), external anchoring/gossip, and certified actions/
+memory are now sealed PASS under TODO11 (`t9_39`–`t9_43`); `gsm8k_arith`
+self-extension and further new cores remain unsealed `t9_45+` candidates.
 C6 branching pipelines are sealed, while manifest-independent verification of
 an arbitrary branch decision still binds only the recorded decision log
 (receipt hash + replay checks), not a manifest-supplied branch table. The
@@ -782,19 +788,20 @@ case. Budget: CPU-only, <60 s. Deliverable:
   expansions sealed (`date_arith`, `t9_27`; `json_query`, `t9_28`;
   `regex_extract`, `t9_29`; `py_ast_eval`, `t9_30`; `cidr_arith`, `t9_31`;
   `sql_query`, `t9_32`; `ast_boolean` + `bbh_boolean`, `t9_34`); first new core
-  through the DSL sealed (`calendar_arith`, `t9_35`, selector S); next unsealed
-  expansion step is to express the remaining three curriculum cores
-  (`z8_ledger`, `z4_kv_arith`, `gsm8k_arith`) and/or admit further new cores
-  through the safe DSL only after proving equivalence to hand-written oracles
-  and extending dual-path/golden-corpus coverage. Must keep no arbitrary code
-  execution and no change to existing core digests.
+  through the DSL sealed (`calendar_arith`, `t9_35`, selector S); `z8_ledger`
+  and `z4_kv_arith` bounded declarative specs sealed under TODO11 `t9_40`
+  (`t9_40_declarative_self_extension` PASS). `gsm8k_arith` self-extension and
+  further new cores remain unsealed `t9_45+` candidates requiring the same
+  human preregistration + independent oracle/differential/dual/fuzz admission
+  contract. Must keep no arbitrary code execution and no change to existing
+  core digests.
 - **C4 calendar/recurrence** is sealed as the new `calendar_arith` core
-  (`t9_35`); E3 certificate cache remains an optional extension to fold into
-  existing components only if no new schema drift arises or with a
-  pre-registered cache-consistency gate.
-- **C6 branching pipelines** is sealed (`t9_33`); future work may extend branch
-  predicates only with replay-verifiable receipt semantics and frozen corpus
-  coverage.
+  (`t9_35`); E3 certificate cache is sealed under TODO11 `t9_39`
+  (`t9_39_routed_serving_cache` PASS) with verify-on-load, tamper/stale/wrong-
+  key/invalidation gates and cache-free offline verification unchanged.
+- **C6 branching pipelines** is sealed (`t9_33`); v3 DAG/retry/predicate
+  extensions are sealed under TODO11 `t9_41` (`t9_41_pipeline_dag_adapters`
+  PASS) with legacy v1/v2 receipts unchanged.
 
 **Dependency graph:**
 ```
@@ -868,8 +875,9 @@ python tools/make_t10_reports.py
 `tools/verify_todo10.py` must gain one `EXPECTED_VERDICTS` row per new probe
 and must keep verifying all manifests and the TODO9 gate. New probe artifacts
 use sequential IDs `t9_19` onward (`t9_14`–`t9_18` are sealed); never reuse a
-sealed ID. Current sealed probe set ends at `t9_37`; future probe IDs `t9_38`–
-`t9_44` are reserved for the remaining consolidated §10 plan.
+sealed ID. TODO10's sealed probe set ends at `t9_37`; the reserved `t9_38`–
+`t9_44` consolidated §10 probes were sealed under TODO11 PASS (see
+`TODO11.md` §0.1), and new approved probes reserve `t9_45+`.
 
 ---
 
@@ -1187,22 +1195,16 @@ gate PASS (284 artifacts, 700 tests passing + 89 skipped, 21 control-program
 manifests) and no sealed verdict changed. Waves 0–13 + W14 are complete;
 README was updated in the same commit for the unified runtime, execution
 modes, reasoner/verifier contract, and boundaries.
-**Next session:** continue the consolidated **§10** plan with **W15** (probes
-`t9_38`–`t9_39`): routed 13-core serving including `calendar_arith` selector
-`S` with published coverage/false-fire economics, then the verified-result
-certificate cache (E3) with invalidation/stale/tamper gates. Follow with
-**W16** declarative control flow + verifier-authority self-extension
-(T9_40–T9_41), **W17** pipeline v3/DAG + external anchoring/key lifecycle
-(T9_42–T9_43), and **W18** certified actions + memory provenance (T9_44).
-Do not start a new track without first writing its pre-registered
-gate/kill/budget/artifact ID and expected-verdict row. Continuous
-grammar/resource fuzzing is a shared harness
-across all waves, not a separate phase. Off-path ideas (static declarative specs
-never executed, curated malicious counts without fuzzing, cosmetic
-dashboards/adapters, broad backend work before the contracts exist) remain
-deprioritized.
+**TODO10 §10 close update (2026-12-27):** all remaining W15–W18 work was
+consolidated into TODO11 and sealed PASS as `t9_38`–`t9_44` (mapping in §10.3).
+No TODO10 probe work remains. New work requires an approved `t9_45+` probe and
+still needs pre-registered gate/kill/budget/artifact ID and expected-verdict row.
+Continuous grammar/resource fuzzing remains a shared harness across all waves,
+not a separate phase. Off-path ideas (static declarative specs never executed,
+curated malicious counts without fuzzing, cosmetic dashboards/adapters, broad
+backend work before the contracts exist) remain deprioritized.
 For any future revision: pre-register gate/kill/budget/artifact ID/verdict row,
-run canonical §5 commands once, and update this plan + README in the same
+run canonical §5 commands once, and update the plan + README in the same
 commit as the sealed evidence. Do not claim unsealed metrics.
 **Acceptance for any future revision:** soundness invariants unchanged, no
 sealed verdict altered, coverage/false-fire numbers still reported as
@@ -1239,7 +1241,8 @@ boundaries; the prior TODO9 section is retained as a prior capability layer.
 3. **Done (v10.15):** shipped summary updated for W14 unified runtime
    (`execution_modes`, typed solve/verify/describe envelopes, optional receipt
    metadata) and the manifest-driven reasoner/verifier loop + Merkle trace
-   proofs; next unsealed work is W15 routing/cache.
+   proofs; next unsealed work was W15 routing/cache (subsequently completed
+   under TODO11 `t9_38`–`t9_44` and documented in the TODO11 v11 section).
 4. **Before any external release/public demo:** perform a full README refresh
    for public positioning: full scope, purpose, potential, architecture,
    quickstart, sealed-evidence table, metrics, and limitations.
@@ -1343,12 +1346,22 @@ README in the same commit. Budgets are CPU-first; only `t9_38` needs GPU.
 `t9_37_reasoner_verifier_loop` are sealed PASS (`CoreRuntime` +
 `ReasonerLoop`, `execution_modes`, canonical envelope/cards, trace Merkle
 proofs, CLI `solve`/`describe`); all existing sealed manifests/receipts and the
-§5 integrity gate remain PASS. **Next unsealed work is W15:** pre-register and
-seal T9_38 (13-core routed serving for `calendar_arith` selector `S`, ≤10 min
-GPU total, published coverage/false-fire economics) and T9_39 (verified-result
-certificate cache E3, CPU <3 min, verify-on-load + invalidation/stale/tamper
-gates). Keep legacy 12-core manifests unchanged and never tune OOD/selection
-on test splits.
+§5 integrity gate remain PASS.
+**W15–W18 close status (sealed under TODO11, 2026-12-27):** the consolidated
+TODO11 plan superseded these row IDs and sealed all of them PASS:
+- W15 `t9_38_calendar_routing_serving` + `t9_39_certificate_cache` →
+  `t9_39_routed_serving_cache` (13-core routing incl. `calendar_arith` `S`,
+  held-out/paraphrase/noise, verified E3 cache and invalidation/tamper gates).
+- W16 `t9_40_declarative_control_flow` + `t9_41_self_extension_admission` →
+  `t9_40_declarative_self_extension` (bounded loop/var arith, `z4_kv_arith`/
+  `z8_ledger` specs, grammar/resource fuzz, verifier-authority admission blocking
+  self-admission including `gsm8k_arith` model-only proposals).
+- W17 `t9_42_pipeline_v3_dag` + `t9_43_external_anchor_keys` →
+  `t9_41_pipeline_dag_adapters` + `t9_42_external_anchor_keys`.
+- W18 `t9_44_certified_actions_memory` → `t9_43_certified_actions_memory`
+  (plus `t9_44_modest_hardware_close` for the final real-reasoner close).
+Legacy 12-core manifests remain unchanged; OOD/test selection tuning remains
+forbidden. No TODO10 W15–W18 work remains; future probes reserve `t9_45+`.
 
 ### 10.4 Prioritization and investment allocation
 
@@ -1431,14 +1444,12 @@ full-model bundle replay (currently skipped in pure-stdlib verifier).
 
 ### 10.7 Next-session entry point and reserved artifacts
 
-Sealed sequential probes so far extend through **`t9_37`** (`t9_36_unified_core_runtime`,
-`t9_37_reasoner_verifier_loop`); reserve **`t9_38`–`t9_44`** (and matching
-runner/report names) for the remaining plan and never reuse sealed
-`t9_14`–`t9_37`. Start **W15**: write its exact pre-registration/gate/budget
-and expected-verdict rows first; implement T9_38 (`calendar_arith` routed
-13-core serving; reuse `CoreRuntime`, service, signing order, manifest-bound
-specs; existing 12-core manifests unchanged) and T9_39 (verified-result cache
-keyed by program/core/spec/prompt/derivation/expected/mode, verify-on-load,
-invalidation on manifest/spec/key change; cache-free offline verification
-unchanged). W16/W17 may run in parallel after W15 only if both respect the same
-manifest/evidence/envelope contracts; W18 starts only after W15–W17 pass.
+TODO10 sealed probes end at **`t9_37`** (`t9_36_unified_core_runtime`,
+`t9_37_reasoner_verifier_loop`). The former **`t9_38`–`t9_44`** reservation was
+consumed and sealed PASS by TODO11 (`TODO11.md` §0.1); never reuse sealed
+`t9_14`–`t9_44`. **No TODO10 W15–W18 work remains.** Future approved probes
+reserve **`t9_45+`** and must be pre-registered with gate/kill/budget/artifact
+ID and expected-verdict row before execution; TODO11 §10 lists the unsealed
+future candidates (e.g. `gsm8k_arith` self-extension, broader BFCL/τ-bench,
+multi-skill composition, learned abstention, wild grounding, unattended
+autonomy, new backends, dashboard polish, longer-horizon memory/retrieval).
