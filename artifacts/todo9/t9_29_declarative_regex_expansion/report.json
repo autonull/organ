@@ -1,0 +1,413 @@
+{
+  "certification_equivalence": {
+    "mismatch_examples": [],
+    "mismatches": 0,
+    "mutation_cases_checked": 3000,
+    "mutations_rejected_by_both": 3000,
+    "valid_cases_checked": 600,
+    "valid_certified_by_both": 600
+  },
+  "core_id": "regex_extract",
+  "equivalence": {
+    "dual_path_checked": 1053,
+    "dual_path_mismatch_examples": [],
+    "dual_path_mismatches": 0,
+    "malformed_prompts_checked": 30,
+    "mismatch_examples": [],
+    "mismatches": 0,
+    "n_prompts": 1062,
+    "prompt_categories": {
+      "generated": 1000,
+      "malformed": 30,
+      "systematic": 32
+    },
+    "python_solved_false": 8,
+    "python_solved_true": 1053
+  },
+  "existing_core_spec_sha256": "e409e93dfb4917f1f0ebf7aa55e0ba14e7a77ee196af51f22a7a2c54e607d708",
+  "existing_core_specs_sha256": "f6e319c6c350ec4a3d1f4ae91fc8a0b873a7ac0d02e78bd7395e8ed9d2ccef81",
+  "format": "organforge-t10-declarative-regex-expansion-v1",
+  "golden_corpus": {
+    "core_id": "regex_extract",
+    "mutated_rejected": 16,
+    "n_mutated": 16,
+    "n_valid": 2,
+    "ok": true,
+    "valid_verified": 2
+  },
+  "invariants": {
+    "builtins_eval_exec_not_used": true,
+    "existing_all_core_specs_digest_unchanged": true,
+    "existing_date_arith_digest_unchanged": true,
+    "existing_json_query_digest_unchanged": true,
+    "existing_regex_extract_digest_unchanged": true,
+    "existing_unit_convert_digest_unchanged": true,
+    "golden_corpus_regex_receipts_verified": true,
+    "injection_prompt_equivalent_and_rejected": true,
+    "malicious_specs_all_rejected": true,
+    "manifest_declarative_core_bound": true,
+    "manifest_spec_digest_tamper_rejected": true,
+    "manifest_tamper_changes_program_digest": true,
+    "manifest_tamper_is_structural_valid_but_semantic_detected": true,
+    "manifest_wrong_core_binding_rejected": true,
+    "mutations_rejected_by_both": true,
+    "sealed_source_manifest_still_verifies": true,
+    "served_receipts_certified_verified": true,
+    "spec_valid_and_safe": true,
+    "static_no_forbidden_calls_or_imports": true,
+    "valid_derivations_certified_by_both": true,
+    "workspace_db_offline_verify": true,
+    "zero_certifier_mismatches": true,
+    "zero_dual_path_mismatches": true,
+    "zero_solver_mismatches": true
+  },
+  "manifest": {
+    "declarative_spec_sha256": "baf806c608126841ea8c44102a4bac4cbbabb4ec15cd92c1f4f1b676fb42e765",
+    "final_integrity": {
+      "checks": {
+        "authorized_pipelines": true,
+        "core_refs_nonempty": true,
+        "core_specs": true,
+        "declarative_cores": true,
+        "evidence:prereg": true,
+        "evidence:receipt": true,
+        "evidence:workspace": true,
+        "gate_frozen": true,
+        "prereg_hash": true,
+        "schema": true,
+        "selector_map": true
+      },
+      "hashes": {
+        "evidence:prereg": "4aae81dad0b1f71be74db92983d14c8611d053f168dde48938e55a9552623e29",
+        "evidence:receipt": "73f860917dabeec0ab85d16220a7f69c14e13a195da1c6452eafca543276aa85",
+        "evidence:workspace": "e46aec24960f230f7e1a715f5d25fd825f97dc23d85e56abe05b29bcf7fad2e6"
+      },
+      "manifest_sha256": "1eec81d2796069b65b2afb60371e4cf2efd5cbd77a35c14a4fca833e12289c4f",
+      "ok": true,
+      "program_digest": "85252b54751e4c8bfc3f84c225cff6108c7bd3aa15af5d7776f6622f04a605d8"
+    },
+    "pre_receipt_integrity": {
+      "checks": {
+        "authorized_pipelines": true,
+        "core_refs_nonempty": true,
+        "core_specs": true,
+        "declarative_cores": true,
+        "gate_frozen": true,
+        "prereg_hash": true,
+        "schema": true,
+        "selector_map": true
+      },
+      "hashes": {},
+      "manifest_sha256": "ff7a7e577a8fd04008e89e93d65890063e8bcd96d3770bc0ecf414e71f04df36",
+      "ok": true,
+      "program_digest": "85252b54751e4c8bfc3f84c225cff6108c7bd3aa15af5d7776f6622f04a605d8"
+    },
+    "program_digest": "85252b54751e4c8bfc3f84c225cff6108c7bd3aa15af5d7776f6622f04a605d8",
+    "program_id": "organforge-cpr-v10-declarative-regex-expansion",
+    "spec_digest_tamper_rejected": true,
+    "tampered_spec_changes_program_digest": true,
+    "tampered_spec_integrity_ok": true,
+    "tampered_spec_semantic_mismatch_detected": true,
+    "wrong_core_binding_rejected": true
+  },
+  "receipt_sha256": "05427d2c042e2d4b28c0fad28d932e25c4cc5501b7f06f630d978570c2252a67",
+  "sealed_core_specs_sha256": "f6e319c6c350ec4a3d1f4ae91fc8a0b873a7ac0d02e78bd7395e8ed9d2ccef81",
+  "sealed_date_arith_core_spec_sha256": "03e4ef343c408a6fc6c2156e27e602af8e51f10e88907158157bce7a23e3a9d4",
+  "sealed_json_query_core_spec_sha256": "bc7c2d77ace477691c2ace4d3456e521f8e48a247397542dccc0cfc34af56d77",
+  "sealed_regex_extract_core_spec_sha256": "e409e93dfb4917f1f0ebf7aa55e0ba14e7a77ee196af51f22a7a2c54e607d708",
+  "sealed_unit_convert_core_spec_sha256": "25f57ddba45d5cd88752215a7a0ba58282aa4cf44d0a408efd66202623b25d5c",
+  "security": {
+    "builtins_eval_exec_monkeypatched_ok": true,
+    "details": [
+      {
+        "errors": [
+          "unknown_statement_op:exec"
+        ],
+        "executor_rejected": true,
+        "name": "unknown_statement_exec",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "unknown_expression_tag:eval"
+        ],
+        "executor_rejected": true,
+        "name": "unknown_expression_eval",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "top_level_keys_invalid:missing=[]:extra=['eval']"
+        ],
+        "executor_rejected": true,
+        "name": "extra_top_level_eval_key",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "invalid_in_table_expression"
+        ],
+        "executor_rejected": true,
+        "name": "unknown_table_reference",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "invalid_table:patterns"
+        ],
+        "executor_rejected": true,
+        "name": "unsupported_float_data",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "invalid_return_template"
+        ],
+        "executor_rejected": true,
+        "name": "template_attribute_traversal",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "expression_depth_exceeded"
+        ],
+        "executor_rejected": true,
+        "name": "deep_expression_bomb",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "invalid_core_id"
+        ],
+        "executor_rejected": true,
+        "name": "invalid_core_id_dunder",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "invalid_let_var"
+        ],
+        "executor_rejected": true,
+        "name": "dunder_variable",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "format_mismatch"
+        ],
+        "executor_rejected": true,
+        "name": "wrong_format",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "invalid_first_line_expression"
+        ],
+        "executor_rejected": true,
+        "name": "invalid_first_line_arity",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "invalid_regex_findall_expression"
+        ],
+        "executor_rejected": true,
+        "name": "invalid_regex_findall_arity",
+        "validator_rejected": true
+      }
+    ],
+    "injection_prompt": "regex_extract pattern=__import__('os').system('echo pwn') text=123",
+    "injection_prompt_equivalent": true,
+    "injection_prompt_rejected": true,
+    "malicious_specs_n": 12,
+    "no_eval_exec_import": true,
+    "rejected_by_executor": 12,
+    "rejected_by_validator": 12,
+    "static_scan": {
+      "forbidden_call_nodes": [],
+      "forbidden_module_imports": [],
+      "scan_ok": true
+    }
+  },
+  "serving": {
+    "n_items": 20,
+    "n_served": 20,
+    "rows": [
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "regex_extract pattern=email text=user522@example1.org; user757@example3.org; item 20000",
+        "receipt_sha256": "bf524aac700f2021352c44f502abc846b18b8a605d4102f19c3e932419e64791",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "regex_extract pattern=iso_date text=on 2021-08-13; on 2022-09-17; item 20001",
+        "receipt_sha256": "9313e3cf88eb600746cd3db203c9885e9e2d08b8c2eca7bd38456006db56662b",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "regex_extract pattern=hex_color text=color #864b87; color #c91e72; item 20002",
+        "receipt_sha256": "9b743eb362969cd443bc1ea46791439cd93201f9075445a2b5da818393cf286d",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "regex_extract pattern=email text=user443@example3.org; user209@example6.org; item 20003",
+        "receipt_sha256": "22485d5590d1401333d42399771eda62473798a286830567161617e3de9da2cd",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "regex_extract pattern=iso_date text=on 2022-09-15; on 2021-04-10; item 20004",
+        "receipt_sha256": "77a1af395cde909b5e09e3c4eba41c0205814c14e913e853246d1986a7b5b378",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "regex_extract pattern=email text=user786@example6.org; user377@example1.org; item 20005",
+        "receipt_sha256": "ac78f7e9ff36cf59a5c1a8b8a06f22381f147b259a3778d6540a79ab92adcd85",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "regex_extract pattern=hex_color text=color #cac136; color #f2b3d3; item 20006",
+        "receipt_sha256": "1b7c87b187b3bb90a1223a90e6fe3dafbc79ca25a836506f7a76733c93133b98",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "regex_extract pattern=word text=alpha; sigma; item 20007",
+        "receipt_sha256": "32555bf21ecf6f01c312df43289a5fa3bb85e0bb43bb43f910b5687211dcbc69",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "regex_extract pattern=hex_color text=color #0606ca; color #759a2b; item 20008",
+        "receipt_sha256": "21cdf224f980f695ebe4dedf0f9e52e717571d9c5fd7e3fc02bce3ea823bbb7d",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "regex_extract pattern=iso_date text=on 2023-08-18; on 2020-03-13; item 20009",
+        "receipt_sha256": "6b2a63bd2b345746437ba8181f0c951319b183d653ca2de20fde28253344fadb",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "regex_extract pattern=integer text=v=664 and n=40; v=770 and n=46; item 20010",
+        "receipt_sha256": "02b7a86e5c830b1a0c65a4e2ffb272a7f133ed4af2dfb8dda104324be3c4d7bd",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "regex_extract pattern=email text=user550@example7.org; user19@example1.org; item 20011",
+        "receipt_sha256": "29504da08db0283510cfae2895beaec20a43bca55fc8ff8aefd21cb5e374e863",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "regex_extract pattern=word text=delta; gamma; item 20012",
+        "receipt_sha256": "ad46ee6088d737f39ee9d6c1b63de24cafa3633b632e9c6609a8b739bd61ef49",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "regex_extract pattern=word text=sigma; bravo; item 20013",
+        "receipt_sha256": "e361242bd29d8533162e88010368cb759504f42d2f0ec45ac193725bdf1d102d",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "regex_extract pattern=hex_color text=color #c2552e; color #d5a815; item 20014",
+        "receipt_sha256": "aea334e7a868102fb10dc0c7fab36544439d9d46ba43ea2de1ac2211500cd159",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "regex_extract pattern=word text=delta; sigma; item 20015",
+        "receipt_sha256": "34ac120b35d879312a9ea54305631280bb7547aa5f328998183cb53132bcf470",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "regex_extract pattern=email text=user457@example9.org; user468@example8.org; item 20016",
+        "receipt_sha256": "964c744cbfbe54c1d21308df06934507c0990d7e2120e83a1698f881b45d798e",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "regex_extract pattern=integer text=v=179 and n=99; v=268 and n=50; item 20017",
+        "receipt_sha256": "32cd542cbe12b5b9b5835b9bcb234f998cecbcdc6cfb27c36c7ed2f2096e52ab",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "regex_extract pattern=hex_color text=color #4e41a1; color #f6fce7; item 20018",
+        "receipt_sha256": "d9f7ee60c3da0104721f671452d673812f365eed869792bae262233a45ee8426",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "regex_extract pattern=hex_color text=color #1d6b08; color #7a2df5; item 20019",
+        "receipt_sha256": "2af2525c8957295aa14677c9a31b82822d80d4107f0c9a017ae93523ed144b6c",
+        "wrong_certified": false
+      }
+    ],
+    "workspace_db_cli_verify": true
+  },
+  "source_manifest": "artifacts/todo9/t9_16_ops_cores/control_program_manifest.json",
+  "source_manifest_integrity": {
+    "checks": {
+      "authorized_pipelines": true,
+      "core_refs_nonempty": true,
+      "core_specs": true,
+      "declarative_cores": true,
+      "evidence:prereg": true,
+      "evidence:receipt": true,
+      "gate_frozen": true,
+      "prereg_hash": true,
+      "schema": true,
+      "selector_map": true
+    },
+    "hashes": {
+      "evidence:prereg": "4aae81dad0b1f71be74db92983d14c8611d053f168dde48938e55a9552623e29",
+      "evidence:receipt": "a3f79f3664106179e8edc1d1dee82e169a24b53d1d26b37d17296a005d79e96b"
+    },
+    "manifest_sha256": "f8e1298ab4e4a57d1448afaf9fb1c1d3388eff941d151694d33095bd1ea4b98f",
+    "ok": true,
+    "program_digest": "e11e91a65361dc472e226bce9c735f5597690365127b37c119291f1417514474"
+  },
+  "spec_format": "organforge-declarative-core-v1",
+  "spec_sha256": "baf806c608126841ea8c44102a4bac4cbbabb4ec15cd92c1f4f1b676fb42e765",
+  "spec_validation": {
+    "errors": [],
+    "n_statements": 11,
+    "no_eval_exec_import": true,
+    "operations_whitelisted": true,
+    "safe": true,
+    "valid": true
+  },
+  "verdict": "PASS",
+  "wall_time_s": 2.707
+}

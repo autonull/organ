@@ -43,6 +43,10 @@ Sealed evidence (all offline-verifiable; gate: `artifacts/todo9/todo10_integrity
   expressions and prefixed-payload input for existing `json_query`:
   1,144/1,144 solver matches, 1,027/1,027 eligible dual-path matches,
   3,000/3,000 mutations rejected, 12/12 malicious specs rejected, existing
+  digests unchanged. `t9_29_declarative_regex_expansion.md` adds safe
+  line/regex expressions and a static pattern table for existing
+  `regex_extract`: 1,062/1,062 solver matches, 1,053/1,053 dual-path matches,
+  3,000/3,000 mutations rejected, 12/12 malicious specs rejected, existing
   digests unchanged.
 - **Economics, scale, robustness (Wave 3):** `t9_22_risk_coverage.md` —
   dev-only margin sweep over 12 cores: 0 wrong certified across all 12
@@ -75,10 +79,11 @@ is preserved; coverage and false-fire rates are reported economic metrics
 energy covers NVML-observed GPU arms only, with no fabricated estimates and
 `joules=null` for CPU-only delegation; no host weight mutation; no arbitrary
 open-world code execution; the declarative surface covers only existing
-`unit_convert`, `date_arith`, and `json_query` (expanding breadth to further
-cores and admitting new declarative cores remains unsealed), and long-horizon
-tracks (branching pipelines, calendar/recurrence, certificate cache, external
-Merkle anchoring) remain unsealed; gated research tracks stay disabled.
+`unit_convert`, `date_arith`, `json_query`, and `regex_extract` (expanding
+breadth to further cores and admitting new declarative cores remains
+unsealed), and long-horizon tracks (branching pipelines, calendar/recurrence,
+certificate cache, external Merkle anchoring) remain unsealed; gated research
+tracks stay disabled.
 
 ## Prior capability layer (TODO9 v9)
 `CapabilityManifest` + `CapabilityProgram` (`organforge/capability/program.py`)

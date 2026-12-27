@@ -128,6 +128,32 @@ def _validate_expr(expr: Any, tables: dict[str, Any], errors: list[str],
         else:
             _validate_expr(expr[1], tables, errors, depth + 1)
             _validate_expr(expr[3], tables, errors, depth + 1)
+    elif tag == "first_line":
+        if len(expr) != 1:
+            errors.append("invalid_first_line_expression")
+    elif tag == "strip":
+        if len(expr) != 2:
+            errors.append("invalid_strip_expression")
+        else:
+            _validate_expr(expr[1], tables, errors, depth + 1)
+    elif tag == "after":
+        if len(expr) != 3:
+            errors.append("invalid_after_expression")
+        else:
+            _validate_expr(expr[1], tables, errors, depth + 1)
+            _validate_expr(expr[2], tables, errors, depth + 1)
+    elif tag == "regex_findall":
+        if len(expr) != 3:
+            errors.append("invalid_regex_findall_expression")
+        else:
+            _validate_expr(expr[1], tables, errors, depth + 1)
+            _validate_expr(expr[2], tables, errors, depth + 1)
+    elif tag == "join":
+        if len(expr) != 3:
+            errors.append("invalid_join_expression")
+        else:
+            _validate_expr(expr[1], tables, errors, depth + 1)
+            _validate_expr(expr[2], tables, errors, depth + 1)
     elif tag == "arith":
         if len(expr) != 4 or expr[1] not in {"add", "sub", "mul", "div"}:
             errors.append("invalid_arith_expression")
@@ -484,6 +510,35 @@ def _eval_expr(expr: Any, env: dict[str, Any], tables: dict[str, Any]) -> Any:
             )
         except (ValueError, TypeError) as exc:
             raise DslRuntimeError("ValueError", "json_dumps_failed") from exc
+    if tag == "first_line":
+        return tables.get("__first_line__", "")
+    if tag == "strip":
+        value = _eval_expr(expr[1], env, tables)
+        if not isinstance(value, str):
+            raise DslRuntimeError("ValueError", "strip_non_string")
+        return value.strip()
+    if tag == "after":
+        text = _eval_expr(expr[1], env, tables)
+        marker = _eval_expr(expr[2], env, tables)
+        if not isinstance(text, str) or not isinstance(marker, str):
+            raise DslRuntimeError("ValueError", "after_non_string")
+        return text.partition(marker)[2] if marker in text else ""
+    if tag == "regex_findall":
+        pattern = _eval_expr(expr[1], env, tables)
+        text = _eval_expr(expr[2], env, tables)
+        if not isinstance(pattern, str) or not isinstance(text, str):
+            raise DslRuntimeError("ValueError", "regex_non_string")
+        try:
+            return re.findall(pattern, text)
+        except re.error as exc:
+            raise DslRuntimeError("ValueError", "invalid_regex") from exc
+    if tag == "join":
+        sep = _eval_expr(expr[1], env, tables)
+        items = _eval_expr(expr[2], env, tables)
+        if (not isinstance(sep, str) or not isinstance(items, list)
+                or not all(isinstance(item, str) for item in items)):
+            raise DslRuntimeError("ValueError", "invalid_join")
+        return sep.join(items)
     raise DslRuntimeError("ValueError", f"unknown_expr:{tag}")
 
 
@@ -608,6 +663,7 @@ def execute_declarative_core(spec: dict[str, Any], prompt: str) -> dict[str, Any
     tables = dict(spec["tables"])
     tables["__field_regex__"] = spec["input"]["field_regex"]
     tables["__lines__"] = lines
+    tables["__first_line__"] = first_line
     env: dict[str, Any] = {}
     for stmt in spec["program"]:
         result = _exec_statement(stmt, env, tables, first_line)
@@ -920,9 +976,66 @@ def json_query_declarative_spec() -> dict[str, Any]:
     }
 
 
+def regex_extract_declarative_spec() -> dict[str, Any]:
+    """Declarative expression of the existing `regex_extract` exact core."""
+    return {
+        "format": FORMAT,
+        "core_id": "regex_extract",
+        "input": {
+            "line": "first",
+            "field_regex": r"([A-Za-z_]+)=([^\s;]+)",
+        },
+        "tables": {
+            "patterns": {
+                "integer": {"regex": r"-?\d+"},
+                "iso_date": {"regex": r"\d{4}-\d{2}-\d{2}"},
+                "hex_color": {"regex": r"#[0-9a-fA-F]{6}\b"},
+                "email": {
+                    "regex": r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}",
+                },
+                "word": {"regex": r"[A-Za-z]{4,}"},
+            },
+        },
+        "program": [
+            {"op": "parse_fields"},
+            {"op": "let", "var": "pid",
+             "expr": ["get_or", ["var", "fields"], "pattern", ["literal", ""]]},
+            {"op": "lookup", "var": "pattern_entry", "table": "patterns",
+             "key_expr": ["var", "pid"], "on_missing": "unknown_pattern"},
+            {"op": "let", "var": "text",
+             "expr": ["strip", ["after", ["first_line"], ["literal", "text="]]]},
+            {"op": "let", "var": "matches",
+             "expr": ["regex_findall",
+                      ["get", ["var", "pattern_entry"], "regex"],
+                      ["var", "text"]]},
+            {
+                "op": "if",
+                "cond": ["eq", ["var", "matches"], ["literal", []]],
+                "then": [
+                    {"op": "let", "var": "joined", "expr": ["literal", ""]},
+                    {"op": "let", "var": "answer", "expr": ["literal", "NONE"]},
+                ],
+                "else": [
+                    {"op": "let", "var": "joined",
+                     "expr": ["join", ["literal", ","], ["var", "matches"]]},
+                    {"op": "let", "var": "answer", "expr": ["var", "joined"]},
+                ],
+            },
+            {
+                "op": "return",
+                "answer_expr": ["var", "answer"],
+                "derivation_template": (
+                    "pattern: {pid}\nmatches: {joined}\nanswer: {answer}"
+                ),
+            },
+        ],
+    }
+
+
 __all__ = [
     "FORMAT", "DslRuntimeError", "date_arith_declarative_spec",
     "declarative_certify", "declarative_spec_digest",
     "execute_declarative_core", "json_query_declarative_spec",
-    "unit_convert_declarative_spec", "validate_declarative_spec",
+    "regex_extract_declarative_spec", "unit_convert_declarative_spec",
+    "validate_declarative_spec",
 ]

@@ -16,6 +16,7 @@ from organforge.grounding.declarative_core import (
     declarative_spec_digest,
     execute_declarative_core,
     json_query_declarative_spec,
+    regex_extract_declarative_spec,
     unit_convert_declarative_spec,
     validate_declarative_spec,
 )
@@ -111,6 +112,9 @@ def test_manifest_binds_declarative_spec_without_changing_legacy_digests():
     )
     assert core_spec_digest("json_query") == (
         "bc7c2d77ace477691c2ace4d3456e521f8e48a247397542dccc0cfc34af56d77"
+    )
+    assert core_spec_digest("regex_extract") == (
+        "e409e93dfb4917f1f0ebf7aa55e0ba14e7a77ee196af51f22a7a2c54e607d708"
     )
 
 
@@ -260,6 +264,81 @@ def test_declarative_json_rejects_malicious_spec_and_binds_manifest():
         **declared.to_dict(),
         "declarative_cores": {
             "json_query": {"spec": spec, "spec_sha256": "0" * 64}
+        },
+    })
+    assert tampered.verify_integrity()["checks"]["declarative_cores"] is False
+
+
+def test_declarative_regex_extract_matches_incumbent_and_dual_path():
+    spec = regex_extract_declarative_spec()
+    validation = validate_declarative_spec(spec)
+    assert validation["valid"] is True
+    assert validation["safe"] is True
+    assert validation["no_eval_exec_import"] is True
+    prompts = [
+        "regex_extract pattern=integer text=v=-42 and n=7",
+        "regex_extract pattern=iso_date text=on 2024-02-29 and 2020-01-01",
+        "regex_extract pattern=hex_color text=color #aBc123 and #000000",
+        "regex_extract pattern=email text=a.b@example.org, x@y.io",
+        "regex_extract pattern=word text=alpha beta gamma",
+        "regex_extract pattern=word text=abc 123",
+        "regex_extract pattern=integer text=  12 34  ",
+        "regex_extract pattern=integer",
+        "regex_extract pattern=unknown text=123",
+        "regex_extract text=123",
+        "regex_extract pattern=integer text=1;2;3",
+        "regex_extract pattern=email text=bad@ x@y.z",
+    ]
+    for prompt in prompts:
+        incumbent = SOLVERS["regex_extract"](prompt)
+        declarative = execute_declarative_core(spec, prompt)
+        assert declarative == incumbent
+        if incumbent["solved"]:
+            dual = dual_answer("regex_extract", prompt)
+            assert dual["solved"] is True
+            assert dual["answer"] == incumbent["answer"]
+    prompt = "regex_extract pattern=word text=alpha beta"
+    derivation = SOLVERS["regex_extract"](prompt)["derivation"]
+    expected = SOLVERS["regex_extract"](prompt)["answer"]
+    assert declarative_certify(spec, prompt, derivation, expected) == certify_extra(
+        "regex_extract", prompt, derivation, expected
+    )
+    bad = derivation.replace("matches: alpha,beta", "matches: alpha")
+    assert declarative_certify(spec, prompt, bad, expected)["certified"] is False
+
+
+def test_declarative_regex_rejects_malicious_spec_and_binds_manifest():
+    spec = regex_extract_declarative_spec()
+    for expr in (
+        ["first_line", ["literal", "x"]],
+        ["after", ["literal", "x"]],
+        ["regex_findall", ["literal", "x"]],
+        ["join", ["literal", ","]],
+        ["eval", ["literal", "1+1"]],
+    ):
+        bad = copy.deepcopy(spec)
+        bad["program"][3]["expr"] = expr
+        assert validate_declarative_spec(bad)["valid"] is False
+    bad_template = copy.deepcopy(spec)
+    bad_template["program"][6]["derivation_template"] = "{0.__class__}"
+    assert validate_declarative_spec(bad_template)["valid"] is False
+    spec_sha = declarative_spec_digest(spec)
+    cores = [
+        "z8_ledger", "z4_kv_arith", "ast_boolean", "bbh_boolean",
+        "gsm8k_arith", "unit_convert", "date_arith", "json_query",
+        "py_ast_eval", "regex_extract", "sql_query", "cidr_arith",
+    ]
+    declared = new_control_program(
+        program_id="regex-declared", core_refs=cores, prereg_sha256="0" * 64,
+        declarative_cores={
+            "regex_extract": {"spec": spec, "spec_sha256": spec_sha}
+        },
+    )
+    assert declared.verify_integrity()["ok"] is True
+    tampered = ControlProgramManifest.from_dict({
+        **declared.to_dict(),
+        "declarative_cores": {
+            "regex_extract": {"spec": spec, "spec_sha256": "0" * 64}
         },
     })
     assert tampered.verify_integrity()["checks"]["declarative_cores"] is False

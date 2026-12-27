@@ -1,0 +1,244 @@
+{
+  "authorized_pipelines": {},
+  "core_refs": [
+    "z8_ledger",
+    "z4_kv_arith",
+    "ast_boolean",
+    "bbh_boolean",
+    "gsm8k_arith",
+    "unit_convert",
+    "date_arith",
+    "json_query",
+    "py_ast_eval",
+    "regex_extract",
+    "sql_query",
+    "cidr_arith"
+  ],
+  "declarative_cores": {
+    "regex_extract": {
+      "spec": {
+        "core_id": "regex_extract",
+        "format": "organforge-declarative-core-v1",
+        "input": {
+          "field_regex": "([A-Za-z_]+)=([^\\s;]+)",
+          "line": "first"
+        },
+        "program": [
+          {
+            "op": "parse_fields"
+          },
+          {
+            "expr": [
+              "get_or",
+              [
+                "var",
+                "fields"
+              ],
+              "pattern",
+              [
+                "literal",
+                ""
+              ]
+            ],
+            "op": "let",
+            "var": "pid"
+          },
+          {
+            "key_expr": [
+              "var",
+              "pid"
+            ],
+            "on_missing": "unknown_pattern",
+            "op": "lookup",
+            "table": "patterns",
+            "var": "pattern_entry"
+          },
+          {
+            "expr": [
+              "strip",
+              [
+                "after",
+                [
+                  "first_line"
+                ],
+                [
+                  "literal",
+                  "text="
+                ]
+              ]
+            ],
+            "op": "let",
+            "var": "text"
+          },
+          {
+            "expr": [
+              "regex_findall",
+              [
+                "get",
+                [
+                  "var",
+                  "pattern_entry"
+                ],
+                "regex"
+              ],
+              [
+                "var",
+                "text"
+              ]
+            ],
+            "op": "let",
+            "var": "matches"
+          },
+          {
+            "cond": [
+              "eq",
+              [
+                "var",
+                "matches"
+              ],
+              [
+                "literal",
+                []
+              ]
+            ],
+            "else": [
+              {
+                "expr": [
+                  "join",
+                  [
+                    "literal",
+                    ","
+                  ],
+                  [
+                    "var",
+                    "matches"
+                  ]
+                ],
+                "op": "let",
+                "var": "joined"
+              },
+              {
+                "expr": [
+                  "var",
+                  "joined"
+                ],
+                "op": "let",
+                "var": "answer"
+              }
+            ],
+            "op": "if",
+            "then": [
+              {
+                "expr": [
+                  "literal",
+                  ""
+                ],
+                "op": "let",
+                "var": "joined"
+              },
+              {
+                "expr": [
+                  "literal",
+                  "NONE"
+                ],
+                "op": "let",
+                "var": "answer"
+              }
+            ]
+          },
+          {
+            "answer_expr": [
+              "var",
+              "answer"
+            ],
+            "derivation_template": "pattern: {pid}\nmatches: {joined}\nanswer: {answer}",
+            "op": "return"
+          }
+        ],
+        "tables": {
+          "patterns": {
+            "email": {
+              "regex": "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}"
+            },
+            "hex_color": {
+              "regex": "#[0-9a-fA-F]{6}\\b"
+            },
+            "integer": {
+              "regex": "-?\\d+"
+            },
+            "iso_date": {
+              "regex": "\\d{4}-\\d{2}-\\d{2}"
+            },
+            "word": {
+              "regex": "[A-Za-z]{4,}"
+            }
+          }
+        }
+      },
+      "spec_sha256": "baf806c608126841ea8c44102a4bac4cbbabb4ec15cd92c1f4f1b676fb42e765"
+    }
+  },
+  "evidence": {
+    "prereg": "artifacts/todo9/preregistration.md",
+    "receipt": "artifacts/todo9/t9_29_declarative_regex_expansion/run.db",
+    "workspace": "artifacts/todo9/t9_29_declarative_regex_expansion/workspace/db.sqlite"
+  },
+  "gate": {
+    "at_most_one_core": true,
+    "false_fire_max": 0,
+    "mixed_prompts_n": 200,
+    "neutral_chat_n": 200,
+    "neutral_kl_max": 0.0,
+    "own_task_recall_floor": 0.9,
+    "route_steal_max": 0.0,
+    "verified_coverage_floor": 0.6
+  },
+  "host_fingerprints": {
+    "SmolLM2-135M-Instruct": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0"
+  },
+  "metadata": {
+    "scope": "declarative expansion (regex_extract)",
+    "spec_sha256": "baf806c608126841ea8c44102a4bac4cbbabb4ec15cd92c1f4f1b676fb42e765",
+    "verdict": "PASS"
+  },
+  "prereg_sha256": "4aae81dad0b1f71be74db92983d14c8611d053f168dde48938e55a9552623e29",
+  "program_id": "organforge-cpr-v10-declarative-regex-expansion",
+  "receipt_sha256": "73f860917dabeec0ab85d16220a7f69c14e13a195da1c6452eafca543276aa85",
+  "schema_version": "v10.1",
+  "selector_tokens": {
+    "A": "z8_ledger",
+    "B": "z4_kv_arith",
+    "C": "ast_boolean",
+    "D": "bbh_boolean",
+    "E": "gsm8k_arith",
+    "F": "unit_convert",
+    "G": "date_arith",
+    "H": "json_query",
+    "I": "py_ast_eval",
+    "J": "regex_extract",
+    "K": "sql_query",
+    "L": "cidr_arith",
+    "Q": "QUIET_HOST"
+  },
+  "verifier": {
+    "certifier": "organforge.grounding.cpr.certify_core",
+    "core_specs_sha256": "f6e319c6c350ec4a3d1f4ae91fc8a0b873a7ac0d02e78bd7395e8ed9d2ccef81",
+    "protocol": "one_token_delegation",
+    "receipt_verifier": "organforge.grounding.cpr.verify_delegation_receipt",
+    "selector_tokens": {
+      "A": "z8_ledger",
+      "B": "z4_kv_arith",
+      "C": "ast_boolean",
+      "D": "bbh_boolean",
+      "E": "gsm8k_arith",
+      "F": "unit_convert",
+      "G": "date_arith",
+      "H": "json_query",
+      "I": "py_ast_eval",
+      "J": "regex_extract",
+      "K": "sql_query",
+      "L": "cidr_arith",
+      "Q": "QUIET_HOST"
+    }
+  }
+}
