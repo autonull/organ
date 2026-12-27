@@ -1,21 +1,41 @@
-# OrganForge — Cognition Workbench
+# OrganForge — An Expandable Cognitive Ecosystem
 
-OrganForge connects a small language model to tools and procedures that can be
-checked separately from generated text.
+**Grow capability. Connect intelligence. Make more of the hardware and models
+we already have.**
 
-For an arithmetic or calendar request, a tiny selector chooses an exact core.
-The core computes the answer and a derivation. Independent checks replay that
-derivation before the answer is accepted. For a classification request, a
-learned skill may propose a label. That label remains a statistical prediction,
-not a certified answer. If checking fails, the system abstains instead of
-guessing.
+OrganForge is an experimental framework for expandable, verifiable AI systems
+around existing language models. A relatively small model can act as the
+coordinating center of a larger ecosystem: it interprets requests, proposes
+plans, selects capabilities, and integrates results, while specialized
+components perform exact computation, learned prediction, retrieval, memory,
+tool execution, and verification.
 
-The design developed in stages. It began with small reversible skills trained
-on frozen models. Those skills could steer tasks such as classification, but
-they could not reliably perform exact unseen computation. Computation therefore
-moved to external exact cores, and capability moved into portable manifests
-that can be reused across frozen hosts. Learned skills and exact cores were
-then combined under one runtime, while keeping their evidence rules separate.
+> A language model does not have to contain all of a system's intelligence. It
+> can be one component in an ecosystem whose capabilities grow through
+> integration, specialization, learning, and verified collaboration.
+
+The research question is not only how large the model must be. It is how much
+useful capability can be built around the model, how effectively components
+cooperate, and what that costs in time, memory, energy, and hardware. Small
+local models are the clearest case, but the same interfaces can apply to medium
+and large models and to heterogeneous systems. These are research goals, not
+blanket performance guarantees.
+
+For example, an arithmetic or calendar request is routed to an exact core. The
+core computes the answer and a derivation, and independent checks replay that
+derivation before the answer is accepted. A classification skill may propose a
+label, but that label remains a statistical prediction, not a certified answer.
+If checking fails, the system abstains instead of guessing.
+
+The implementation followed the same logic: learned steering on frozen models
+first, external exact computation next, portable manifests, then one hybrid
+runtime for learned skills, exact cores, pipelines, and tools.
+
+| Objective | Meaning |
+|---|---|
+| **Grow** | Acquire, develop, refine, and retain useful capabilities |
+| **Connect** | Let heterogeneous models, tools, data, and reasoning systems work through explicit interfaces |
+| **Evolve** | Learn from execution, evaluate new combinations, and preserve successful changes |
 
 ```text
 Development trajectory
