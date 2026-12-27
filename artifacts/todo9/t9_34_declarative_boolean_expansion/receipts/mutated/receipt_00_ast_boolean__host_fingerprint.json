@@ -1,0 +1,18 @@
+{
+  "answer": "False",
+  "capability_id": "organforge-cpr-v10-declarative-boolean-expansion",
+  "certified": true,
+  "core": "ast_boolean",
+  "core_id": "ast_boolean",
+  "core_spec_sha256": "930d8d4ab747a3425df2e5f2cd71fbacecd33155d8bd8e66941891d58d162ad8",
+  "derivation": "expr: True and False\nast_eval: False\nindependent_eval: False\nanswer: False",
+  "derivation_sha256": "66d0d96c9d8d469c254f1a31b3675c6490751dce04a16111f917a6ce4bd47d1f",
+  "expected": "False",
+  "host_fingerprint": "tampered-host",
+  "manifest_sha256": "27f5eab037f486461815d371a3106f3445e5cdd68a00743222f05b0d3f92caba",
+  "program_digest": "27f5eab037f486461815d371a3106f3445e5cdd68a00743222f05b0d3f92caba",
+  "prompt": "Evaluate the boolean expression step by step.\nTrue and False\nEnd with 'answer: True' or 'answer: False'.",
+  "reason": "exact_core_derivation",
+  "receipt_sha256": "11737229238c2ba74563416f08caf9829f77b93e1eed31a05805b293df4d21ca",
+  "selector_token": "C"
+}

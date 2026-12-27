@@ -62,6 +62,13 @@ Sealed evidence (all offline-verifiable; gate: `artifacts/todo9/todo10_integrity
   solver matches, 1,024/1,024 dual-path matches, 4,800/4,800 mutations
   rejected, frozen offline receipts 2/2 valid and 7/7 mutated rejected, 12/12
   malicious specs rejected, existing digests unchanged.
+  `t9_34_declarative_boolean_expansion.md` adds a safe boolean tokenizer with
+  recursive-descent and shunting-yard evaluators plus generic line selection for
+  existing `ast_boolean` and `bbh_boolean` (no `ast` import): 1,214/1,214 solver
+  matches, 1,185/1,185 dual-path matches, 4,200/4,200 semantic/structural
+  mutations rejected, existing boolean golden receipts 4/4 valid and 32/32
+  mutated rejected, frozen offline receipts 4/4 valid and 14/14 mutated
+  rejected, 30/30 malicious specs rejected, existing digests unchanged.
 - **Branching pipelines (Wave 11):** `t9_33_branching_pipelines.md` adds
   manifest-authorized deterministic nested branches over fields or the previous
   certified answer (`equals`/`prefix`/`in`, depth ≤4, ≤64 nodes); 97/97 branch
@@ -101,8 +108,9 @@ energy covers NVML-observed GPU arms only, with no fabricated estimates and
 `joules=null` for CPU-only delegation; no host weight mutation; no arbitrary
 open-world code execution; the declarative surface covers only existing
 `unit_convert`, `date_arith`, `json_query`, `regex_extract`, `py_ast_eval`,
-`cidr_arith`, and `sql_query` (expanding breadth to further cores and admitting
-new declarative cores remains unsealed), and long-horizon tracks
+`cidr_arith`, `sql_query`, `ast_boolean`, and `bbh_boolean` (expanding breadth
+to the remaining curriculum cores and admitting new declarative cores remains
+unsealed), and long-horizon tracks
 (calendar/recurrence, certificate cache, external Merkle anchoring) remain
 unsealed; branching pipelines are sealed for deterministic field/`prev` rules
 with v2 replay-checked decision logs; gated research tracks stay disabled.

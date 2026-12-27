@@ -12,8 +12,10 @@ from organforge.capability.control_program import (
 )
 from organforge.evidence.receipts import ReceiptError
 from organforge.evidence.verify import verify_standalone_receipt
-from organforge.grounding.cpr import core_spec_digest
+from organforge.grounding.cpr import certify_core, core_spec_digest
 from organforge.grounding.declarative_core import (
+    ast_boolean_declarative_spec,
+    bbh_boolean_declarative_spec,
     cidr_arith_declarative_spec,
     date_arith_declarative_spec,
     declarative_certify,
@@ -27,6 +29,7 @@ from organforge.grounding.declarative_core import (
     validate_declarative_spec,
 )
 from organforge.grounding.dual_core import dual_answer
+from organforge.grounding.exact_core_solver import solve_boolean_expression
 from organforge.grounding.exact_cores_extra import (
     SOLVERS,
     certify as certify_extra,
@@ -610,6 +613,178 @@ def test_declarative_sql_rejects_malicious_spec_and_binds_manifest():
         },
     })
     assert tampered.verify_integrity()["checks"]["declarative_cores"] is False
+
+
+def test_declarative_boolean_cores_match_incumbent_and_dual_path():
+    import re
+
+    def py_solve(core_id, prompt):
+        if core_id == "ast_boolean":
+            line = next(
+                (ln.strip() for ln in prompt.splitlines()
+                 if re.search(r"\b(True|False)\b", ln)
+                 and re.search(r"\b(and|or|not)\b", ln)
+                 and not ln.strip().lower().startswith("end with")),
+                "",
+            )
+            res = solve_boolean_expression(f"Evaluate:\n{line}")
+        else:
+            res = solve_boolean_expression(prompt)
+        if res["solved"]:
+            return {
+                "solved": True, "answer": res["answer"],
+                "derivation": res["derivation"],
+            }
+        return {"solved": False, "reason": res["reason"]}
+
+    specs = {
+        "ast_boolean": ast_boolean_declarative_spec(),
+        "bbh_boolean": bbh_boolean_declarative_spec(),
+    }
+    for spec in specs.values():
+        validation = validate_declarative_spec(spec)
+        assert validation["valid"] is True
+        assert validation["safe"] is True
+        assert validation["no_eval_exec_import"] is True
+    ast_prompts = [
+        "Evaluate the boolean expression step by step.\nTrue and False\n"
+        "End with 'answer: True' or 'answer: False'.",
+        "Evaluate the boolean expression step by step.\n"
+        "not (True or False) and not False\n"
+        "End with 'answer: True' or 'answer: False'.",
+        "Evaluate the boolean expression step by step.\n"
+        "not not not False or True\n"
+        "End with 'answer: True' or 'answer: False'.",
+        "Evaluate the boolean expression step by step.\nTrue and\n"
+        "End with 'answer: True' or 'answer: False'.",
+        "",
+    ]
+    bbh_prompts = [
+        "True and False is",
+        "False or not False or not not True is",
+        "not (True or False) and True is",
+        "True and is",
+        "__import__('os') and True is",
+        "",
+    ]
+    for core_id, prompts in (
+        ("ast_boolean", ast_prompts), ("bbh_boolean", bbh_prompts)
+    ):
+        spec = specs[core_id]
+        for prompt in prompts:
+            incumbent = py_solve(core_id, prompt)
+            declarative = execute_declarative_core(spec, prompt)
+            assert declarative == incumbent
+            if incumbent["solved"]:
+                dual = dual_answer(core_id, prompt)
+                assert dual["solved"] is True
+                assert dual["answer"] == incumbent["answer"]
+    prompt = "False or not False or not not True is"
+    incumbent = py_solve("bbh_boolean", prompt)
+    derivation = incumbent["derivation"]
+    expected = incumbent["answer"]
+    dec_cert = declarative_certify(
+        specs["bbh_boolean"], prompt, derivation, expected
+    )
+    py_cert = certify_core("bbh_boolean", prompt, derivation, expected)
+    assert dec_cert["certified"] is True
+    assert py_cert["certified"] is True
+    bad = derivation.replace("answer: True", "answer: False")
+    assert declarative_certify(
+        specs["bbh_boolean"], prompt, bad, expected
+    )["certified"] is False
+    assert certify_core("bbh_boolean", prompt, bad, expected)["certified"] is False
+    invalid = derivation.replace(
+        "expr: False or not False or not not True", "expr: True and"
+    )
+    assert declarative_certify(
+        specs["bbh_boolean"], prompt, invalid, expected
+    )["certified"] is False
+    assert certify_core(
+        "bbh_boolean", prompt, invalid, expected
+    )["certified"] is False
+    ast_prompt = ast_prompts[1]
+    ast_incumbent = py_solve("ast_boolean", ast_prompt)
+    assert declarative_certify(
+        specs["ast_boolean"], ast_prompt,
+        ast_incumbent["derivation"], ast_incumbent["answer"],
+    )["certified"] is True
+    assert certify_core(
+        "ast_boolean", ast_prompt,
+        ast_incumbent["derivation"], ast_incumbent["answer"],
+    )["certified"] is True
+
+
+def test_declarative_boolean_rejects_malicious_spec_and_binds_manifest():
+    ast_spec = ast_boolean_declarative_spec()
+    bbh_spec = bbh_boolean_declarative_spec()
+    for spec in (ast_spec, bbh_spec):
+        for expr in (
+            ["safe_bool"],
+            ["safe_bool", ["literal", "True"], ["literal", "False"]],
+            ["eval", ["literal", "1+1"]],
+        ):
+            bad = copy.deepcopy(spec)
+            bad["program"][4]["expr"] = expr
+            assert validate_declarative_spec(bad)["valid"] is False
+        bad_pattern = copy.deepcopy(spec)
+        bad_pattern["program"][1]["patterns"] = ["("]
+        assert validate_declarative_spec(bad_pattern)["valid"] is False
+        bad_direction = copy.deepcopy(spec)
+        bad_direction["program"][1]["direction"] = "middle"
+        assert validate_declarative_spec(bad_direction)["valid"] is False
+        bad_excludes = copy.deepcopy(spec)
+        bad_excludes["program"][1]["exclude_prefixes"] = "answer"
+        assert validate_declarative_spec(bad_excludes)["valid"] is False
+        bad_template = copy.deepcopy(spec)
+        bad_template["program"][7]["derivation_template"] = "{0.__class__}"
+        assert validate_declarative_spec(bad_template)["valid"] is False
+    ast_sha = declarative_spec_digest(ast_spec)
+    bbh_sha = declarative_spec_digest(bbh_spec)
+    cores = [
+        "z8_ledger", "z4_kv_arith", "ast_boolean", "bbh_boolean",
+        "gsm8k_arith", "unit_convert", "date_arith", "json_query",
+        "py_ast_eval", "regex_extract", "sql_query", "cidr_arith",
+    ]
+    declared = new_control_program(
+        program_id="boolean-declared", core_refs=cores,
+        prereg_sha256="0" * 64,
+        declarative_cores={
+            "ast_boolean": {"spec": ast_spec, "spec_sha256": ast_sha},
+            "bbh_boolean": {"spec": bbh_spec, "spec_sha256": bbh_sha},
+        },
+    )
+    assert declared.verify_integrity()["ok"] is True
+    tampered = ControlProgramManifest.from_dict({
+        **declared.to_dict(),
+        "declarative_cores": {
+            "ast_boolean": {"spec": ast_spec, "spec_sha256": "0" * 64},
+            "bbh_boolean": {"spec": bbh_spec, "spec_sha256": bbh_sha},
+        },
+    })
+    assert tampered.verify_integrity()["checks"]["declarative_cores"] is False
+    swapped = ControlProgramManifest.from_dict({
+        **declared.to_dict(),
+        "declarative_cores": {
+            "ast_boolean": {"spec": bbh_spec, "spec_sha256": bbh_sha},
+            "bbh_boolean": {"spec": bbh_spec, "spec_sha256": bbh_sha},
+        },
+    })
+    assert swapped.verify_integrity()["checks"]["declarative_cores"] is False
+
+
+def test_declarative_boolean_frozen_receipts_verify_offline():
+    root = Path(__file__).resolve().parents[3]
+    receipts = root / "artifacts/todo9/t9_34_declarative_boolean_expansion/receipts"
+    valid = sorted((receipts / "valid").glob("*.json"))
+    mutated = sorted((receipts / "mutated").glob("*.json"))
+    assert len(valid) == 4
+    assert len(mutated) == 14
+    for path in valid:
+        assert verify_standalone_receipt(path)["verified"] is True
+    for path in mutated:
+        with pytest.raises(ReceiptError):
+            verify_standalone_receipt(path)
 
 
 def test_declarative_sql_frozen_receipts_verify_offline():

@@ -1189,6 +1189,65 @@ Invariants: {_table([(k, v) for k, v in d['invariants'].items()])}
     (ART / "t9_33_branching_pipelines.md").write_text(text, encoding="utf-8")
 
 
+def declarative_boolean_expansion_report() -> None:
+    d = _load("t9_34_declarative_boolean_expansion/report.json")
+    eq, cert, gcb, golden, sec, man, srv = (
+        d["equivalence"], d["certification_equivalence"],
+        d["golden_corpus_boolean"], d["golden_corpus"], d["security"],
+        d["manifest"], d["serving"],
+    )
+    ast_eq = eq["per_core"]["ast_boolean"]
+    bbh_eq = eq["per_core"]["bbh_boolean"]
+    text = f"""# TODO10 W12 R4h — Declarative boolean curriculum expansion: {d['verdict']}
+Sealed evidence: `artifacts/todo9/t9_34_declarative_boolean_expansion/run.db`
+(receipt `{d['receipt_sha256']}`), `workspace/db.sqlite`,
+`control_program_manifest.json`, plus frozen offline `receipts/valid/` (4) and
+`receipts/mutated/` (14).
+Existing `ast_boolean` (`spec_sha256={d['spec_sha256']['ast_boolean']}`) and
+`bbh_boolean` (`spec_sha256={d['spec_sha256']['bbh_boolean']}`) are expressed in
+the JSON-only safe DSL using a safe boolean tokenizer with two independent
+evaluators (recursive descent + shunting-yard) and generic line selection; no
+`ast` import and no eval/exec/compile. Existing core-spec digests and the sealed
+t9_16 manifest are unchanged.
+| check | result |
+|---|---|
+| spec validator safe (both cores) | {d['spec_validation']['ast_boolean']['safe']} / {d['spec_validation']['bbh_boolean']['safe']} |
+| ast_boolean prompts / mismatches | {ast_eq['n_prompts']} / {ast_eq['mismatches']} (systematic {ast_eq['prompt_categories']['systematic']}, generated {ast_eq['prompt_categories']['generated']}, malformed {ast_eq['prompt_categories']['malformed']}) |
+| bbh_boolean prompts / mismatches | {bbh_eq['n_prompts']} / {bbh_eq['mismatches']} (systematic {bbh_eq['prompt_categories']['systematic']}, generated {bbh_eq['prompt_categories']['generated']}, malformed {bbh_eq['prompt_categories']['malformed']}) |
+| dual-path solved prompts / mismatches | {eq['dual_path_checked']} / {eq['dual_path_mismatches']} |
+| cert valid cases / both certified | {cert['valid_cases_checked']} / {cert['valid_certified_by_both']} |
+| cert mutations / both rejected | {cert['mutation_cases_checked']} / {cert['mutations_rejected_by_both']} |
+| cert mismatches | {cert['mismatches']} |
+| existing boolean golden receipts verified | {gcb['valid_verified']}/{gcb['n_valid']} |
+| existing boolean golden mutations rejected | {gcb['mutated_rejected']}/{gcb['n_mutated']} |
+| frozen new receipts verified | {golden['valid_verified']}/{golden['n_valid']} |
+| frozen new mutations rejected | {golden['mutated_rejected']}/{golden['n_mutated']} |
+| malicious specs rejected (validator / executor) | {sec['rejected_by_validator']}/{sec['malicious_specs_n']} / {sec['rejected_by_executor']}/{sec['malicious_specs_n']} |
+| forbidden static calls / imports | {len(sec['static_scan']['forbidden_call_nodes'])} / {len(sec['static_scan']['forbidden_module_imports'])} |
+| builtins eval/exec monkeypatched execution | {sec['builtins_eval_exec_monkeypatched_ok']} |
+| injection prompts equivalent/rejected | {sec['injection_prompts_equivalent']} / {sec['injection_prompts_rejected']} |
+| existing ast_boolean digest unchanged | {d['invariants']['existing_ast_boolean_digest_unchanged']} |
+| existing bbh_boolean digest unchanged | {d['invariants']['existing_bbh_boolean_digest_unchanged']} |
+| all existing core digests unchanged | {d['invariants']['existing_all_core_spec_digests_unchanged']} |
+| sealed source manifest still verifies | {d['invariants']['sealed_source_manifest_still_verifies']} |
+| manifest declarative cores bound | {man['pre_receipt_integrity']['ok']} |
+| spec digest tamper / wrong binding / cross binding rejected | {man['spec_digest_tamper_rejected']} / {man['wrong_core_binding_rejected']} / {man['cross_core_binding_rejected']} |
+| spec tamper changes program_digest | {man['tampered_spec_changes_program_digest']} |
+| served receipts certified & offline verified | {srv['n_served']} / {srv['n_items']} |
+| workspace DB CLI verify | {srv['workspace_db_cli_verify']} |
+| final manifest integrity | {man.get('final_integrity', {}).get('ok')} |
+| wall time (CPU) | {d['wall_time_s']} s |
+- Existing `ast_boolean` digest: `{d['existing_core_spec_sha256']['ast_boolean']}`.
+- Existing `bbh_boolean` digest: `{d['existing_core_spec_sha256']['bbh_boolean']}`.
+- Program digest: `{man['program_digest']}`.
+- Certifier note: {cert['note']}.
+Invariants: {_table([(k, v) for k, v in d['invariants'].items()])}
+"""
+    (ART / "t9_34_declarative_boolean_expansion.md").write_text(
+        text, encoding="utf-8"
+    )
+
+
 def main() -> int:
     cpr_report()
     portability_report()
@@ -1219,7 +1278,8 @@ def main() -> int:
     declarative_cidr_expansion_report()
     declarative_sql_expansion_report()
     branching_pipelines_report()
-    print("wrote t9_5_cpr.md through t9_33_branching_pipelines.md")
+    declarative_boolean_expansion_report()
+    print("wrote t9_5_cpr.md through t9_34_declarative_boolean_expansion.md")
     return 0
 
 

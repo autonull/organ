@@ -181,6 +181,11 @@ def _validate_expr(expr: Any, tables: dict[str, Any], errors: list[str],
             errors.append("invalid_safe_arith_expression")
         else:
             _validate_expr(expr[1], tables, errors, depth + 1)
+    elif tag == "safe_bool":
+        if len(expr) != 2:
+            errors.append("invalid_safe_bool_expression")
+        else:
+            _validate_expr(expr[1], tables, errors, depth + 1)
     elif tag in {"ip_network_info", "ip_contains", "ip_overlaps", "int_to_ip"}:
         if len(expr) != 3:
             errors.append(f"invalid_{tag}_expression")
@@ -246,6 +251,10 @@ def _validate_statement(stmt: Any, tables: dict[str, Any], errors: list[str],
         "parse_fields": {"op"},
         "parse_payload": {"op", "var", "prefix"},
         "parse_optional_payload": {"op", "var", "prefix"},
+        "find_line": {
+            "op", "var", "patterns", "exclude_prefixes", "direction",
+            "strip_suffix_regex",
+        },
         "let": {"op", "var", "expr"},
         "let_template": {"op", "var", "template", "bindings"},
         "lookup": {"op", "var", "table", "key_expr", "on_missing"},
@@ -277,6 +286,36 @@ def _validate_statement(stmt: Any, tables: dict[str, Any], errors: list[str],
                 or not isinstance(prefix, str) or not prefix
                 or len(prefix) > 32 or "\n" in prefix or "\r" in prefix):
             errors.append("invalid_parse_optional_payload")
+    elif op == "find_line":
+        patterns = stmt.get("patterns")
+        if (not _is_ident(stmt.get("var"))
+                or not isinstance(patterns, list) or not (1 <= len(patterns) <= 8)
+                or not all(isinstance(p, str) and len(p) <= 256 for p in patterns)):
+            errors.append("invalid_find_line_patterns")
+        else:
+            for pattern in patterns:
+                try:
+                    re.compile(pattern)
+                except re.error:
+                    errors.append("invalid_find_line_pattern")
+                    break
+        excludes = stmt.get("exclude_prefixes")
+        if excludes is not None and (
+            not isinstance(excludes, list) or not (1 <= len(excludes) <= 8)
+            or not all(isinstance(v, str) and len(v) <= 64 for v in excludes)
+        ):
+            errors.append("invalid_find_line_exclude_prefixes")
+        if "direction" in stmt and stmt["direction"] not in {"first", "last"}:
+            errors.append("invalid_find_line_direction")
+        suffix = stmt.get("strip_suffix_regex")
+        if suffix is not None:
+            if not isinstance(suffix, str) or len(suffix) > 256:
+                errors.append("invalid_find_line_suffix_regex")
+            else:
+                try:
+                    re.compile(suffix)
+                except re.error:
+                    errors.append("invalid_find_line_suffix_regex")
     elif op == "let":
         if not _is_ident(stmt.get("var")):
             errors.append("invalid_let_var")
@@ -683,6 +722,147 @@ def _safe_arith_eval(expr: str) -> dict[str, str]:
     }
 
 
+_BOOL_TOKEN_RE = re.compile(
+    r"(?<![A-Za-z0-9_])(?:True|False|and|or|not)(?![A-Za-z0-9_])|[()]"
+)
+
+
+def _tokenize_bool(expr: Any) -> list[str]:
+    if not isinstance(expr, str):
+        raise DslRuntimeError("TypeError", "bool_non_string")
+    tokens: list[str] = []
+    pos = 0
+    for match in _BOOL_TOKEN_RE.finditer(expr):
+        if expr[pos:match.start()].strip():
+            raise DslRuntimeError("SyntaxError", "invalid_boolean_token")
+        tokens.append(match.group(0))
+        pos = match.end()
+    if expr[pos:].strip():
+        raise DslRuntimeError("SyntaxError", "invalid_boolean_token")
+    if not tokens:
+        raise DslRuntimeError("SyntaxError", "empty_boolean_expression")
+    return tokens
+
+
+def _eval_bool_recursive_descent(tokens: list[str]) -> bool:
+    pos = 0
+
+    def peek() -> str | None:
+        return tokens[pos] if pos < len(tokens) else None
+
+    def parse_or() -> bool:
+        nonlocal pos
+        value = parse_and()
+        while peek() == "or":
+            pos += 1
+            rhs = parse_and()
+            value = bool(value or rhs)
+        return value
+
+    def parse_and() -> bool:
+        nonlocal pos
+        value = parse_not()
+        while peek() == "and":
+            pos += 1
+            rhs = parse_not()
+            value = bool(value and rhs)
+        return value
+
+    def parse_not() -> bool:
+        nonlocal pos
+        if peek() == "not":
+            pos += 1
+            return not parse_not()
+        return parse_atom()
+
+    def parse_atom() -> bool:
+        nonlocal pos
+        token = peek()
+        if token == "True":
+            pos += 1
+            return True
+        if token == "False":
+            pos += 1
+            return False
+        if token == "(":
+            pos += 1
+            value = parse_or()
+            if peek() != ")":
+                raise DslRuntimeError("SyntaxError", "unbalanced_parentheses")
+            pos += 1
+            return value
+        raise DslRuntimeError("SyntaxError", f"unexpected_boolean_token:{token}")
+
+    value = parse_or()
+    if pos != len(tokens):
+        raise DslRuntimeError("SyntaxError", "trailing_boolean_tokens")
+    return value
+
+
+def _eval_bool_shunting_yard(tokens: list[str]) -> bool:
+    precedence = {"or": 1, "and": 2, "not": 3}
+    output: list[str] = []
+    operators: list[str] = []
+    for token in tokens:
+        if token in {"True", "False"}:
+            output.append(token)
+        elif token == "not":
+            while (operators and operators[-1] != "("
+                   and precedence[operators[-1]] > precedence[token]):
+                output.append(operators.pop())
+            operators.append(token)
+        elif token in {"and", "or"}:
+            while (operators and operators[-1] != "("
+                   and precedence[operators[-1]] >= precedence[token]):
+                output.append(operators.pop())
+            operators.append(token)
+        elif token == "(":
+            operators.append(token)
+        elif token == ")":
+            while operators and operators[-1] != "(":
+                output.append(operators.pop())
+            if not operators:
+                raise DslRuntimeError("SyntaxError", "unbalanced_parentheses")
+            operators.pop()
+    while operators:
+        if operators[-1] == "(":
+            raise DslRuntimeError("SyntaxError", "unbalanced_parentheses")
+        output.append(operators.pop())
+    stack: list[bool] = []
+    for token in output:
+        if token == "True":
+            stack.append(True)
+        elif token == "False":
+            stack.append(False)
+        elif token == "not":
+            if not stack:
+                raise DslRuntimeError("SyntaxError", "missing_boolean_operand")
+            stack.append(not stack.pop())
+        else:
+            if len(stack) < 2:
+                raise DslRuntimeError("SyntaxError", "missing_boolean_operand")
+            right = stack.pop()
+            left = stack.pop()
+            stack.append(bool(left and right) if token == "and" else bool(left or right))
+    if len(stack) != 1:
+        raise DslRuntimeError("SyntaxError", "invalid_boolean_expression")
+    return stack[0]
+
+
+def _safe_bool_eval(expr: Any) -> dict[str, str]:
+    tokens = _tokenize_bool(expr)
+    first = _eval_bool_recursive_descent(tokens)
+    second = _eval_bool_shunting_yard(tokens)
+    if first != second:
+        raise DslRuntimeError("EvaluatorDisagreement", "evaluator_disagreement")
+    answer = "True" if first else "False"
+    return {
+        "ast_eval": str(first),
+        "independent_eval": str(second),
+        "answer": answer,
+    }
+
+
 def _safe_sql_exec(table: Any, rows_raw: Any, query: Any) -> dict[str, str]:
     if (not isinstance(table, str) or not table
             or rows_raw is not None and not isinstance(rows_raw, str)
@@ -883,6 +1063,8 @@ def _eval_expr(expr: Any, env: dict[str, Any], tables: dict[str, Any]) -> Any:
         return sep.join(items)
     if tag == "safe_arith":
         return _safe_arith_eval(_eval_expr(expr[1], env, tables))
+    if tag == "safe_bool":
+        return _safe_bool_eval(_eval_expr(expr[1], env, tables))
     if tag == "ip_network_info":
         cidr = _eval_expr(expr[1], env, tables)
         attr = _eval_expr(expr[2], env, tables)
@@ -1017,6 +1199,27 @@ def _exec_statement(stmt: dict[str, Any], env: dict[str, Any],
         for line in tables.get("__lines__", [first_line])[1:]:
             if line.startswith(prefix):
                 env[stmt["var"]] = line[len(prefix):].strip()
+                break
+        return None
+    if op == "find_line":
+        lines = list(tables.get("__lines__", [first_line]))
+        if stmt.get("direction", "first") == "last":
+            lines.reverse()
+        exclude = [
+            str(prefix).lower() for prefix in stmt.get("exclude_prefixes", [])
+        ]
+        suffix = stmt.get("strip_suffix_regex")
+        patterns = [re.compile(p) for p in stmt["patterns"]]
+        env[stmt["var"]] = ""
+        for line in lines:
+            candidate = line.strip()
+            lowered = candidate.lower()
+            if any(lowered.startswith(prefix) for prefix in exclude):
+                continue
+            if all(pattern.search(candidate) for pattern in patterns):
+                if suffix is not None:
+                    candidate = re.sub(suffix, "", candidate).strip()
+                env[stmt["var"]] = candidate
                 break
         return None
     if op == "let":
@@ -1660,8 +1863,86 @@ def sql_query_declarative_spec() -> dict[str, Any]:
     }
 
 
+def _boolean_declarative_spec(
+    core_id: str, find_config: dict[str, Any]
+) -> dict[str, Any]:
+    return {
+        "format": FORMAT,
+        "core_id": core_id,
+        "input": {
+            "line": "first",
+            "field_regex": r"([A-Za-z_]+)=([^\s;]+)",
+            "strip_nonempty": True,
+            "empty_line_ok": True,
+        },
+        "tables": {
+            "constants": {
+                "evaluate_prefix": "Evaluate:",
+                "error_prefix": "eval_failed",
+            },
+        },
+        "program": [
+            {"op": "parse_fields"},
+            {"op": "find_line", "var": "expr_line", **find_config},
+            {
+                "op": "if",
+                "cond": ["eq", ["var", "expr_line"], ["literal", ""]],
+                "then": [{"op": "fail", "reason": "parse_failed"}],
+                "else": [],
+            },
+            {
+                "op": "try",
+                "catch": {
+                    "SyntaxError": "eval_failed",
+                    "ValueError": "eval_failed",
+                    "TypeError": "eval_failed",
+                    "EvaluatorDisagreement": "evaluator_disagreement",
+                },
+                "body": [
+                    {"op": "let", "var": "evaluation",
+                     "expr": ["safe_bool", ["var", "expr_line"]]},
+                ],
+            },
+            {"op": "let", "var": "ast_eval",
+             "expr": ["get", ["var", "evaluation"], "ast_eval"]},
+            {"op": "let", "var": "independent_eval",
+             "expr": ["get", ["var", "evaluation"], "independent_eval"]},
+            {"op": "let", "var": "answer",
+             "expr": ["get", ["var", "evaluation"], "answer"]},
+            {
+                "op": "return",
+                "answer_expr": ["var", "answer"],
+                "derivation_template": (
+                    "expr: {expr_line}\nast_eval: {ast_eval}\n"
+                    "independent_eval: {independent_eval}\nanswer: {answer}"
+                ),
+            },
+        ],
+    }
+
+
+def ast_boolean_declarative_spec() -> dict[str, Any]:
+    """Declarative expression of the existing `ast_boolean` exact core."""
+    return _boolean_declarative_spec("ast_boolean", {
+        "patterns": [r"\b(True|False)\b", r"\b(and|or|not)\b"],
+        "exclude_prefixes": ["end with", "answer"],
+        "strip_suffix_regex": r"\s+is\s*$",
+    })
+
+
+def bbh_boolean_declarative_spec() -> dict[str, Any]:
+    """Declarative expression of the existing `bbh_boolean` exact core."""
+    return _boolean_declarative_spec("bbh_boolean", {
+        "patterns": [r"\b(True|False)\b", r"\b(and|or|not)\b"],
+        "exclude_prefixes": ["answer"],
+        "direction": "last",
+        "strip_suffix_regex": r"\s+is\s*$",
+    })
+
+
 __all__ = [
-    "FORMAT", "DslRuntimeError", "cidr_arith_declarative_spec",
+    "FORMAT", "DslRuntimeError", "ast_boolean_declarative_spec",
+    "bbh_boolean_declarative_spec", "cidr_arith_declarative_spec",
     "date_arith_declarative_spec", "declarative_certify",
     "declarative_spec_digest", "execute_declarative_core",
     "json_query_declarative_spec", "py_ast_eval_declarative_spec",

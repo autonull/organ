@@ -1,0 +1,701 @@
+{
+  "certification_equivalence": {
+    "mismatch_examples": [],
+    "mismatches": 0,
+    "mutation_cases_checked": 4200,
+    "mutations_rejected_by_both": 4200,
+    "note": "semantic/structural mutation corpus rejected by both; the declarative certifier is stricter than the incumbent on cosmetic intermediate-line edits",
+    "valid_cases_checked": 600,
+    "valid_certified_by_both": 600
+  },
+  "core_ids": [
+    "ast_boolean",
+    "bbh_boolean"
+  ],
+  "equivalence": {
+    "dual_path_checked": 1185,
+    "dual_path_mismatch_examples": [],
+    "dual_path_mismatches": 0,
+    "malformed_prompts_checked": 32,
+    "mismatch_examples": [],
+    "mismatches": 0,
+    "n_prompts": 1214,
+    "per_core": {
+      "ast_boolean": {
+        "dual_path_checked": 639,
+        "mismatches": 0,
+        "n_prompts": 652,
+        "prompt_categories": {
+          "generated": 500,
+          "malformed": 14,
+          "systematic": 138
+        },
+        "python_solved_false": 13,
+        "python_solved_true": 639
+      },
+      "bbh_boolean": {
+        "dual_path_checked": 546,
+        "mismatches": 0,
+        "n_prompts": 562,
+        "prompt_categories": {
+          "generated": 500,
+          "malformed": 18,
+          "systematic": 44
+        },
+        "python_solved_false": 16,
+        "python_solved_true": 546
+      }
+    }
+  },
+  "existing_core_spec_sha256": {
+    "ast_boolean": "930d8d4ab747a3425df2e5f2cd71fbacecd33155d8bd8e66941891d58d162ad8",
+    "bbh_boolean": "cb6e97a5101c6860d52c7f73fe829b5d457141691297f1f8f6c09be9255a3985"
+  },
+  "existing_core_specs_sha256": "f6e319c6c350ec4a3d1f4ae91fc8a0b873a7ac0d02e78bd7395e8ed9d2ccef81",
+  "format": "organforge-t10-declarative-boolean-expansion-v1",
+  "golden_corpus": {
+    "mutated_rejected": 14,
+    "mutations": [
+      "ast_boolean:expected_change",
+      "ast_boolean:answer_change",
+      "ast_boolean:derivation_hash",
+      "ast_boolean:core_spec_hash",
+      "ast_boolean:host_fingerprint",
+      "ast_boolean:expected_answer_rehashed",
+      "ast_boolean:derivation_rehashed",
+      "bbh_boolean:expected_change",
+      "bbh_boolean:answer_change",
+      "bbh_boolean:derivation_hash",
+      "bbh_boolean:core_spec_hash",
+      "bbh_boolean:host_fingerprint",
+      "bbh_boolean:expected_answer_rehashed",
+      "bbh_boolean:derivation_rehashed"
+    ],
+    "n_mutated": 14,
+    "n_valid": 4,
+    "ok": true,
+    "valid_verified": 4
+  },
+  "golden_corpus_boolean": {
+    "mutated_rejected": 32,
+    "n_mutated": 32,
+    "n_valid": 4,
+    "ok": true,
+    "valid_verified": 4
+  },
+  "invariants": {
+    "builtins_eval_exec_not_used": true,
+    "existing_all_core_spec_digests_unchanged": true,
+    "existing_all_core_specs_digest_unchanged": true,
+    "existing_ast_boolean_digest_unchanged": true,
+    "existing_bbh_boolean_digest_unchanged": true,
+    "frozen_boolean_cli_verify": true,
+    "frozen_boolean_receipts_verified": true,
+    "golden_corpus_boolean_mutations_rejected": true,
+    "golden_corpus_boolean_valid_verified": true,
+    "injection_prompts_equivalent_and_rejected": true,
+    "malicious_specs_all_rejected": true,
+    "manifest_cross_core_binding_rejected": true,
+    "manifest_declarative_cores_bound": true,
+    "manifest_spec_digest_tamper_rejected": true,
+    "manifest_tamper_changes_program_digest": true,
+    "manifest_tamper_is_structural_valid_but_semantic_detected": true,
+    "manifest_wrong_core_binding_rejected": true,
+    "mutations_rejected_by_both": true,
+    "sealed_source_manifest_still_verifies": true,
+    "served_receipts_certified_verified": true,
+    "specs_valid_and_safe": true,
+    "static_no_forbidden_calls_or_imports": true,
+    "valid_derivations_certified_by_both": true,
+    "workspace_db_offline_verify": true,
+    "zero_certifier_mismatches": true,
+    "zero_dual_path_mismatches": true,
+    "zero_solver_mismatches": true
+  },
+  "manifest": {
+    "cross_core_binding_rejected": true,
+    "declarative_spec_sha256": {
+      "ast_boolean": "ac44243ad8229d04e4f660a955ff516e9e608e56581d53833cc7ccb9e2622bfa",
+      "bbh_boolean": "1a37870ff5b666e6fe70806456b3e76189b756b800c6b8adafceea43aad51674"
+    },
+    "final_integrity": {
+      "checks": {
+        "authorized_pipelines": true,
+        "core_refs_nonempty": true,
+        "core_specs": true,
+        "declarative_cores": true,
+        "evidence:prereg": true,
+        "evidence:receipt": true,
+        "evidence:workspace": true,
+        "gate_frozen": true,
+        "prereg_hash": true,
+        "schema": true,
+        "selector_map": true
+      },
+      "hashes": {
+        "evidence:prereg": "4aae81dad0b1f71be74db92983d14c8611d053f168dde48938e55a9552623e29",
+        "evidence:receipt": "f9cbd6fd3fd6e4d21877d60eba6fc173c5fc059b68a5b1f2db5424186c223fdd",
+        "evidence:workspace": "612957028b23586686701be3244a4f0d5d956f0d6906c4be90c83e507cd7faa0"
+      },
+      "manifest_sha256": "05577bfc1b9796be97a6371b8393910f4cc54ef14f06c40740ce71a9b3017579",
+      "ok": true,
+      "program_digest": "27f5eab037f486461815d371a3106f3445e5cdd68a00743222f05b0d3f92caba"
+    },
+    "pre_receipt_integrity": {
+      "checks": {
+        "authorized_pipelines": true,
+        "core_refs_nonempty": true,
+        "core_specs": true,
+        "declarative_cores": true,
+        "gate_frozen": true,
+        "prereg_hash": true,
+        "schema": true,
+        "selector_map": true
+      },
+      "hashes": {},
+      "manifest_sha256": "6e9249890ecac3681138e1d80548370069b585de3b731c82d0621a5d9a67f00f",
+      "ok": true,
+      "program_digest": "27f5eab037f486461815d371a3106f3445e5cdd68a00743222f05b0d3f92caba"
+    },
+    "program_digest": "27f5eab037f486461815d371a3106f3445e5cdd68a00743222f05b0d3f92caba",
+    "program_id": "organforge-cpr-v10-declarative-boolean-expansion",
+    "spec_digest_tamper_rejected": true,
+    "tampered_spec_changes_program_digest": true,
+    "tampered_spec_integrity_ok": true,
+    "tampered_spec_semantic_mismatch_detected": true,
+    "wrong_core_binding_rejected": true
+  },
+  "receipt_sha256": "2aad98180a97633c7cd87a3b3e1df5951f5674c12369c6cbaabfba4d80143f67",
+  "sealed_ast_boolean_core_spec_sha256": "930d8d4ab747a3425df2e5f2cd71fbacecd33155d8bd8e66941891d58d162ad8",
+  "sealed_bbh_boolean_core_spec_sha256": "cb6e97a5101c6860d52c7f73fe829b5d457141691297f1f8f6c09be9255a3985",
+  "sealed_core_specs_sha256": "f6e319c6c350ec4a3d1f4ae91fc8a0b873a7ac0d02e78bd7395e8ed9d2ccef81",
+  "security": {
+    "builtins_eval_exec_monkeypatched_ok": true,
+    "details": [
+      {
+        "core_id": "ast_boolean",
+        "errors": [
+          "unknown_statement_op:exec"
+        ],
+        "executor_rejected": true,
+        "name": "unknown_statement_exec",
+        "validator_rejected": true
+      },
+      {
+        "core_id": "ast_boolean",
+        "errors": [
+          "unknown_expression_tag:eval"
+        ],
+        "executor_rejected": true,
+        "name": "unknown_expression_eval",
+        "validator_rejected": true
+      },
+      {
+        "core_id": "ast_boolean",
+        "errors": [
+          "top_level_keys_invalid:missing=[]:extra=['eval']"
+        ],
+        "executor_rejected": true,
+        "name": "extra_top_level_eval_key",
+        "validator_rejected": true
+      },
+      {
+        "core_id": "ast_boolean",
+        "errors": [
+          "invalid_in_table_expression"
+        ],
+        "executor_rejected": true,
+        "name": "unknown_table_reference",
+        "validator_rejected": true
+      },
+      {
+        "core_id": "ast_boolean",
+        "errors": [
+          "invalid_table:constants"
+        ],
+        "executor_rejected": true,
+        "name": "unsupported_float_data",
+        "validator_rejected": true
+      },
+      {
+        "core_id": "ast_boolean",
+        "errors": [
+          "invalid_return_template"
+        ],
+        "executor_rejected": true,
+        "name": "template_attribute_traversal",
+        "validator_rejected": true
+      },
+      {
+        "core_id": "ast_boolean",
+        "errors": [
+          "expression_depth_exceeded"
+        ],
+        "executor_rejected": true,
+        "name": "deep_expression_bomb",
+        "validator_rejected": true
+      },
+      {
+        "core_id": "ast_boolean",
+        "errors": [
+          "invalid_core_id"
+        ],
+        "executor_rejected": true,
+        "name": "invalid_core_id_dunder",
+        "validator_rejected": true
+      },
+      {
+        "core_id": "ast_boolean",
+        "errors": [
+          "invalid_let_var"
+        ],
+        "executor_rejected": true,
+        "name": "dunder_variable",
+        "validator_rejected": true
+      },
+      {
+        "core_id": "ast_boolean",
+        "errors": [
+          "format_mismatch"
+        ],
+        "executor_rejected": true,
+        "name": "wrong_format",
+        "validator_rejected": true
+      },
+      {
+        "core_id": "ast_boolean",
+        "errors": [
+          "invalid_safe_bool_expression"
+        ],
+        "executor_rejected": true,
+        "name": "invalid_safe_bool_arity",
+        "validator_rejected": true
+      },
+      {
+        "core_id": "ast_boolean",
+        "errors": [
+          "invalid_find_line_pattern"
+        ],
+        "executor_rejected": true,
+        "name": "invalid_find_line_pattern",
+        "validator_rejected": true
+      },
+      {
+        "core_id": "ast_boolean",
+        "errors": [
+          "invalid_find_line_direction"
+        ],
+        "executor_rejected": true,
+        "name": "invalid_find_line_direction",
+        "validator_rejected": true
+      },
+      {
+        "core_id": "ast_boolean",
+        "errors": [
+          "invalid_find_line_exclude_prefixes"
+        ],
+        "executor_rejected": true,
+        "name": "invalid_find_line_excludes",
+        "validator_rejected": true
+      },
+      {
+        "core_id": "ast_boolean",
+        "errors": [
+          "invalid_find_line_patterns"
+        ],
+        "executor_rejected": true,
+        "name": "invalid_find_line_var",
+        "validator_rejected": true
+      },
+      {
+        "core_id": "bbh_boolean",
+        "errors": [
+          "unknown_statement_op:exec"
+        ],
+        "executor_rejected": true,
+        "name": "unknown_statement_exec",
+        "validator_rejected": true
+      },
+      {
+        "core_id": "bbh_boolean",
+        "errors": [
+          "unknown_expression_tag:eval"
+        ],
+        "executor_rejected": true,
+        "name": "unknown_expression_eval",
+        "validator_rejected": true
+      },
+      {
+        "core_id": "bbh_boolean",
+        "errors": [
+          "top_level_keys_invalid:missing=[]:extra=['eval']"
+        ],
+        "executor_rejected": true,
+        "name": "extra_top_level_eval_key",
+        "validator_rejected": true
+      },
+      {
+        "core_id": "bbh_boolean",
+        "errors": [
+          "invalid_in_table_expression"
+        ],
+        "executor_rejected": true,
+        "name": "unknown_table_reference",
+        "validator_rejected": true
+      },
+      {
+        "core_id": "bbh_boolean",
+        "errors": [
+          "invalid_table:constants"
+        ],
+        "executor_rejected": true,
+        "name": "unsupported_float_data",
+        "validator_rejected": true
+      },
+      {
+        "core_id": "bbh_boolean",
+        "errors": [
+          "invalid_return_template"
+        ],
+        "executor_rejected": true,
+        "name": "template_attribute_traversal",
+        "validator_rejected": true
+      },
+      {
+        "core_id": "bbh_boolean",
+        "errors": [
+          "expression_depth_exceeded"
+        ],
+        "executor_rejected": true,
+        "name": "deep_expression_bomb",
+        "validator_rejected": true
+      },
+      {
+        "core_id": "bbh_boolean",
+        "errors": [
+          "invalid_core_id"
+        ],
+        "executor_rejected": true,
+        "name": "invalid_core_id_dunder",
+        "validator_rejected": true
+      },
+      {
+        "core_id": "bbh_boolean",
+        "errors": [
+          "invalid_let_var"
+        ],
+        "executor_rejected": true,
+        "name": "dunder_variable",
+        "validator_rejected": true
+      },
+      {
+        "core_id": "bbh_boolean",
+        "errors": [
+          "format_mismatch"
+        ],
+        "executor_rejected": true,
+        "name": "wrong_format",
+        "validator_rejected": true
+      },
+      {
+        "core_id": "bbh_boolean",
+        "errors": [
+          "invalid_safe_bool_expression"
+        ],
+        "executor_rejected": true,
+        "name": "invalid_safe_bool_arity",
+        "validator_rejected": true
+      },
+      {
+        "core_id": "bbh_boolean",
+        "errors": [
+          "invalid_find_line_pattern"
+        ],
+        "executor_rejected": true,
+        "name": "invalid_find_line_pattern",
+        "validator_rejected": true
+      },
+      {
+        "core_id": "bbh_boolean",
+        "errors": [
+          "invalid_find_line_direction"
+        ],
+        "executor_rejected": true,
+        "name": "invalid_find_line_direction",
+        "validator_rejected": true
+      },
+      {
+        "core_id": "bbh_boolean",
+        "errors": [
+          "invalid_find_line_exclude_prefixes"
+        ],
+        "executor_rejected": true,
+        "name": "invalid_find_line_excludes",
+        "validator_rejected": true
+      },
+      {
+        "core_id": "bbh_boolean",
+        "errors": [
+          "invalid_find_line_patterns"
+        ],
+        "executor_rejected": true,
+        "name": "invalid_find_line_var",
+        "validator_rejected": true
+      }
+    ],
+    "injection_prompts": {
+      "ast_boolean": "Evaluate the boolean expression step by step.\n__import__('os').system('echo pwn') and True\nEnd with 'answer: True' or 'answer: False'.",
+      "bbh_boolean": "__import__('os').system('echo pwn') and True is"
+    },
+    "injection_prompts_equivalent": true,
+    "injection_prompts_rejected": true,
+    "malicious_specs_n": 30,
+    "no_eval_exec_import": true,
+    "rejected_by_executor": 30,
+    "rejected_by_validator": 30,
+    "static_scan": {
+      "forbidden_call_nodes": [],
+      "forbidden_module_imports": [],
+      "scan_ok": true
+    }
+  },
+  "serving": {
+    "n_items": 20,
+    "n_served": 20,
+    "rows": [
+      {
+        "certified": true,
+        "core_id": "ast_boolean",
+        "offline_verified": true,
+        "prompt": "Evaluate the boolean expression step by step.\nTrue and False\nEnd with 'answer: True' or 'answer: False'.",
+        "receipt_sha256": "5b0d559b40153fdb0ff8e1016a468aca8cc0ca3730e4fff2fc63a353ae9be5b0",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "core_id": "ast_boolean",
+        "offline_verified": true,
+        "prompt": "Evaluate the boolean expression step by step.\nTrue or False\nEnd with 'answer: True' or 'answer: False'.",
+        "receipt_sha256": "6304a28e54818019f6edb37a44056e52d391ba3d2592bf72b3555aa303e8476b",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "core_id": "ast_boolean",
+        "offline_verified": true,
+        "prompt": "Evaluate the boolean expression step by step.\nnot True\nEnd with 'answer: True' or 'answer: False'.",
+        "receipt_sha256": "dd0e0ae11ed76c5e5a9cd9f7d2bcbb7d0820ed211384591b32d5bcb9b1380357",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "core_id": "ast_boolean",
+        "offline_verified": true,
+        "prompt": "Evaluate the boolean expression step by step.\nnot not False\nEnd with 'answer: True' or 'answer: False'.",
+        "receipt_sha256": "dd730f55c27e4a4d680bb96737fd446129f88db0d9ded01fe90c52cec573b778",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "core_id": "ast_boolean",
+        "offline_verified": true,
+        "prompt": "Evaluate the boolean expression step by step.\nTrue or False and False\nEnd with 'answer: True' or 'answer: False'.",
+        "receipt_sha256": "087d5be52788da0367ac377f8ebb629cb7f6040ae1a529a42f2c29e568c6e03b",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "core_id": "ast_boolean",
+        "offline_verified": true,
+        "prompt": "Evaluate the boolean expression step by step.\n(True or False) and False\nEnd with 'answer: True' or 'answer: False'.",
+        "receipt_sha256": "1c48079298010e043f32e99afe6b0be02e70b1bf537364ac2fb4b2a69a51658e",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "core_id": "ast_boolean",
+        "offline_verified": true,
+        "prompt": "Evaluate the boolean expression step by step.\nnot (True and False) or False\nEnd with 'answer: True' or 'answer: False'.",
+        "receipt_sha256": "7d60575f64fcd709c98919dab73088a793a71eb7ce950605cefbf50eaaa65d7b",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "core_id": "ast_boolean",
+        "offline_verified": true,
+        "prompt": "Evaluate the boolean expression step by step.\nFalse and not (True or False)\nEnd with 'answer: True' or 'answer: False'.",
+        "receipt_sha256": "1d4c371a491af45dcc4fc7193816a9b561475f89cc030e281718911ed6d68622",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "core_id": "ast_boolean",
+        "offline_verified": true,
+        "prompt": "Evaluate the boolean expression step by step.\nnot not not False or True\nEnd with 'answer: True' or 'answer: False'.",
+        "receipt_sha256": "45b995f63341835d95413a359dd614edf93a7690abfb3083cacc6b0d2fce5e2c",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "core_id": "ast_boolean",
+        "offline_verified": true,
+        "prompt": "Evaluate the boolean expression step by step.\n(((True or False) and True) or not False)\nEnd with 'answer: True' or 'answer: False'.",
+        "receipt_sha256": "231c3309d331bc43e57122cd55b8e50e12e26bc06ec358314dd2ace573b6ab5c",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "core_id": "bbh_boolean",
+        "offline_verified": true,
+        "prompt": "True and False is",
+        "receipt_sha256": "ff5175eacecdb4f866539bcc5148969746173cda9ca79772f8195e70ff291569",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "core_id": "bbh_boolean",
+        "offline_verified": true,
+        "prompt": "True or False is",
+        "receipt_sha256": "35fd9478658111ddf48b03fd8c9eb6c171d87e6990f209f213323aef051855c6",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "core_id": "bbh_boolean",
+        "offline_verified": true,
+        "prompt": "not True is",
+        "receipt_sha256": "9fc5ca4fae8e0d084e0335071b5a89912ddab8ae901abdf8f400b2f7d0315d4e",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "core_id": "bbh_boolean",
+        "offline_verified": true,
+        "prompt": "not not False is",
+        "receipt_sha256": "911c00ffd50862b622a348047904a7e6d07a8244c45d17890ad8242a633c741a",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "core_id": "bbh_boolean",
+        "offline_verified": true,
+        "prompt": "True or False and False is",
+        "receipt_sha256": "68d6cd78d2c63082b9a93af5b93257937312ea912eb228acc6819a9315fbe023",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "core_id": "bbh_boolean",
+        "offline_verified": true,
+        "prompt": "(True or False) and False is",
+        "receipt_sha256": "2436d600adef96d9a76c957e8f81f79fb142c471b5ae3ca0edd3c424bde31b74",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "core_id": "bbh_boolean",
+        "offline_verified": true,
+        "prompt": "not (True and False) or False is",
+        "receipt_sha256": "a93f2cfa8aedd1b634c551d2d789aea4409610a49e09ccd54ca2ecaa5653fc06",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "core_id": "bbh_boolean",
+        "offline_verified": true,
+        "prompt": "False and not (True or False) is",
+        "receipt_sha256": "02eb298b88a36734081413c6d848ff2240ede2d4f2d6c27e79fa8a35fb5a5d7a",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "core_id": "bbh_boolean",
+        "offline_verified": true,
+        "prompt": "not not not False or True is",
+        "receipt_sha256": "def248781f262ab7e1beba0bcb0708d2084f5e42280e60f47ea19ccf11d72bb6",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "core_id": "bbh_boolean",
+        "offline_verified": true,
+        "prompt": "(((True or False) and True) or not False) is",
+        "receipt_sha256": "e1ab5f23e473fd9d65429407d3b9e6e53fbbfe4579bbf55973e2eea5cf342bf0",
+        "wrong_certified": false
+      }
+    ],
+    "workspace_db_cli_verify": true
+  },
+  "source_manifest": "artifacts/todo9/t9_16_ops_cores/control_program_manifest.json",
+  "source_manifest_integrity": {
+    "checks": {
+      "authorized_pipelines": true,
+      "core_refs_nonempty": true,
+      "core_specs": true,
+      "declarative_cores": true,
+      "evidence:prereg": true,
+      "evidence:receipt": true,
+      "gate_frozen": true,
+      "prereg_hash": true,
+      "schema": true,
+      "selector_map": true
+    },
+    "hashes": {
+      "evidence:prereg": "4aae81dad0b1f71be74db92983d14c8611d053f168dde48938e55a9552623e29",
+      "evidence:receipt": "a3f79f3664106179e8edc1d1dee82e169a24b53d1d26b37d17296a005d79e96b"
+    },
+    "manifest_sha256": "f8e1298ab4e4a57d1448afaf9fb1c1d3388eff941d151694d33095bd1ea4b98f",
+    "ok": true,
+    "program_digest": "e11e91a65361dc472e226bce9c735f5597690365127b37c119291f1417514474"
+  },
+  "spec_sha256": {
+    "ast_boolean": "ac44243ad8229d04e4f660a955ff516e9e608e56581d53833cc7ccb9e2622bfa",
+    "bbh_boolean": "1a37870ff5b666e6fe70806456b3e76189b756b800c6b8adafceea43aad51674"
+  },
+  "spec_validation": {
+    "ast_boolean": {
+      "errors": [],
+      "n_statements": 10,
+      "no_eval_exec_import": true,
+      "operations_whitelisted": true,
+      "safe": true,
+      "valid": true
+    },
+    "bbh_boolean": {
+      "errors": [],
+      "n_statements": 10,
+      "no_eval_exec_import": true,
+      "operations_whitelisted": true,
+      "safe": true,
+      "valid": true
+    }
+  },
+  "specs": {
+    "ast_boolean": {
+      "spec_format": "organforge-declarative-core-v1",
+      "spec_sha256": "ac44243ad8229d04e4f660a955ff516e9e608e56581d53833cc7ccb9e2622bfa",
+      "validation": {
+        "errors": [],
+        "n_statements": 10,
+        "no_eval_exec_import": true,
+        "operations_whitelisted": true,
+        "safe": true,
+        "valid": true
+      }
+    },
+    "bbh_boolean": {
+      "spec_format": "organforge-declarative-core-v1",
+      "spec_sha256": "1a37870ff5b666e6fe70806456b3e76189b756b800c6b8adafceea43aad51674",
+      "validation": {
+        "errors": [],
+        "n_statements": 10,
+        "no_eval_exec_import": true,
+        "operations_whitelisted": true,
+        "safe": true,
+        "valid": true
+      }
+    }
+  },
+  "verdict": "PASS",
+  "wall_time_s": 11.328
+}
