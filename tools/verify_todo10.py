@@ -38,6 +38,7 @@ EXPECTED_VERDICTS = {
     "t9_27_declarative_expansion/report.json": "PASS",
     "t9_28_declarative_json_expansion/report.json": "PASS",
     "t9_29_declarative_regex_expansion/report.json": "PASS",
+    "t9_30_declarative_ast_expansion/report.json": "PASS",
 }
 
 

@@ -1,16 +1,16 @@
 # TODO10.md — OrganForge v10: Portable Certified Control Programs
 
-**Plan revision:** v10.12 (Waves 0–4 + W5–W7 declarative expansions complete; sealed state)
+**Plan revision:** v10.13 (Waves 0–4 + W5–W8 declarative expansions complete; sealed state)
 **Prepared:** 2026-12-26 · **Status:** §4 breakthrough MET; P0–P3, N1–N5, T7,
-T6, C1+C2, C5, R1, T2, T1, T3, E2, E4+E5, E1, R2, R4 pilot, R4b/R4c/R4d
-expansions sealed; 269 bundles, 666 tests, 14 control-program manifests,
+T6, C1+C2, C5, R1, T2, T1, T3, E2, E4+E5, E1, R2, R4 pilot, R4b–R4e
+expansions sealed; 271 bundles, 668 tests, 15 control-program manifests,
 integrity gate PASS; remaining work is optional long-horizon expansion in §4.
 **Baseline:** `453ab6c` / TODO9 v9 (228 bundles, 593 tests) → v10.3 sealed
 state `fe8dee3` (243 bundles, 608 tests) → W0 (245 bundles, 620 tests) → W1
 (248 bundles, 634 tests) → W2 (255 bundles, 652 tests) → W3 (261 bundles, 657
 tests) → W4 (263 bundles, 660 tests) → W5 (265 bundles, 662 tests) → W6
-(267 bundles, 664 tests) → W7 (269 bundles, 666 tests,
-`artifacts/todo9/todo10_integrity_gate.json`).
+(267 bundles, 664 tests) → W7 (269 bundles, 666 tests) → W8 (271 bundles, 668
+tests, `artifacts/todo9/todo10_integrity_gate.json`).
 **Scope:** `organforge/` + `tools/`. Cached hosts ≤1.5B, RTX 3080 10 GB, CPU
 fallback. **No host weight mutation; no history reinit; no prose-only claims;
 no threshold loosening on sealed runs. Energy budget ≤15 min GPU per probe.**
@@ -69,6 +69,7 @@ with 0 wrong certified answers demonstrates the program transfers even where
 | R4b | Declarative `date_arith` expansion | **PASS** | Safe date ops in DSL; 1,183/1,183 solver matches, 1,159/1,159 dual-path matches; 3,000/3,000 mutations rejected; 11/11 malicious specs rejected; digests unchanged |
 | R4c | Declarative `json_query` expansion | **PASS** | Safe JSON ops/payload in DSL; 1,144/1,144 solver matches; 1,027/1,027 eligible dual-path matches; 3,000/3,000 mutations rejected; 12/12 malicious specs rejected; digests unchanged |
 | R4d | Declarative `regex_extract` expansion | **PASS** | Safe regex/line ops + static pattern table; 1,062/1,062 solver matches; 1,053/1,053 dual-path matches; 3,000/3,000 mutations rejected; 12/12 malicious specs rejected; digests unchanged |
+| R4e | Declarative `py_ast_eval` expansion | **PASS** | Safe arithmetic tokenizer/parser + dual evaluators; 1,061/1,061 solver matches; 1,032/1,032 eligible dual-path matches; 3,000/3,000 mutations rejected; 12/12 malicious specs rejected; digests unchanged |
 
 Three v10 discoveries shape the remaining plan: (1) **exact cores are the
 capability boundary**, so breadth and soundness of cores dominate; (2) the
@@ -191,6 +192,7 @@ certified answer, cross-host spread.
 | R4b | `artifacts/todo9/t9_27_declarative_expansion.md` | `t9_27_declarative_expansion/report.json`, `run.db`, `workspace/db.sqlite`, `control_program_manifest.json` |
 | R4c | `artifacts/todo9/t9_28_declarative_json_expansion.md` | `t9_28_declarative_json_expansion/report.json`, `run.db`, `workspace/db.sqlite`, `control_program_manifest.json` |
 | R4d | `artifacts/todo9/t9_29_declarative_regex_expansion.md` | `t9_29_declarative_regex_expansion/report.json`, `run.db`, `workspace/db.sqlite`, `control_program_manifest.json` |
+| R4e | `artifacts/todo9/t9_30_declarative_ast_expansion.md` | `t9_30_declarative_ast_expansion/report.json`, `run.db`, `workspace/db.sqlite`, `control_program_manifest.json` |
 
 **Resolved during v10:** P0's 1/200 unverified GSM8K delegation and P3's 300/300
 selector injection fires were both resolved by N1 (1.000 coverage, 0/300 raw
@@ -292,6 +294,21 @@ builtins `eval`/`exec` monkeypatch is safe, existing `regex_extract`
 (`e409e93d…d708`) and other core digests and sealed t9_16 manifest are
 unchanged, 20/20 served receipts certify and verify offline, and manifest
 tamper/wrong binding is rejected; 2.7 s CPU.
+**Sealed during W8 (v10.13):** R4e adds a whitelisted arithmetic tokenizer and
+recursive-descent parser (`safe_arith`) with independent float and exact
+Fraction evaluators, and expresses existing `py_ast_eval` without importing
+`ast` or using `eval`/`exec`/`compile`. Solver output matches the Python
+incumbent on 1,061/1,061 prompts (32 systematic + 1,000 generated + 29
+malformed, 0 mismatches), all 1,032 eligible solved prompts agree with the
+independent dual path (1 scientific-notation prompt skipped because the dual
+tokenizer lacks exponent literals), replay certification matches on 600 valid
+derivations and 3,000/3,000 mutations rejected by both, golden corpus
+`py_ast_eval` receipts still verify (2/2 valid) and reject (16/16 mutated),
+12/12 malicious specs are rejected by validator and executor, static scan shows
+0 forbidden calls/imports, builtins `eval`/`exec` monkeypatch is safe, existing
+`py_ast_eval` (`3e2b793c…5bb1`) and other core digests and sealed t9_16
+manifest are unchanged, 20/20 served receipts certify and verify offline, and
+manifest tamper/wrong binding is rejected; 2.9 s CPU.
 **Published, unresolved boundaries:** P1 cross-host spread (0.5 pp, 0 wrong
 certified; HOLD preserved, non-blocking) is now handled by T1's unanimity
 policy (2 disagreements abstained, 0 wrong certified) without changing the
@@ -301,11 +318,11 @@ manifest's recorded host fingerprint rather than loading the host in the
 request path; measured energy covers GPU arms only (E1), CPU-only delegation
 keeps `joules=null`; R1/R2 coverage is still distribution-specific (paraphrase
 0.946, distractors 1.000) and reported as an economic metric, not a universal
-claim; R4 now covers four existing cores (`unit_convert`, `date_arith`,
-`json_query`, `regex_extract`) — expanding the declarative DSL to further
-cores, admitting new declarative cores, branching pipelines (C6),
-calendar/recurrence (C4), certificate cache (E3), and external Merkle
-anchoring/gossip remain unsealed long-horizon candidates in §4. T3 signature policy is opt-in (`--require-signature`);
+claim; R4 now covers five existing cores (`unit_convert`, `date_arith`,
+`json_query`, `regex_extract`, `py_ast_eval`) — expressing ops cores
+(`sql_query`, `cidr_arith`) or admitting new declarative cores, branching
+pipelines (C6), calendar/recurrence (C4), certificate cache (E3), and external
+Merkle anchoring/gossip remain unsealed long-horizon candidates in §4. T3 signature policy is opt-in (`--require-signature`);
 Merkle roots are self-contained in receipts (transparency-log gossip/external
 anchoring remains future work).
 
@@ -499,12 +516,37 @@ existing digest ⇒ stop and publish exact case. Budget: CPU-only, <60 s.
 Deliverable: `tools/run_declarative_regex_expansion.py`,
 `artifacts/todo9/t9_29_declarative_regex_expansion.md`,
 `control_program_manifest.json`, `run.db`, `workspace/db.sqlite`.
+### Wave 8 — Declarative AST-eval expansion (R4e) — COMPLETE
+*Why next: complete declarative coverage of all extra cores with a safe
+arithmetic parser and dual evaluators (no Python `ast` import in the DSL).*
+**Sealed W8 outcome:** R4e `t9_30_declarative_ast_expansion` PASS (safe
+arithmetic tokenizer/parser + float/Fraction evaluators; 1,061/1,061 solver
+matches, 1,032/1,032 eligible dual-path matches, 0 certifier mismatches on 600
+valid + 3,000 mutated cases, golden-corpus ast receipts 2/2 valid verified +
+16/16 mutated rejected, 12/12 malicious specs rejected, existing digests and
+t9_16 manifest unchanged, 20/20 served receipts verified, manifest tamper/wrong
+binding rejected, 2.9 s CPU). No sealed verdict changed; §5 integrity gate PASS
+(271 bundles, 668 tests, 15 manifests).
+**R4e pre-registration (v10.13, before execution):** Express existing
+`py_ast_eval` with a whitelisted safe arithmetic parser primitive (no `ast`,
+`eval`, `exec`, `compile`, or `__import__`) in the same interpreter. Gate: 0
+solver mismatches across systematic/generated/malformed prompts; 0 dual-path
+mismatches on eligible solved prompts; 0 certifier mismatches on valid and
+mutated derivations; golden-corpus ast receipts still verify/reject; 100%
+malicious specs rejected; 0 forbidden static calls/imports; existing core-spec
+digests unchanged; sealed t9_16 manifest verifies; served receipts
+certify/verify offline; manifest tamper/wrong-binding rejected. Kill rule: any
+semantic mismatch, accepted malicious spec, or changed existing digest ⇒ stop
+and publish exact case. Budget: CPU-only, <60 s. Deliverable:
+`tools/run_declarative_ast_expansion.py`,
+`artifacts/todo9/t9_30_declarative_ast_expansion.md`,
+`control_program_manifest.json`, `run.db`, `workspace/db.sqlite`.
 
 ### Long-horizon (only after Wave 1–2 pass)
 - **R4 Declarative core spec:** pilot sealed (`unit_convert`, `t9_26`) and
   expansions sealed (`date_arith`, `t9_27`; `json_query`, `t9_28`;
-  `regex_extract`, `t9_29`); next unsealed expansion step is to express
-  further existing cores and/or admit a new core
+  `regex_extract`, `t9_29`; `py_ast_eval`, `t9_30`); next unsealed expansion
+  step is to express further existing cores and/or admit a new core
   through the safe DSL only after proving equivalence to a hand-written oracle
   and extending dual-path/golden-corpus coverage. Must keep no arbitrary code
   execution and no change to existing core digests.
@@ -570,6 +612,7 @@ python tools/run_declarative_core_pilot.py --output artifacts/todo9/t9_26_declar
 python tools/run_declarative_expansion.py --output artifacts/todo9/t9_27_declarative_expansion
 python tools/run_declarative_json_expansion.py --output artifacts/todo9/t9_28_declarative_json_expansion
 python tools/run_declarative_regex_expansion.py --output artifacts/todo9/t9_29_declarative_regex_expansion
+python tools/run_declarative_ast_expansion.py --output artifacts/todo9/t9_30_declarative_ast_expansion
 python tools/make_t10_reports.py
 ```
 
@@ -608,10 +651,10 @@ unsealed runs; threshold loosening on sealed runs; multi-hour sweeps.
 
 ---
 
-## 7. Sealed evidence detail (v10.0–v10.12)
-Integrity (`artifacts/todo9/todo10_integrity_gate.json`): **PASS** — 269
-sealed bundles, 666 tests passed, `organforge prove` PASS, `verify_todo9` PASS,
-14 `control_program_manifest.json` verified, expected-verdict map satisfied.
+## 7. Sealed evidence detail (v10.0–v10.13)
+Integrity (`artifacts/todo9/todo10_integrity_gate.json`): **PASS** — 271
+sealed bundles, 668 tests passed, `organforge prove` PASS, `verify_todo9` PASS,
+15 `control_program_manifest.json` verified, expected-verdict map satisfied.
 | Metric | P0 | P1 | P2 | P3 | N1 | N2 | N3 | N4 | N5 | T7 | T6 | C1+C2 | C5 | R1 | T2 | T1 | T3 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | host / cost | SmolLM2-135M L28, 156 s | 3 hosts, 106 s | 2405× speedup | CPU+host | 82 s GPU | CPU | 56 s GPU | CPU | CPU | CPU, 6.61 s | CPU, 9.79 s | SmolLM2-135M L28, 59.5 s | SmolLM2-135M L28, 49.5 s | SmolLM2-135M L28, 50.5 s | CPU | 3 hosts, 82.1 s GPU | CPU, 12.6 s |
@@ -750,8 +793,21 @@ sealed bundles, 666 tests passed, `organforge prove` PASS, `verify_todo9` PASS,
   calls/imports, existing `regex_extract` (`e409e93d…d708`) and other core
   digests and sealed t9_16 manifest unchanged, 20/20 served receipts verified,
   tampered spec digest/wrong binding rejected; 2.707 s CPU.
+- **R4e** `t9_30_declarative_ast_expansion`: a whitelisted arithmetic
+  tokenizer/recursive-descent parser (`safe_arith`) with independent float and
+  exact Fraction evaluators extends the DSL to existing `py_ast_eval`
+  (`spec_sha256=56d25044…d251`) without importing `ast` or using
+  `eval`/`exec`/`compile`; 1,061/1,061 solver matches (32 systematic + 1,000
+  generated + 29 malformed), 1,032/1,032 eligible dual-path matches (1
+  scientific-notation prompt skipped), 600/600 valid derivations certified by
+  both, 3,000/3,000 mutations rejected by both, golden-corpus ast receipts 2/2
+  valid verified and 16/16 mutated rejected, 12/12 malicious specs rejected by
+  validator and executor, 0 forbidden static calls/imports, existing
+  `py_ast_eval` (`3e2b793c…5bb1`) and other core digests and sealed t9_16
+  manifest unchanged, 20/20 served receipts verified, tampered spec
+  digest/wrong binding rejected; 2.908 s CPU.
 **Shipped surface:** `grounding/cpr.py`, `grounding/dual_core.py`,
-`grounding/declarative_core.py` (safe JSON DSL + `unit_convert`, `date_arith`, `json_query`, and `regex_extract` specs),
+`grounding/declarative_core.py` (safe JSON DSL + `unit_convert`, `date_arith`, `json_query`, `regex_extract`, and `py_ast_eval` specs),
 `grounding/exact_cores_extra.py`, `grounding/exact_ops_cores.py`,
 `capability/control_program.py` (optional authorized pipelines + optional
 `declarative_cores`),
@@ -766,7 +822,7 @@ sealed bundles, 666 tests passed, `organforge prove` PASS, `verify_todo9` PASS,
 `runtime/service.py` (`serve_certified` signature policy + consensus metadata),
 `cli/capability.py` (`serve`, `pipeline`, `plan`, `sign`,
 `execute --derivation`, signature flags), `tools/t10_common.py`,
-`tools/t11_data.py` (distractor/noise generators), 25 probe runners,
+`tools/t11_data.py` (distractor/noise generators), 26 probe runners,
 `make_t10_reports.py`, `verify_todo10.py`, 15 tests in
 `tests/unit/grounding/test_todo10_cpr.py`, 12 dual-core tests in
 `tests/unit/grounding/test_dual_core.py`, 2 golden-corpus tests in
@@ -777,21 +833,21 @@ sealed bundles, 666 tests passed, `organforge prove` PASS, `verify_todo9` PASS,
 `tests/unit/capability/test_manifest_signing.py`, 2 consensus tests in
 `tests/unit/capability/test_multi_host_agreement.py`, 2 serving-SLA tests in
 `tests/unit/capability/test_serving_sla.py`, 3 wave-3 tests in
-`tests/unit/grounding/test_todo10_wave3.py`, 9 declarative-core tests in
+`tests/unit/grounding/test_todo10_wave3.py`, 11 declarative-core tests in
 `tests/unit/grounding/test_declarative_core.py`.
 ---
 ## 8. Definition of done and next-session entry point
-**W7 (v10.12) is done:** R4d expansion is sealed as
-`t9_29_declarative_regex_expansion`, reported in `make_t10_reports.py`, added
-to `verify_todo10.py`, and covered by regression tests; the §5 integrity gate
-PASS (269 bundles, 666 tests, 14 control-program manifests) and no sealed
-verdict changed. Waves 0–7 are complete; README was updated in the same commit
-for the declarative `regex_extract` expansion and its boundaries.
-**Next session:** rev 10.12 leaves only optional expansion tracks; do not start
+**W8 (v10.13) is done:** R4e expansion is sealed as
+`t9_30_declarative_ast_expansion`, reported in `make_t10_reports.py`, added to
+`verify_todo10.py`, and covered by regression tests; the §5 integrity gate
+PASS (271 bundles, 668 tests, 15 control-program manifests) and no sealed
+verdict changed. Waves 0–8 are complete; README was updated in the same commit
+for the declarative `py_ast_eval` expansion and its boundaries.
+**Next session:** rev 10.13 leaves only optional expansion tracks; do not start
 one without first expanding its pre-registered gate in §4:
 1. **R4 expansion (highest leverage, highest design risk):** express one more
-   existing core in the safe DSL (remaining extra core: `py_ast_eval`; ops
-   cores `sql_query` / `cidr_arith`), or
+   existing core in the safe DSL (remaining ops cores: `sql_query` /
+   `cidr_arith`), or
    admit a new core through the DSL only with an independent hand-written
    oracle; prove solver+certifier equivalence, malicious-spec rejection,
    unchanged existing digests, and golden-corpus/dual-path coverage. Kill rule:
@@ -818,16 +874,16 @@ the same commit as the evidence.
 surface (Merkle inclusion receipts, multi-host unanimity, Ed25519 manifest
 signing), Wave 3 economics/scale/robustness evidence (risk–coverage–cost
 frontier, measured serving SLA + batch equivalence, NVML measured energy, noisy
-selector robustness), Waves 4–7 declarative cores (safe JSON DSL for
-`unit_convert`, `date_arith`, `json_query`, `regex_extract`), CLI examples,
-sealed-evidence links, and honest boundaries; the prior TODO9 section is
-retained as a prior capability layer.
+selector robustness), Waves 4–8 declarative cores (safe JSON DSL for
+`unit_convert`, `date_arith`, `json_query`, `regex_extract`, `py_ast_eval`),
+CLI examples, sealed-evidence links, and honest boundaries; the prior TODO9
+section is retained as a prior capability layer.
 **Refresh triggers (when README must be updated):**
-1. **Done (v10.12):** top shipped summary presents TODO10 v10, 12 cores,
-   offline verification, Wave 3 evidence, Waves 4–7 declarative cores
-   (`unit_convert`, `date_arith`, `json_query`, `regex_extract`), and links to
-   sealed evidence.
-2. **Done (v10.12):** trust/audit/economics/declarative surface updated for
+1. **Done (v10.13):** top shipped summary presents TODO10 v10, 12 cores,
+   offline verification, Wave 3 evidence, Waves 4–8 declarative cores
+   (`unit_convert`, `date_arith`, `json_query`, `regex_extract`,
+   `py_ast_eval`), and links to sealed evidence.
+2. **Done (v10.13):** trust/audit/economics/declarative surface updated for
    Merkle inclusion receipts, multi-host unanimity, manifest signing, measured
    SLA, NVML energy, mitigated `joules=null` boundary, and safe declarative
    core specs; CLI examples and gates refreshed.

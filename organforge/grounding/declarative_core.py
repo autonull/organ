@@ -14,6 +14,7 @@ import datetime
 import json
 import re
 from decimal import Decimal, InvalidOperation
+from fractions import Fraction
 from typing import Any
 
 from organforge.grounding.cpr import sha256_canonical
@@ -21,7 +22,8 @@ from organforge.grounding.cpr import sha256_canonical
 FORMAT = "organforge-declarative-core-v1"
 _ALLOWED_ERRORS = {
     "KeyError", "InvalidOperation", "ValueError", "ZeroDivisionError",
-    "JSONDecodeError",
+    "JSONDecodeError", "SyntaxError", "TypeError", "OverflowError",
+    "EvaluatorDisagreement",
 }
 _IDENT = re.compile(r"^[A-Za-z][A-Za-z0-9_]*$")
 _TEMPLATE_VAR = re.compile(r"\{([A-Za-z][A-Za-z0-9_]*)\}")
@@ -154,6 +156,11 @@ def _validate_expr(expr: Any, tables: dict[str, Any], errors: list[str],
         else:
             _validate_expr(expr[1], tables, errors, depth + 1)
             _validate_expr(expr[2], tables, errors, depth + 1)
+    elif tag == "safe_arith":
+        if len(expr) != 2:
+            errors.append("invalid_safe_arith_expression")
+        else:
+            _validate_expr(expr[1], tables, errors, depth + 1)
     elif tag == "arith":
         if len(expr) != 4 or expr[1] not in {"add", "sub", "mul", "div"}:
             errors.append("invalid_arith_expression")
@@ -399,6 +406,230 @@ def _to_int(value: Any) -> int:
         raise DslRuntimeError("ValueError", "invalid_int") from exc
 
 
+_ARITH_NUMBER = re.compile(
+    r"(?:\d+\.\d*|\.\d+)(?:[eE][+-]?\d+)?|\d+[eE][+-]?\d+|\d+"
+)
+
+
+def _tokenize_arith(expr: str) -> list[tuple[str, Any]]:
+    tokens: list[tuple[str, Any]] = []
+    index = 0
+    length = len(expr)
+    while index < length:
+        char = expr[index]
+        if char.isspace():
+            index += 1
+            continue
+        match = _ARITH_NUMBER.match(expr, index)
+        if match:
+            raw = match.group(0)
+            value: Any = float(raw) if any(c in raw for c in ".eE") else int(raw)
+            tokens.append(("num", value))
+            index = match.end()
+            continue
+        if expr.startswith("//", index) or expr.startswith("**", index):
+            tokens.append(("op", expr[index:index + 2]))
+            index += 2
+            continue
+        if char in "+-*/%()":
+            tokens.append(("op", char))
+            index += 1
+            continue
+        if char.isalpha() or char == "_":
+            end = index + 1
+            while end < length and (expr[end].isalnum() or expr[end] == "_"):
+                end += 1
+            tokens.append(("name", expr[index:end]))
+            index = end
+            continue
+        if char in "'\"":
+            quote = char
+            end = index + 1
+            while end < length:
+                if expr[end] == "\\":
+                    end += 2
+                    continue
+                if expr[end] == quote:
+                    break
+                end += 1
+            if end >= length:
+                raise DslRuntimeError("SyntaxError", "unterminated_string")
+            tokens.append(("str", expr[index:end + 1]))
+            index = end + 1
+            continue
+        raise DslRuntimeError("SyntaxError", f"invalid_token:{char}")
+    return tokens
+
+
+class _ArithParser:
+    def __init__(self, tokens: list[tuple[str, Any]]):
+        self.tokens = tokens
+        self.pos = 0
+
+    def _peek(self) -> tuple[str, Any] | None:
+        return self.tokens[self.pos] if self.pos < len(self.tokens) else None
+
+    def _take_op(self) -> str | None:
+        token = self._peek()
+        if token is not None and token[0] == "op":
+            self.pos += 1
+            return token[1]
+        return None
+
+    def parse(self) -> Any:
+        if not self.tokens:
+            raise DslRuntimeError("SyntaxError", "empty_expression")
+        node = self._parse_add()
+        if self.pos != len(self.tokens):
+            raise DslRuntimeError("SyntaxError", "trailing_tokens")
+        return node
+
+    def _parse_add(self) -> Any:
+        node = self._parse_mul()
+        while True:
+            op = self._take_op()
+            if op not in ("+", "-"):
+                if op is not None:
+                    self.pos -= 1
+                return node
+            node = ("binop", op, node, self._parse_mul())
+
+    def _parse_mul(self) -> Any:
+        node = self._parse_unary()
+        while True:
+            op = self._take_op()
+            if op not in ("*", "/", "//", "%"):
+                if op is not None:
+                    self.pos -= 1
+                return node
+            node = ("binop", op, node, self._parse_unary())
+
+    def _parse_unary(self) -> Any:
+        op = self._take_op()
+        if op in ("+", "-"):
+            return ("unary", op, self._parse_unary())
+        if op is not None:
+            self.pos -= 1
+        return self._parse_power()
+
+    def _parse_power(self) -> Any:
+        node = self._parse_atom()
+        op = self._take_op()
+        if op == "**":
+            return ("binop", "**", node, self._parse_unary())
+        if op is not None:
+            self.pos -= 1
+        return node
+
+    def _parse_atom(self) -> Any:
+        token = self._peek()
+        if token is None:
+            raise DslRuntimeError("SyntaxError", "unexpected_end")
+        if token[0] == "num":
+            self.pos += 1
+            return ("num", token[1])
+        if token == ("op", "("):
+            self.pos += 1
+            node = self._parse_add()
+            closing = self._take_op()
+            if closing != ")":
+                raise DslRuntimeError("SyntaxError", "unbalanced_parentheses")
+            return node
+        if token == ("op", ")"):
+            raise DslRuntimeError("SyntaxError", "unexpected_paren")
+        if token[0] in ("name", "str"):
+            raise DslRuntimeError("ValueError", f"unsupported_literal:{token[1]}")
+        raise DslRuntimeError("SyntaxError", f"unexpected_token:{token[1]}")
+
+
+def _eval_float_node(node: Any) -> float:
+    kind = node[0]
+    if kind == "num":
+        return float(node[1])
+    if kind == "unary":
+        operand = _eval_float_node(node[2])
+        return float(operand if node[1] == "+" else -operand)
+    left = _eval_float_node(node[2])
+    right = _eval_float_node(node[3])
+    op = node[1]
+    if op == "+":
+        result = left + right
+    elif op == "-":
+        result = left - right
+    elif op == "*":
+        result = left * right
+    elif op == "/":
+        result = left / right
+    elif op == "//":
+        result = left // right
+    elif op == "%":
+        result = left % right
+    elif op == "**":
+        result = left ** right
+    else:
+        raise ValueError(f"unknown_arith_op:{op}")
+    return float(result)
+
+
+def _eval_fraction_node(node: Any) -> Any:
+    kind = node[0]
+    if kind == "num":
+        return Fraction(str(node[1]))
+    if kind == "unary":
+        operand = _eval_fraction_node(node[2])
+        return operand if node[1] == "+" else -operand
+    left = _eval_fraction_node(node[2])
+    right = _eval_fraction_node(node[3])
+    op = node[1]
+    if op == "+":
+        return left + right
+    if op == "-":
+        return left - right
+    if op == "*":
+        return left * right
+    if op == "/":
+        return left / right
+    if op == "//":
+        return left // right
+    if op == "%":
+        return left % right
+    if op == "**":
+        if abs(right) > 8:
+            raise ValueError("exponent too large")
+        return left ** right
+    raise ValueError(f"unknown_arith_op:{op}")
+
+
+def _format_decimal6(value: str) -> str:
+    rounded = Decimal(value).quantize(Decimal("0.000001"))
+    return format(rounded.normalize(), "f")
+
+
+def _safe_arith_eval(expr: str) -> dict[str, str]:
+    if not isinstance(expr, str):
+        raise DslRuntimeError("TypeError", "arith_non_string")
+    node = _ArithParser(_tokenize_arith(expr)).parse()
+    eval_error_types = (
+        ValueError, TypeError, ZeroDivisionError, OverflowError,
+    )
+    try:
+        ast_value = _eval_float_node(node)
+    except eval_error_types as exc:
+        raise DslRuntimeError(type(exc).__name__, str(exc)) from exc
+    try:
+        exact_value = float(_eval_fraction_node(node))
+    except eval_error_types as exc:
+        raise DslRuntimeError(type(exc).__name__, str(exc)) from exc
+    if abs(ast_value - exact_value) > 1e-6:
+        raise DslRuntimeError("EvaluatorDisagreement", "evaluator_disagreement")
+    answer = _format_decimal6(str(exact_value))
+    return {
+        "ast_eval": _format_decimal6(str(ast_value)),
+        "exact_eval": answer,
+        "answer": answer,
+    }
+
+
 def _eval_expr(expr: Any, env: dict[str, Any], tables: dict[str, Any]) -> Any:
     tag = expr[0]
     if tag == "var":
@@ -539,6 +770,8 @@ def _eval_expr(expr: Any, env: dict[str, Any], tables: dict[str, Any]) -> Any:
                 or not all(isinstance(item, str) for item in items)):
             raise DslRuntimeError("ValueError", "invalid_join")
         return sep.join(items)
+    if tag == "safe_arith":
+        return _safe_arith_eval(_eval_expr(expr[1], env, tables))
     raise DslRuntimeError("ValueError", f"unknown_expr:{tag}")
 
 
@@ -1032,10 +1265,62 @@ def regex_extract_declarative_spec() -> dict[str, Any]:
     }
 
 
+def py_ast_eval_declarative_spec() -> dict[str, Any]:
+    """Declarative expression of the existing `py_ast_eval` exact core."""
+    return {
+        "format": FORMAT,
+        "core_id": "py_ast_eval",
+        "input": {
+            "line": "first",
+            "field_regex": r"([A-Za-z_]+)=([^\s;]+)",
+        },
+        "tables": {
+            "constants": {
+                "quantum": "0.000001",
+                "marker": "expr=",
+            },
+        },
+        "program": [
+            {"op": "parse_fields"},
+            {"op": "let", "var": "expr",
+             "expr": ["strip", ["after", ["first_line"], ["literal", "expr="]]]},
+            {
+                "op": "try",
+                "catch": {
+                    "SyntaxError": "eval_failed:SyntaxError",
+                    "ValueError": "eval_failed:ValueError",
+                    "TypeError": "eval_failed:TypeError",
+                    "ZeroDivisionError": "eval_failed:ZeroDivisionError",
+                    "OverflowError": "eval_failed:OverflowError",
+                    "EvaluatorDisagreement": "evaluator_disagreement",
+                },
+                "body": [
+                    {"op": "let", "var": "evaluation",
+                     "expr": ["safe_arith", ["var", "expr"]]},
+                ],
+            },
+            {"op": "let", "var": "ast_eval",
+             "expr": ["get", ["var", "evaluation"], "ast_eval"]},
+            {"op": "let", "var": "exact_eval",
+             "expr": ["get", ["var", "evaluation"], "exact_eval"]},
+            {"op": "let", "var": "answer",
+             "expr": ["get", ["var", "evaluation"], "answer"]},
+            {
+                "op": "return",
+                "answer_expr": ["var", "answer"],
+                "derivation_template": (
+                    "expr: {expr}\nast_eval: {ast_eval}\n"
+                    "exact_eval: {exact_eval}\nanswer: {answer}"
+                ),
+            },
+        ],
+    }
+
+
 __all__ = [
     "FORMAT", "DslRuntimeError", "date_arith_declarative_spec",
     "declarative_certify", "declarative_spec_digest",
     "execute_declarative_core", "json_query_declarative_spec",
-    "regex_extract_declarative_spec", "unit_convert_declarative_spec",
-    "validate_declarative_spec",
+    "py_ast_eval_declarative_spec", "regex_extract_declarative_spec",
+    "unit_convert_declarative_spec", "validate_declarative_spec",
 ]

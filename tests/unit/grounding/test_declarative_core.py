@@ -16,6 +16,7 @@ from organforge.grounding.declarative_core import (
     declarative_spec_digest,
     execute_declarative_core,
     json_query_declarative_spec,
+    py_ast_eval_declarative_spec,
     regex_extract_declarative_spec,
     unit_convert_declarative_spec,
     validate_declarative_spec,
@@ -115,6 +116,9 @@ def test_manifest_binds_declarative_spec_without_changing_legacy_digests():
     )
     assert core_spec_digest("regex_extract") == (
         "e409e93dfb4917f1f0ebf7aa55e0ba14e7a77ee196af51f22a7a2c54e607d708"
+    )
+    assert core_spec_digest("py_ast_eval") == (
+        "3e2b793c7d996d359d096b9d63677512d31d0c705cd0c61ff5a9233fa3d85bb1"
     )
 
 
@@ -339,6 +343,83 @@ def test_declarative_regex_rejects_malicious_spec_and_binds_manifest():
         **declared.to_dict(),
         "declarative_cores": {
             "regex_extract": {"spec": spec, "spec_sha256": "0" * 64}
+        },
+    })
+    assert tampered.verify_integrity()["checks"]["declarative_cores"] is False
+
+
+def test_declarative_py_ast_eval_matches_incumbent_and_dual_path():
+    spec = py_ast_eval_declarative_spec()
+    validation = validate_declarative_spec(spec)
+    assert validation["valid"] is True
+    assert validation["safe"] is True
+    assert validation["no_eval_exec_import"] is True
+    prompts = [
+        "py_ast_eval expr=1+2",
+        "py_ast_eval expr=(3 + 4) * 5",
+        "py_ast_eval expr=10 / 4",
+        "py_ast_eval expr=10 // 4",
+        "py_ast_eval expr=10 % 4",
+        "py_ast_eval expr=-2 ** 2",
+        "py_ast_eval expr=2 ** -1",
+        "py_ast_eval expr=2 ** 3 ** 2",
+        "py_ast_eval expr=2 ** 10",
+        "py_ast_eval expr=1 / 0",
+        "py_ast_eval expr=abc",
+        "py_ast_eval expr=1+",
+        "py_ast_eval expr=1 2",
+        "py_ast_eval expr=__import__('os')",
+        "py_ast_eval expr=1e3 + 2.5e-1",
+    ]
+    for prompt in prompts:
+        incumbent = SOLVERS["py_ast_eval"](prompt)
+        declarative = execute_declarative_core(spec, prompt)
+        assert declarative == incumbent
+        if incumbent["solved"] and "e" not in prompt.lower():
+            dual = dual_answer("py_ast_eval", prompt)
+            assert dual["solved"] is True
+            assert dual["answer"] == incumbent["answer"]
+    prompt = "py_ast_eval expr=(3 + 4) * 5"
+    derivation = SOLVERS["py_ast_eval"](prompt)["derivation"]
+    expected = SOLVERS["py_ast_eval"](prompt)["answer"]
+    assert declarative_certify(spec, prompt, derivation, expected) == certify_extra(
+        "py_ast_eval", prompt, derivation, expected
+    )
+    bad = derivation.replace("answer: 35", "answer: 36")
+    assert declarative_certify(spec, prompt, bad, expected)["certified"] is False
+
+
+def test_declarative_ast_rejects_malicious_spec_and_binds_manifest():
+    spec = py_ast_eval_declarative_spec()
+    for expr in (
+        ["safe_arith"],
+        ["safe_arith", ["literal", "1"], ["literal", "2"]],
+        ["strip", ["after", ["first_line"]]],
+        ["eval", ["literal", "1+1"]],
+    ):
+        bad = copy.deepcopy(spec)
+        bad["program"][2]["body"][0]["expr"] = expr
+        assert validate_declarative_spec(bad)["valid"] is False
+    bad_template = copy.deepcopy(spec)
+    bad_template["program"][6]["derivation_template"] = "{0.__class__}"
+    assert validate_declarative_spec(bad_template)["valid"] is False
+    spec_sha = declarative_spec_digest(spec)
+    cores = [
+        "z8_ledger", "z4_kv_arith", "ast_boolean", "bbh_boolean",
+        "gsm8k_arith", "unit_convert", "date_arith", "json_query",
+        "py_ast_eval", "regex_extract", "sql_query", "cidr_arith",
+    ]
+    declared = new_control_program(
+        program_id="ast-declared", core_refs=cores, prereg_sha256="0" * 64,
+        declarative_cores={
+            "py_ast_eval": {"spec": spec, "spec_sha256": spec_sha}
+        },
+    )
+    assert declared.verify_integrity()["ok"] is True
+    tampered = ControlProgramManifest.from_dict({
+        **declared.to_dict(),
+        "declarative_cores": {
+            "py_ast_eval": {"spec": spec, "spec_sha256": "0" * 64}
         },
     })
     assert tampered.verify_integrity()["checks"]["declarative_cores"] is False

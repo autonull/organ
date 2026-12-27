@@ -47,7 +47,11 @@ Sealed evidence (all offline-verifiable; gate: `artifacts/todo9/todo10_integrity
   line/regex expressions and a static pattern table for existing
   `regex_extract`: 1,062/1,062 solver matches, 1,053/1,053 dual-path matches,
   3,000/3,000 mutations rejected, 12/12 malicious specs rejected, existing
-  digests unchanged.
+  digests unchanged. `t9_30_declarative_ast_expansion.md` adds a whitelisted
+  arithmetic tokenizer/parser with float and exact Fraction evaluators for
+  existing `py_ast_eval` (without importing `ast`): 1,061/1,061 solver matches,
+  1,032/1,032 eligible dual-path matches, 3,000/3,000 mutations rejected,
+  12/12 malicious specs rejected, existing digests unchanged.
 - **Economics, scale, robustness (Wave 3):** `t9_22_risk_coverage.md` —
   dev-only margin sweep over 12 cores: 0 wrong certified across all 12
   thresholds, accuracy on covered 1.000, published coverage/cost frontier
@@ -79,11 +83,11 @@ is preserved; coverage and false-fire rates are reported economic metrics
 energy covers NVML-observed GPU arms only, with no fabricated estimates and
 `joules=null` for CPU-only delegation; no host weight mutation; no arbitrary
 open-world code execution; the declarative surface covers only existing
-`unit_convert`, `date_arith`, `json_query`, and `regex_extract` (expanding
-breadth to further cores and admitting new declarative cores remains
-unsealed), and long-horizon tracks (branching pipelines, calendar/recurrence,
-certificate cache, external Merkle anchoring) remain unsealed; gated research
-tracks stay disabled.
+`unit_convert`, `date_arith`, `json_query`, `regex_extract`, and `py_ast_eval`
+(expanding breadth to further cores and admitting new declarative cores
+remains unsealed), and long-horizon tracks (branching pipelines,
+calendar/recurrence, certificate cache, external Merkle anchoring) remain
+unsealed; gated research tracks stay disabled.
 
 ## Prior capability layer (TODO9 v9)
 `CapabilityManifest` + `CapabilityProgram` (`organforge/capability/program.py`)
