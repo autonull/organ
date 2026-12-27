@@ -1146,6 +1146,49 @@ Invariants: {_table([(k, v) for k, v in d['invariants'].items()])}
     )
 
 
+def branching_pipelines_report() -> None:
+    d = _load("t9_33_branching_pipelines/report.json")
+    ex, gold, cli, mt = (
+        d["execution"], d["golden_corpus"], d["cli"], d["manifest_tamper"],
+    )
+    text = f"""# TODO10 W11 C6 — Branching pipelines: {d['verdict']}
+Sealed evidence: `artifacts/todo9/t9_33_branching_pipelines/run.db`
+(receipt `{d['receipt_sha256']}`), `control_program_manifest.json`,
+`cli_branch_receipt.json`, plus frozen offline `receipts/valid/` (7) and
+`receipts/mutated/` (12).
+Manifest-authorized pipelines now support deterministic nested branches on a
+field or the previous certified answer (`equals`/`prefix`/`in`; ≤4 nested
+levels, ≤64 nodes, unique branch ids). Linear `organforge-pipeline-receipt-v1`
+receipts are unchanged; branching emits v2 receipts with a replay-checked
+decision log (node/parent/rule/value/prev-link/order) bound by the receipt hash.
+| check | result |
+|---|---|
+| source manifest still verifies | {d['invariants']['source_manifest_still_verifies']} |
+| existing linear receipts verified | {d['existing_pipeline_receipts']['verified']}/{d['existing_pipeline_receipts']['n']} |
+| existing core-specs digest unchanged | {d['invariants']['existing_core_specs_digest_unchanged']} |
+| branch specs validate | {d['invariants']['branch_specs_validate']} |
+| generated branch cases certified | {ex['n_certified']}/{ex['n_cases']} (dates {ex['n_dates']}, metrics {ex['n_metrics']}) |
+| wrong certified / route mismatches | {ex['wrong_certified']} / {ex['route_mismatches']} |
+| branch receipts verified offline | {ex['n_cases'] - ex['offline_verify_failures']}/{ex['n_cases']} |
+| negative branch cases rejected | {d['invariants']['negative_branch_cases_rejected']} |
+| batch equals sequential receipts | {d['invariants']['batch_matches_sequential_receipts']} |
+| frozen valid branch receipts verified | {gold['valid_verified']}/{gold['n_valid']} |
+| frozen mutated branch receipts rejected | {gold['mutated_rejected']}/{gold['n_mutated']} |
+| CLI plan branch + offline verify | {cli['capability_plan_branch_rc']} / {cli['standalone_branch_receipt_verify_rc']} |
+| frozen valid CLI verify | {cli['frozen_valid_cli_verify_all']} ({cli['frozen_valid_cli_count']}) |
+| manifest branch core tamper rejected | {not mt['core_tamper_integrity_ok']} |
+| manifest branch rule tamper rejected | {not mt['rule_tamper_integrity_ok']} |
+| manifest duplicate branch id rejected | {not mt['duplicate_id_integrity_ok']} |
+| manifest pipeline token tamper rejected | {not mt['pipeline_token_tamper_ok']} |
+| limited core-refs / tampered branch exec rejected | `{mt['limited_core_refs_reason']}` / `{mt['tampered_branch_exec_reason']}` |
+| final manifest integrity | {d.get('manifest_final_integrity', {}).get('ok')} |
+| wall time (CPU) | {d['wall_time_s']} s |
+- Program digest: `{d['program_digest']}`.
+Invariants: {_table([(k, v) for k, v in d['invariants'].items()])}
+"""
+    (ART / "t9_33_branching_pipelines.md").write_text(text, encoding="utf-8")
+
+
 def main() -> int:
     cpr_report()
     portability_report()
@@ -1175,7 +1218,8 @@ def main() -> int:
     declarative_ast_expansion_report()
     declarative_cidr_expansion_report()
     declarative_sql_expansion_report()
-    print("wrote t9_5_cpr.md through t9_32_declarative_sql_expansion.md")
+    branching_pipelines_report()
+    print("wrote t9_5_cpr.md through t9_33_branching_pipelines.md")
     return 0
 
 

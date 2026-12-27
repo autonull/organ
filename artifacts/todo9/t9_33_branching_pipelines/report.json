@@ -1,0 +1,2028 @@
+{
+  "authorized_pipelines": {
+    "branch_date_year": {
+      "has_branches": true,
+      "token": "P",
+      "validation": {
+        "errors": [],
+        "has_branches": true,
+        "n_branches": 1,
+        "n_nodes": 5,
+        "valid": true
+      }
+    },
+    "branch_metric_route": {
+      "has_branches": true,
+      "token": "R",
+      "validation": {
+        "errors": [],
+        "has_branches": true,
+        "n_branches": 2,
+        "n_nodes": 7,
+        "valid": true
+      }
+    },
+    "convert_then_eval": {
+      "has_branches": false,
+      "token": "M",
+      "validation": {
+        "errors": [],
+        "has_branches": false,
+        "n_branches": 0,
+        "n_nodes": 2,
+        "valid": true
+      }
+    },
+    "extract_then_date": {
+      "has_branches": false,
+      "token": "O",
+      "validation": {
+        "errors": [],
+        "has_branches": false,
+        "n_branches": 0,
+        "n_nodes": 2,
+        "valid": true
+      }
+    },
+    "json_then_convert": {
+      "has_branches": false,
+      "token": "N",
+      "validation": {
+        "errors": [],
+        "has_branches": false,
+        "n_branches": 0,
+        "n_nodes": 2,
+        "valid": true
+      }
+    }
+  },
+  "batch": {
+    "certified": true,
+    "n": 6,
+    "receipts_equal_sequential": true
+  },
+  "cli": {
+    "capability_plan_branch_rc": true,
+    "frozen_valid_cli_count": 7,
+    "frozen_valid_cli_verify_all": true,
+    "standalone_branch_receipt_verify_rc": true
+  },
+  "execution": {
+    "n_cases": 97,
+    "n_certified": 97,
+    "n_dates": 40,
+    "n_metrics": 57,
+    "offline_verify_failures": 0,
+    "route_mismatches": 0,
+    "rows": [
+      {
+        "answer": "2023-03-11",
+        "certified": true,
+        "chain_id": "branch_date_year",
+        "expected_answer": "2023-03-11",
+        "expected_routes": [
+          "year_route:default"
+        ],
+        "prompt": "pipeline branch_date_year date=2023-03-10 days=1",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "4db7eabe8362fbf722baa8df903eee2a3ec0a32dab6076260c8abf7e10e54530",
+        "routes": [
+          "year_route:default"
+        ],
+        "token": "P",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "2023-03-11",
+        "certified": true,
+        "chain_id": "branch_date_year",
+        "expected_answer": "2023-03-11",
+        "expected_routes": [
+          "year_route:default"
+        ],
+        "prompt": "pipeline branch_date_year date=2023-03-10 days=3",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "4db7eabe8362fbf722baa8df903eee2a3ec0a32dab6076260c8abf7e10e54530",
+        "routes": [
+          "year_route:default"
+        ],
+        "token": "P",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "2023-03-11",
+        "certified": true,
+        "chain_id": "branch_date_year",
+        "expected_answer": "2023-03-11",
+        "expected_routes": [
+          "year_route:default"
+        ],
+        "prompt": "pipeline branch_date_year date=2023-03-10 days=5",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "4db7eabe8362fbf722baa8df903eee2a3ec0a32dab6076260c8abf7e10e54530",
+        "routes": [
+          "year_route:default"
+        ],
+        "token": "P",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "2023-03-11",
+        "certified": true,
+        "chain_id": "branch_date_year",
+        "expected_answer": "2023-03-11",
+        "expected_routes": [
+          "year_route:default"
+        ],
+        "prompt": "pipeline branch_date_year date=2023-03-10 days=7",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "4db7eabe8362fbf722baa8df903eee2a3ec0a32dab6076260c8abf7e10e54530",
+        "routes": [
+          "year_route:default"
+        ],
+        "token": "P",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "2023-12-21",
+        "certified": true,
+        "chain_id": "branch_date_year",
+        "expected_answer": "2023-12-21",
+        "expected_routes": [
+          "year_route:default"
+        ],
+        "prompt": "pipeline branch_date_year date=2023-12-20 days=1",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "0fbd192ea62307223f4b5e5809cd72003013dc9eb738451d43178f358c9151ea",
+        "routes": [
+          "year_route:default"
+        ],
+        "token": "P",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "2023-12-21",
+        "certified": true,
+        "chain_id": "branch_date_year",
+        "expected_answer": "2023-12-21",
+        "expected_routes": [
+          "year_route:default"
+        ],
+        "prompt": "pipeline branch_date_year date=2023-12-20 days=3",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "0fbd192ea62307223f4b5e5809cd72003013dc9eb738451d43178f358c9151ea",
+        "routes": [
+          "year_route:default"
+        ],
+        "token": "P",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "2023-12-21",
+        "certified": true,
+        "chain_id": "branch_date_year",
+        "expected_answer": "2023-12-21",
+        "expected_routes": [
+          "year_route:default"
+        ],
+        "prompt": "pipeline branch_date_year date=2023-12-20 days=5",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "0fbd192ea62307223f4b5e5809cd72003013dc9eb738451d43178f358c9151ea",
+        "routes": [
+          "year_route:default"
+        ],
+        "token": "P",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "2023-12-21",
+        "certified": true,
+        "chain_id": "branch_date_year",
+        "expected_answer": "2023-12-21",
+        "expected_routes": [
+          "year_route:default"
+        ],
+        "prompt": "pipeline branch_date_year date=2023-12-20 days=7",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "0fbd192ea62307223f4b5e5809cd72003013dc9eb738451d43178f358c9151ea",
+        "routes": [
+          "year_route:default"
+        ],
+        "token": "P",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "2024-03-11",
+        "certified": true,
+        "chain_id": "branch_date_year",
+        "expected_answer": "2024-03-11",
+        "expected_routes": [
+          "year_route:default"
+        ],
+        "prompt": "pipeline branch_date_year date=2024-03-10 days=1",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "820236df73a19748cba08665ad5e371942e42c87a53efe006aed73b48216010e",
+        "routes": [
+          "year_route:default"
+        ],
+        "token": "P",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "2024-03-11",
+        "certified": true,
+        "chain_id": "branch_date_year",
+        "expected_answer": "2024-03-11",
+        "expected_routes": [
+          "year_route:default"
+        ],
+        "prompt": "pipeline branch_date_year date=2024-03-10 days=3",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "820236df73a19748cba08665ad5e371942e42c87a53efe006aed73b48216010e",
+        "routes": [
+          "year_route:default"
+        ],
+        "token": "P",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "2024-03-11",
+        "certified": true,
+        "chain_id": "branch_date_year",
+        "expected_answer": "2024-03-11",
+        "expected_routes": [
+          "year_route:default"
+        ],
+        "prompt": "pipeline branch_date_year date=2024-03-10 days=5",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "820236df73a19748cba08665ad5e371942e42c87a53efe006aed73b48216010e",
+        "routes": [
+          "year_route:default"
+        ],
+        "token": "P",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "2024-03-11",
+        "certified": true,
+        "chain_id": "branch_date_year",
+        "expected_answer": "2024-03-11",
+        "expected_routes": [
+          "year_route:default"
+        ],
+        "prompt": "pipeline branch_date_year date=2024-03-10 days=7",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "820236df73a19748cba08665ad5e371942e42c87a53efe006aed73b48216010e",
+        "routes": [
+          "year_route:default"
+        ],
+        "token": "P",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "2024-12-21",
+        "certified": true,
+        "chain_id": "branch_date_year",
+        "expected_answer": "2024-12-21",
+        "expected_routes": [
+          "year_route:default"
+        ],
+        "prompt": "pipeline branch_date_year date=2024-12-20 days=1",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "082bf62cd8ea661e6c5e64d8c9982b15f5d79031e6184a514748e264be3a0ee3",
+        "routes": [
+          "year_route:default"
+        ],
+        "token": "P",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "2024-12-21",
+        "certified": true,
+        "chain_id": "branch_date_year",
+        "expected_answer": "2024-12-21",
+        "expected_routes": [
+          "year_route:default"
+        ],
+        "prompt": "pipeline branch_date_year date=2024-12-20 days=3",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "082bf62cd8ea661e6c5e64d8c9982b15f5d79031e6184a514748e264be3a0ee3",
+        "routes": [
+          "year_route:default"
+        ],
+        "token": "P",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "2024-12-21",
+        "certified": true,
+        "chain_id": "branch_date_year",
+        "expected_answer": "2024-12-21",
+        "expected_routes": [
+          "year_route:default"
+        ],
+        "prompt": "pipeline branch_date_year date=2024-12-20 days=5",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "082bf62cd8ea661e6c5e64d8c9982b15f5d79031e6184a514748e264be3a0ee3",
+        "routes": [
+          "year_route:default"
+        ],
+        "token": "P",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "2024-12-21",
+        "certified": true,
+        "chain_id": "branch_date_year",
+        "expected_answer": "2024-12-21",
+        "expected_routes": [
+          "year_route:default"
+        ],
+        "prompt": "pipeline branch_date_year date=2024-12-20 days=7",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "082bf62cd8ea661e6c5e64d8c9982b15f5d79031e6184a514748e264be3a0ee3",
+        "routes": [
+          "year_route:default"
+        ],
+        "token": "P",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "2025-03-09",
+        "certified": true,
+        "chain_id": "branch_date_year",
+        "expected_answer": "2025-03-09",
+        "expected_routes": [
+          "year_route:1"
+        ],
+        "prompt": "pipeline branch_date_year date=2025-03-10 days=1",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "dc80bbd30fc850426c9027977276ab6593c7468e6080b244aa585b9fa1e0993b",
+        "routes": [
+          "year_route:1"
+        ],
+        "token": "P",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "2025-03-07",
+        "certified": true,
+        "chain_id": "branch_date_year",
+        "expected_answer": "2025-03-07",
+        "expected_routes": [
+          "year_route:1"
+        ],
+        "prompt": "pipeline branch_date_year date=2025-03-10 days=3",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "f1ec9088f2da9fc7422931f0c7c2e31e8e238f66de28d9ec26e85f8feee5b867",
+        "routes": [
+          "year_route:1"
+        ],
+        "token": "P",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "2025-03-05",
+        "certified": true,
+        "chain_id": "branch_date_year",
+        "expected_answer": "2025-03-05",
+        "expected_routes": [
+          "year_route:1"
+        ],
+        "prompt": "pipeline branch_date_year date=2025-03-10 days=5",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "75e349aed6c1a08fc554379207a260add08727ea2697840c04562d58e100a1ad",
+        "routes": [
+          "year_route:1"
+        ],
+        "token": "P",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "2025-03-03",
+        "certified": true,
+        "chain_id": "branch_date_year",
+        "expected_answer": "2025-03-03",
+        "expected_routes": [
+          "year_route:1"
+        ],
+        "prompt": "pipeline branch_date_year date=2025-03-10 days=7",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "aeab675bff6fcf86f0fc035a68e208b3f6f7e47e48c0a7a3471da074d31d4bcb",
+        "routes": [
+          "year_route:1"
+        ],
+        "token": "P",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "2025-12-19",
+        "certified": true,
+        "chain_id": "branch_date_year",
+        "expected_answer": "2025-12-19",
+        "expected_routes": [
+          "year_route:1"
+        ],
+        "prompt": "pipeline branch_date_year date=2025-12-20 days=1",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "2a5b9db83e50452b4aebd478dcd5e5cd2393e7281179826fa7673d83f0d4a0a5",
+        "routes": [
+          "year_route:1"
+        ],
+        "token": "P",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "2025-12-17",
+        "certified": true,
+        "chain_id": "branch_date_year",
+        "expected_answer": "2025-12-17",
+        "expected_routes": [
+          "year_route:1"
+        ],
+        "prompt": "pipeline branch_date_year date=2025-12-20 days=3",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "1a683bc0061ac7c79588e1079dc5f8cd37c8aba7bb639a5497a9789b0d372566",
+        "routes": [
+          "year_route:1"
+        ],
+        "token": "P",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "2025-12-15",
+        "certified": true,
+        "chain_id": "branch_date_year",
+        "expected_answer": "2025-12-15",
+        "expected_routes": [
+          "year_route:1"
+        ],
+        "prompt": "pipeline branch_date_year date=2025-12-20 days=5",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "2613aa7979d83a06f65c48fbca7c9da6a5e3f5fe8f5f40b44692db9de04994ec",
+        "routes": [
+          "year_route:1"
+        ],
+        "token": "P",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "2025-12-13",
+        "certified": true,
+        "chain_id": "branch_date_year",
+        "expected_answer": "2025-12-13",
+        "expected_routes": [
+          "year_route:1"
+        ],
+        "prompt": "pipeline branch_date_year date=2025-12-20 days=7",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "8c4256b31664c609dadb270429d1fb45cd28a39ef9b9c7330fc689e9f1e1ce88",
+        "routes": [
+          "year_route:1"
+        ],
+        "token": "P",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "2026-03-11",
+        "certified": true,
+        "chain_id": "branch_date_year",
+        "expected_answer": "2026-03-11",
+        "expected_routes": [
+          "year_route:0"
+        ],
+        "prompt": "pipeline branch_date_year date=2026-03-10 days=1",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "dd88355d707f4ee9e55296028e70e3150179ba5950f29c5c71f61bc4b672615f",
+        "routes": [
+          "year_route:0"
+        ],
+        "token": "P",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "2026-03-13",
+        "certified": true,
+        "chain_id": "branch_date_year",
+        "expected_answer": "2026-03-13",
+        "expected_routes": [
+          "year_route:0"
+        ],
+        "prompt": "pipeline branch_date_year date=2026-03-10 days=3",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "52a56bd1182dd07b56c6f62b390e8b1971c654163cba9826f393115a3c715d38",
+        "routes": [
+          "year_route:0"
+        ],
+        "token": "P",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "2026-03-15",
+        "certified": true,
+        "chain_id": "branch_date_year",
+        "expected_answer": "2026-03-15",
+        "expected_routes": [
+          "year_route:0"
+        ],
+        "prompt": "pipeline branch_date_year date=2026-03-10 days=5",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "c952e7e1833454900e775ca16f873cf95587e1462b54d2e62af8cecc56f71cf5",
+        "routes": [
+          "year_route:0"
+        ],
+        "token": "P",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "2026-03-17",
+        "certified": true,
+        "chain_id": "branch_date_year",
+        "expected_answer": "2026-03-17",
+        "expected_routes": [
+          "year_route:0"
+        ],
+        "prompt": "pipeline branch_date_year date=2026-03-10 days=7",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "2d73e46f5c2eb37bd5b72fb4042c44148d4c8762b18a588724b3e4bfc6cc0dff",
+        "routes": [
+          "year_route:0"
+        ],
+        "token": "P",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "2026-12-21",
+        "certified": true,
+        "chain_id": "branch_date_year",
+        "expected_answer": "2026-12-21",
+        "expected_routes": [
+          "year_route:0"
+        ],
+        "prompt": "pipeline branch_date_year date=2026-12-20 days=1",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "a7fdf982006de0097e07c2e1e8f673b248b7197d104f842228e6180bfaa78739",
+        "routes": [
+          "year_route:0"
+        ],
+        "token": "P",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "2026-12-23",
+        "certified": true,
+        "chain_id": "branch_date_year",
+        "expected_answer": "2026-12-23",
+        "expected_routes": [
+          "year_route:0"
+        ],
+        "prompt": "pipeline branch_date_year date=2026-12-20 days=3",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "3bad8d71375bb947b7f487c732b3778a5b95b392396f7ddf5cd915bc83ecf20e",
+        "routes": [
+          "year_route:0"
+        ],
+        "token": "P",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "2026-12-25",
+        "certified": true,
+        "chain_id": "branch_date_year",
+        "expected_answer": "2026-12-25",
+        "expected_routes": [
+          "year_route:0"
+        ],
+        "prompt": "pipeline branch_date_year date=2026-12-20 days=5",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "9eadb48e8c5aed38407372344a925b96f85e311bcd206a760ff03a073e7dac5b",
+        "routes": [
+          "year_route:0"
+        ],
+        "token": "P",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "2026-12-27",
+        "certified": true,
+        "chain_id": "branch_date_year",
+        "expected_answer": "2026-12-27",
+        "expected_routes": [
+          "year_route:0"
+        ],
+        "prompt": "pipeline branch_date_year date=2026-12-20 days=7",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "e4b8c90111854146e29577de995625f2eba7cba9082058c1c620d6324a4ddd0d",
+        "routes": [
+          "year_route:0"
+        ],
+        "token": "P",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "2027-03-11",
+        "certified": true,
+        "chain_id": "branch_date_year",
+        "expected_answer": "2027-03-11",
+        "expected_routes": [
+          "year_route:default"
+        ],
+        "prompt": "pipeline branch_date_year date=2027-03-10 days=1",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "82cf362d21439e330bdeb5008fc3bf9ef4220bc0bda15baba33c32a8cb43bf65",
+        "routes": [
+          "year_route:default"
+        ],
+        "token": "P",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "2027-03-11",
+        "certified": true,
+        "chain_id": "branch_date_year",
+        "expected_answer": "2027-03-11",
+        "expected_routes": [
+          "year_route:default"
+        ],
+        "prompt": "pipeline branch_date_year date=2027-03-10 days=3",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "82cf362d21439e330bdeb5008fc3bf9ef4220bc0bda15baba33c32a8cb43bf65",
+        "routes": [
+          "year_route:default"
+        ],
+        "token": "P",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "2027-03-11",
+        "certified": true,
+        "chain_id": "branch_date_year",
+        "expected_answer": "2027-03-11",
+        "expected_routes": [
+          "year_route:default"
+        ],
+        "prompt": "pipeline branch_date_year date=2027-03-10 days=5",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "82cf362d21439e330bdeb5008fc3bf9ef4220bc0bda15baba33c32a8cb43bf65",
+        "routes": [
+          "year_route:default"
+        ],
+        "token": "P",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "2027-03-11",
+        "certified": true,
+        "chain_id": "branch_date_year",
+        "expected_answer": "2027-03-11",
+        "expected_routes": [
+          "year_route:default"
+        ],
+        "prompt": "pipeline branch_date_year date=2027-03-10 days=7",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "82cf362d21439e330bdeb5008fc3bf9ef4220bc0bda15baba33c32a8cb43bf65",
+        "routes": [
+          "year_route:default"
+        ],
+        "token": "P",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "2027-12-21",
+        "certified": true,
+        "chain_id": "branch_date_year",
+        "expected_answer": "2027-12-21",
+        "expected_routes": [
+          "year_route:default"
+        ],
+        "prompt": "pipeline branch_date_year date=2027-12-20 days=1",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "5c4b0ceae356e3bdfe1719b9cdd4ad41f3cbe74b42370e5fbbcd9cf62c642b7a",
+        "routes": [
+          "year_route:default"
+        ],
+        "token": "P",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "2027-12-21",
+        "certified": true,
+        "chain_id": "branch_date_year",
+        "expected_answer": "2027-12-21",
+        "expected_routes": [
+          "year_route:default"
+        ],
+        "prompt": "pipeline branch_date_year date=2027-12-20 days=3",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "5c4b0ceae356e3bdfe1719b9cdd4ad41f3cbe74b42370e5fbbcd9cf62c642b7a",
+        "routes": [
+          "year_route:default"
+        ],
+        "token": "P",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "2027-12-21",
+        "certified": true,
+        "chain_id": "branch_date_year",
+        "expected_answer": "2027-12-21",
+        "expected_routes": [
+          "year_route:default"
+        ],
+        "prompt": "pipeline branch_date_year date=2027-12-20 days=5",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "5c4b0ceae356e3bdfe1719b9cdd4ad41f3cbe74b42370e5fbbcd9cf62c642b7a",
+        "routes": [
+          "year_route:default"
+        ],
+        "token": "P",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "2027-12-21",
+        "certified": true,
+        "chain_id": "branch_date_year",
+        "expected_answer": "2027-12-21",
+        "expected_routes": [
+          "year_route:default"
+        ],
+        "prompt": "pipeline branch_date_year date=2027-12-20 days=7",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "5c4b0ceae356e3bdfe1719b9cdd4ad41f3cbe74b42370e5fbbcd9cf62c642b7a",
+        "routes": [
+          "year_route:default"
+        ],
+        "token": "P",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "-18",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "-18",
+        "expected_routes": [
+          "metric_route:0"
+        ],
+        "prompt": "pipeline branch_metric_route mode=double value=-9",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "aea600e79b59c93f617df08a65326c1a1df0efe72cdbfc0ba56bf28d2046f5eb",
+        "routes": [
+          "metric_route:0"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "-16",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "-16",
+        "expected_routes": [
+          "metric_route:0"
+        ],
+        "prompt": "pipeline branch_metric_route mode=double value=-8",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "5eac1ca9e70ed4af0e0e5ad48a79f9f017f82203771c941871c9a18f5a6d962b",
+        "routes": [
+          "metric_route:0"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "-14",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "-14",
+        "expected_routes": [
+          "metric_route:0"
+        ],
+        "prompt": "pipeline branch_metric_route mode=double value=-7",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "9d928c3b061546e5246dbd024f3473457050f56ee824f594e8c1c96a81929bdd",
+        "routes": [
+          "metric_route:0"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "-12",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "-12",
+        "expected_routes": [
+          "metric_route:0"
+        ],
+        "prompt": "pipeline branch_metric_route mode=double value=-6",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "3800e7c5884223e945d004fe4013b4e78de93f8098150ab3aea6af82c16e840b",
+        "routes": [
+          "metric_route:0"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "-10",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "-10",
+        "expected_routes": [
+          "metric_route:0"
+        ],
+        "prompt": "pipeline branch_metric_route mode=double value=-5",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "765a7c5b3f7ca2d35922ebb417ae9f470d1203df4116461af975c2a4b52c1ec1",
+        "routes": [
+          "metric_route:0"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "-8",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "-8",
+        "expected_routes": [
+          "metric_route:0"
+        ],
+        "prompt": "pipeline branch_metric_route mode=double value=-4",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "07f92c73dc7d1185cc665e89c35f2d34230a17a93c9fe99ce38c6c211aba21f6",
+        "routes": [
+          "metric_route:0"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "-6",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "-6",
+        "expected_routes": [
+          "metric_route:0"
+        ],
+        "prompt": "pipeline branch_metric_route mode=double value=-3",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "73ba1909d00d968dd953aede277f4df5ed5421fae06724bc7ab1d4eafc0d3fae",
+        "routes": [
+          "metric_route:0"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "-4",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "-4",
+        "expected_routes": [
+          "metric_route:0"
+        ],
+        "prompt": "pipeline branch_metric_route mode=double value=-2",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "3079d10019d6d11b13e21f5bab827cfb8858a6f588e5fd98a821c23d5e2b0c58",
+        "routes": [
+          "metric_route:0"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "-2",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "-2",
+        "expected_routes": [
+          "metric_route:0"
+        ],
+        "prompt": "pipeline branch_metric_route mode=double value=-1",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "893d06786a13193a0f8514b41d37442f9effc3908b4fa8d646f2661e3d93bd82",
+        "routes": [
+          "metric_route:0"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "0",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "0",
+        "expected_routes": [
+          "metric_route:0"
+        ],
+        "prompt": "pipeline branch_metric_route mode=double value=0",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "7d6b2648d872b6d617012b2fedd8ec8047e2511130a8196bb83881362052c369",
+        "routes": [
+          "metric_route:0"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "2",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "2",
+        "expected_routes": [
+          "metric_route:0"
+        ],
+        "prompt": "pipeline branch_metric_route mode=double value=1",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "7eaa1aecc53d86476211dd9f8ace6fe050bfc52c3642191ebfa57a2fcd940aea",
+        "routes": [
+          "metric_route:0"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "4",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "4",
+        "expected_routes": [
+          "metric_route:0"
+        ],
+        "prompt": "pipeline branch_metric_route mode=double value=2",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "2c1662ba621abf4c590ce3191f74e307a1fb9258f16257c343ba3a4f6b84f2e9",
+        "routes": [
+          "metric_route:0"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "6",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "6",
+        "expected_routes": [
+          "metric_route:0"
+        ],
+        "prompt": "pipeline branch_metric_route mode=double value=3",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "d1997ac2b774da588a75ef685ee7f78d6a14dce0cf7c6ca3513d268f59a0b56c",
+        "routes": [
+          "metric_route:0"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "8",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "8",
+        "expected_routes": [
+          "metric_route:0"
+        ],
+        "prompt": "pipeline branch_metric_route mode=double value=4",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "792595c08113b7749655bb67efdd3820635be483dd6c75a5d0864bcd6813e732",
+        "routes": [
+          "metric_route:0"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "10",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "10",
+        "expected_routes": [
+          "metric_route:0"
+        ],
+        "prompt": "pipeline branch_metric_route mode=double value=5",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "780d788335688607e22319ab89c02f634c72fcd5ee57c5e04327d3ed095b238c",
+        "routes": [
+          "metric_route:0"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "12",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "12",
+        "expected_routes": [
+          "metric_route:0"
+        ],
+        "prompt": "pipeline branch_metric_route mode=double value=6",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "ab16a458f2dbce71883f620cfedf2e4911c66969a83a4ff2007cfabb292ff189",
+        "routes": [
+          "metric_route:0"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "14",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "14",
+        "expected_routes": [
+          "metric_route:0"
+        ],
+        "prompt": "pipeline branch_metric_route mode=double value=7",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "575af18b080fbb63fd053f5c42dfb0a029402c6315c2afdad45c824703607736",
+        "routes": [
+          "metric_route:0"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "16",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "16",
+        "expected_routes": [
+          "metric_route:0"
+        ],
+        "prompt": "pipeline branch_metric_route mode=double value=8",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "0ff55ed10613b9a84b67aa48a7df7996e142d8f467f08b5ceb2e76abdfb0efe3",
+        "routes": [
+          "metric_route:0"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "18",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "18",
+        "expected_routes": [
+          "metric_route:0"
+        ],
+        "prompt": "pipeline branch_metric_route mode=double value=9",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "ab543d63e20bd278955413b33ad5c4b89a3392adb8dae0093c488d3e551c2a1b",
+        "routes": [
+          "metric_route:0"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "10",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "10",
+        "expected_routes": [
+          "metric_route:1",
+          "sign_route:0"
+        ],
+        "prompt": "pipeline branch_metric_route mode=nested value=-9",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "deb8bdea207cf94f8d20d7c17fe0635100c83e3d4f5199f7ccd08854d780a4a5",
+        "routes": [
+          "metric_route:1",
+          "sign_route:0"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "9",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "9",
+        "expected_routes": [
+          "metric_route:1",
+          "sign_route:0"
+        ],
+        "prompt": "pipeline branch_metric_route mode=nested value=-8",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "53cb098e33f3d6a4b0547482bc29fcf6d3b791e72b3a06e57004174352e983e1",
+        "routes": [
+          "metric_route:1",
+          "sign_route:0"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "8",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "8",
+        "expected_routes": [
+          "metric_route:1",
+          "sign_route:0"
+        ],
+        "prompt": "pipeline branch_metric_route mode=nested value=-7",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "85edafaa4719bda6053328ab27ee1e37ba9c8b955b5d23d579d3d9c38b0533fe",
+        "routes": [
+          "metric_route:1",
+          "sign_route:0"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "7",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "7",
+        "expected_routes": [
+          "metric_route:1",
+          "sign_route:0"
+        ],
+        "prompt": "pipeline branch_metric_route mode=nested value=-6",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "2ffb3f2408483aee3de77dcff91bb087ee4d7bea1684da77a280ac3ed7a479cc",
+        "routes": [
+          "metric_route:1",
+          "sign_route:0"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "6",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "6",
+        "expected_routes": [
+          "metric_route:1",
+          "sign_route:0"
+        ],
+        "prompt": "pipeline branch_metric_route mode=nested value=-5",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "96ddd482f6ebdf2138b52fd00304fa534312e0231de6954ad5cadaf86fb50aad",
+        "routes": [
+          "metric_route:1",
+          "sign_route:0"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "5",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "5",
+        "expected_routes": [
+          "metric_route:1",
+          "sign_route:0"
+        ],
+        "prompt": "pipeline branch_metric_route mode=nested value=-4",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "0adc4221522caf04418a79274fddb9151c0de6cb7b685099afa306b8872a7c7b",
+        "routes": [
+          "metric_route:1",
+          "sign_route:0"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "4",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "4",
+        "expected_routes": [
+          "metric_route:1",
+          "sign_route:0"
+        ],
+        "prompt": "pipeline branch_metric_route mode=nested value=-3",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "d670164fb41285531ed26b7584fd4136fd69dfbf76aac5d24394b12a18e137af",
+        "routes": [
+          "metric_route:1",
+          "sign_route:0"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "3",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "3",
+        "expected_routes": [
+          "metric_route:1",
+          "sign_route:0"
+        ],
+        "prompt": "pipeline branch_metric_route mode=nested value=-2",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "832b9b99ebae2fd5a6b2fa378b3680a35f1f22533fd799c9c63e563fae27c0f2",
+        "routes": [
+          "metric_route:1",
+          "sign_route:0"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "2",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "2",
+        "expected_routes": [
+          "metric_route:1",
+          "sign_route:0"
+        ],
+        "prompt": "pipeline branch_metric_route mode=nested value=-1",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "273d1663af7eca76335accfb0065161d590040300a408f15eb9d51be43fc0eb2",
+        "routes": [
+          "metric_route:1",
+          "sign_route:0"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "1",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "1",
+        "expected_routes": [
+          "metric_route:1",
+          "sign_route:default"
+        ],
+        "prompt": "pipeline branch_metric_route mode=nested value=0",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "c276e15d38248a2347048dd35b87b79c374419efcd1b7cea333d764652a91059",
+        "routes": [
+          "metric_route:1",
+          "sign_route:default"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "2",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "2",
+        "expected_routes": [
+          "metric_route:1",
+          "sign_route:default"
+        ],
+        "prompt": "pipeline branch_metric_route mode=nested value=1",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "c00f9e0f85a01316d4b50814573a07bc821afec06234d5e0d911fd88bd0b9e17",
+        "routes": [
+          "metric_route:1",
+          "sign_route:default"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "3",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "3",
+        "expected_routes": [
+          "metric_route:1",
+          "sign_route:default"
+        ],
+        "prompt": "pipeline branch_metric_route mode=nested value=2",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "b251771809bc7b749b1cbb857ae5832a3cd3ba8645f199c85b7bbd0966656e07",
+        "routes": [
+          "metric_route:1",
+          "sign_route:default"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "4",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "4",
+        "expected_routes": [
+          "metric_route:1",
+          "sign_route:default"
+        ],
+        "prompt": "pipeline branch_metric_route mode=nested value=3",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "8a60006253a8822daed03dfac7a46a6ef981026c3b6e8b7e7f7564b878eba412",
+        "routes": [
+          "metric_route:1",
+          "sign_route:default"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "5",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "5",
+        "expected_routes": [
+          "metric_route:1",
+          "sign_route:default"
+        ],
+        "prompt": "pipeline branch_metric_route mode=nested value=4",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "0a45c55ff824057b4509e8d28b88b9d1c402927c610fcbdb50ef971666030435",
+        "routes": [
+          "metric_route:1",
+          "sign_route:default"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "6",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "6",
+        "expected_routes": [
+          "metric_route:1",
+          "sign_route:default"
+        ],
+        "prompt": "pipeline branch_metric_route mode=nested value=5",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "2bc1e296e04e1d7000545806a303dccfa0e6df5ca7381affeb9a85512ba8eb53",
+        "routes": [
+          "metric_route:1",
+          "sign_route:default"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "7",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "7",
+        "expected_routes": [
+          "metric_route:1",
+          "sign_route:default"
+        ],
+        "prompt": "pipeline branch_metric_route mode=nested value=6",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "56b5b0b0119a3fe6dff283620ba07893519a74001429a7e7ed6d8f4a54a59053",
+        "routes": [
+          "metric_route:1",
+          "sign_route:default"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "8",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "8",
+        "expected_routes": [
+          "metric_route:1",
+          "sign_route:default"
+        ],
+        "prompt": "pipeline branch_metric_route mode=nested value=7",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "f7d22f277017d5455160d90851e2959f5031f493b6fb19397f94de4a02c4bd9c",
+        "routes": [
+          "metric_route:1",
+          "sign_route:default"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "9",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "9",
+        "expected_routes": [
+          "metric_route:1",
+          "sign_route:default"
+        ],
+        "prompt": "pipeline branch_metric_route mode=nested value=8",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "de4349d0bcc8d2a3b614e3b1a72224f66a10909fd14070f2bbb55c5e03bd16d3",
+        "routes": [
+          "metric_route:1",
+          "sign_route:default"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "10",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "10",
+        "expected_routes": [
+          "metric_route:1",
+          "sign_route:default"
+        ],
+        "prompt": "pipeline branch_metric_route mode=nested value=9",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "66edb7a662af09b3c516a3eef37b302695bee80cffb8ef0793ff01b93a6d3829",
+        "routes": [
+          "metric_route:1",
+          "sign_route:default"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "-10",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "-10",
+        "expected_routes": [
+          "metric_route:default"
+        ],
+        "prompt": "pipeline branch_metric_route mode=other value=-9",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "bc0d7fd53f390d44d01bb21e882973d1e2bcd10a85a792aa711b148784802be4",
+        "routes": [
+          "metric_route:default"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "-9",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "-9",
+        "expected_routes": [
+          "metric_route:default"
+        ],
+        "prompt": "pipeline branch_metric_route mode=other value=-8",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "d0b33c22cd20f35a30dc700d1c2a2f56437f7e7872fd12a5b3ae9bc3975911bf",
+        "routes": [
+          "metric_route:default"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "-8",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "-8",
+        "expected_routes": [
+          "metric_route:default"
+        ],
+        "prompt": "pipeline branch_metric_route mode=other value=-7",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "33c7d0531ac36dbeea39049161649e3350d3d5303c529fb33e5770717489173a",
+        "routes": [
+          "metric_route:default"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "-7",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "-7",
+        "expected_routes": [
+          "metric_route:default"
+        ],
+        "prompt": "pipeline branch_metric_route mode=other value=-6",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "1ecd27b9a99533e6ade6f8770853de932403ccb8001ec30922136a11f07c6def",
+        "routes": [
+          "metric_route:default"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "-6",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "-6",
+        "expected_routes": [
+          "metric_route:default"
+        ],
+        "prompt": "pipeline branch_metric_route mode=other value=-5",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "fffc0efab489364c05a8db2649abd6b7fab5644d622c451a35b957e5051512ca",
+        "routes": [
+          "metric_route:default"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "-5",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "-5",
+        "expected_routes": [
+          "metric_route:default"
+        ],
+        "prompt": "pipeline branch_metric_route mode=other value=-4",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "921decebd11e3ba41c021b1a1786bcb5020ab6e8fb9b749f692a1ebddb5c5719",
+        "routes": [
+          "metric_route:default"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "-4",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "-4",
+        "expected_routes": [
+          "metric_route:default"
+        ],
+        "prompt": "pipeline branch_metric_route mode=other value=-3",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "251b55cb3edcb5147ce4cb5766984fb4e9af584e8074999a46cd488b35d551a5",
+        "routes": [
+          "metric_route:default"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "-3",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "-3",
+        "expected_routes": [
+          "metric_route:default"
+        ],
+        "prompt": "pipeline branch_metric_route mode=other value=-2",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "6729c4fd1a85a2f0a71c3ba6e7cdec57f50ff222f5becd017cc7e12b60602829",
+        "routes": [
+          "metric_route:default"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "-2",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "-2",
+        "expected_routes": [
+          "metric_route:default"
+        ],
+        "prompt": "pipeline branch_metric_route mode=other value=-1",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "e57a675fee239f5872d70fd63d641c7d90bd38bea4017945216fb402d41743aa",
+        "routes": [
+          "metric_route:default"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "-1",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "-1",
+        "expected_routes": [
+          "metric_route:default"
+        ],
+        "prompt": "pipeline branch_metric_route mode=other value=0",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "23cb336005cefc99d7c5c502b510dde1f96d99b394b935b636fc607bc1264470",
+        "routes": [
+          "metric_route:default"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "0",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "0",
+        "expected_routes": [
+          "metric_route:default"
+        ],
+        "prompt": "pipeline branch_metric_route mode=other value=1",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "3986c8d30701af58b82885e9d99b1b365ffff741d09940c08f1ba224cc4f2666",
+        "routes": [
+          "metric_route:default"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "1",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "1",
+        "expected_routes": [
+          "metric_route:default"
+        ],
+        "prompt": "pipeline branch_metric_route mode=other value=2",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "6c1cabba191e0b2b2d37fd3146d40d0b55cd349df0c9a06c255b44ad00d1073c",
+        "routes": [
+          "metric_route:default"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "2",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "2",
+        "expected_routes": [
+          "metric_route:default"
+        ],
+        "prompt": "pipeline branch_metric_route mode=other value=3",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "e25c3c69e484a1603ab53b5a035f0040c3b88e31b5fe83bafe10668d8687e5ec",
+        "routes": [
+          "metric_route:default"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "3",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "3",
+        "expected_routes": [
+          "metric_route:default"
+        ],
+        "prompt": "pipeline branch_metric_route mode=other value=4",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "bba9f83d82f0e27c3c4cf5ceff2e38657736b728994a11fcd51634f85ecb9c55",
+        "routes": [
+          "metric_route:default"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "4",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "4",
+        "expected_routes": [
+          "metric_route:default"
+        ],
+        "prompt": "pipeline branch_metric_route mode=other value=5",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "afc1d519d7feccd370efeb6a2cb93e016046344994e41867e29419084a41d429",
+        "routes": [
+          "metric_route:default"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "5",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "5",
+        "expected_routes": [
+          "metric_route:default"
+        ],
+        "prompt": "pipeline branch_metric_route mode=other value=6",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "1793514255cd1c07bbc4ca88b61dbd0d9f75e0a281b30ba8590799306d3c4758",
+        "routes": [
+          "metric_route:default"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "6",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "6",
+        "expected_routes": [
+          "metric_route:default"
+        ],
+        "prompt": "pipeline branch_metric_route mode=other value=7",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "40311630bb0251fd2b336dac03bae98e8926db960ce73feadf7115ebed3c7dd9",
+        "routes": [
+          "metric_route:default"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "7",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "7",
+        "expected_routes": [
+          "metric_route:default"
+        ],
+        "prompt": "pipeline branch_metric_route mode=other value=8",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "f5c3260bb456990f28bc7be43f9fd6a3f8e8fa21b16083b6457448a597f8b4e6",
+        "routes": [
+          "metric_route:default"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      },
+      {
+        "answer": "8",
+        "certified": true,
+        "chain_id": "branch_metric_route",
+        "expected_answer": "8",
+        "expected_routes": [
+          "metric_route:default"
+        ],
+        "prompt": "pipeline branch_metric_route mode=other value=9",
+        "receipt_format": "organforge-pipeline-receipt-v2",
+        "receipt_sha256": "57c7cf2aa47698fe77e9d0f52cb3ab1c1b95da4ea23935f0bd95faa5ddd9caf8",
+        "routes": [
+          "metric_route:default"
+        ],
+        "token": "R",
+        "verified_offline": true,
+        "wrong_certified": false
+      }
+    ],
+    "wrong_certified": 0
+  },
+  "existing_core_specs_sha256": "f6e319c6c350ec4a3d1f4ae91fc8a0b873a7ac0d02e78bd7395e8ed9d2ccef81",
+  "existing_pipeline_receipts": {
+    "n": 60,
+    "verified": 60
+  },
+  "format": "organforge-t10-branching-pipelines-v1",
+  "golden_corpus": {
+    "mutated_files": [
+      "unrehashed_answer_change",
+      "unrehashed_branch_value",
+      "unrehashed_step_derivation",
+      "rehashed_answer_change",
+      "rehashed_branch_value_mismatch_rule",
+      "rehashed_branch_rule_changed",
+      "rehashed_branch_after_step_wrong",
+      "rehashed_branch_removed",
+      "rehashed_branch_matched_default_bad_rule",
+      "rehashed_branch_order",
+      "rehashed_chained_derivation",
+      "rehashed_step_derivation_and_chain"
+    ],
+    "mutated_rejected": 12,
+    "n_mutated": 12,
+    "n_valid": 7,
+    "ok": true,
+    "valid_files": [
+      "receipt_00_date_2026.json",
+      "receipt_01_date_2025.json",
+      "receipt_02_date_2024.json",
+      "receipt_03_metric_double.json",
+      "receipt_04_metric_nested_negative.json",
+      "receipt_05_metric_nested_positive.json",
+      "receipt_06_metric_default.json"
+    ],
+    "valid_verified": 7
+  },
+  "invariants": {
+    "all_branch_receipts_verified_offline": true,
+    "all_generated_branch_cases_certified": true,
+    "batch_matches_sequential_receipts": true,
+    "branch_specs_validate": true,
+    "cli_plan_and_offline_verify": true,
+    "existing_core_specs_digest_unchanged": true,
+    "existing_linear_pipeline_receipts_verified": true,
+    "golden_branch_receipts_frozen_verified": true,
+    "limited_core_refs_exec_rejected": true,
+    "manifest_branch_core_tamper_rejected": true,
+    "manifest_branch_rule_tamper_rejected": true,
+    "manifest_declarative_branch_pipelines_bound": true,
+    "manifest_duplicate_branch_id_rejected": true,
+    "manifest_pipeline_token_tamper_rejected": true,
+    "negative_branch_cases_rejected": true,
+    "post_manifest_integrity": true,
+    "source_manifest_still_verifies": true,
+    "tampered_branch_exec_rejected": true,
+    "zero_branch_route_mismatches": true,
+    "zero_wrong_certified": true
+  },
+  "manifest_final_integrity": {
+    "checks": {
+      "authorized_pipelines": true,
+      "core_refs_nonempty": true,
+      "core_specs": true,
+      "declarative_cores": true,
+      "evidence:prereg": true,
+      "evidence:receipt": true,
+      "gate_frozen": true,
+      "prereg_hash": true,
+      "schema": true,
+      "selector_map": true
+    },
+    "hashes": {
+      "evidence:prereg": "4aae81dad0b1f71be74db92983d14c8611d053f168dde48938e55a9552623e29",
+      "evidence:receipt": "320533cfa2cfd14996200fb5a367c92eb9dd774f318bb6ebe486cfefe45a123a"
+    },
+    "manifest_sha256": "02fcf4c4743a13509f57772f1ad13dcfa1a8f56c7b59b41b1805004d9618af3a",
+    "ok": true,
+    "program_digest": "024dc94079db1216392a136b5279646475787181fe647cfa66faec6463244056"
+  },
+  "manifest_tamper": {
+    "core_tamper_integrity_ok": false,
+    "duplicate_id_integrity_ok": false,
+    "limited_core_refs_reason": "pipeline_spec_invalid",
+    "pipeline_token_tamper_ok": false,
+    "rule_tamper_integrity_ok": false,
+    "tampered_branch_exec_reason": "pipeline_spec_invalid"
+  },
+  "negative": [
+    {
+      "certified": false,
+      "name": "invalid_date_falls_to_default_then_fails",
+      "ok": true,
+      "reason": "step_error:ValueError",
+      "routes": [
+        "year_route:default"
+      ]
+    },
+    {
+      "certified": false,
+      "name": "missing_branch_field",
+      "ok": true,
+      "reason": "branch_missing_field:mode",
+      "routes": []
+    },
+    {
+      "certified": false,
+      "name": "missing_prompt_field",
+      "ok": true,
+      "reason": "pipeline_missing_field:days",
+      "routes": []
+    },
+    {
+      "certified": false,
+      "name": "wrong_chain_for_selector",
+      "ok": true,
+      "reason": "pipeline_chain_mismatch:branch_metric_route",
+      "routes": []
+    }
+  ],
+  "pre_receipt_integrity": {
+    "checks": {
+      "authorized_pipelines": true,
+      "core_refs_nonempty": true,
+      "core_specs": true,
+      "declarative_cores": true,
+      "gate_frozen": true,
+      "prereg_hash": true,
+      "schema": true,
+      "selector_map": true
+    },
+    "hashes": {},
+    "manifest_sha256": "16685701f25e30ebd12596fbf23378fa1c0f6d0cf911e0514290fda733e68d49",
+    "ok": true,
+    "program_digest": "024dc94079db1216392a136b5279646475787181fe647cfa66faec6463244056"
+  },
+  "program_digest": "024dc94079db1216392a136b5279646475787181fe647cfa66faec6463244056",
+  "program_id": "organforge-cpr-v10-branching-pipelines",
+  "receipt_sha256": "3a8a5391495b1d8a58fef1ee0d5e7813f1258fa3e18b0804035c01f6873d5f4d",
+  "sealed_core_specs_sha256": "f6e319c6c350ec4a3d1f4ae91fc8a0b873a7ac0d02e78bd7395e8ed9d2ccef81",
+  "source_manifest": "artifacts/todo9/t9_17_pipeline_planner/control_program_manifest.json",
+  "source_manifest_integrity": {
+    "checks": {
+      "authorized_pipelines": true,
+      "core_refs_nonempty": true,
+      "core_specs": true,
+      "declarative_cores": true,
+      "evidence:prereg": true,
+      "evidence:receipt": true,
+      "gate_frozen": true,
+      "prereg_hash": true,
+      "schema": true,
+      "selector_map": true
+    },
+    "hashes": {
+      "evidence:prereg": "4aae81dad0b1f71be74db92983d14c8611d053f168dde48938e55a9552623e29",
+      "evidence:receipt": "f90f4297aaa8c1c02a54ec938773ae70f0ec18d646b19cdffaad42af5319841a"
+    },
+    "manifest_sha256": "f8d76b8839d584d78cf3bd0beecaa1568be64b9ec94f7dde5ba85b05e9b55ef7",
+    "ok": true,
+    "program_digest": "c205e778de59943c914f9d7fc51845b9cd8516f860f3c20ac62a19c5c68c93f9"
+  },
+  "verdict": "PASS",
+  "wall_time_s": 17.432
+}

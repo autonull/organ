@@ -1,0 +1,61 @@
+{
+  "answer": "6",
+  "branches": [
+    {
+      "after_step": 0,
+      "matched": 1,
+      "node": "metric_route",
+      "on": "mode",
+      "parent": null,
+      "rule": {
+        "equals": "nested"
+      },
+      "value": "nested"
+    },
+    {
+      "after_step": 0,
+      "matched": 0,
+      "node": "sign_route",
+      "on": "prev",
+      "parent": "metric_route",
+      "rule": {
+        "prefix": "-"
+      },
+      "value": "-5"
+    }
+  ],
+  "capability_id": "organforge-cpr-v10-branching-pipelines",
+  "certified": true,
+  "chained_derivation": "path: payload.value\nvalue: -5\nanswer: -5\n---\nexpr: (-5) * -1 + 1\nast_eval: 6\nexact_eval: 6\nanswer: 6",
+  "format": "organforge-pipeline-receipt-v2",
+  "host_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "program_digest": "024dc94079db1216392a136b5279646475787181fe647cfa66faec6463244056",
+  "reason": "all_steps_certified",
+  "receipt_sha256": "96ddd482f6ebdf2138b52fd00304fa534312e0231de6954ad5cadaf86fb50aad",
+  "steps": [
+    {
+      "answer": "-5",
+      "certified": true,
+      "core": "json_query",
+      "core_spec_sha256": "bc7c2d77ace477691c2ace4d3456e521f8e48a247397542dccc0cfc34af56d77",
+      "derivation": "path: payload.value\nvalue: -5\nanswer: -5",
+      "derivation_sha256": "2f0aff15b4d3c233bbb1b996589600570ab8ac40bea5343981244329eab1d9bf",
+      "expected": "-5",
+      "index": 0,
+      "prompt": "json_query path=payload.value\njson: {\"payload\": {\"value\": -5}}",
+      "selector": "H"
+    },
+    {
+      "answer": "6",
+      "certified": true,
+      "core": "py_ast_eval",
+      "core_spec_sha256": "3e2b793c7d996d359d096b9d63677512d31d0c705cd0c61ff5a9233fa3d85bb1",
+      "derivation": "expr: (-5) * -1 + 1\nast_eval: 6\nexact_eval: 6\nanswer: 6",
+      "derivation_sha256": "1db430a0d9ca4b6b13852b0fc0209b3e53e3954c3b2ca79c02efe47c6d45a9f1",
+      "expected": "6",
+      "index": 1,
+      "prompt": "py_ast_eval expr=(-5) * -1 + 1",
+      "selector": "I"
+    }
+  ]
+}

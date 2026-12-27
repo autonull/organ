@@ -48,6 +48,222 @@ DEFAULT_AUTHORIZED_PIPELINES: dict[str, dict[str, Any]] = {
 }
 
 
+BRANCHING_PIPELINE_EXAMPLES: dict[str, dict[str, Any]] = {
+    "branch_date_year": {
+        "token": "P",
+        "steps": [
+            {"core": "regex_extract",
+             "prompt": "regex_extract pattern=iso_date text=meeting on {date} at noon"},
+            {"branch": {
+                "id": "year_route",
+                "on": "prev",
+                "cases": [
+                    {"prefix": "2026-", "steps": [
+                        {"core": "date_arith",
+                         "prompt": "date_arith start={prev} op=add_days value={days}"},
+                    ]},
+                    {"prefix": "2025-", "steps": [
+                        {"core": "date_arith",
+                         "prompt": "date_arith start={prev} op=sub_days value={days}"},
+                    ]},
+                ],
+                "default": [
+                    {"core": "date_arith",
+                     "prompt": "date_arith start={prev} op=add_days value=1"},
+                ],
+            }},
+        ],
+    },
+    "branch_metric_route": {
+        "token": "R",
+        "steps": [
+            {"core": "json_query",
+             "prompt": 'json_query path=payload.value\njson: '
+                       '{"payload": {"value": {value}}}'},
+            {"branch": {
+                "id": "metric_route",
+                "on": "mode",
+                "cases": [
+                    {"equals": "double", "steps": [
+                        {"core": "py_ast_eval",
+                         "prompt": "py_ast_eval expr=({prev}) * 2"},
+                    ]},
+                    {"equals": "nested", "steps": [
+                        {"branch": {
+                            "id": "sign_route",
+                            "on": "prev",
+                            "cases": [
+                                {"prefix": "-", "steps": [
+                                    {"core": "py_ast_eval",
+                                     "prompt": "py_ast_eval expr=({prev}) * -1 + 1"},
+                                ]},
+                            ],
+                            "default": [
+                                {"core": "py_ast_eval",
+                                 "prompt": "py_ast_eval expr=({prev}) + 1"},
+                            ],
+                        }},
+                    ]},
+                ],
+                "default": [
+                    {"core": "py_ast_eval",
+                     "prompt": "py_ast_eval expr=({prev}) - 1"},
+                ],
+            }},
+        ],
+    },
+}
+
+
+PIPELINE_RECEIPT_V1 = "organforge-pipeline-receipt-v1"
+PIPELINE_RECEIPT_V2 = "organforge-pipeline-receipt-v2"
+_PIPELINE_MAX_NODES = 64
+_PIPELINE_MAX_BRANCH_DEPTH = 4
+_PIPELINE_MAX_CASES = 16
+_BRANCH_RULE_KEYS = {"equals", "prefix", "in"}
+_IDENT_RE = re.compile(r"^[A-Za-z][A-Za-z0-9_]*$")
+
+
+def _valid_ident(value: Any) -> bool:
+    return isinstance(value, str) and len(value) <= 64 and bool(_IDENT_RE.match(value))
+
+
+def _rule_value_ok(key: str, value: Any) -> bool:
+    if key == "in":
+        return (
+            isinstance(value, list)
+            and 1 <= len(value) <= 64
+            and all(isinstance(v, str) and len(v) <= 512 for v in value)
+        )
+    return isinstance(value, str) and len(value) <= 512
+
+
+def _branch_rule_matches(rule: Any, value: str) -> bool:
+    if not isinstance(rule, dict) or len(rule) != 1:
+        return False
+    key, expected = next(iter(rule.items()))
+    if key == "equals":
+        return isinstance(expected, str) and value == expected
+    if key == "prefix":
+        return isinstance(expected, str) and value.startswith(expected)
+    if key == "in":
+        return (
+            isinstance(expected, list)
+            and all(isinstance(v, str) for v in expected)
+            and value in expected
+        )
+    return False
+
+
+def _validate_pipeline_nodes(
+    nodes: Any, core_refs: set[str] | None, errors: list[str],
+    depth: int, ids: set[str], counter: list[int],
+) -> None:
+    if depth > _PIPELINE_MAX_BRANCH_DEPTH:
+        errors.append("branch_depth_exceeded")
+        return
+    if not isinstance(nodes, list):
+        errors.append("steps_must_be_list")
+        return
+    for node in nodes:
+        counter[0] += 1
+        if counter[0] > _PIPELINE_MAX_NODES:
+            errors.append("pipeline_node_limit_exceeded")
+            return
+        if not isinstance(node, dict):
+            errors.append("node_must_be_dict")
+            continue
+        if "branch" in node:
+            if set(node) != {"branch"}:
+                errors.append("branch_node_extra_keys")
+            branch = node.get("branch")
+            if not isinstance(branch, dict):
+                errors.append("branch_must_be_dict")
+                continue
+            if not {"id", "on", "cases"} <= set(branch) <= {"id", "on", "cases", "default"}:
+                errors.append("invalid_branch_keys")
+            branch_id = branch.get("id")
+            if not _valid_ident(branch_id) or branch_id in ids:
+                errors.append(f"invalid_or_duplicate_branch_id:{branch_id}")
+            else:
+                ids.add(branch_id)
+            on = branch.get("on")
+            if on != "prev" and not _valid_ident(on):
+                errors.append(f"invalid_branch_on:{on}")
+            cases = branch.get("cases")
+            if not isinstance(cases, list) or not (1 <= len(cases) <= _PIPELINE_MAX_CASES):
+                errors.append("invalid_branch_cases")
+            else:
+                for case in cases:
+                    if not isinstance(case, dict) or "steps" not in case:
+                        errors.append("invalid_branch_case")
+                        continue
+                    rule_keys = set(case) - {"steps"}
+                    if len(rule_keys) != 1 or not rule_keys <= _BRANCH_RULE_KEYS:
+                        errors.append("invalid_branch_case_rule")
+                    else:
+                        key = next(iter(rule_keys))
+                        if not _rule_value_ok(key, case[key]):
+                            errors.append(f"invalid_branch_case_value:{key}")
+                    _validate_pipeline_nodes(
+                        case.get("steps"), core_refs, errors, depth + 1, ids, counter
+                    )
+            if "default" in branch:
+                _validate_pipeline_nodes(
+                    branch["default"], core_refs, errors, depth + 1, ids, counter
+                )
+        else:
+            core_id = node.get("core")
+            if (
+                not isinstance(core_id, str)
+                or core_id not in CORE_SPECS
+                or (core_refs is not None and core_id not in core_refs)
+            ):
+                errors.append(f"pipeline_core_unauthorized:{core_id}")
+            if not isinstance(node.get("prompt"), str):
+                errors.append("pipeline_prompt_must_be_string")
+
+
+def validate_pipeline_spec(
+    spec: Any, core_refs: list[str] | set[str] | None = None
+) -> dict[str, Any]:
+    """Validate linear or branching pipeline structure and core authorization."""
+    errors: list[str] = []
+    if not isinstance(spec, dict):
+        return {"valid": False, "errors": ["spec_must_be_dict"], "has_branches": False}
+    if "steps" not in spec:
+        errors.append("missing_steps")
+    refs = set(core_refs) if core_refs is not None else None
+    ids: set[str] = set()
+    counter = [0]
+    _validate_pipeline_nodes(
+        spec.get("steps"), refs, errors, 0, ids, counter
+    )
+    return {
+        "valid": not errors,
+        "errors": errors,
+        "n_nodes": counter[0],
+        "n_branches": len(ids),
+        "has_branches": len(ids) > 0,
+    }
+
+
+def _nodes_have_branch(nodes: list[dict[str, Any]]) -> bool:
+    for node in nodes:
+        if "branch" in node:
+            return True
+        if "steps" in node and isinstance(node["steps"], list):
+            if _nodes_have_branch(node["steps"]):
+                return True
+    return False
+
+
+def pipeline_has_branches(spec_or_nodes: dict[str, Any] | list[dict[str, Any]]) -> bool:
+    """Return whether a pipeline spec or rendered node list contains branches."""
+    nodes = spec_or_nodes.get("steps") if isinstance(spec_or_nodes, dict) else spec_or_nodes
+    return isinstance(nodes, list) and _nodes_have_branch(nodes)
+
+
 def execute_pipeline(
     *,
     program: Any,
@@ -63,42 +279,13 @@ def execute_pipeline(
     records: list[dict[str, Any]] = []
     prev: str | None = None
     for i, step in enumerate(steps):
-        core_id = str(step["core"])
-        if core_id not in CORE_SPECS:
-            return _failed(program, pdig, hfp, records, f"unknown_core:{core_id}")
-        template = str(step["prompt"])
-        prompt = template.replace("{prev}", prev) if prev is not None else template
-        gold = step.get("expected")
-        derivation = step.get("derivation")
-        try:
-            expected = gold or exact_answer(
-                core_id, prompt, derivation=derivation, gold_answer=gold
-            )
-            if derivation is None:
-                derivation = exact_derivation(
-                    core_id, prompt, derivation=None, gold_answer=expected
-                )
-            cert = certify_core(core_id, prompt, derivation, str(expected))
-        except (ValueError, KeyError, IndexError, SyntaxError, TypeError, ArithmeticError) as exc:
-            return _failed(program, pdig, hfp, records, f"step_error:{type(exc).__name__}")
-        if not cert["certified"]:
-            return _failed(program, pdig, hfp, records,
-                           f"step_{i}_not_certified:{cert['reason']}")
-        records.append({
-            "index": i,
-            "core": core_id,
-            "selector": CORE_SPECS[core_id]["selector"],
-            "prompt": prompt,
-            "derivation": derivation,
-            "derivation_sha256": sha256_canonical(derivation),
-            "core_spec_sha256": cert["core_spec_sha256"],
-            "expected": str(expected),
-            "answer": str(cert["answer"]),
-            "certified": True,
-        })
-        prev = str(cert["answer"])
+        record, reason = _execute_step(step, prev, i)
+        if reason is not None:
+            return _failed(program, pdig, hfp, records, reason)
+        records.append(record)
+        prev = str(record["answer"])
     receipt: dict[str, Any] = {
-        "format": "organforge-pipeline-receipt-v1",
+        "format": PIPELINE_RECEIPT_V1,
         "capability_id": getattr(program, "program_id", "capability"),
         "program_digest": pdig,
         "host_fingerprint": hfp,
@@ -114,10 +301,50 @@ def execute_pipeline(
     return receipt
 
 
+def _execute_step(
+    step: dict[str, Any], prev: str | None, index: int
+) -> tuple[dict[str, Any] | None, str | None]:
+    core_id = str(step["core"])
+    if core_id not in CORE_SPECS:
+        return None, f"unknown_core:{core_id}"
+    template = str(step["prompt"])
+    prompt = template.replace("{prev}", prev) if prev is not None else template
+    gold = step.get("expected")
+    derivation = step.get("derivation")
+    try:
+        expected = gold or exact_answer(
+            core_id, prompt, derivation=derivation, gold_answer=gold
+        )
+        if derivation is None:
+            derivation = exact_derivation(
+                core_id, prompt, derivation=None, gold_answer=expected
+            )
+        cert = certify_core(core_id, prompt, derivation, str(expected))
+    except (ValueError, KeyError, IndexError, SyntaxError, TypeError, ArithmeticError) as exc:
+        return None, f"step_error:{type(exc).__name__}"
+    if not cert["certified"]:
+        return None, f"step_{index}_not_certified:{cert['reason']}"
+    return {
+        "index": index,
+        "core": core_id,
+        "selector": CORE_SPECS[core_id]["selector"],
+        "prompt": prompt,
+        "derivation": derivation,
+        "derivation_sha256": sha256_canonical(derivation),
+        "core_spec_sha256": cert["core_spec_sha256"],
+        "expected": str(expected),
+        "answer": str(cert["answer"]),
+        "certified": True,
+    }, None
+
+
 def _failed(program: Any, pdig: str, hfp: str,
-            records: list[dict[str, Any]], reason: str) -> dict[str, Any]:
+            records: list[dict[str, Any]], reason: str, *,
+            branches: list[dict[str, Any]] | None = None) -> dict[str, Any]:
     receipt: dict[str, Any] = {
-        "format": "organforge-pipeline-receipt-v1",
+        "format": (
+            PIPELINE_RECEIPT_V2 if branches is not None else PIPELINE_RECEIPT_V1
+        ),
         "capability_id": getattr(program, "program_id", "capability"),
         "program_digest": pdig,
         "host_fingerprint": hfp,
@@ -125,19 +352,68 @@ def _failed(program: Any, pdig: str, hfp: str,
         "certified": False,
         "reason": reason,
     }
+    if branches is not None:
+        receipt["branches"] = branches
     receipt["receipt_sha256"] = sha256_canonical(
         {k: v for k, v in receipt.items() if k != "receipt_sha256"}
     )
     return receipt
 
 
+def _verify_branch_decision(
+    decision: Any, steps: list[dict[str, Any]], seen_nodes: set[str]
+) -> dict[str, bool]:
+    if not isinstance(decision, dict):
+        return {"decision_is_dict": False}
+    checks: dict[str, bool] = {"decision_is_dict": True}
+    node = decision.get("node")
+    parent = decision.get("parent")
+    on = decision.get("on")
+    value = decision.get("value")
+    after = decision.get("after_step")
+    rule = decision.get("rule")
+    matched = decision.get("matched")
+    checks["node_valid"] = _valid_ident(node)
+    checks["node_unique"] = bool(_valid_ident(node) and node not in seen_nodes)
+    checks["parent_link"] = bool(
+        parent is None
+        or (_valid_ident(parent) and parent in seen_nodes)
+    )
+    checks["value_type"] = isinstance(value, str)
+    checks["after_step"] = (
+        isinstance(after, int) and not isinstance(after, bool)
+        and -1 <= after < len(steps)
+    )
+    if on == "prev":
+        checks["on_prev_or_field"] = True
+        checks["prev_link"] = bool(
+            checks["after_step"] and after >= 0
+            and value == str(steps[after].get("answer", ""))
+        )
+    else:
+        checks["on_prev_or_field"] = _valid_ident(on)
+    if matched == "default":
+        checks["matched_index"] = True
+        checks["rule_matches_value"] = rule == {"default": True}
+    else:
+        checks["matched_index"] = bool(
+            isinstance(matched, int) and not isinstance(matched, bool)
+            and 0 <= matched < _PIPELINE_MAX_CASES
+        )
+        checks["rule_matches_value"] = _branch_rule_matches(
+            rule, value if isinstance(value, str) else ""
+        )
+    return checks
+
+
 def verify_pipeline_receipt(receipt: dict[str, Any]) -> dict[str, Any]:
-    """Replay every certified step and re-check all chained hashes."""
+    """Replay every certified step and re-check all chained hashes/branches."""
     expected_sha = receipt.get("receipt_sha256")
     payload = {k: v for k, v in receipt.items() if k != "receipt_sha256"}
     if expected_sha != sha256_canonical(payload):
         return {"verified": False, "reason": "receipt_sha256_mismatch", "checks": {}}
-    if receipt.get("format") != "organforge-pipeline-receipt-v1" or not receipt.get("certified"):
+    fmt = receipt.get("format")
+    if fmt not in {PIPELINE_RECEIPT_V1, PIPELINE_RECEIPT_V2} or not receipt.get("certified"):
         return {"verified": False, "reason": "invalid_pipeline_receipt", "checks": {}}
     steps = receipt.get("steps") or []
     if not steps:
@@ -164,6 +440,33 @@ def verify_pipeline_receipt(receipt: dict[str, Any]) -> dict[str, Any]:
             str(step.get("answer", "")) == str(cert.get("answer", ""))
         )
         prev = str(step.get("answer", ""))
+    if fmt == PIPELINE_RECEIPT_V2 or "chained_derivation" in receipt:
+        checks["chained_derivation"] = (
+            receipt.get("chained_derivation")
+            == "\n---\n".join(str(s.get("derivation", "")) for s in steps)
+        )
+        checks["final_answer"] = (
+            str(receipt.get("answer", "")) == str(steps[-1].get("answer", ""))
+        )
+    if fmt == PIPELINE_RECEIPT_V2:
+        branches = receipt.get("branches")
+        if not isinstance(branches, list) or not branches:
+            return {"verified": False, "reason": "missing_or_invalid_branch_log",
+                    "checks": checks}
+        last_after = -1
+        seen_nodes: set[str] = set()
+        for j, decision in enumerate(branches):
+            dchecks = _verify_branch_decision(decision, steps, seen_nodes)
+            for key, value in dchecks.items():
+                checks[f"branch_{j}_{key}"] = value
+            if isinstance(decision, dict) and _valid_ident(decision.get("node")):
+                seen_nodes.add(str(decision["node"]))
+            if isinstance(decision, dict) and isinstance(decision.get("after_step"), int):
+                after = decision["after_step"]
+                checks[f"branch_{j}_order"] = after >= last_after
+                last_after = max(last_after, after)
+            else:
+                checks[f"branch_{j}_order"] = False
     checks["program_digest"] = receipt.get("program_digest") == payload.get("program_digest")
     return {"verified": all(checks.values()),
             "reason": "pipeline_receipt_verified" if all(checks.values()) else "pipeline_tampered",
@@ -217,6 +520,134 @@ def render_pipeline_steps(chain_id: str, fields: dict[str, Any], *,
     ]
 
 
+class _BranchFailure(Exception):
+    def __init__(self, reason: str):
+        super().__init__(reason)
+        self.reason = reason
+
+
+def _render_authorized_nodes(
+    nodes: list[dict[str, Any]], fields: dict[str, Any], core_refs: set[str]
+) -> tuple[list[dict[str, Any]], str | None]:
+    rendered: list[dict[str, Any]] = []
+    for node in nodes:
+        if "branch" in node:
+            branch = copy.deepcopy(node["branch"])
+            for case in branch.get("cases", []):
+                steps, error = _render_authorized_nodes(
+                    case.get("steps", []), fields, core_refs
+                )
+                if error is not None:
+                    return [], error
+                case["steps"] = steps
+            if "default" in branch:
+                steps, error = _render_authorized_nodes(
+                    branch["default"], fields, core_refs
+                )
+                if error is not None:
+                    return [], error
+                branch["default"] = steps
+            rendered.append({"branch": branch})
+            continue
+        core_id = str(node.get("core", ""))
+        if core_id not in core_refs or core_id not in CORE_SPECS:
+            return [], f"pipeline_core_unauthorized:{core_id}"
+        try:
+            prompt = render_pipeline_template(str(node["prompt"]), fields)
+        except KeyError as exc:
+            return [], f"pipeline_missing_field:{exc.args[0]}"
+        rendered.append({"core": core_id, "prompt": prompt})
+    return rendered, None
+
+
+def _execute_branch_nodes(
+    *, program: Any, pdig: str, hfp: str,
+    nodes: list[dict[str, Any]], fields: dict[str, Any],
+) -> dict[str, Any]:
+    records: list[dict[str, Any]] = []
+    decisions: list[dict[str, Any]] = []
+    prev: str | None = None
+    branch_stack: list[str] = []
+
+    def run(current_nodes: list[dict[str, Any]]) -> None:
+        nonlocal prev
+        for node in current_nodes:
+            if "branch" in node:
+                branch = node["branch"]
+                on = branch["on"]
+                if on == "prev":
+                    if prev is None:
+                        raise _BranchFailure(f"branch_no_prev:{branch['id']}")
+                    value = prev
+                else:
+                    if on not in fields:
+                        raise _BranchFailure(f"branch_missing_field:{on}")
+                    value = str(fields[on])
+                matched: int | str | None = None
+                chosen: list[dict[str, Any]] = []
+                rule: dict[str, Any] = {}
+                for index, case in enumerate(branch["cases"]):
+                    candidate_rule = {
+                        key: copy.deepcopy(val)
+                        for key, val in case.items() if key != "steps"
+                    }
+                    if _branch_rule_matches(candidate_rule, value):
+                        matched = index
+                        rule = candidate_rule
+                        chosen = case["steps"]
+                        break
+                if matched is None:
+                    if "default" in branch:
+                        matched = "default"
+                        rule = {"default": True}
+                        chosen = branch["default"]
+                    else:
+                        raise _BranchFailure(f"branch_no_match:{branch['id']}")
+                decisions.append({
+                    "node": branch["id"],
+                    "parent": branch_stack[-1] if branch_stack else None,
+                    "on": on,
+                    "value": value,
+                    "matched": matched,
+                    "rule": rule,
+                    "after_step": len(records) - 1,
+                })
+                branch_stack.append(branch["id"])
+                try:
+                    run(chosen)
+                finally:
+                    branch_stack.pop()
+            else:
+                record, reason = _execute_step(node, prev, len(records))
+                if reason is not None:
+                    raise _BranchFailure(reason)
+                records.append(record)
+                prev = str(record["answer"])
+
+    try:
+        run(nodes)
+    except _BranchFailure as exc:
+        return _failed(
+            program, pdig, hfp, records, exc.reason, branches=decisions
+        )
+    receipt: dict[str, Any] = {
+        "format": PIPELINE_RECEIPT_V2,
+        "capability_id": getattr(program, "program_id", "capability"),
+        "program_digest": pdig,
+        "host_fingerprint": hfp,
+        "steps": records,
+        "branches": decisions,
+        "chained_derivation": "\n---\n".join(r["derivation"] for r in records),
+        "answer": prev,
+        "certified": True,
+        "reason": "all_steps_certified",
+    }
+    receipt["receipt_sha256"] = sha256_canonical(
+        {k: v for k, v in receipt.items() if k != "receipt_sha256"}
+    )
+    return receipt
+
+
 def execute_authorized_pipeline(
     *,
     program: Any,
@@ -224,7 +655,7 @@ def execute_authorized_pipeline(
     prompt: str,
     host_fingerprint: str | None = None,
 ) -> dict[str, Any]:
-    """Select and execute only a manifest-authorized two-step pipeline."""
+    """Select and execute only a manifest-authorized linear or branching pipeline."""
     pdig = program.program_digest() if hasattr(program, "program_digest") else ""
     hfp = host_fingerprint or (
         next(iter(program.host_fingerprints.values()), "")
@@ -248,22 +679,23 @@ def execute_authorized_pipeline(
         return _failed(program, pdig, hfp, [], "invalid_pipeline_prompt")
     if declared != chain_id:
         return _failed(program, pdig, hfp, [], f"pipeline_chain_mismatch:{declared}")
-    core_refs = set(getattr(program, "core_refs", []) or [])
-    steps: list[dict[str, str]] = []
-    for step in spec.get("steps", []):
-        core_id = str(step.get("core", ""))
-        if core_id not in core_refs or core_id not in CORE_SPECS:
-            return _failed(program, pdig, hfp, [],
-                           f"pipeline_core_unauthorized:{core_id}")
-        try:
-            rendered = render_pipeline_template(str(step["prompt"]), fields)
-        except KeyError as exc:
-            return _failed(program, pdig, hfp, [],
-                           f"pipeline_missing_field:{exc.args[0]}")
-        steps.append({"core": core_id, "prompt": rendered})
-    if not steps:
+    core_refs = list(getattr(program, "core_refs", []) or [])
+    validation = validate_pipeline_spec(spec, core_refs)
+    if not validation["valid"]:
+        return _failed(program, pdig, hfp, [], "pipeline_spec_invalid")
+    rendered, render_error = _render_authorized_nodes(
+        spec.get("steps", []), fields, set(core_refs)
+    )
+    if render_error is not None:
+        return _failed(program, pdig, hfp, [], render_error)
+    if not rendered:
         return _failed(program, pdig, hfp, [], "pipeline_has_no_steps")
-    return execute_pipeline(program=program, steps=steps, host_fingerprint=hfp)
+    if pipeline_has_branches(rendered):
+        return _execute_branch_nodes(
+            program=program, pdig=pdig, hfp=hfp,
+            nodes=rendered, fields=fields,
+        )
+    return execute_pipeline(program=program, steps=rendered, host_fingerprint=hfp)
 
 
 def execute_pipelines_batch(
@@ -295,8 +727,10 @@ def execute_pipelines_batch(
 
 
 __all__ = [
-    "DEFAULT_AUTHORIZED_PIPELINES", "authorized_pipelines",
+    "BRANCHING_PIPELINE_EXAMPLES", "DEFAULT_AUTHORIZED_PIPELINES",
+    "PIPELINE_RECEIPT_V1", "PIPELINE_RECEIPT_V2", "authorized_pipelines",
     "execute_authorized_pipeline", "execute_pipeline", "execute_pipelines_batch",
-    "parse_pipeline_prompt", "pipeline_prompt", "render_pipeline_steps",
-    "render_pipeline_template", "verify_pipeline_receipt",
+    "parse_pipeline_prompt", "pipeline_has_branches", "pipeline_prompt",
+    "render_pipeline_steps", "render_pipeline_template",
+    "validate_pipeline_spec", "verify_pipeline_receipt",
 ]

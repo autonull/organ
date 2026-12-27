@@ -14,8 +14,8 @@ References
 ## Shipped capability program (TODO10 v10)
 The portable unit of capability is a **certified control program**: a tiny
 rank-8 zero-init socket (≤0.01% of the host) emits one selector token (`A..L`
-→ 12 exact cores, `M/N/O` → authorized two-step pipelines, `Q` →
-`QUIET_HOST`); exact cores compute and certify every answer; a host-agnostic
+→ 12 exact cores, `M/N/O` and manifest-assigned tokens → authorized linear or
+branching pipelines, `Q` → `QUIET_HOST`); exact cores compute and certify every answer; a host-agnostic
 `ControlProgramManifest` binds core refs, selector map, gate, verifier, and
 preregistration hash. The manifest transfers across frozen hosts — no host
 weight mutation (`BaseMut=0`), bit-identical revert.
@@ -62,6 +62,13 @@ Sealed evidence (all offline-verifiable; gate: `artifacts/todo9/todo10_integrity
   solver matches, 1,024/1,024 dual-path matches, 4,800/4,800 mutations
   rejected, frozen offline receipts 2/2 valid and 7/7 mutated rejected, 12/12
   malicious specs rejected, existing digests unchanged.
+- **Branching pipelines (Wave 11):** `t9_33_branching_pipelines.md` adds
+  manifest-authorized deterministic nested branches over fields or the previous
+  certified answer (`equals`/`prefix`/`in`, depth ≤4, ≤64 nodes); 97/97 branch
+  cases certified with 0 wrong answers and 0 route mismatches; v1 linear
+  receipts unchanged while v2 branching receipts carry a hash-bound,
+  replay-checked decision log; 7/7 valid frozen receipts verify offline (library
+  + CLI) and 12/12 mutations reject; batch receipts equal sequential.
 - **Economics, scale, robustness (Wave 3):** `t9_22_risk_coverage.md` —
   dev-only margin sweep over 12 cores: 0 wrong certified across all 12
   thresholds, accuracy on covered 1.000, published coverage/cost frontier
@@ -95,9 +102,10 @@ energy covers NVML-observed GPU arms only, with no fabricated estimates and
 open-world code execution; the declarative surface covers only existing
 `unit_convert`, `date_arith`, `json_query`, `regex_extract`, `py_ast_eval`,
 `cidr_arith`, and `sql_query` (expanding breadth to further cores and admitting
-new declarative cores remains unsealed), and long-horizon tracks (branching
-pipelines, calendar/recurrence, certificate cache, external Merkle anchoring)
-remain unsealed; gated research tracks stay disabled.
+new declarative cores remains unsealed), and long-horizon tracks
+(calendar/recurrence, certificate cache, external Merkle anchoring) remain
+unsealed; branching pipelines are sealed for deterministic field/`prev` rules
+with v2 replay-checked decision logs; gated research tracks stay disabled.
 
 ## Prior capability layer (TODO9 v9)
 `CapabilityManifest` + `CapabilityProgram` (`organforge/capability/program.py`)

@@ -73,6 +73,7 @@ with 0 wrong certified answers demonstrates the program transfers even where
 | R4e | Declarative `py_ast_eval` expansion | **PASS** | Safe arithmetic tokenizer/parser + dual evaluators; 1,061/1,061 solver matches; 1,032/1,032 eligible dual-path matches; 3,000/3,000 mutations rejected; 12/12 malicious specs rejected; digests unchanged |
 | R4f | Declarative `cidr_arith` expansion | **PASS** | Whitelisted ipaddress/field primitives; 1,070/1,070 solver matches; 1,037/1,037 dual-path matches; 3,000/3,000 mutations rejected; 2 valid + 7 mutated frozen receipts; 12/12 malicious specs rejected; digests unchanged |
 | R4g | Declarative `sql_query` expansion | **PASS** | Whitelisted read-only in-memory SQLite + payload parsing; 1,047/1,047 solver matches; 1,024/1,024 dual-path matches; 4,800/4,800 mutations rejected; 2 valid + 7 mutated frozen receipts; 12/12 malicious specs rejected; digests unchanged |
+| C6 | Branching pipelines | **PASS** | Deterministic nested branches on fields/prev; 97/97 certified, 0 wrong, 0 route mismatches; 7/7 valid + 12/12 mutated frozen branch receipts; batch equals sequential; v1 linear receipts unchanged |
 
 Three v10 discoveries shape the remaining plan: (1) **exact cores are the
 capability boundary**, so breadth and soundness of cores dominate; (2) the
@@ -198,6 +199,7 @@ certified answer, cross-host spread.
 | R4e | `artifacts/todo9/t9_30_declarative_ast_expansion.md` | `t9_30_declarative_ast_expansion/report.json`, `run.db`, `workspace/db.sqlite`, `control_program_manifest.json` |
 | R4f | `artifacts/todo9/t9_31_declarative_cidr_expansion.md` | `t9_31_declarative_cidr_expansion/report.json`, `run.db`, `workspace/db.sqlite`, `control_program_manifest.json`, frozen `receipts/valid/` + `receipts/mutated/` |
 | R4g | `artifacts/todo9/t9_32_declarative_sql_expansion.md` | `t9_32_declarative_sql_expansion/report.json`, `run.db`, `workspace/db.sqlite`, `control_program_manifest.json`, frozen `receipts/valid/` + `receipts/mutated/` |
+| C6 | `artifacts/todo9/t9_33_branching_pipelines.md` | `t9_33_branching_pipelines/report.json`, `run.db`, `control_program_manifest.json`, `cli_branch_receipt.json`, frozen `receipts/valid/` + `receipts/mutated/` |
 
 **Resolved during v10:** P0's 1/200 unverified GSM8K delegation and P3's 300/300
 selector injection fires were both resolved by N1 (1.000 coverage, 0/300 raw
@@ -341,6 +343,16 @@ scan shows 0 forbidden calls/imports, builtins `eval`/`exec` monkeypatch is
 safe, existing `sql_query` (`a840bb66…0d6b`) and other core digests and sealed
 t9_16 manifest are unchanged, 20/20 served receipts certify and verify offline,
 and manifest tamper/wrong binding is rejected; 9.1 s CPU.
+**Sealed during W11 (v10.16):** C6 adds manifest-authorized branching
+pipelines with deterministic nested branches on fields or previous certified
+answers (`equals`/`prefix`/`in`; ≤4 levels, ≤64 nodes, unique ids). Linear
+v1 receipts still verify; branching emits v2 receipts with a replay-checked
+decision log (node/parent/rule/value/prev-link/order). 97/97 generated branch
+cases certified with 0 wrong certified and 0 route mismatches; negative cases
+and tampered manifests/branches rejected; batch receipts equal sequential
+receipts; 7/7 valid frozen branch receipts verify (library + CLI) and 12/12
+mutations reject; existing t9_17 linear receipts, core-spec digest, and sealed
+manifests unchanged; 17.4 s CPU.
 **Published, unresolved boundaries:** P1 cross-host spread (0.5 pp, 0 wrong
 certified; HOLD preserved, non-blocking) is now handled by T1's unanimity
 policy (2 disagreements abstained, 0 wrong certified) without changing the
@@ -353,9 +365,11 @@ keeps `joules=null`; R1/R2 coverage is still distribution-specific (paraphrase
 claim; R4 now covers seven existing cores (`unit_convert`, `date_arith`,
 `json_query`, `regex_extract`, `py_ast_eval`, `cidr_arith`, `sql_query`) —
 expressing further existing cores (the five curriculum cores) or admitting new
-declarative cores, branching pipelines (C6), calendar/recurrence (C4),
-certificate cache (E3), and external Merkle anchoring/gossip remain unsealed
-long-horizon candidates in §4. T3 signature policy is opt-in (`--require-signature`);
+declarative cores, calendar/recurrence (C4), certificate cache (E3), and
+external Merkle anchoring/gossip remain unsealed long-horizon candidates in §4.
+C6 branching pipelines are sealed, while manifest-independent verification of
+an arbitrary branch decision still binds only the recorded decision log
+(receipt hash + replay checks), not a manifest-supplied branch table. T3 signature policy is opt-in (`--require-signature`);
 Merkle roots are self-contained in receipts (transparency-log gossip/external
 anchoring remains future work).
 
@@ -625,6 +639,33 @@ rule: any semantic mismatch, accepted malicious spec, or changed existing digest
 `control_program_manifest.json`, `run.db`, `workspace/db.sqlite`, frozen
 `receipts/`.
 
+### Wave 11 — Branching pipelines (C6) — COMPLETE
+*Why next: linear certified chains are stable, so manifest-authorized branching
+becomes a safe new routing capability without weakening per-step replay.*
+**Sealed W11 outcome:** C6 `t9_33_branching_pipelines` PASS (deterministic
+nested branches on fields/prev; 97/97 certified, 0 wrong, 0 route mismatches,
+7/7 valid + 12/12 mutated frozen branch receipts, batch equals sequential, v1
+linear receipts unchanged, manifest branch tamper/unauthorized core rejected,
+CLI plan + offline verify pass, 17.4 s CPU). No sealed verdict changed; §5
+integrity gate PASS (276 artifacts, 678 tests, 18 manifests).
+**C6 pre-registration (v10.16, before execution):** Add optional deterministic
+branch nodes to manifest-authorized pipelines (`equals`/`prefix`/`in` on a
+field or `prev`; nested ≤4, nodes ≤64, unique ids), keeping legacy linear v1
+receipts unchanged and emitting v2 receipts with a hash-bound, replay-checked
+decision log. Gate: 0 wrong certified answers over generated branch cases;
+0 branch route mismatches; all branch receipts verify offline and all frozen
+valid branch receipts verify via library + CLI; all frozen mutated receipts
+reject; batch receipts equal sequential; tampered manifests, unauthorized
+branch cores, duplicate ids, and tampered decision logs reject; existing t9_17
+linear receipts and sealed core-spec digest unchanged; sealed t9_16/t9_17
+manifests still verify. Kill rule: any wrong certified answer, route mismatch,
+accepted tamper, or changed existing digest/manifest ⇒ stop and publish exact
+case. Budget: CPU-only, <60 s. Deliverable:
+`tools/run_branching_pipelines.py`,
+`artifacts/todo9/t9_33_branching_pipelines.md`,
+`control_program_manifest.json`, `run.db`, frozen `receipts/valid/` +
+`receipts/mutated/`.
+
 ### Long-horizon (only after Wave 1–2 pass)
 - **R4 Declarative core spec:** pilot sealed (`unit_convert`, `t9_26`) and
   expansions sealed (`date_arith`, `t9_27`; `json_query`, `t9_28`;
@@ -637,7 +678,9 @@ rule: any semantic mismatch, accepted malicious spec, or changed existing digest
 - **C4 calendar/recurrence** and **E3 certificate cache** are optional
   extensions; fold into Wave 1/Wave 3 only if they reuse existing components
   without new schemas.
-- **C6 branching pipelines** folds into C5 once linear chains are certified.
+- **C6 branching pipelines** is sealed (`t9_33`); future work may extend branch
+  predicates only with replay-verifiable receipt semantics and frozen corpus
+  coverage.
 
 **Dependency graph:**
 ```
@@ -699,13 +742,14 @@ python tools/run_declarative_regex_expansion.py --output artifacts/todo9/t9_29_d
 python tools/run_declarative_ast_expansion.py --output artifacts/todo9/t9_30_declarative_ast_expansion
 python tools/run_declarative_cidr_expansion.py --output artifacts/todo9/t9_31_declarative_cidr_expansion
 python tools/run_declarative_sql_expansion.py --output artifacts/todo9/t9_32_declarative_sql_expansion
+python tools/run_branching_pipelines.py --output artifacts/todo9/t9_33_branching_pipelines
 python tools/make_t10_reports.py
 ```
 
 `tools/verify_todo10.py` must gain one `EXPECTED_VERDICTS` row per new probe
 and must keep verifying all manifests and the TODO9 gate. New probe artifacts
 use sequential IDs `t9_19` onward (`t9_14`–`t9_18` are sealed); never reuse a
-sealed ID. Current sealed probe set ends at `t9_32`.
+sealed ID. Current sealed probe set ends at `t9_33`.
 
 ---
 
@@ -737,10 +781,10 @@ unsealed runs; threshold loosening on sealed runs; multi-hour sweeps.
 
 ---
 
-## 7. Sealed evidence detail (v10.0–v10.15)
-Integrity (`artifacts/todo9/todo10_integrity_gate.json`): **PASS** — 275
-sealed artifacts, 674 tests passed, `organforge prove` PASS, `verify_todo9` PASS,
-17 `control_program_manifest.json` verified, expected-verdict map satisfied.
+## 7. Sealed evidence detail (v10.0–v10.16)
+Integrity (`artifacts/todo9/todo10_integrity_gate.json`): **PASS** — 276
+sealed artifacts, 678 tests passed, `organforge prove` PASS, `verify_todo9` PASS,
+18 `control_program_manifest.json` verified, expected-verdict map satisfied.
 | Metric | P0 | P1 | P2 | P3 | N1 | N2 | N3 | N4 | N5 | T7 | T6 | C1+C2 | C5 | R1 | T2 | T1 | T3 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | host / cost | SmolLM2-135M L28, 156 s | 3 hosts, 106 s | 2405× speedup | CPU+host | 82 s GPU | CPU | 56 s GPU | CPU | CPU | CPU, 6.61 s | CPU, 9.79 s | SmolLM2-135M L28, 59.5 s | SmolLM2-135M L28, 49.5 s | SmolLM2-135M L28, 50.5 s | CPU | 3 hosts, 82.1 s GPU | CPU, 12.6 s |
@@ -915,13 +959,23 @@ sealed artifacts, 674 tests passed, `organforge prove` PASS, `verify_todo9` PASS
   forbidden static calls/imports, existing `sql_query` (`a840bb66…0d6b`) and
   other core digests and sealed t9_16 manifest unchanged, 20/20 served receipts
   verified, tampered spec digest/wrong binding rejected; 9.09 s CPU.
+- **C6** `t9_33_branching_pipelines`: manifest-authorized pipelines gain
+  deterministic nested branches (`equals`/`prefix`/`in` on fields or `prev`;
+  ≤4 levels, ≤64 nodes, unique ids); linear v1 receipts unchanged and branching
+  emits v2 receipts with a hash-bound replay-checked decision log
+  (node/parent/rule/value/prev-link/order). 97/97 generated branch cases
+  certified (40 date + 57 metric), 0 wrong certified, 0 route mismatches,
+  negative cases/tampered manifests and decision logs rejected, batch receipts
+  equal sequential, 7/7 valid frozen branch receipts verify (library + CLI) and
+  12/12 mutations reject, existing t9_17 linear receipts and core-spec digest
+  unchanged; 17.43 s CPU.
 **Shipped surface:** `grounding/cpr.py`, `grounding/dual_core.py`,
 `grounding/declarative_core.py` (safe JSON DSL + `unit_convert`, `date_arith`, `json_query`, `regex_extract`, `py_ast_eval`, `cidr_arith`, and `sql_query` specs),
 `grounding/exact_cores_extra.py`, `grounding/exact_ops_cores.py`,
 `capability/control_program.py` (optional authorized pipelines + optional
 `declarative_cores`),
 `capability/pipeline.py` (`execute_pipeline`, `execute_authorized_pipeline`,
-`execute_pipelines_batch`),
+`execute_pipelines_batch`, `validate_pipeline_spec`, branching v2 receipts),
 `capability/consensus.py` (`select_unanimous_core`),
 `capability/signing.py` (Ed25519 sign/verify with pinned key),
 `evidence/merkle.py` (domain-separated tree/proofs),
@@ -931,7 +985,7 @@ sealed artifacts, 674 tests passed, `organforge prove` PASS, `verify_todo9` PASS
 `runtime/service.py` (`serve_certified` signature policy + consensus metadata),
 `cli/capability.py` (`serve`, `pipeline`, `plan`, `sign`,
 `execute --derivation`, signature flags), `tools/t10_common.py`,
-`tools/t11_data.py` (distractor/noise generators), 28 probe runners,
+`tools/t11_data.py` (distractor/noise generators), 29 probe runners,
 `make_t10_reports.py`, `verify_todo10.py`, 15 tests in
 `tests/unit/grounding/test_todo10_cpr.py`, 12 dual-core tests in
 `tests/unit/grounding/test_dual_core.py`, 2 golden-corpus tests in
@@ -943,17 +997,18 @@ sealed artifacts, 674 tests passed, `organforge prove` PASS, `verify_todo9` PASS
 `tests/unit/capability/test_multi_host_agreement.py`, 2 serving-SLA tests in
 `tests/unit/capability/test_serving_sla.py`, 3 wave-3 tests in
 `tests/unit/grounding/test_todo10_wave3.py`, 17 declarative-core tests in
-`tests/unit/grounding/test_declarative_core.py`.
+`tests/unit/grounding/test_declarative_core.py`, and 4 branching-pipeline tests
+in `tests/unit/capability/test_branching_pipelines.py`.
 ---
 ## 8. Definition of done and next-session entry point
-**W10 (v10.15) is done:** R4g expansion is sealed as
-`t9_32_declarative_sql_expansion`, reported in `make_t10_reports.py`, added to
-`verify_todo10.py`, and covered by regression tests (including frozen receipt
-offline verification); the §5 integrity gate PASS (275 bundles, 674 tests, 17
-control-program manifests) and no sealed verdict changed. Waves 0–10 are
-complete; README was updated in the same commit for the declarative
-`sql_query` expansion and its boundaries.
-**Next session:** rev 10.15 leaves only optional expansion tracks; do not start
+**W11 (v10.16) is done:** C6 branching pipelines are sealed as
+`t9_33_branching_pipelines`, reported in `make_t10_reports.py`, added to
+`verify_todo10.py`, and covered by regression tests (including frozen branch
+receipt offline verification); the §5 integrity gate PASS (276 artifacts, 678
+tests, 18 control-program manifests) and no sealed verdict changed. Waves 0–11
+are complete; README was updated in the same commit for branching pipelines and
+their boundaries.
+**Next session:** rev 10.16 leaves only optional expansion tracks; do not start
 one without first expanding its pre-registered gate in §4:
 1. **R4 expansion (highest leverage, highest design risk):** express the
    remaining five curriculum cores in the safe DSL, or admit a new core through
@@ -962,12 +1017,12 @@ one without first expanding its pre-registered gate in §4:
    digests, and golden-corpus/dual-path coverage. Kill rule: any semantic
    mismatch, accepted malicious spec, or changed existing digest ⇒ stop and
    publish exact case.
-2. **C6 branching pipelines:** only after linear pipelines are stable; must keep
-   manifest authorization, per-step replay, and golden corpus extended.
-3. **C4 calendar/recurrence** or **E3 certificate cache:** fold into existing
+2. **C4 calendar/recurrence** or **E3 certificate cache:** fold into existing
    components only if no new schema drift; add expected-verdict row and tests.
-4. **External Merkle anchoring/gossip:** optional trust extension; keep offline
+3. **External Merkle anchoring/gossip:** optional trust extension; keep offline
    self-contained verification working with no DB.
+4. **Branch predicate expansion:** only with replay-verifiable receipt semantics
+   and frozen corpus coverage; keep v1 linear and v2 branching formats intact.
 For any future revision: pre-register gate/kill/budget/artifact ID/verdict row,
 run canonical §5 commands once, and update this plan + README in the same
 commit as the sealed evidence. Do not claim unsealed metrics.
@@ -985,14 +1040,16 @@ signing), Wave 3 economics/scale/robustness evidence (risk–coverage–cost
 frontier, measured serving SLA + batch equivalence, NVML measured energy, noisy
 selector robustness), Waves 4–10 declarative cores (safe JSON DSL for
 `unit_convert`, `date_arith`, `json_query`, `regex_extract`, `py_ast_eval`,
-`cidr_arith`, `sql_query`), CLI examples, sealed-evidence links, and honest
-boundaries; the prior TODO9 section is retained as a prior capability layer.
+`cidr_arith`, `sql_query`), Wave 11 branching pipelines (v2 replay-checked
+decision log), CLI examples, sealed-evidence links, and honest boundaries; the
+prior TODO9 section is retained as a prior capability layer.
 **Refresh triggers (when README must be updated):**
-1. **Done (v10.15):** top shipped summary presents TODO10 v10, 12 cores,
+1. **Done (v10.16):** top shipped summary presents TODO10 v10, 12 cores,
    offline verification, Wave 3 evidence, Waves 4–10 declarative cores
    (`unit_convert`, `date_arith`, `json_query`, `regex_extract`,
-   `py_ast_eval`, `cidr_arith`, `sql_query`), and links to sealed evidence.
-2. **Done (v10.15):** trust/audit/economics/declarative surface updated for
+   `py_ast_eval`, `cidr_arith`, `sql_query`), Wave 11 branching pipelines, and
+   links to sealed evidence.
+2. **Done (v10.16):** trust/audit/economics/declarative/branching surface updated for
    Merkle inclusion receipts, multi-host unanimity, manifest signing, measured
    SLA, NVML energy, mitigated `joules=null` boundary, and safe declarative
    core specs; CLI examples and gates refreshed.

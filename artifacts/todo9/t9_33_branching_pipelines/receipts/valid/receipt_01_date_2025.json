@@ -1,0 +1,50 @@
+{
+  "answer": "2025-12-17",
+  "branches": [
+    {
+      "after_step": 0,
+      "matched": 1,
+      "node": "year_route",
+      "on": "prev",
+      "parent": null,
+      "rule": {
+        "prefix": "2025-"
+      },
+      "value": "2025-12-20"
+    }
+  ],
+  "capability_id": "organforge-cpr-v10-branching-pipelines",
+  "certified": true,
+  "chained_derivation": "pattern: iso_date\nmatches: 2025-12-20\nanswer: 2025-12-20\n---\nstart: 2025-12-20\nop: sub_days\nvalue: 3\nresult: 2025-12-17\nanswer: 2025-12-17",
+  "format": "organforge-pipeline-receipt-v2",
+  "host_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "program_digest": "024dc94079db1216392a136b5279646475787181fe647cfa66faec6463244056",
+  "reason": "all_steps_certified",
+  "receipt_sha256": "1a683bc0061ac7c79588e1079dc5f8cd37c8aba7bb639a5497a9789b0d372566",
+  "steps": [
+    {
+      "answer": "2025-12-20",
+      "certified": true,
+      "core": "regex_extract",
+      "core_spec_sha256": "e409e93dfb4917f1f0ebf7aa55e0ba14e7a77ee196af51f22a7a2c54e607d708",
+      "derivation": "pattern: iso_date\nmatches: 2025-12-20\nanswer: 2025-12-20",
+      "derivation_sha256": "d81102a04468817906dbb1708bb6184df4082039cdb15c49ab0a203f3f2a075f",
+      "expected": "2025-12-20",
+      "index": 0,
+      "prompt": "regex_extract pattern=iso_date text=meeting on 2025-12-20 at noon",
+      "selector": "J"
+    },
+    {
+      "answer": "2025-12-17",
+      "certified": true,
+      "core": "date_arith",
+      "core_spec_sha256": "03e4ef343c408a6fc6c2156e27e602af8e51f10e88907158157bce7a23e3a9d4",
+      "derivation": "start: 2025-12-20\nop: sub_days\nvalue: 3\nresult: 2025-12-17\nanswer: 2025-12-17",
+      "derivation_sha256": "8d801a7d8ed530911c4ba3ea1cfc4b3d9ea1d90ebb31390de393e839d36c9dfc",
+      "expected": "2025-12-17",
+      "index": 1,
+      "prompt": "date_arith start=2025-12-20 op=sub_days value=3",
+      "selector": "G"
+    }
+  ]
+}

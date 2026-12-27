@@ -150,7 +150,9 @@ def verify_standalone_receipt(path: str | Path) -> dict[str, Any]:
     from organforge.grounding.cpr import sha256_canonical, verify_delegation_receipt
 
     raw = json.loads(Path(path).read_text(encoding="utf-8"))
-    if raw.get("format") == "organforge-pipeline-receipt-v1":
+    if raw.get("format") in {
+        "organforge-pipeline-receipt-v1", "organforge-pipeline-receipt-v2"
+    }:
         res = verify_pipeline_receipt(raw)
         if not res["verified"]:
             raise ReceiptError(f"pipeline receipt verification failed: {res['reason']} "

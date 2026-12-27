@@ -21,6 +21,7 @@ from organforge.grounding.cpr import (
 from organforge.grounding.declarative_core import (
     declarative_spec_digest, validate_declarative_spec,
 )
+from organforge.capability.pipeline import validate_pipeline_spec
 
 SCHEMA_VERSION = "v10.1"
 DEFAULT_GATE = {
@@ -160,8 +161,7 @@ class ControlProgramManifest:
         checks["selector_map"] = (self.selector_tokens == expected_map)
         checks["authorized_pipelines"] = all(
             bool(spec.get("token"))
-            and bool(spec.get("steps"))
-            and all(step.get("core") in self.core_refs for step in spec.get("steps", []))
+            and validate_pipeline_spec(spec, self.core_refs)["valid"]
             for spec in self.authorized_pipelines.values()
         )
         checks["core_specs"] = (self.verifier.get("core_specs_sha256") == core_specs_digest(self.core_refs))

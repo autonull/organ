@@ -1,0 +1,61 @@
+{
+  "answer": "5",
+  "branches": [
+    {
+      "after_step": 0,
+      "matched": 1,
+      "node": "metric_route",
+      "on": "mode",
+      "parent": null,
+      "rule": {
+        "equals": "nested"
+      },
+      "value": "nested"
+    },
+    {
+      "after_step": 0,
+      "matched": "default",
+      "node": "sign_route",
+      "on": "prev",
+      "parent": "metric_route",
+      "rule": {
+        "default": true
+      },
+      "value": "4"
+    }
+  ],
+  "capability_id": "organforge-cpr-v10-branching-pipelines",
+  "certified": true,
+  "chained_derivation": "path: payload.value\nvalue: 4\nanswer: 4\n---\nexpr: (4) + 1\nast_eval: 5\nexact_eval: 5\nanswer: 5",
+  "format": "organforge-pipeline-receipt-v2",
+  "host_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "program_digest": "024dc94079db1216392a136b5279646475787181fe647cfa66faec6463244056",
+  "reason": "all_steps_certified",
+  "receipt_sha256": "0a45c55ff824057b4509e8d28b88b9d1c402927c610fcbdb50ef971666030435",
+  "steps": [
+    {
+      "answer": "4",
+      "certified": true,
+      "core": "json_query",
+      "core_spec_sha256": "bc7c2d77ace477691c2ace4d3456e521f8e48a247397542dccc0cfc34af56d77",
+      "derivation": "path: payload.value\nvalue: 4\nanswer: 4",
+      "derivation_sha256": "48b82902efbedaabe7a260470eeced511c8f726d9c55d3166ed2d50bf55734a8",
+      "expected": "4",
+      "index": 0,
+      "prompt": "json_query path=payload.value\njson: {\"payload\": {\"value\": 4}}",
+      "selector": "H"
+    },
+    {
+      "answer": "5",
+      "certified": true,
+      "core": "py_ast_eval",
+      "core_spec_sha256": "3e2b793c7d996d359d096b9d63677512d31d0c705cd0c61ff5a9233fa3d85bb1",
+      "derivation": "expr: (4) + 1\nast_eval: 5\nexact_eval: 5\nanswer: 5",
+      "derivation_sha256": "1378195a1c5b9124922a6afb33ded35734bda795ca8cf32a0ed959a67183c663",
+      "expected": "5",
+      "index": 1,
+      "prompt": "py_ast_eval expr=(4) + 1",
+      "selector": "I"
+    }
+  ]
+}

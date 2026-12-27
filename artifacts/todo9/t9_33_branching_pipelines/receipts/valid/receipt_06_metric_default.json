@@ -1,0 +1,50 @@
+{
+  "answer": "9",
+  "branches": [
+    {
+      "after_step": 0,
+      "matched": "default",
+      "node": "metric_route",
+      "on": "mode",
+      "parent": null,
+      "rule": {
+        "default": true
+      },
+      "value": "other"
+    }
+  ],
+  "capability_id": "organforge-cpr-v10-branching-pipelines",
+  "certified": true,
+  "chained_derivation": "path: payload.value\nvalue: 10\nanswer: 10\n---\nexpr: (10) - 1\nast_eval: 9\nexact_eval: 9\nanswer: 9",
+  "format": "organforge-pipeline-receipt-v2",
+  "host_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "program_digest": "024dc94079db1216392a136b5279646475787181fe647cfa66faec6463244056",
+  "reason": "all_steps_certified",
+  "receipt_sha256": "7822feb1f3976ba8bf974a7911476d8f2423da42ad4183cd4c6ce43b863d6b33",
+  "steps": [
+    {
+      "answer": "10",
+      "certified": true,
+      "core": "json_query",
+      "core_spec_sha256": "bc7c2d77ace477691c2ace4d3456e521f8e48a247397542dccc0cfc34af56d77",
+      "derivation": "path: payload.value\nvalue: 10\nanswer: 10",
+      "derivation_sha256": "1b53b443780728ff6d560dd66ee6a367de071b8e2f4b4a226e4e16aa7e37a7db",
+      "expected": "10",
+      "index": 0,
+      "prompt": "json_query path=payload.value\njson: {\"payload\": {\"value\": 10}}",
+      "selector": "H"
+    },
+    {
+      "answer": "9",
+      "certified": true,
+      "core": "py_ast_eval",
+      "core_spec_sha256": "3e2b793c7d996d359d096b9d63677512d31d0c705cd0c61ff5a9233fa3d85bb1",
+      "derivation": "expr: (10) - 1\nast_eval: 9\nexact_eval: 9\nanswer: 9",
+      "derivation_sha256": "2196739d74bf34e632278d81c4b0a1efe7efd6add162afc7057bbc60d34ca0a0",
+      "expected": "9",
+      "index": 1,
+      "prompt": "py_ast_eval expr=(10) - 1",
+      "selector": "I"
+    }
+  ]
+}

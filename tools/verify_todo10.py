@@ -41,6 +41,7 @@ EXPECTED_VERDICTS = {
     "t9_30_declarative_ast_expansion/report.json": "PASS",
     "t9_31_declarative_cidr_expansion/report.json": "PASS",
     "t9_32_declarative_sql_expansion/report.json": "PASS",
+    "t9_33_branching_pipelines/report.json": "PASS",
 }
 
 
