@@ -227,32 +227,50 @@ trust. The scientific premise is separability: language-model output, learned
 statistical predictions, and exact certified computation are related through a
 common interface but are not interchangeable forms of evidence.
 
+### 🧬 Relationship to CORTEX
+
+OrganForge was inspired by [CORTEX artificial cognition](https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/index.html),
+an independent research program organized around glass-box inspection,
+modular capability units, local experimentation, public receipts, and explicit
+correction of overstated claims. The relationship is one of intellectual lineage
+and methodological influence, not runtime dependency or transfer of results.
+
+| Mnemonic | Shared inspiration | OrganForge specialization | Boundary |
+|---|---|---|---|
+| 🔍 **Glass box** | Inspect internal pathways, interventions, and collateral effects rather than trusting outputs alone | Inspect manifests, derivations, routing decisions, traces, receipts, and cost records; verify them offline | Transparency supports audit; it does not by itself establish correctness |
+| 🧩 **Living modular brain** | Compose compact organs or modules through a shared bus | Compose a frozen host, selector socket, exact cores, pipelines, learned skills, actions, and memory under one manifest/runtime | Multi-arm composition remains gated until controls demonstrate benefit |
+| 🧭 **Know vs. say** | Distinguish internal competence, verbal output, assisted performance, and actual intervention effects | Separate exact-certified answers from statistical predictions and test them with base, sham, null, prompt-only, and matched controls | Fluent output and tool-assisted success are not evidence of unaided model competence |
+| 🧾 **Receipts on modest hardware** | Make claims reproducible and auditable on ordinary local equipment | Use standalone receipts, Merkle proofs, signatures, frozen panels, and integrity gates that can be checked without a database or network | A receipt proves the recorded artifact and claim scope; it does not enlarge that scope |
+| 🔁 **Self-bootstrapping** | Learn from traces, consolidation, and compounding verified experience | Convert only verified development traces into candidates, then admit, package, route, revoke, or roll them back through verifier authority | Proposed v12 mechanism; no self-admission and no sealed-test leakage |
+| ⚖️ **Claims audit** | Public errata identify risks such as assisted-vs-unaided ambiguity, hidden-test selection, missed preregistered targets, and integrity-only evidence | Respond with preregistration, frozen splits, explicit kill rules, negative-result records, and HOLD as a valid outcome | CORTEX results are not OrganForge results and are not imported as evidence |
+| 🚧 **Independence** | Cross-check concepts without coupling implementations | OrganForge implements its own manifest, runtime, exact cores, evidence, and gates; no CORTEX runtime import | Inspiration does not imply endorsement, equivalence, or shared performance claims |
+
 The proposed v12 architecture has five mutually reinforcing elements:
 
-1. **Verifier-authority capability compiler.** A task or capability description
+1. 🧭 **Verifier-authority capability compiler.** A task or capability description
    may be compiled into candidate specifications, pipelines, routing policies,
    adapters, or bounded tool definitions. Compilation produces a candidate;
    independent verification determines whether that candidate may be admitted.
    The model may propose a capability program, but it does not admit its own
    proposal.
 
-2. **Signed portable capability packages.** A capability can be represented as a
+2. 📦 **Signed portable capability packages.** A capability can be represented as a
    versioned package containing its manifest, specifications, verifier
    references, policies, provenance, licensing information, and checksums. The
    intended lifecycle is offline install, verification, update, and revocation
    across compatible hosts. A package distributes an existing certified program;
    it does not create a second certification mechanism.
 
-3. **Measured routing, composition, and restraint.** Exact cores, pipelines,
+3. 🎛️ **Measured routing, composition, and restraint.** Exact cores, pipelines,
    learned skills, cache entries, and sandboxed tools can be selected through a
    common runtime interface. Multi-arm composition, cost-aware routing, and
    learned abstention are treated as hypotheses requiring pre-registered
    controls and held-out evaluation. Failure to demonstrate a benefit preserves
    the simpler one-active-arm behavior.
 
-4. **Hypothesis:** interaction traces can improve future capability when—and only
-   when—the traces are verified and the resulting candidates pass independent
-   admission. The proposed flywheel is:
+4. 🔁 **Verified flywheel hypothesis:** interaction traces can improve future
+   capability when—and only when—the traces are verified and the resulting
+   candidates pass independent admission. The proposed flywheel is:
 
    ```text
    sealed seed capabilities
@@ -269,22 +287,22 @@ The proposed v12 architecture has five mutually reinforcing elements:
    revocation or rollback auditable. Candidate generation is restricted to
    development and confirmation data; sealed evaluation panels remain isolated.
 
-5. **Bounded adaptation and agency.** Reversible host adaptation, portable
+5. 🛡️ **Bounded adaptation and agency.** Reversible host adaptation, portable
    execution across a measured host matrix, sandboxed structured tools, staged
    autonomy, and wild grounding are possible extensions, not assumptions. Each
    requires explicit policy scope, resource bounds, provenance, revocation or
    rollback, and offline verification. Exact certification remains independent
    of statistical adaptation and of non-replayable environmental outputs.
 
-These directions could increase useful capability per parameter and per unit of
-hardware cost without attributing the gain to the host model alone. That is the
-testable proposition: a small model connected to a verified capability layer may
+🧫 These directions could increase useful capability per parameter and per unit
+of hardware cost without attributing the gain to the host model alone. That is
+the testable proposition: a small model connected to a verified capability layer may
 solve a broader set of checkable tasks more reliably than the same model without
 that layer. Evaluation must therefore isolate the contribution of the model, the
 capability program, routing, memory, adaptation, and tools rather than report
 only an aggregate score.
 
-The non-negotiable boundaries remain unchanged. Exact answers require
+🚦 The non-negotiable boundaries remain unchanged. Exact answers require
 replay-verified derivations and independent agreement. Statistical predictions
 are never represented as certified answers. Verification remains available
 offline. Evaluation data used for sealed claims is not used for candidate

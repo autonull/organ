@@ -36,6 +36,13 @@ what enters; promoted artifacts feed the router, cache, adapters, memory, and
 next task/curriculum, compounding usable capability over episodes with
 revocation, rollback, and sealed-test isolation as brakes.
 
+**Lineage:** CORTEX artificial cognition inspired the glass-box, modular-organ,
+local-receipt, intervention-control, and claims-audit framing; README gives the
+public relationship table. OrganForge imports no CORTEX runtime or results, and
+its distinct object remains the certified control program: manifest-bound exact
+cores, statistical skills, replayable derivations, offline receipts, and frozen
+evidence gates.
+
 **Flagship v12 outcome (what a user can demonstrate):**
 > Give OrganForge a task/tool description and one small model on modest
 > hardware. It compiles a candidate capability program, admits it only through
@@ -247,8 +254,8 @@ HOLD never upgrades to PASS.
 ## 3. Progress and remaining-work map
 
 **Current v12 progress:** drafting only. No wave is implemented or sealed.
-README framing refreshed qualitatively for the Capability OS/flywheel direction;
-no specific v12 results are claimed.
+README framing refreshed qualitatively for the Capability OS/flywheel direction,
+including the CORTEX lineage section; no specific v12 results are claimed.
 
 | Wave / probe | Status | Sealed evidence | Intended result |
 |---|---|---|---|
