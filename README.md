@@ -17,13 +17,51 @@ moved to external exact cores, and capability moved into portable manifests
 that can be reused across frozen hosts. Learned skills and exact cores were
 then combined under one runtime, while keeping their evidence rules separate.
 
-**Implemented.** Portable manifests, exact cores, replayable derivations,
-offline receipts, pipelines, verified cache, adapters, trust anchors, certified
-actions, and bounded memory.
+```text
+Development trajectory
 
-**Planned.** Capability compiler, signed packages, reversible adaptation,
-composition-aware routing, verified learning from traces, staged autonomy,
-sandboxed structured tools, and concurrent serving.
+Frozen-host learned skills
+        |
+        | exact unseen computation was unreliable
+        v
+Socket selects external exact cores
+        |
+        | capability needed a portable form
+        v
+Portable certified manifests
+        |
+        | learned and exact evidence needed one interface
+        v
+Hybrid runtime: learned skills + exact cores + pipelines + tools
+```
+
+```text
+Request flow
+
+Request
+  |
+  v
+Selector / router
+  |-- Exact core ------> replay + agreement checks --> certified answer + receipt
+  |-- Learned skill ---> statistical prediction, with provenance and controls
+  |-- Pipeline / tool --> bounded execution + receipt
+  `-- No reliable route -> abstention
+```
+
+| Result | Meaning | Acceptance rule |
+|---|---|---|
+| Exact certified | Deterministic answer with a derivation | Replay succeeds and independent paths agree |
+| Statistical prediction | Learned label or output | Controls and provenance recorded; never called certified |
+| Abstention | No accepted answer | Route is uncertain, or checks disagree or fail |
+
+| Area | Implemented | Planned |
+|---|---|---|
+| Programs | Portable manifests, runtime, pipelines | Capability compiler, signed packages |
+| Computation | Exact cores and replayable derivations | Wider structured domains through the same verification path |
+| Learning | Learned skills, verified cache | Verified learning from traces |
+| Adaptation | Frozen host by default; reversible skills | Reversible host adaptation |
+| Routing | Selector, cache, adapters | Composition-aware and cost-aware routing |
+| Action and memory | Certified actions, bounded memory | Staged autonomy, longer-horizon memory, concurrent serving |
 
 ---
 
