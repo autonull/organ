@@ -247,6 +247,8 @@ HOLD never upgrades to PASS.
 ## 3. Progress and remaining-work map
 
 **Current v12 progress:** drafting only. No wave is implemented or sealed.
+README framing refreshed qualitatively for the Capability OS/flywheel direction;
+no specific v12 results are claimed.
 
 | Wave / probe | Status | Sealed evidence | Intended result |
 |---|---|---|---|

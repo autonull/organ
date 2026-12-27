@@ -213,6 +213,84 @@ BFCL/τ-bench remain deferred; `calendar_arith` uses selector `S` and
 `z4_kv_arith`/`z8_ledger` now have bounded declarative specs; no sealed TODO9/
 TODO10 verdict changed and all legacy manifests/receipts verify unchanged.
 
+## Planned direction: capability operating system and verified flywheel (TODO12 v12)
+
+**Status:** design direction only. The TODO12 program has not been
+pre-registered, implemented, or sealed, and this section makes no performance
+claim. The detailed plan is in `TODO12.md`.
+
+OrganForge can be framed as a **capability operating system** for small language
+models on modest hardware. In this framing, the host model supplies language,
+planning, and interaction; the OrganForge manifest/runtime layer supplies exact
+computation, verification, skill routing, bounded tools, memory, evidence, and
+trust. The scientific premise is separability: language-model output, learned
+statistical predictions, and exact certified computation are related through a
+common interface but are not interchangeable forms of evidence.
+
+The proposed v12 architecture has five mutually reinforcing elements:
+
+1. **Verifier-authority capability compiler.** A task or capability description
+   may be compiled into candidate specifications, pipelines, routing policies,
+   adapters, or bounded tool definitions. Compilation produces a candidate;
+   independent verification determines whether that candidate may be admitted.
+   The model may propose a capability program, but it does not admit its own
+   proposal.
+
+2. **Signed portable capability packages.** A capability can be represented as a
+   versioned package containing its manifest, specifications, verifier
+   references, policies, provenance, licensing information, and checksums. The
+   intended lifecycle is offline install, verification, update, and revocation
+   across compatible hosts. A package distributes an existing certified program;
+   it does not create a second certification mechanism.
+
+3. **Measured routing, composition, and restraint.** Exact cores, pipelines,
+   learned skills, cache entries, and sandboxed tools can be selected through a
+   common runtime interface. Multi-arm composition, cost-aware routing, and
+   learned abstention are treated as hypotheses requiring pre-registered
+   controls and held-out evaluation. Failure to demonstrate a benefit preserves
+   the simpler one-active-arm behavior.
+
+4. **Hypothesis:** interaction traces can improve future capability when—and only
+   when—the traces are verified and the resulting candidates pass independent
+   admission. The proposed flywheel is:
+
+   ```text
+   sealed seed capabilities
+     -> runtime, action, memory, cache, and cost traces
+     -> candidate capability, test, routing policy, or package refinement
+     -> independent oracle, dual-path, fuzz, and control evaluation
+     -> promoted, rejected, or revoked capability package
+     -> refreshed router, adapters, memory, and regression corpus
+     -> later episodes under the same evidence rules
+   ```
+
+   Rejected and negative outcomes remain part of the record. They prevent
+   repeated unsupported proposals, provide regression evidence, and make
+   revocation or rollback auditable. Candidate generation is restricted to
+   development and confirmation data; sealed evaluation panels remain isolated.
+
+5. **Bounded adaptation and agency.** Reversible host adaptation, portable
+   execution across a measured host matrix, sandboxed structured tools, staged
+   autonomy, and wild grounding are possible extensions, not assumptions. Each
+   requires explicit policy scope, resource bounds, provenance, revocation or
+   rollback, and offline verification. Exact certification remains independent
+   of statistical adaptation and of non-replayable environmental outputs.
+
+These directions could increase useful capability per parameter and per unit of
+hardware cost without attributing the gain to the host model alone. That is the
+testable proposition: a small model connected to a verified capability layer may
+solve a broader set of checkable tasks more reliably than the same model without
+that layer. Evaluation must therefore isolate the contribution of the model, the
+capability program, routing, memory, adaptation, and tools rather than report
+only an aggregate score.
+
+The non-negotiable boundaries remain unchanged. Exact answers require
+replay-verified derivations and independent agreement. Statistical predictions
+are never represented as certified answers. Verification remains available
+offline. Evaluation data used for sealed claims is not used for candidate
+generation or threshold tuning. Unsupported mechanisms remain disabled, and
+negative or inconclusive results are reported as such.
+
 ## Prior capability layer (TODO9 v9)
 `CapabilityManifest` + `CapabilityProgram` (`organforge/capability/program.py`)
 bind a frozen host, a zero-init injected controller, an admission gate, an
