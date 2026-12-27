@@ -34,7 +34,47 @@
     },
     "pytest": {
       "ok": true,
-      "tail": "706 passed, 89 skipped in 75.26s (0:01:15)"
+      "tail": "707 passed, 89 skipped"
+    },
+    "sealed_probe_files": {
+      "ok": true,
+      "results": [
+        {
+          "missing": [],
+          "ok": true,
+          "probe": "t9_38_hybrid_program_scoreboard"
+        },
+        {
+          "missing": [],
+          "ok": true,
+          "probe": "t9_39_routed_serving_cache"
+        },
+        {
+          "missing": [],
+          "ok": true,
+          "probe": "t9_40_declarative_self_extension"
+        },
+        {
+          "missing": [],
+          "ok": true,
+          "probe": "t9_41_pipeline_dag_adapters"
+        },
+        {
+          "missing": [],
+          "ok": true,
+          "probe": "t9_42_external_anchor_keys"
+        },
+        {
+          "missing": [],
+          "ok": true,
+          "probe": "t9_43_certified_actions_memory"
+        },
+        {
+          "missing": [],
+          "ok": true,
+          "probe": "t9_44_modest_hardware_close"
+        }
+      ]
     },
     "sealed_verdicts": {
       "ok": true,

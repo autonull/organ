@@ -291,3 +291,17 @@ def test_actions_idempotency_receipt_and_memory_provenance(tmp_path):
     assert cert["ok"] and memory.trust(entry["id"])["trusted"]
     memory.revoke(entry["id"], "test")
     assert not memory.trust(entry["id"])["trusted"]
+
+
+def test_todo11_gate_pytest_summary_is_stable():
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location(
+        "verify_todo11", ROOT / "tools" / "verify_todo11.py"
+    )
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    assert mod._pytest_summary(
+        "706 passed, 89 skipped in 88.65s (0:01:28)"
+    ) == "706 passed, 89 skipped"
+    assert mod._pytest_summary("") == ""

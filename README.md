@@ -153,7 +153,9 @@ TODO11 closes the hybrid certified capability program across seven sealed
 probes (`t9_38`–`t9_44`). Every report separates `exact_certified` /
 `per_answer` evidence from `statistical_skill` / `statistical_only` evidence;
 statistical predictions are never counted or serialized as certified. Gate:
-`artifacts/todo9/todo11_integrity_gate.json`.
+`artifacts/todo9/todo11_integrity_gate.json`. `tools/verify_todo11.py` checks
+every required sealed probe file and control-program manifest, and writes a
+reproducible gate summary (volatile pytest duration is stripped).
 ```bash
 python tools/run_hybrid_program_scoreboard.py
 python tools/run_routed_serving_cache.py

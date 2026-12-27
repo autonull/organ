@@ -23,10 +23,18 @@ into 7 consolidated vertical probes, `t9_38`–`t9_44`. No sealed ID
 
 **All 7 planned probes (`t9_38`–`t9_44`) are implemented and sealed PASS.**
 Integrity gate: `artifacts/todo9/todo11_integrity_gate.json` (`overall: PASS`;
-`prove`, 292 artifacts, 706 passed / 89 skipped tests, `defect_check`,
+`prove`, 292 artifacts, 707 passed / 89 skipped tests, `defect_check`,
 TODO9/TODO10/TODO11 gates all PASS); Markdown reports:
 `artifacts/todo9/t9_38_hybrid_program_scoreboard.md` …
 `t9_44_modest_hardware_close.md`.
+
+**Post-close verification (2026-12-27):** `python tools/verify_todo11.py` and
+`python tools/run_v11_demo.py` both PASS after the v11 close commit
+(`run_v11_demo.py` reports `ok: true`, replay/anchors/DAG/cache verified). The
+gate now also fails if any of the four control-program manifests or the
+required per-probe sealed files (`report.json`, `preregistration.md`, `run.db`,
+Markdown report) is missing, and strips volatile pytest wall time from the
+committed gate JSON so reruns are reproducible.
 
 | Wave / probe | Status | Sealed evidence | Headline |
 |---|---|---|---|
@@ -393,9 +401,10 @@ cores through the same manifest/runtime/admission contracts.
 
 ## 10. Next actions after v11 close (remaining work)
 
-1. Run the full gate baseline: `python tools/verify_todo11.py` (calls
-   `prove`, artifacts, pytest, defect_check, TODO9/TODO10 gates) and the
-   one-command demo `python tools/run_v11_demo.py`.
+1. ~~Run the full gate baseline and one-command demo.~~ **Done 2026-12-27:**
+   `python tools/verify_todo11.py` (calls `prove`, artifacts, pytest,
+   defect_check, TODO9/TODO10 gates) and `python tools/run_v11_demo.py` both
+   PASS; gate output is deterministic (no volatile pytest duration).
 2. Keep sealed `t9_38`–`t9_44` verdicts and TODO9/TODO10 artifacts unchanged;
    reserve `t9_45+` for any new approved probe and pre-register before runs.
 3. For new declarative/hybrid cores, reuse the T9_40 verifier-authority
