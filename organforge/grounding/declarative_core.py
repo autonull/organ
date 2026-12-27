@@ -11,6 +11,7 @@ any existing CORE_SPECS entry or core spec digest.
 from __future__ import annotations
 
 import datetime
+import json
 import re
 from decimal import Decimal, InvalidOperation
 from typing import Any
@@ -18,7 +19,10 @@ from typing import Any
 from organforge.grounding.cpr import sha256_canonical
 
 FORMAT = "organforge-declarative-core-v1"
-_ALLOWED_ERRORS = {"KeyError", "InvalidOperation", "ValueError", "ZeroDivisionError"}
+_ALLOWED_ERRORS = {
+    "KeyError", "InvalidOperation", "ValueError", "ZeroDivisionError",
+    "JSONDecodeError",
+}
 _IDENT = re.compile(r"^[A-Za-z][A-Za-z0-9_]*$")
 _TEMPLATE_VAR = re.compile(r"\{([A-Za-z][A-Za-z0-9_]*)\}")
 
@@ -102,6 +106,28 @@ def _validate_expr(expr: Any, tables: dict[str, Any], errors: list[str],
         else:
             _validate_expr(expr[1], tables, errors, depth + 1)
             _validate_expr(expr[2], tables, errors, depth + 1)
+    elif tag == "parse_json":
+        if len(expr) != 2:
+            errors.append("invalid_parse_json_expression")
+        else:
+            _validate_expr(expr[1], tables, errors, depth + 1)
+    elif tag == "json_path":
+        if len(expr) != 3:
+            errors.append("invalid_json_path_expression")
+        else:
+            _validate_expr(expr[1], tables, errors, depth + 1)
+            _validate_expr(expr[2], tables, errors, depth + 1)
+    elif tag == "json_dumps":
+        if len(expr) != 2:
+            errors.append("invalid_json_dumps_expression")
+        else:
+            _validate_expr(expr[1], tables, errors, depth + 1)
+    elif tag == "get_or":
+        if len(expr) != 4 or not isinstance(expr[2], str) or len(expr[2]) > 128:
+            errors.append("invalid_get_or_expression")
+        else:
+            _validate_expr(expr[1], tables, errors, depth + 1)
+            _validate_expr(expr[3], tables, errors, depth + 1)
     elif tag == "arith":
         if len(expr) != 4 or expr[1] not in {"add", "sub", "mul", "div"}:
             errors.append("invalid_arith_expression")
@@ -141,6 +167,7 @@ def _validate_statement(stmt: Any, tables: dict[str, Any], errors: list[str],
     op = stmt.get("op")
     allowed_keys = {
         "parse_fields": {"op"},
+        "parse_payload": {"op", "var", "prefix"},
         "let": {"op", "var", "expr"},
         "let_template": {"op", "var", "template", "bindings"},
         "lookup": {"op", "var", "table", "key_expr", "on_missing"},
@@ -160,7 +187,13 @@ def _validate_statement(stmt: Any, tables: dict[str, Any], errors: list[str],
     count = 1
     if op == "parse_fields":
         return count
-    if op == "let":
+    if op == "parse_payload":
+        prefix = stmt.get("prefix")
+        if (not _is_ident(stmt.get("var"))
+                or not isinstance(prefix, str) or not prefix
+                or len(prefix) > 32 or "\n" in prefix or "\r" in prefix):
+            errors.append("invalid_parse_payload")
+    elif op == "let":
         if not _is_ident(stmt.get("var")):
             errors.append("invalid_let_var")
         _validate_expr(stmt.get("expr"), tables, errors)
@@ -255,10 +288,15 @@ def validate_declarative_spec(spec: Any) -> dict[str, Any]:
     if not _is_ident(spec.get("core_id")):
         errors.append("invalid_core_id")
     inp = spec.get("input")
-    if (not isinstance(inp, dict) or set(inp) != {"line", "field_regex"}
+    required_input = {"line", "field_regex"}
+    allowed_input = {"line", "field_regex", "strip_nonempty"}
+    if (not isinstance(inp, dict)
+            or not required_input <= set(inp) <= allowed_input
             or inp.get("line") != "first"
             or not isinstance(inp.get("field_regex"), str)
-            or len(inp.get("field_regex", "")) > 512):
+            or len(inp.get("field_regex", "")) > 512
+            or ("strip_nonempty" in inp
+                and not isinstance(inp["strip_nonempty"], bool))):
         errors.append("invalid_input")
     else:
         try:
@@ -350,6 +388,12 @@ def _eval_expr(expr: Any, env: dict[str, Any], tables: dict[str, Any]) -> Any:
         if not isinstance(obj, dict) or key not in obj:
             raise DslRuntimeError("KeyError", f"key:{key}")
         return obj[key]
+    if tag == "get_or":
+        obj = _eval_expr(expr[1], env, tables)
+        key = expr[2]
+        if isinstance(obj, dict) and key in obj:
+            return obj[key]
+        return _eval_expr(expr[3], env, tables)
     if tag == "to_decimal":
         return _to_decimal(_eval_expr(expr[1], env, tables))
     if tag == "lower":
@@ -405,6 +449,41 @@ def _eval_expr(expr: Any, env: dict[str, Any], tables: dict[str, Any]) -> Any:
             for name, sub in expr[2].items()
         }
         return _render_template(expr[1], {**env, **bindings})
+    if tag == "parse_json":
+        raw = _eval_expr(expr[1], env, tables)
+        if not isinstance(raw, str):
+            raise DslRuntimeError("ValueError", "json_non_string")
+        try:
+            return json.loads(raw)
+        except (ValueError, TypeError) as exc:
+            kind = (
+                "JSONDecodeError"
+                if isinstance(exc, json.JSONDecodeError) else "ValueError"
+            )
+            raise DslRuntimeError(kind, "invalid_json") from exc
+    if tag == "json_path":
+        raw = _eval_expr(expr[1], env, tables)
+        path = _eval_expr(expr[2], env, tables)
+        if not isinstance(path, str):
+            raise DslRuntimeError("ValueError", "path_non_string")
+        cur: Any = raw
+        for part in path.split(".") if path else []:
+            if isinstance(cur, dict) and part in cur:
+                cur = cur[part]
+            elif (isinstance(cur, list) and part.isdigit()
+                    and int(part) < len(cur)):
+                cur = cur[int(part)]
+            else:
+                raise DslRuntimeError("KeyError", "path_not_found")
+        return cur
+    if tag == "json_dumps":
+        value = _eval_expr(expr[1], env, tables)
+        try:
+            return json.dumps(
+                value, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+            )
+        except (ValueError, TypeError) as exc:
+            raise DslRuntimeError("ValueError", "json_dumps_failed") from exc
     raise DslRuntimeError("ValueError", f"unknown_expr:{tag}")
 
 
@@ -434,6 +513,14 @@ def _exec_statement(stmt: dict[str, Any], env: dict[str, Any],
     if op == "parse_fields":
         fields = dict(re.findall(tables.get("__field_regex__", ""), first_line))
         env["fields"] = fields
+        return None
+    if op == "parse_payload":
+        prefix = stmt["prefix"]
+        for line in tables.get("__lines__", [first_line])[1:]:
+            if line.startswith(prefix):
+                env[stmt["var"]] = line[len(prefix):].strip()
+                return None
+        env[stmt["var"]] = ""
         return None
     if op == "let":
         env[stmt["var"]] = _eval_expr(stmt["expr"], env, tables)
@@ -515,9 +602,12 @@ def execute_declarative_core(spec: dict[str, Any], prompt: str) -> dict[str, Any
     if not validation["valid"]:
         raise ValueError(f"Invalid declarative core spec: {validation['errors']}")
     lines = prompt.splitlines()
+    if spec["input"].get("strip_nonempty"):
+        lines = [line.strip() for line in lines if line.strip()]
     first_line = lines[0]
     tables = dict(spec["tables"])
     tables["__field_regex__"] = spec["input"]["field_regex"]
+    tables["__lines__"] = lines
     env: dict[str, Any] = {}
     for stmt in spec["program"]:
         result = _exec_statement(stmt, env, tables, first_line)
@@ -780,9 +870,59 @@ def date_arith_declarative_spec() -> dict[str, Any]:
     }
 
 
+def json_query_declarative_spec() -> dict[str, Any]:
+    """Declarative expression of the existing `json_query` exact core."""
+    return {
+        "format": FORMAT,
+        "core_id": "json_query",
+        "input": {
+            "line": "first",
+            "field_regex": r"([A-Za-z_]+)=([^\s;]+)",
+            "strip_nonempty": True,
+        },
+        "tables": {
+            "payload_prefixes": ["json:"],
+        },
+        "program": [
+            {"op": "parse_fields"},
+            {"op": "parse_payload", "var": "raw", "prefix": "json:"},
+            {"op": "let", "var": "path",
+             "expr": ["get_or", ["var", "fields"], "path", ["literal", ""]]},
+            {
+                "op": "try",
+                "catch": {
+                    "JSONDecodeError": "parse_failed:JSONDecodeError",
+                    "ValueError": "parse_failed:ValueError",
+                },
+                "body": [
+                    {"op": "let", "var": "doc",
+                     "expr": ["parse_json", ["var", "raw"]]},
+                ],
+            },
+            {
+                "op": "try",
+                "catch": {"KeyError": "path_not_found"},
+                "body": [
+                    {"op": "let", "var": "value",
+                     "expr": ["json_path", ["var", "doc"], ["var", "path"]]},
+                ],
+            },
+            {"op": "let", "var": "answer",
+             "expr": ["json_dumps", ["var", "value"]]},
+            {
+                "op": "return",
+                "answer_expr": ["var", "answer"],
+                "derivation_template": (
+                    "path: {path}\nvalue: {answer}\nanswer: {answer}"
+                ),
+            },
+        ],
+    }
+
+
 __all__ = [
     "FORMAT", "DslRuntimeError", "date_arith_declarative_spec",
     "declarative_certify", "declarative_spec_digest",
-    "execute_declarative_core", "unit_convert_declarative_spec",
-    "validate_declarative_spec",
+    "execute_declarative_core", "json_query_declarative_spec",
+    "unit_convert_declarative_spec", "validate_declarative_spec",
 ]

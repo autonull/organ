@@ -36,6 +36,7 @@ EXPECTED_VERDICTS = {
     "t9_25_noisy_selector/report.json": "PASS",
     "t9_26_declarative_core/report.json": "PASS",
     "t9_27_declarative_expansion/report.json": "PASS",
+    "t9_28_declarative_json_expansion/report.json": "PASS",
 }
 
 

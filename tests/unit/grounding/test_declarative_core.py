@@ -15,6 +15,7 @@ from organforge.grounding.declarative_core import (
     declarative_certify,
     declarative_spec_digest,
     execute_declarative_core,
+    json_query_declarative_spec,
     unit_convert_declarative_spec,
     validate_declarative_spec,
 )
@@ -108,6 +109,9 @@ def test_manifest_binds_declarative_spec_without_changing_legacy_digests():
     assert core_spec_digest("date_arith") == (
         "03e4ef343c408a6fc6c2156e27e602af8e51f10e88907158157bce7a23e3a9d4"
     )
+    assert core_spec_digest("json_query") == (
+        "bc7c2d77ace477691c2ace4d3456e521f8e48a247397542dccc0cfc34af56d77"
+    )
 
 
 def test_declarative_date_arith_matches_incumbent_and_dual_path():
@@ -176,6 +180,86 @@ def test_declarative_date_rejects_malicious_spec_and_binds_manifest():
         **declared.to_dict(),
         "declarative_cores": {
             "date_arith": {"spec": spec, "spec_sha256": "0" * 64}
+        },
+    })
+    assert tampered.verify_integrity()["checks"]["declarative_cores"] is False
+
+
+def test_declarative_json_query_matches_incumbent_and_dual_path():
+    spec = json_query_declarative_spec()
+    validation = validate_declarative_spec(spec)
+    assert validation["valid"] is True
+    assert validation["safe"] is True
+    assert validation["no_eval_exec_import"] is True
+    prompts = [
+        'json_query path=alpha.beta.0\njson: {"alpha": {"beta": [1, {"gamma": 2}]}}',
+        'json_query path=alpha.beta.1.gamma\njson: {"alpha": {"beta": [1, {"gamma": 2}]}}',
+        'json_query path=\njson: {"b": 1, "a": 2}',
+        'json_query path=a\njson: {"a": null}',
+        'json_query path=a\njson: {"a": [1, 2]}',
+        'json_query path=a.5\njson: {"a": [1, 2]}',
+        'json_query path=a\njson: invalid',
+        'json_query path=a',
+        '  json_query path=a  \n  json: {"a": 2}  ',
+        'json_query path=a\njson: {"a": 1.5}',
+    ]
+    for prompt in prompts:
+        incumbent = SOLVERS["json_query"](prompt)
+        declarative = execute_declarative_core(spec, prompt)
+        assert declarative == incumbent
+        line = prompt.splitlines()[0].strip()
+        if incumbent["solved"] and "path=" in line:
+            tail = line.split("path=", 1)[1].strip()
+            path = tail.split()[0] if tail else ""
+            if path:
+                dual = dual_answer("json_query", prompt)
+                assert dual["solved"] is True
+                assert dual["answer"] == incumbent["answer"]
+    prompt = 'json_query path=alpha.beta.0\njson: {"alpha": {"beta": [7]}}'
+    derivation = SOLVERS["json_query"](prompt)["derivation"]
+    expected = SOLVERS["json_query"](prompt)["answer"]
+    assert declarative_certify(spec, prompt, derivation, expected) == certify_extra(
+        "json_query", prompt, derivation, expected
+    )
+    bad = derivation.replace("value: 7", "value: 8")
+    assert declarative_certify(spec, prompt, bad, expected)["certified"] is False
+
+
+def test_declarative_json_rejects_malicious_spec_and_binds_manifest():
+    spec = json_query_declarative_spec()
+    for expr in (
+        ["parse_json"],
+        ["json_path", ["literal", "x"]],
+        ["json_dumps", ["literal", "x"], ["literal", "y"]],
+        ["get_or", ["literal", "x"], "k"],
+        ["eval", ["literal", "1+1"]],
+    ):
+        bad = copy.deepcopy(spec)
+        bad["program"][2]["expr"] = expr
+        assert validate_declarative_spec(bad)["valid"] is False
+    bad_prefix = copy.deepcopy(spec)
+    bad_prefix["program"][1]["prefix"] = ""
+    assert validate_declarative_spec(bad_prefix)["valid"] is False
+    bad_template = copy.deepcopy(spec)
+    bad_template["program"][6]["derivation_template"] = "{0.__class__}"
+    assert validate_declarative_spec(bad_template)["valid"] is False
+    spec_sha = declarative_spec_digest(spec)
+    cores = [
+        "z8_ledger", "z4_kv_arith", "ast_boolean", "bbh_boolean",
+        "gsm8k_arith", "unit_convert", "date_arith", "json_query",
+        "py_ast_eval", "regex_extract", "sql_query", "cidr_arith",
+    ]
+    declared = new_control_program(
+        program_id="json-declared", core_refs=cores, prereg_sha256="0" * 64,
+        declarative_cores={
+            "json_query": {"spec": spec, "spec_sha256": spec_sha}
+        },
+    )
+    assert declared.verify_integrity()["ok"] is True
+    tampered = ControlProgramManifest.from_dict({
+        **declared.to_dict(),
+        "declarative_cores": {
+            "json_query": {"spec": spec, "spec_sha256": "0" * 64}
         },
     })
     assert tampered.verify_integrity()["checks"]["declarative_cores"] is False
