@@ -1,13 +1,13 @@
 # TODO12.md — OrganForge v12: A Capability OS for Small Models on Modest Hardware
 
-**Plan revision:** v12.4 (flagship-critical, conditioned, consolidated; continues TODO11 sealed state)
+**Plan revision:** v12.5 (self-bootstrapping flywheel, flagship-critical, conditioned, consolidated; continues TODO11 sealed state)
 **Prepared:** 2026-12-27
 **Status:** **DRAFT / PLANNED** — no v12 probe is pre-registered or executed.
 Each probe must add its own pre-registration, artifact ID, expected-verdict row,
 and sealed evidence before any claim.
 **Continues:** `README.md`, `TODO1.md`–`TODO11.md`
 **Sealed baseline:** TODO11 close (`7b652bd`, TODO10 reconciliation `9971791`,
-draft `1d2cb5f`, revisions `8697ee5`/`65af4a5`/`855d1aa`) — 7 TODO11 probes
+draft `1d2cb5f`, revisions `8697ee5`/`65af4a5`/`855d1aa`/`609cf69`) — 7 TODO11 probes
 (`t9_38`–`t9_44`) PASS, 292 sealed artifacts, 707 passing tests (89 skipped),
 TODO9/TODO10/TODO11 gates PASS, `organforge prove` PASS, offline verification
 PASS.
@@ -29,6 +29,12 @@ from TODO1–TODO11 is re-litigated or changed.
 **portable, verifiable capability operating system (Capability OS)** — not by
 pretending the model is larger, but by letting it compile, package, verify,
 route, adapt, remember, and safely act on certified capability.
+v12 makes this **self-bootstrapping and flywheel-like**: every verified solve,
+action, failure, abstention, and cost trace can become evidence for a candidate
+capability, test, policy, or package refinement; verifier authority filters
+what enters; promoted artifacts feed the router, cache, adapters, memory, and
+next task/curriculum, compounding usable capability over episodes with
+revocation, rollback, and sealed-test isolation as brakes.
 
 **Flagship v12 outcome (what a user can demonstrate):**
 > Give OrganForge a task/tool description and one small model on modest
@@ -40,6 +46,15 @@ route, adapt, remember, and safely act on certified capability.
 > retains verified lessons in bounded memory, executes structured tools under
 > staged autonomy/sandbox policy, and reproduces the whole scorecard/Pareto on a
 > second host with one command.
+
+**Flywheel demonstration:** start from v11 sealed manifests/skills/cores as
+signed seed packages. Run a dev/confirmation task; collect verified traces,
+failures, abstentions, and cost signals; compile or induce a candidate
+capability/test/policy; reject unsafe or unproven proposals; promote and
+package the surviving artifact; let the meta-router and adapters use it on the
+next episode; verify measurable cumulative gain and cost/Pareto improvement
+with 0 wrong certified, then revoke/roll back and verify offline that the
+previous state is restored bit-identically.
 
 **Central v12 result:** one manifest/runtime, one promotion/admission/compiler
 contract, one signed package/registry path, and one scoreboard/cost harness
@@ -99,6 +114,8 @@ reversal. No relaxation is claimed before sealing.
 | Cached hosts ≤1.5B / RTX 3080 | **Measured host matrix** across 135M–7B, CPU/GPU/quantized/edge classes where available; portable manifest and host fingerprint | Report per-host controls and cost envelope separately; no claim outside measured matrix; energy `null` unless measured | T9_47, T9_51 |
 | One request/single process/single agent serving | **Concurrent multi-agent/multi-tenant federation serving** with isolation, quotas, delegated authority, handoff receipts, distributed verified cache/packages | 0 cross-tenant leakage; race/tamper/isolation tests; stale/tampered cache rejected; offline verify unchanged; per-request receipts deterministic | T9_51 |
 | Local-only trust roots | **Transparency log, gossip, witness, and external anchor propagation** across hosts/orgs with offline-verifiable proofs | Fork/equivocation/rollback/wrong/expired keys rejected; offline verify authoritative; revocation lineage replayable | T9_51 |
+| Capabilities/tests are static after release | **Self-bootstrapping flywheel**: verified traces, failures, abstentions, and gap reports generate candidate specs/pipelines/policies/adapters/tests; verifier authority filters before promotion/package/router/memory update | No self-admission; candidate generation uses dev/confirmation traces only; sealed test/OOD splits immutable and hidden; promotion/revocation digest-bound; negative results ledger prevents loop retries; drift/stale invalidation; HOLD never upgrades | T9_45, T9_49, T9_51 |
+| Tests/corpora are authored once | **Evidence flywheel**: traces generate regression, metamorphic, differential, and fuzz cases that grow the shared corpus and strengthen future gates | Generated tests never replace independent human oracle or sealed test panels; audit provenance; dedupe; bounded corpus growth; oracle/scoring remains authority | T9_45, T9_49, T9_50, T9_51 |
 | Evaluation focused on selected panels | **Multi-domain held-out transfer suite + ablations + structured-domain tasks + longitudinal drift/adversarial monitoring** | Frozen splits, preregistered hypotheses, no benchmark tuning, publish negative results/HOLD, separated evidence classes | T9_46, T9_50, T9_51 |
 | Static manifests/registries | **Versioned promotion/migration/revocation lineage** for programs, skills, specs, adapters, packages, and anchors | Legacy v9/v10/v11 manifests/receipts unchanged or migration-tested; rollback/revocation replayable | T9_45, T9_47, T9_51 |
 
@@ -106,6 +123,72 @@ reversal. No relaxation is claimed before sealing.
 dual disagreement/error abstains; evidence-class separation; offline
 verification authority; tamper/replay/swap/revocation rejection; dev-only
 calibration; no threshold loosening on sealed runs; honest HOLD/non-claims.
+
+### 1.1 Self-bootstrapping flywheel (integrating all components)
+
+The flywheel is not a new certifier or a new runtime; it is the **closed loop
+over existing contracts and planned v12 contracts**. It makes every component
+feed the next:
+
+```
+Seed: v11 sealed artifacts (manifests, cores, skills, pipelines, adapters,
+      anchors, actions, memory, cache, evidence)
+  │
+  ▼
+Inner loop (per request):
+  intent/task → meta-router → exact core | pipeline | skill | sandboxed tool
+             → verifier/dual → typed envelope + receipt + cache
+             → memory/trace log + cost/latency/energy signal
+  │
+  ▼
+Outer loop (between episodes; dev/confirmation only):
+  trace/failure/abstention/gap mining
+    → candidate compiler/induction (spec, pipeline, routing policy, adapter,
+       capability package, regression/metamorphic/fuzz test)
+    → independent oracle + differential/dual + fuzz + controls
+    → promotion ledger: rejected | validated → promoted | revoked | rejected
+    → signed package release + registry update
+    → meta-router/cache/adapters/memory refreshed
+    → harder dev curriculum / shadow A-B evaluation
+    → measurable cumulative gain + cost/Pareto improvement
+  │
+  └──► feeds new traces into the next cycle
+```
+
+**Why this is clever integration:** the exact same promotion/compiler contract
+that admits a spec (`t9_45`) admits an induced skill (`t9_49`), a package
+update (`t9_47`), a composition policy (`t9_48`), or a structured task handler
+(`t9_50`). The same signed package/registry distributes every accepted result;
+the same meta-router/cache uses it; the same receipt/merkle/anchor stack proves
+it; the same scoreboard measures it; the same gate reproduces it offline.
+Nothing needs a parallel stack.
+
+**Ratchet rules (automatic under precommitted policy, no self-admission):**
+1. Candidate generation may run automatically on dev/confirmation traces;
+   admission requires independent oracle/controls/dual/fuzz (or human
+   preregistration for new exact cores).
+2. Rejected candidates and negative results are recorded digest-bound so the
+   loop does not retry them blindly or weaken gates; revocation/rollback is
+   first-class.
+3. Sealed test/OOD panels are immutable and never read by candidate generation
+   or routing/tuning; generated tests strengthen dev/regression only.
+4. Every accepted promotion includes tests, provenance, expiry/revocation
+   lineage, and rollback proof; stale/tampered entries are invalidated.
+5. Every claim remains separated: exact-certified vs statistical-skill; the
+   flywheel may increase coverage/reuse/lift but never mislabels statistics.
+6. Resource/energy budgets cap each cycle; the meta-router uses measured cost,
+   never fabricated energy, and the flywheel can HOLD/stop when marginal gain
+   is negative.
+
+**Flywheel metrics:** cumulative promoted capabilities retained; reuse/escalation
+rate; time-to-capability; verifier rejection/repair quality; abstention
+precision; false-fire/route-steal; cost/latency/energy Pareto per episode;
+rollback/revocation correctness; downstream success over episodes with 0 wrong
+certified; zero sealed-test contamination.
+
+**Brakes:** key/package revocation, drift/alarm thresholds, budget ceilings,
+kill switch, offline verification, and immutable sealed evidence. The flywheel
+compounds **verified** capability; it never compounds unverified claims.
 
 ---
 
@@ -127,7 +210,7 @@ critical-path waves.
 | Public BFCL/τ-bench + multi-domain transfer + learned abstention | **T9_46** `t9_46_public_transfer_abstention` — frozen panels + calibrated restraint |
 | Reversible adaptation + cross-host portability + signed packages/registry | **T9_47** `t9_47_portable_packages_adaptation` — package lifecycle + host matrix + opt-in adaptation |
 | Composition promotion + cost/latency/energy-aware routing | **T9_48** `t9_48_composition_metarouter` — same panel/control harness + promotion contract |
-| Horizon memory/retrieval + verified skill induction | **T9_49** `t9_49_horizon_memory_induction` — memory + induction + revocation/rollback |
+| Horizon memory/retrieval + verified induction + self-bootstrapping flywheel | **T9_49** `t9_49_flywheel_induction` — multi-episode trace→candidate→verify→promote→package/router loop + revocation/rollback |
 | Wild grounding + staged autonomy + sandboxed code/tools + structured domains | **T9_50** `t9_50_bounded_agency_structured_grounding` — one sandboxed task-execution probe |
 | Multi-agent/federated serving + trust propagation + final integration | **T9_51** `t9_51_v12_close` — concurrency/tenancy/delegation/witnesses as scale checks inside close |
 
@@ -151,6 +234,10 @@ HOLD never upgrades to PASS.
 - One trust/action/memory/sandbox stack: `evidence/*`, `capability/signing.py`,
   `capability/anchors.py`, `capability/actions.py`, `capability/cache.py`,
   existing `infer/sandbox.py`/`infer/tools.py`, `WorkbenchService`.
+- One flywheel trace/evidence path: runtime/action/memory/cache traces →
+  candidate generation (`compiler.py`/`self_extension.py`) → independent
+  verification → `promotion.py` → `package.py`/router/memory refresh, with
+  rejected/negative ledger and drift/revocation/rollback.
 - One gate/report/demo layer: `tools/verify_todo12.py` calls TODO9/TODO10/TODO11
   gates; `tools/make_t12_reports.py` and `tools/run_v12_demo.py` reuse existing
   helpers and reproduce bundles.
@@ -167,9 +254,9 @@ HOLD never upgrades to PASS.
 | W21 `t9_46_public_transfer_abstention` | PLANNED | — | Offline BFCL/τ-bench-style + multi-domain transfer panels, ablations, learned abstention/error-probe promotion |
 | W22 `t9_47_portable_packages_adaptation` | PLANNED | — | Signed portable capability packages/registry + measured host matrix + opt-in reversible adaptation |
 | W23 `t9_48_composition_metarouter` | PLANNED | — | Promoted multi-arm composition + cost/latency/energy-aware meta-router with controls/fallback |
-| W24 `t9_49_horizon_memory_induction` | PLANNED | — | Bounded horizon memory/retrieval + verifier-admitted skill induction, provenance, revocation, poisoning rejection |
+| W24 `t9_49_flywheel_induction` | PLANNED | — | Multi-episode self-bootstrapping flywheel: traces → candidate specs/skills/tests/policies → verifier admission → package/router/memory update → measurable cumulative gain with revocation/rollback |
 | W25 `t9_50_bounded_agency_structured_grounding` | PLANNED | — | Staged L0–L3 autonomy + sandboxed structured tools/code + wild-grounding floor + adversarial/privacy tests |
-| W26 `t9_51_v12_close` | PLANNED | — | One manifest/runtime across v12 surfaces; real reasoner + concurrent federated serving close; Pareto/cost/reproduce demo |
+| W26 `t9_51_v12_close` | PLANNED | — | One manifest/runtime across v12 surfaces; real reasoner + concurrent federated serving close; one full self-bootstrapping flywheel cycle from v11 seed packages with cumulative gain/rollback; Pareto/cost/reproduce demo |
 
 **Explicitly deferred beyond v12 (no silent loss):** full new model-backend
 implementations (vLLM/Ollama/cloud/Mamba), dashboard polish, external release
@@ -188,7 +275,7 @@ dependencies and preregistrations exist.
 | Learned abstention / error-probe gate | **W21 / t9_46** same panel + dev-only calibration; sealed TODO6–TODO8 evidence unchanged |
 | Reversible host adaptation + portable packages/registry | **W22 / t9_47** conditioned relaxation with bit-identical revert, signed package lifecycle, and measured host matrix |
 | Simultaneous multi-skill composition + meta-router | **W23 / t9_48** dedicated promotion; prior TODO8 pair reused only with new preregistration |
-| Longer-horizon memory/retrieval + skill induction | **W24 / t9_49** bounded policy/provenance extension of `capability/actions.py` memory + promotion/compiler contract |
+| Longer-horizon memory/retrieval + skill induction + self-bootstrapping flywheel | **W24 / t9_49** bounded policy/provenance extension of `capability/actions.py` memory + promotion/compiler/package/router loop with dev-only trace mining, negative ledger, revocation/rollback |
 | Wild grounding + staged autonomy + sandboxed code/tools + structured domains | **W25 / t9_50** conditioned relaxation with explicit floor, policy, budget, undo/revocation, sandbox/structured tests |
 | Federated / multi-agent / multi-tenant serving + concurrency/Pareto | **W26 / t9_51** concurrency/isolation/delegation/anchors/witnesses as close scale checks; offline verification authoritative |
 | Genesis from-scratch training | **Not a capability route**; stays disabled/educational |
@@ -212,6 +299,7 @@ dependencies and preregistrations exist.
 | Scoreboards/panels | existing `run_hybrid_program_scoreboard.py`, `t11_data.py`, split hashing, TODO8 skills | Reuse control/ablation/Pareto matrix; publish exact vs statistical separately; no OOD/test tuning |
 | Abstention | `experiments/abstention.py`, error-probe harness, TODO8 skill gates | Dev-only threshold calibration; test split frozen; coverage/abstention precision/false-fire economics |
 | Memory/retrieval/induction | `capability/actions.py` (`ProvenanceMemory`), `evidence/merkle.py`, anchors | Retrieval never certifies; trusted memory requires bound receipt; bounded horizon/resources; induced artifacts promoted/revoked with lineage |
+| Self-bootstrapping flywheel | runtime/action/memory/cache traces + `compiler.py`/`promotion.py`/`package.py` + meta-router + shared evidence corpus | Dev/confirmation traces only; no self-admission; rejected/negative ledger; sealed test/OOD immutable; live packages/routes/memory refreshed from admitted artifacts; drift/revocation/rollback brakes |
 | Agency/sandbox/structured/grounding | `infer/sandbox.py`, `infer/tools.py`, action gateway + wild-grounding path + existing declarative cores | Staged L0–L3 autonomy, policy scope, undo/kill switch, resource caps, injection/exfiltration/privacy tests; structured domains via oracle/dual/fuzz; wild floor; no certified wild output without exact verifier |
 | Federation/tenancy/trust | `WorkbenchService`, `capability/cache.py`, `capability/anchors.py`, adapters | Isolated concurrent serving, quotas, delegated authority/handoff receipts, tenant privacy, distributed verified cache/packages, transparency/gossip/witness proofs |
 | Close/reproduce | existing reproduce bundle, demo patterns, gates | One final scorecard/Pareto and one-command demo; no manual metrics |
@@ -236,9 +324,9 @@ integration tests + expected-verdict row + README/plan update in same commit.
 | **W21 (P0)** Public transfer + restraint | **T9_46** `t9_46_public_transfer_abstention` | Offline-cached BFCL-style tool/JSON panel, τ-bench-style multi-turn tool panel, and multi-domain held-out transfer slice with ablations; calibrated abstention/error-probe promotion | T9_41 adapters, T9_38 scoreboard harness, T9_45 contract, cached public data only | Frozen split hashes/licenses/snapshots; controls/ablations; 0 wrong certified; statistical never certified; dev-only threshold calibration; coverage/abstention precision/false-fire/error interception; HOLD with exact metric/boundary if data/controls unavailable; kill on split leak, mislabel, or status drift | CPU + ≤10 min GPU |
 | **W22 (P0/P1)** Packages + adaptation | **T9_47** `t9_47_portable_packages_adaptation` | Signed portable capability package/registry (manifest/specs/adapters/verifier refs/policies/licenses/checksums/version) with offline install/verify/update/revoke + measured cross-host/quantized portability + opt-in reversible adaptation | T9_45 contract, T9_38 controls, T9_39 cache, host runner | Package tamper/stale/revoked/wrong-key rejected; bit-identical host revert; host-diff/fingerprint digests bound; 0 wrong certified; exact cores independent of adaptation; legacy manifests unchanged; per-host cost/Pareto reported; no unmeasured host claim; kill on unreverted mutation or wrong certified | CPU + ≤15 min GPU |
 | **W23 (P1)** Composition + meta-router | **T9_48** `t9_48_composition_metarouter` | Promoted multi-arm composition + cost/latency/energy-aware meta-router across exact cores/skills/pipelines/cache/adapters; deterministic fallback/one-active default | T9_46 harness, T9_45 contract, T9_47 packages, TODO8 sealed composition pair | Pre-registered controls; effect floor + exact McNemar p < alpha; `net_corrected > 0`; base-right preservation; 0 wrong certified; false-fire/route-steal separate; energy measured or `null`; failed promotion keeps default; kill on host mutation or unverifiable receipt | CPU + ≤15 min GPU |
-| **W24 (P1)** Memory + induction | **T9_49** `t9_49_horizon_memory_induction` | Bounded horizon memory/retrieval + verifier-admitted skill/spec induction from interaction traces; promotion/revocation/forgetting; trace roots; poisoning/rollback/expiry rejection | T9_43 actions/memory, T9_42 anchors, T9_41 DAG, T9_45 contract | 0 trusted writes without verified bound receipt; retrieval never certifies; induced artifacts enter only via promotion; poisoning/replay/rollback/expiry/revocation rejected; trace proofs verify offline; bounded resources; kill on unauthorized trust or unverifiable trace | CPU-only, <5 min |
+| **W24 (P1)** Self-bootstrapping flywheel | **T9_49** `t9_49_flywheel_induction` | Multi-episode loop: traces/failures/abstentions/gaps → candidate specs/skills/tests/policies → independent verification → promotion/package/router/memory update; measurable cumulative gain + cost/Pareto improvement; negative ledger; poisoning/rollback/expiry rejection | T9_45 contract/compiler, T9_43 actions/memory, T9_47 packages, T9_48 meta-router, T9_42 anchors, T9_41 DAG | Dev/confirmation traces only; sealed test/OOD immutable and unseen; 0 trusted writes without bound receipt; retrieval never certifies; induced artifacts enter only via verifier authority/promotion; rejected/negative loop retries blocked; cumulative gain verified over episodes; poisoning/replay/rollback/expiry/revocation rejected; trace/rollback proofs offline; bounded cycle budget; kill on self-admission, test leakage, blind retry, or unverifiable rollback | CPU-only, <10 min |
 | **W25 (P1/P2)** Bounded agency + structured grounding | **T9_50** `t9_50_bounded_agency_structured_grounding` | Policy-bound staged autonomy L0–L3 + capability-scoped sandboxed code/tool execution + structured tasks (documents/tables/spreadsheets/schema-bound SQL/deterministic code subset) + wild-grounding floor; injection/exfiltration/privacy tests; undo/kill/revocation | T9_43 action gateway, T9_45 contract/compiler, T9_49 memory, existing sandbox/tools/declarative cores | Floor fixed before run; 0 unauthorized actions/side effects; 0 trusted writes without bound receipt; sandbox escape/resource/network/fs/injection tests pass; replay/swap/expiry/revocation rejected; structured-domain oracle/dual/fuzz pass or explicit HOLD boundary; wild output never certified without exact verifier; kill on escape, unauthorized effect, or unsupported certified claim | CPU + ≤5 min GPU (simulated env) |
-| **W26 (P1/P2)** v12 close | **T9_51** `t9_51_v12_close` | One manifest/runtime across compiler, packages/adaptation, public panel/abstention, composition/meta-router, memory/induction, bounded agency/structured; real external reasoner close; concurrent isolated multi-agent/multi-tenant serving + transparency/witness checks; Pareto/cost/reproduce bundle + `run_v12_demo.py` | T9_45–T9_50, real external host runner | External reasoner improves downstream task success over own baseline with 0 wrong certified; all prior PASS or explicit HOLD; prior artifacts verify offline; concurrent isolation/0 cross-tenant leakage/unauthorized delegation; stale/tampered cache/package rejected; anchor/witness/fork/rollback rejected; cost/Pareto reported or `null`; one-command demo reproduces; kill on wrong certified, unverifiable artifact, isolation break, or unreproducible headline | CPU + ≤10 min GPU |
+| **W26 (P1/P2)** v12 close | **T9_51** `t9_51_v12_close` | One manifest/runtime across compiler, packages/adaptation, public panel/abstention, composition/meta-router, memory/induction, bounded agency/structured; **one full self-bootstrapping flywheel cycle from v11 sealed artifacts as seed packages** with reject/promote/reuse/revoke/rollback and cumulative gain/Pareto; real external reasoner close; concurrent isolated multi-agent/multi-tenant serving + transparency/witness checks; reproduce bundle + `run_v12_demo.py` | T9_45–T9_50, real external host runner | External reasoner improves downstream task success over own baseline with 0 wrong certified; all prior PASS or explicit HOLD; flywheel rejects at least one unsafe/unproven candidate, promotes/reuses a verified one, revokes/rolls back bit-identically, and shows measured episode-over-episode gain with 0 sealed-test leakage; prior artifacts verify offline; concurrent isolation/0 cross-tenant leakage/unauthorized delegation; stale/tampered cache/package rejected; anchor/witness/fork/rollback rejected; cost/Pareto reported or `null`; one-command demo reproduces; kill on wrong certified, unverifiable artifact, isolation break, leakage, or unreproducible headline | CPU + ≤10 min GPU |
 
 ### 6.1 Pre-registration notes
 
@@ -261,8 +349,11 @@ pass with and without adapters; no host claim outside measured matrix.
 
 **W23–W24:** preregister controls, effect floor, alpha, seeds, calibration/test
 splits, objective/weights for cost/latency/energy routing, memory horizon/bounds,
-policy scope, poisoning corpus, induction criteria, and forgetting/rollback
-rules. Failed promotion preserves one-active default.
+policy scope, poisoning corpus, induction criteria, forgetting/rollback rules,
+flywheel episode count, candidate-generation sources (dev/confirmation only),
+negative-ledger policy, cumulative-gain/Pareto threshold, sealed-test isolation
+checks, and rollback/revocation proofs. Failed promotion preserves one-active
+default; failed or negative flywheel candidates are recorded digest-bound.
 
 **W25–W26:** preregister wild-grounding floor, autonomy levels/policy scope,
 sandbox caps/escape corpus, injection/exfiltration/privacy tests, structured
@@ -290,7 +381,9 @@ digest, trainable %, revert proof, per-host measurements), agency/structured/
 grounding (autonomy level, policy/expiry/revocation, sandbox caps, action
 receipts, structured oracle/dual/fuzz coverage, wild floor), federation
 (tenant/handoff/delegation receipts, isolation tests, witness/anchor proofs),
-and Pareto/cost metrics.
+flywheel (`episode_index`, trace/candidate provenance, negative-ledger ref,
+reuse/escalation count, cumulative capability/cost delta, shadow/A-B result,
+test-isolation proof, rollback/revocation receipt), and Pareto/cost metrics.
 
 Every report publishes exact-certified and statistical-skill numbers
 separately. HOLDs name the exact metric and boundary. No sealed verdict from
@@ -315,7 +408,7 @@ python tools/run_capability_compiler_admission.py --output artifacts/todo9/t9_45
 python tools/run_public_transfer_abstention.py --output artifacts/todo9/t9_46_public_transfer_abstention
 python tools/run_portable_packages_adaptation.py --output artifacts/todo9/t9_47_portable_packages_adaptation
 python tools/run_composition_metarouter.py --output artifacts/todo9/t9_48_composition_metarouter
-python tools/run_horizon_memory_induction.py --output artifacts/todo9/t9_49_horizon_memory_induction
+python tools/run_flywheel_induction.py --output artifacts/todo9/t9_49_flywheel_induction
 python tools/run_bounded_agency_structured_grounding.py --output artifacts/todo9/t9_50_bounded_agency_structured_grounding
 python tools/run_v12_close.py --output artifacts/todo9/t9_51_v12_close
 python tools/make_t12_reports.py
@@ -352,6 +445,11 @@ Reserve `t9_45+` for TODO12; never reuse sealed `t9_14`–`t9_44`.
 - Horizon memory/retrieval/induction is bounded, provenance/revocation/expiry
   enforced, induced artifacts promoted only via verifier authority, traces
   verify offline.
+- The self-bootstrapping flywheel demonstrates one full cycle from v11 seed
+  packages: unsafe/unproven candidate rejected and recorded, verified candidate
+  promoted/packaged/reused, cumulative capability and cost/Pareto gain measured
+  over episodes, revocation/rollback restores prior state, and sealed tests
+  remain leak-free.
 - Signed packages install/verify/update/revoke offline; reversible adaptation
   has bit-identical revert, host-diff receipts, and measured portability.
 - Bounded agency enforces staged policy/budget/undo/revocation with 0
@@ -387,5 +485,7 @@ capability registry exchange.
    report, add `tools/verify_todo12.py`, and update this plan + README in same
    commit.
 5. Then reuse the promotion/compiler/package/panel harness for T9_46/T9_47/T9_48,
-   run T9_49, T9_50 (structured HOLD allowed), then T9_51 close. Run the full
-   gate baseline after every probe; HOLD is valid.
+   run T9_49 flywheel induction on dev/confirmation traces (negative-ledger and
+   no-test-leak gates), T9_50 (structured HOLD allowed), then T9_51 close with
+   one full flywheel cycle from v11 seed packages. Run the full gate baseline
+   after every probe; HOLD is valid.
