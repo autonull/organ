@@ -1,40 +1,26 @@
 # OrganForge — Cognition Workbench
 
-OrganForge couples a small language model to capabilities that can be selected,
-executed, checked, and audited independently of the model's generated text. The
-model handles language, planning, and interaction. OrganForge handles routing,
-computation, verification, bounded tools, memory, and evidence. A request can
-therefore return a certified exact answer, a statistical prediction, a bounded
-action result, or an abstention, with its evidence class stated explicitly.
+OrganForge connects a small language model to tools and procedures that can be
+checked separately from generated text.
 
-The portable unit is a manifest-bound control program. The manifest identifies
-the host interface, exact cores, declarative specifications, learned skills,
-pipelines, routing and abstention policies, trust roots, and package lineage.
-One runtime interprets the manifest: it selects a capability, executes it under
-policy, verifies the result where certification is claimed, and returns a typed
-envelope containing the result, derivation or provenance, receipt, status, and
-cost.
+The model writes, plans, and interacts with the user. OrganForge routes each
+request to a selected capability, runs it under policy, checks exact results,
+and records evidence for the result.
 
-Exact computation is deterministic and replayable. Independent paths must agree
-before an answer is certified; disagreement or error produces abstention rather
-than a substituted guess. Learned skills follow a different rule. Their outputs
-are statistical predictions, evaluated against appropriate controls, and are
-never represented as certified answers. This separation expands the set of
-checkable tasks a small model can delegate without weakening what certification
-means.
+If checking fails, the system abstains instead of guessing. Learned predictions
+are labelled statistical. They are not presented as certified answers.
 
-The complete architecture extends this core with a capability compiler, signed
-portable packages, reversible host adaptation, composition-aware routing,
-horizon memory, verifier-admitted induction, staged autonomy, sandboxed
-structured tools, and concurrent serving. Verified execution traces can propose
-new capabilities, tests, policies, or package revisions, but admission requires
-independent oracle, differential, dual-path, fuzz, and control evidence.
-Rejected candidates remain recorded, so failures strengthen later evaluation
-without entering the live capability set.
+**Implemented.** Portable manifests, exact cores, replayable derivations,
+offline receipts, pipelines, verified cache, adapters, trust anchors, certified
+actions, and bounded memory.
+
+**Planned.** Capability compiler, signed packages, reversible adaptation,
+composition-aware routing, verified learning from traces, staged autonomy,
+sandboxed structured tools, and concurrent serving.
 
 ---
 
-## Shipped capability program (TODO10 v10)
+## Implemented: certified control programs
 The portable unit of capability is a **certified control program**: a tiny
 rank-8 zero-init socket (≤0.01% of the host) emits one selector token (`A..L`
 → 12 legacy exact cores, `S` → new declarative `calendar_arith` core, `M/N/O`
@@ -160,10 +146,9 @@ energy covers NVML-observed GPU arms only, with no fabricated estimates and
 open-world code execution; the declarative surface covers only existing
 `unit_convert`, `date_arith`, `json_query`, `regex_extract`, `py_ast_eval`,
 `cidr_arith`, `sql_query`, `ast_boolean`, `bbh_boolean`, and the new
-`calendar_arith` core (at TODO10 close, expanding breadth to the remaining
-curriculum cores remained unsealed; TODO11 v11 below seals `z4_kv_arith` and
-`z8_ledger`); unified runtime `execution_modes` cover those 10 declarative
-specs (the three remaining curriculum cores stay incumbent), and the
+`calendar_arith` core; the implemented hybrid layer below also covers
+`z4_kv_arith` and `z8_ledger`); unified runtime `execution_modes` cover those
+declarative specs (the remaining curriculum core stays incumbent), and the
 declarative boolean certifier is stricter than the incumbent on compact
 intermediate-line derivations; branching pipelines are sealed for
 deterministic field/`prev` rules with v2 replay-checked decision logs; gated
@@ -171,9 +156,10 @@ research tracks stay disabled.
 
 ---
 
-## Shipped capability program (TODO11 v11)
-TODO11 closes the hybrid certified capability program across seven sealed
-probes (`t9_38`–`t9_44`). Every report separates `exact_certified` /
+## Implemented: hybrid capability program
+The implemented hybrid layer combines learned skills, exact cores, pipelines,
+cache, adapters, anchors, actions, and memory under one manifest/runtime.
+Every report separates `exact_certified` /
 `per_answer` evidence from `statistical_skill` / `statistical_only` evidence;
 statistical predictions are never counted or serialized as certified. Gate:
 `artifacts/todo9/todo11_integrity_gate.json`. `tools/verify_todo11.py` checks
@@ -211,7 +197,7 @@ Sealed results (all offline-verifiable; reports in `artifacts/todo9/t9_3*.md`–
   and `z8_ledger` with 0 solver/dual/certifier mismatches over 168 prompts per
   core; grammar/resource fuzz rejects malicious specs; model proposals cannot
   self-admit; accepted specs are digest-bound, preregistered, and replayable.
-- **DAG pipelines + product adapters (`t9_41_pipeline_dag_adapters`, PASS):**
+- **DAG pipelines + adapters (`t9_41_pipeline_dag_adapters`, PASS):**
   replayable v3 DAG with fan-out/merge, bounded retry, and comparison/range/
   regex/field-transform predicates; tampered receipts/specs rejected; v1/v2
   receipts unchanged; Python SDK, live local HTTP, CLI, and OpenAI/MCP-style
@@ -233,8 +219,8 @@ Honest v11 boundaries: learned skills are statistical-only; hybrid routing
 activates at most one arm (multi-skill composition remains gated); learned
 abstention/wild grounding/unattended autonomy/new model backends and broad
 BFCL/τ-bench remain deferred; `calendar_arith` uses selector `S` and
-`z4_kv_arith`/`z8_ledger` now have bounded declarative specs; no sealed TODO9/
-TODO10 verdict changed and all legacy manifests/receipts verify unchanged.
+`z4_kv_arith`/`z8_ledger` now have bounded declarative specs; earlier sealed
+verdicts are unchanged and all legacy manifests/receipts verify unchanged.
 
 ## Capability operating system and verified flywheel
 
@@ -319,7 +305,7 @@ remains available offline. Sealed evaluation data is not used for candidate
 generation or threshold tuning. Unsupported mechanisms remain disabled, and
 negative or inconclusive results are reported as such.
 
-## Prior capability layer (TODO9 v9)
+## Implemented: prior capability layer
 `CapabilityManifest` + `CapabilityProgram` (`organforge/capability/program.py`)
 bind a frozen host, a zero-init injected controller, an admission gate, an
 exact computation core, and sealed receipts into one reversible capability
@@ -338,7 +324,7 @@ and tamper-evident truth attacks are sealed under `artifacts/todo9/`.
 
 ---
 
-## Shipped capability (TODO8 v8)
+## Implemented: learned skills
 `ce_e2e` is the canonical capability trainer: 512 official train items, 300
 steps, rank-8 zero-init `TorchSocket(d_model, rank=8, b_init=fixed)`, full-vocab
 answer CE through frozen upper layers, prefill-only injection at scale 10.0,
@@ -347,7 +333,7 @@ items disjoint from all splits), it lifts SmolLM2-135M-Instruct from 24.21% to
 50.71% and Qwen2.5-0.5B-Instruct from 58.47% to 85.59% (p=0.0, 3/3 seeds each,
 sham/null collapsed, matched-LoRA and prompt-only secondary comparisons).
 
-One-command product path:
+One-command run:
 ```bash
 python tools/run_service_impact.py --host SmolLM2-135M-Instruct \
   --skill-id hf_public_agnews_instruct --trainer ce_e2e --bus-layer 28 \
