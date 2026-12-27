@@ -60,6 +60,8 @@ class ControlProgramManifest:
     authorized_pipelines: dict[str, dict[str, Any]] = field(default_factory=dict)
     declarative_cores: dict[str, dict[str, Any]] = field(default_factory=dict)
     execution_modes: dict[str, str] = field(default_factory=dict)
+    neural_skills: dict[str, dict[str, Any]] = field(default_factory=dict)
+    hybrid_routing: dict[str, Any] = field(default_factory=dict)
 
     def portable_core(self) -> dict[str, Any]:
         """Host-independent identity of the program."""
@@ -76,6 +78,10 @@ class ControlProgramManifest:
             core["declarative_cores"] = self.declarative_cores
         if self.execution_modes:
             core["execution_modes"] = self.execution_modes
+        if self.neural_skills:
+            core["neural_skills"] = self.neural_skills
+        if self.hybrid_routing:
+            core["hybrid_routing"] = self.hybrid_routing
         return core
 
     def program_digest(self) -> str:
@@ -88,6 +94,10 @@ class ControlProgramManifest:
         raw = asdict(self)
         if not raw.get("execution_modes"):
             raw.pop("execution_modes", None)
+        if not raw.get("neural_skills"):
+            raw.pop("neural_skills", None)
+        if not raw.get("hybrid_routing"):
+            raw.pop("hybrid_routing", None)
         return raw
 
     def to_json(self, indent: int = 2) -> str:
@@ -125,6 +135,8 @@ class ControlProgramManifest:
             authorized_pipelines=dict(raw.get("authorized_pipelines") or {}),
             declarative_cores=dict(raw.get("declarative_cores") or {}),
             execution_modes=dict(raw.get("execution_modes") or {}),
+            neural_skills=dict(raw.get("neural_skills") or {}),
+            hybrid_routing=dict(raw.get("hybrid_routing") or {}),
         )
 
     @classmethod
@@ -202,6 +214,10 @@ class ControlProgramManifest:
                 if mode in ("declarative", "dual") and core_id not in self.declarative_cores:
                     execution_ok = False
         checks["execution_modes"] = execution_ok
+        checks["neural_skills"] = _validate_neural_skills(self.neural_skills)
+        checks["hybrid_routing"] = _validate_hybrid_routing(
+            self.hybrid_routing, self.neural_skills, self.selector_tokens
+        )
         checks["prereg_hash"] = len(self.prereg_sha256) == 64
         checks["schema"] = self.schema_version == SCHEMA_VERSION
         return {
@@ -218,6 +234,8 @@ def new_control_program(*, program_id: str, core_refs: list[str],
                         authorized_pipelines: dict[str, dict[str, Any]] | None = None,
                         declarative_cores: dict[str, dict[str, Any]] | None = None,
                         execution_modes: dict[str, str] | None = None,
+                        neural_skills: dict[str, dict[str, Any]] | None = None,
+                        hybrid_routing: dict[str, Any] | None = None,
                         ) -> ControlProgramManifest:
     pipelines = dict(authorized_pipelines or {})
     selector_tokens = {
@@ -248,7 +266,90 @@ def new_control_program(*, program_id: str, core_refs: list[str],
         authorized_pipelines=pipelines,
         declarative_cores=dict(declarative_cores or {}),
         execution_modes=dict(execution_modes or {}),
+        neural_skills=dict(neural_skills or {}),
+        hybrid_routing=dict(hybrid_routing or {}),
     )
+
+
+def _is_hex64(value: Any) -> bool:
+    return (
+        isinstance(value, str) and len(value) == 64
+        and all(ch in "0123456789abcdef" for ch in value)
+    )
+
+
+def _validate_neural_skills(skills: dict[str, Any]) -> bool:
+    if not isinstance(skills, dict):
+        return False
+    for skill_id, entry in skills.items():
+        if not isinstance(skill_id, str) or not skill_id or not isinstance(entry, dict):
+            return False
+        required = {
+            "skill_spec_sha256", "socket_sha256", "host_fingerprint_ref",
+            "bus_layer", "trainer_recipe", "gate",
+        }
+        if not required.issubset(entry):
+            return False
+        if not _is_hex64(entry.get("skill_spec_sha256")):
+            return False
+        if not _is_hex64(entry.get("socket_sha256")):
+            return False
+        hfp = entry.get("host_fingerprint_ref")
+        if not isinstance(hfp, str) or not hfp:
+            return False
+        bus = entry.get("bus_layer")
+        if not isinstance(bus, int) or isinstance(bus, bool) or bus < 0:
+            return False
+        recipe = entry.get("trainer_recipe")
+        if not isinstance(recipe, str) or not recipe:
+            return False
+        gate = entry.get("gate")
+        if not isinstance(gate, dict) or not gate:
+            return False
+        if "selector_token" in entry:
+            tok = entry["selector_token"]
+            if not isinstance(tok, str) or not tok:
+                return False
+    return True
+
+
+def _validate_hybrid_routing(
+    routing: dict[str, Any], skills: dict[str, Any], selector_tokens: dict[str, str]
+) -> bool:
+    if not isinstance(routing, dict):
+        return False
+    if not routing:
+        return not skills
+    allowed = {
+        "policy", "at_most_one_active", "fallback_order", "skill_prefix",
+        "neural_skill_id", "error_probe_threshold", "abstain_threshold",
+    }
+    if set(routing) - allowed:
+        return False
+    if routing.get("policy") not in ("exact_core", "pipeline", "neural_skill", "deterministic"):
+        return False
+    if routing.get("at_most_one_active") is not True:
+        return False
+    order = routing.get("fallback_order")
+    if not isinstance(order, list) or not order:
+        return False
+    if any(x not in ("exact_core", "pipeline", "neural_skill", "abstain") for x in order):
+        return False
+    sid = routing.get("neural_skill_id")
+    if sid is not None and sid not in skills:
+        return False
+    for key in ("error_probe_threshold", "abstain_threshold"):
+        if key in routing:
+            val = routing[key]
+            if not isinstance(val, (int, float)) or isinstance(val, bool) or not 0 <= val <= 1:
+                return False
+    prefix = routing.get("skill_prefix")
+    if prefix is not None:
+        if not isinstance(prefix, str) or not prefix:
+            return False
+        if any(prefix == tok for tok in selector_tokens):
+            return False
+    return True
 
 
 __all__ = [

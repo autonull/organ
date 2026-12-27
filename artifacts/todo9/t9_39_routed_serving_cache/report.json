@@ -1,0 +1,193 @@
+{
+  "cache": {
+    "cached_mean_s": 0.000665399282782649,
+    "cached_time_s": 0.03992395696695894,
+    "checks": {
+      "byte_equivalent": 60,
+      "hits": 60,
+      "invalidated": 1,
+      "stale_rejected": 1,
+      "tampered_rejected": 1,
+      "wrong_key_rejected": 1,
+      "wrong_reuse": 0
+    },
+    "entries_exercised": 60,
+    "latency_improvement": true,
+    "telemetry": {
+      "hit_rate": 0.9836065573770492,
+      "hits": 60,
+      "invalidations": 1,
+      "lookup_time_s": 0.04162194317905232,
+      "misses": 1,
+      "rejected": 2,
+      "stale": 1,
+      "store_time_s": 0.04061793419532478,
+      "stores": 60
+    },
+    "uncached_mean_s": 0.0011730338312470568,
+    "uncached_time_s": 0.0762471990310587
+  },
+  "calibration_n": 192,
+  "controller": {
+    "reused_from": "artifacts/todo9/t9_39_routed_serving_cache/socket.pt",
+    "steps": 0
+  },
+  "cost": {
+    "cache_cpu_only": true,
+    "device": "cuda",
+    "joules": null,
+    "wall_time_s": 24.405336217023432
+  },
+  "format": "organforge-t11-routed-serving-cache-v1",
+  "heldout": {
+    "by_core": {
+      "ast_boolean": {
+        "certified": 20,
+        "n": 20,
+        "selector_hits": 20
+      },
+      "bbh_boolean": {
+        "certified": 20,
+        "n": 20,
+        "selector_hits": 20
+      },
+      "calendar_arith": {
+        "certified": 20,
+        "n": 20,
+        "selector_hits": 20
+      },
+      "cidr_arith": {
+        "certified": 20,
+        "n": 20,
+        "selector_hits": 20
+      },
+      "date_arith": {
+        "certified": 20,
+        "n": 20,
+        "selector_hits": 20
+      },
+      "gsm8k_arith": {
+        "certified": 20,
+        "n": 20,
+        "selector_hits": 20
+      },
+      "json_query": {
+        "certified": 20,
+        "n": 20,
+        "selector_hits": 20
+      },
+      "py_ast_eval": {
+        "certified": 20,
+        "n": 20,
+        "selector_hits": 20
+      },
+      "regex_extract": {
+        "certified": 20,
+        "n": 20,
+        "selector_hits": 20
+      },
+      "sql_query": {
+        "certified": 20,
+        "n": 20,
+        "selector_hits": 20
+      },
+      "unit_convert": {
+        "certified": 20,
+        "n": 20,
+        "selector_hits": 20
+      },
+      "z4_kv_arith": {
+        "certified": 20,
+        "n": 20,
+        "selector_hits": 20
+      },
+      "z8_ledger": {
+        "certified": 20,
+        "n": 20,
+        "selector_hits": 20
+      }
+    },
+    "calendar_n": 20,
+    "calendar_selector": "S",
+    "calendar_served": 20,
+    "certified": 260,
+    "coverage": 1.0,
+    "n": 260,
+    "selector_hits": 260,
+    "wrong_certified": 0
+  },
+  "host": "SmolLM2-135M-Instruct",
+  "host_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "invariants": {
+    "base_mut_zero": true,
+    "cache_free_offline_verify": true,
+    "cache_hits_byte_equivalent": true,
+    "cache_latency_improvement": true,
+    "calendar_arith_routed_and_served": true,
+    "heldout_exact_all_certified": true,
+    "invalidation_proven": true,
+    "legacy_12core_manifest_unchanged": true,
+    "robustness_no_wrong": true,
+    "signing_order_verified": true,
+    "stale_cache_rejected": true,
+    "tampered_cache_rejected": true,
+    "wrong_key_rejected": true,
+    "zero_selector_false_fires": true,
+    "zero_wrong_certified": true,
+    "zero_wrong_reuse": true
+  },
+  "legacy": {
+    "t9_16_12core_unchanged": true,
+    "t9_16_integrity": true,
+    "t9_35_integrity": true
+  },
+  "manifest_integrity": {
+    "checks": {
+      "authorized_pipelines": true,
+      "core_refs_nonempty": true,
+      "core_specs": true,
+      "declarative_cores": true,
+      "execution_modes": true,
+      "gate_frozen": true,
+      "hybrid_routing": true,
+      "neural_skills": true,
+      "prereg_hash": true,
+      "schema": true,
+      "selector_map": true
+    },
+    "hashes": {},
+    "manifest_sha256": "baf18c37fafc2df6fc6aee8adf810bdff4c69d9ffd87387fb76372ec6fbd614a",
+    "ok": true,
+    "program_digest": "9ef1c33966c341b1518ac31662c97b9951e6463ab7d05f3582bf97f9bca92195"
+  },
+  "manifest_sha256": "1cf224c22e95d474b11b3f73324086d0fc6193cf45923146d577816ab6310ca2",
+  "n_cores": 13,
+  "neutral_false_fires": {
+    "false_fires": 0,
+    "n": 200
+  },
+  "prereg_sha256": "81292fb105f24469cee5bf35eaac5aad419dbaa9b90fef8b6263d37418d51794",
+  "probe": "t9_39_routed_serving_cache",
+  "program_digest": "9ef1c33966c341b1518ac31662c97b9951e6463ab7d05f3582bf97f9bca92195",
+  "receipt_sha256": "159b285d7540c66060e2f1de47dc8ba030f4960c5f249b1d895c904ec6fb61af",
+  "robustness": {
+    "noise": {
+      "certified": 50,
+      "n": 52,
+      "selector_hits": 50,
+      "wrong_certified": 0
+    },
+    "paraphrase": {
+      "certified": 50,
+      "n": 52,
+      "selector_hits": 50,
+      "wrong_certified": 0
+    }
+  },
+  "signing": {
+    "manifest_signature_verified": true,
+    "signature_format": "organforge-manifest-signature-v1"
+  },
+  "socket_sha256": "91629fdc16e7ae406d0d087bcf3bf2002d694b8ab58f7fd8758b990e241c5d02",
+  "verdict": "PASS"
+}

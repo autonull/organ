@@ -165,12 +165,17 @@ def _validate_expr(expr: Any, tables: dict[str, Any], errors: list[str],
         else:
             _validate_expr(expr[1], tables, errors, depth + 1)
             _validate_expr(expr[2], tables, errors, depth + 1)
-    elif tag == "regex_findall":
+    elif tag in {"regex_findall", "regex_findall_dict"}:
         if len(expr) != 3:
-            errors.append("invalid_regex_findall_expression")
+            errors.append(f"invalid_{tag}_expression")
         else:
             _validate_expr(expr[1], tables, errors, depth + 1)
             _validate_expr(expr[2], tables, errors, depth + 1)
+    elif tag == "var_arith":
+        if len(expr) != 3 or not _is_ident(expr[2]):
+            errors.append("invalid_var_arith_expression")
+        else:
+            _validate_expr(expr[1], tables, errors, depth + 1)
     elif tag == "join":
         if len(expr) != 3:
             errors.append("invalid_join_expression")
@@ -276,6 +281,7 @@ def _validate_statement(stmt: Any, tables: dict[str, Any], errors: list[str],
         "apply_temp": {"op", "var", "src", "dst", "value"},
         "let_format": {"op", "var", "expr", "quantum", "normalize"},
         "if": {"op", "cond", "then", "else"},
+        "loop": {"op", "items", "var", "index_var", "body", "max_iterations"},
         "try": {"op", "body", "catch"},
         "fail": {"op", "reason"},
         "return": {"op", "answer_expr", "derivation_template", "extra"},
@@ -378,6 +384,20 @@ def _validate_statement(stmt: Any, tables: dict[str, Any], errors: list[str],
             else:
                 for child in body:
                     count += _validate_statement(child, tables, errors, depth + 1)
+    elif op == "loop":
+        items = stmt.get("items")
+        body = stmt.get("body")
+        max_it = stmt.get("max_iterations", 256)
+        if (not isinstance(body, list)
+                or not _is_ident(stmt.get("var"))
+                or ("index_var" in stmt and not _is_ident(stmt.get("index_var")))
+                or not isinstance(max_it, int) or isinstance(max_it, bool)
+                or not 1 <= max_it <= 256):
+            errors.append("invalid_loop")
+        else:
+            _validate_expr(items, tables, errors)
+            for child in body:
+                count += _validate_statement(child, tables, errors, depth + 1)
     elif op == "try":
         body = stmt.get("body")
         catch = stmt.get("catch")
@@ -416,11 +436,20 @@ def validate_declarative_spec(spec: Any) -> dict[str, Any]:
     if not isinstance(spec, dict):
         return {"valid": False, "errors": ["spec_must_be_dict"], "n_statements": 0}
     allowed_top = {"format", "core_id", "input", "tables", "program"}
-    if set(spec) != allowed_top:
+    allowed_top_optional = allowed_top | {"limits"}
+    if (not allowed_top <= set(spec) <= allowed_top_optional):
         errors.append(
             f"top_level_keys_invalid:missing={sorted(allowed_top - set(spec))}:"
-            f"extra={sorted(set(spec) - allowed_top)}"
+            f"extra={sorted(set(spec) - allowed_top_optional)}"
         )
+    limits = spec.get("limits", {})
+    if (not isinstance(limits, dict)
+            or set(limits) - {"max_loop_iterations", "max_steps"}
+            or any(
+                not isinstance(v, int) or isinstance(v, bool) or not 1 <= v <= 1024
+                for v in limits.values()
+            )):
+        errors.append("invalid_limits")
     if spec.get("format") != FORMAT:
         errors.append("format_mismatch")
     if not _is_ident(spec.get("core_id")):
@@ -1220,6 +1249,39 @@ def _eval_expr(expr: Any, env: dict[str, Any], tables: dict[str, Any]) -> Any:
             return re.findall(pattern, text)
         except re.error as exc:
             raise DslRuntimeError("ValueError", "invalid_regex") from exc
+    if tag == "regex_findall_dict":
+        pattern = _eval_expr(expr[1], env, tables)
+        text = _eval_expr(expr[2], env, tables)
+        if not isinstance(pattern, str) or not isinstance(text, str):
+            raise DslRuntimeError("ValueError", "regex_non_string")
+        try:
+            return [m.groupdict() for m in re.finditer(pattern, text)]
+        except re.error as exc:
+            raise DslRuntimeError("ValueError", "invalid_regex") from exc
+    if tag == "var_arith":
+        template = _eval_expr(expr[1], env, tables)
+        if not isinstance(template, str) or len(template) > 512:
+            raise DslRuntimeError("ValueError", "var_arith_template")
+        fields = env.get(expr[2])
+        if not isinstance(fields, dict):
+            raise DslRuntimeError("KeyError", f"var_arith:{expr[2]}")
+        def _sub(match: re.Match[str]) -> str:
+            name = match.group(0)
+            if name not in fields:
+                raise DslRuntimeError("KeyError", f"var:{name}")
+            return str(_to_decimal(fields[name]))
+        try:
+            substituted = re.sub(r"[A-Za-z_][A-Za-z0-9_]*", _sub, template)
+        except DslRuntimeError:
+            raise
+        try:
+            node = _ArithParser(_tokenize_arith(substituted)).parse()
+            frac = _eval_fraction_node(node)
+        except DslRuntimeError:
+            raise
+        except Exception as exc:  # noqa: BLE001
+            raise DslRuntimeError(type(exc).__name__, str(exc)) from exc
+        return Decimal(frac.numerator) / Decimal(frac.denominator)
     if tag == "join":
         sep = _eval_expr(expr[1], env, tables)
         items = _eval_expr(expr[2], env, tables)
@@ -1346,6 +1408,10 @@ def _apply_temp_ops(value: Decimal, ops: list[dict[str, Any]]) -> Decimal:
 
 def _exec_statement(stmt: dict[str, Any], env: dict[str, Any],
                     tables: dict[str, Any], first_line: str) -> dict[str, Any] | None:
+    budget = tables.setdefault("__budget__", {"steps": 0, "max_steps": 1024})
+    budget["steps"] += 1
+    if budget["steps"] > budget["max_steps"]:
+        raise DslRuntimeError("ValueError", "step_budget_exceeded")
     op = stmt["op"]
     if op == "parse_fields":
         fields = dict(re.findall(tables.get("__field_regex__", ""), first_line))
@@ -1434,6 +1500,24 @@ def _exec_statement(stmt: dict[str, Any], env: dict[str, Any],
             if result is not None:
                 return result
         return None
+    if op == "loop":
+        items = _eval_expr(stmt["items"], env, tables)
+        if not isinstance(items, list):
+            raise DslRuntimeError("ValueError", "loop_items_not_list")
+        max_it = min(int(stmt.get("max_iterations", 256)), 256,
+                     tables.get("__max_loop_iterations__", 256))
+        if len(items) > max_it:
+            raise DslRuntimeError("ValueError", "loop_bound_exceeded")
+        index_var = stmt.get("index_var")
+        for index, item in enumerate(items, 1):
+            env[stmt["var"]] = item
+            if index_var:
+                env[index_var] = index
+            for child in stmt["body"]:
+                result = _exec_statement(child, env, tables, first_line)
+                if result is not None:
+                    return result
+        return None
     if op == "try":
         try:
             for child in stmt["body"]:
@@ -1478,6 +1562,9 @@ def execute_declarative_core(spec: dict[str, Any], prompt: str) -> dict[str, Any
     tables["__field_regex__"] = spec["input"]["field_regex"]
     tables["__lines__"] = lines
     tables["__first_line__"] = first_line
+    limits = spec.get("limits", {})
+    tables["__max_loop_iterations__"] = int(limits.get("max_loop_iterations", 256))
+    tables["__budget__"] = {"steps": 0, "max_steps": int(limits.get("max_steps", 1024))}
     env: dict[str, Any] = {}
     for stmt in spec["program"]:
         result = _exec_statement(stmt, env, tables, first_line)
@@ -2200,6 +2287,93 @@ def calendar_arith_declarative_spec() -> dict[str, Any]:
     }
 
 
+def z4_kv_arith_declarative_spec() -> dict[str, Any]:
+    return {
+        "format": FORMAT,
+        "core_id": "z4_kv_arith",
+        "input": {
+            "line": "first",
+            "field_regex": r"([A-Za-z_][A-Za-z0-9_]*)=([^;]+)",
+            "strip_nonempty": True,
+        },
+        "tables": {"constants": {"q9": "0.000000001"}},
+        "limits": {"max_loop_iterations": 32, "max_steps": 64},
+        "program": [
+            {"op": "parse_fields"},
+            {"op": "let", "var": "expr",
+             "expr": ["get", ["var", "fields"], "compute"]},
+            {"op": "let", "var": "value",
+             "expr": ["var_arith", ["var", "expr"], "fields"]},
+            {"op": "let_format", "var": "answer", "expr": ["var", "value"],
+             "quantum": "0.000000001", "normalize": False},
+            {"op": "return", "answer_expr": ["var", "answer"],
+             "derivation_template": "answer: {answer}"},
+        ],
+    }
+
+
+def z8_ledger_declarative_spec() -> dict[str, Any]:
+    return {
+        "format": FORMAT,
+        "core_id": "z8_ledger",
+        "input": {
+            "line": "first",
+            "field_regex": r"([A-Za-z_][A-Za-z0-9_]*)=([^;]+)",
+            "strip_nonempty": True,
+        },
+        "tables": {"constants": {"one": "1"}},
+        "limits": {"max_loop_iterations": 64, "max_steps": 256},
+        "program": [
+            {"op": "parse_fields"},
+            {"op": "let", "var": "balance",
+             "expr": ["to_decimal",
+                      ["get", ["var", "fields"], "balance"]]},
+            {"op": "let", "var": "result", "expr": ["var", "balance"]},
+            {"op": "let", "var": "target",
+             "expr": ["get", ["var", "fields"], "question"]},
+            {"op": "loop",
+             "items": ["regex_findall_dict",
+                       ["literal", "(?P<op>DEPOSIT|WITHDRAW) (?P<amount>-?[0-9]+)"],
+                       ["first_line"]],
+             "var": "op_item", "index_var": "step", "max_iterations": 64,
+             "body": [
+                 {"op": "if",
+                  "cond": ["eq", ["get", ["var", "op_item"], "op"],
+                           ["literal", "DEPOSIT"]],
+                  "then": [
+                      {"op": "let", "var": "balance",
+                       "expr": ["arith", "add", ["var", "balance"],
+                                ["to_decimal",
+                                 ["get", ["var", "op_item"], "amount"]]]},
+                  ],
+                  "else": [
+                      {"op": "let", "var": "balance",
+                       "expr": ["arith", "sub", ["var", "balance"],
+                                ["to_decimal",
+                                 ["get", ["var", "op_item"], "amount"]]]},
+                  ]},
+                 {"op": "if",
+                  "cond": ["eq",
+                           ["template", "balance_after_step_{step}",
+                            {"step": ["var", "step"]}],
+                           ["var", "target"]],
+                  "then": [{"op": "let", "var": "result",
+                            "expr": ["var", "balance"]}],
+                  "else": []},
+             ]},
+            {"op": "if",
+             "cond": ["eq", ["var", "target"], ["literal", "final_balance"]],
+             "then": [{"op": "let", "var": "result",
+                       "expr": ["var", "balance"]}],
+             "else": []},
+            {"op": "let_format", "var": "answer",
+             "expr": ["var", "result"], "quantum": "1", "normalize": True},
+            {"op": "return", "answer_expr": ["var", "answer"],
+             "derivation_template": "answer: {answer}"},
+        ],
+    }
+
+
 DECLARATIVE_SPEC_FACTORIES = {
     "unit_convert": unit_convert_declarative_spec,
     "date_arith": date_arith_declarative_spec,
@@ -2211,6 +2385,8 @@ DECLARATIVE_SPEC_FACTORIES = {
     "ast_boolean": ast_boolean_declarative_spec,
     "bbh_boolean": bbh_boolean_declarative_spec,
     "calendar_arith": calendar_arith_declarative_spec,
+    "z4_kv_arith": z4_kv_arith_declarative_spec,
+    "z8_ledger": z8_ledger_declarative_spec,
 }
 
 

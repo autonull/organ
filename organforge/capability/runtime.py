@@ -408,19 +408,29 @@ def _envelope(
     derivation: str = "", receipt: dict[str, Any] | None = None,
     proof: dict[str, Any] | None = None, program: Any | None = None,
     cert: dict[str, Any] | None = None, cost: dict[str, Any] | None = None,
-    policy: dict[str, Any] | None = None,
+    policy: dict[str, Any] | None = None, evidence_level: str | None = None,
+    certification_scope: str | None = None, skill_id: str = "",
 ) -> dict[str, Any]:
     cert = cert or {}
     pdig = program.program_digest() if hasattr(program, "program_digest") else ""
+    exact = evidence_level is None
+    ev_level = evidence_level or "exact_certified"
+    scope = certification_scope or (
+        "per_answer" if status == "certified" else "none"
+    )
+    answered = status in ("certified", "proposal") and not (
+        exact and status == "proposal"
+    )
     env: dict[str, Any] = {
         "format": ENVELOPE_FORMAT,
         "status": status,
-        "answer": str(answer) if status == "certified" else "",
+        "answer": str(answer) if answered else "",
         "derivation": str(derivation) if status == "certified" else "",
-        "receipt": receipt if status == "certified" else None,
+        "receipt": receipt if status in ("certified", "proposal") else None,
         "proof": proof,
         "program_digest": pdig,
         "core_id": core_id,
+        "skill_id": skill_id,
         "selector_token": CORE_SPECS.get(core_id, {}).get("selector", ""),
         "core_spec_sha256": (
             core_spec_digest(core_id) if core_id in CORE_SPECS else ""
@@ -428,6 +438,8 @@ def _envelope(
         "spec_sha256": str(cert.get("spec_sha256", "")),
         "execution_path": str(cert.get("execution_path", "incumbent")),
         "dual_check": cert.get("dual_check"),
+        "evidence_level": ev_level,
+        "certification_scope": scope,
         "cost": cost or {"cpu_only": True, "certifier_calls": 1},
         "policy": policy or {
             "expiry": getattr(program, "metadata", {}).get("expiry")
@@ -605,6 +617,190 @@ class CoreRuntime:
         )
         env["repair_hints"] = []
         return env
+
+    def route(
+        self,
+        prompt: str,
+        *,
+        core_id: str | None = None,
+        skill_id: str | None = None,
+    ) -> dict[str, Any]:
+        program = self.program
+        routing = getattr(program, "hybrid_routing", {}) if program else {}
+        routing = routing if isinstance(routing, dict) else {}
+        skills = getattr(program, "neural_skills", {}) if program else {}
+        skills = skills if isinstance(skills, dict) else {}
+        refs = set(getattr(program, "core_refs", []) or []) if program else set()
+        order = routing.get("fallback_order", ["exact_core", "pipeline", "neural_skill", "abstain"])
+        selected: list[dict[str, Any]] = []
+        if core_id is not None:
+            if core_id not in refs or core_id not in CORE_SPECS:
+                return {"route": "error", "reason": "unknown_core", "at_most_one": True}
+            selected.append({"route": "exact_core", "core_id": core_id})
+        prefix = routing.get("skill_prefix")
+        target_skill = skill_id or routing.get("neural_skill_id")
+        if skill_id is not None:
+            if skill_id not in skills:
+                return {"route": "error", "reason": "unknown_neural_skill", "at_most_one": True}
+            selected.append({"route": "neural_skill", "skill_id": skill_id})
+        elif prefix and target_skill in skills and prompt.startswith(str(prefix)):
+            selected.append({"route": "neural_skill", "skill_id": str(target_skill)})
+        if len(selected) > 1:
+            return {"route": "error", "reason": "multiple_routes_forbidden", "at_most_one": False}
+        if selected:
+            return {**selected[0], "at_most_one": True}
+        for arm in order:
+            if arm == "abstain":
+                break
+            if arm == "exact_core" and core_id is None:
+                continue
+            if arm == "neural_skill" and not skills:
+                continue
+        return {"route": "abstain", "reason": "no_route_matched", "at_most_one": True}
+
+    def solve_neural_skill(
+        self,
+        prompt: str,
+        *,
+        skill_id: str,
+        prediction: Any,
+        confidence: float | None = None,
+        split_sha256: str = "",
+        cost: dict[str, Any] | None = None,
+    ) -> dict[str, Any]:
+        program = self.program
+        skills = getattr(program, "neural_skills", {}) if program else {}
+        if not isinstance(skills, dict) or skill_id not in skills:
+            return _envelope(
+                status="error", core_id="", skill_id=skill_id,
+                reason="unknown_neural_skill", program=program,
+                evidence_level="statistical_skill",
+                certification_scope="statistical_only",
+            )
+        entry = skills[skill_id]
+        routing = getattr(program, "hybrid_routing", {}) if program else {}
+        threshold = (routing or {}).get("abstain_threshold")
+        if threshold is not None and (
+            confidence is None or float(confidence) < float(threshold)
+        ):
+            return _envelope(
+                status="abstain", core_id="", skill_id=skill_id,
+                reason="below_abstain_threshold", program=program,
+                evidence_level="statistical_skill",
+                certification_scope="statistical_only",
+            )
+        if isinstance(prediction, dict):
+            answer = str(prediction.get("answer", ""))
+            skill_receipt_extra = {
+                k: prediction[k] for k in ("item_id", "prediction_confidence")
+                if k in prediction
+            }
+        else:
+            answer = str(prediction)
+            skill_receipt_extra = {}
+        pdig = program.program_digest() if hasattr(program, "program_digest") else ""
+        receipt: dict[str, Any] = {
+            "format": "organforge-neural-skill-receipt-v1",
+            "program_digest": pdig,
+            "skill_id": skill_id,
+            "skill_spec_sha256": entry.get("skill_spec_sha256", ""),
+            "socket_sha256": entry.get("socket_sha256", ""),
+            "host_fingerprint_ref": entry.get("host_fingerprint_ref", ""),
+            "split_sha256": split_sha256,
+            "gate": entry.get("gate", {}),
+            "prompt_sha256": sha256_canonical({"prompt": prompt}),
+            "answer": answer,
+            "confidence": confidence,
+            "evidence_level": "statistical_skill",
+            "certification_scope": "statistical_only",
+            "certified": False,
+            **skill_receipt_extra,
+        }
+        receipt["receipt_sha256"] = sha256_canonical(receipt)
+        return _envelope(
+            status="proposal", core_id="", skill_id=skill_id,
+            reason="statistical_skill_proposal", answer=answer,
+            receipt=receipt, program=program,
+            cost=cost or {"cpu_only": True, "skill_calls": 1},
+            evidence_level="statistical_skill",
+            certification_scope="statistical_only",
+        )
+
+    def solve_hybrid(
+        self,
+        prompt: str,
+        *,
+        predictor: Any | None = None,
+        core_id: str | None = None,
+        skill_id: str | None = None,
+        derivation: str | None = None,
+        expected: str | None = None,
+        mode: str | None = None,
+        confidence: float | None = None,
+        split_sha256: str = "",
+    ) -> dict[str, Any]:
+        decision = self.route(prompt, core_id=core_id, skill_id=skill_id)
+        route = decision.get("route")
+        if route == "exact_core":
+            return self.solve(
+                prompt, core_id=str(decision["core_id"]), derivation=derivation,
+                expected=expected, mode=mode,
+            )
+        if route == "neural_skill":
+            sid = str(decision["skill_id"])
+            if predictor is None:
+                return _envelope(
+                    status="abstain", core_id="", skill_id=sid,
+                    reason="neural_predictor_unavailable", program=self.program,
+                    evidence_level="statistical_skill",
+                    certification_scope="statistical_only",
+                )
+            pred = predictor(prompt) if callable(predictor) else predictor
+            return self.solve_neural_skill(
+                prompt, skill_id=sid, prediction=pred, confidence=confidence,
+                split_sha256=split_sha256,
+            )
+        return _envelope(
+            status="error" if route == "error" else "abstain",
+            core_id=core_id or "", skill_id=skill_id or "",
+            reason=str(decision.get("reason", "no_route_matched")),
+            program=self.program,
+        )
+
+    def verify_neural_receipt(self, receipt: dict[str, Any]) -> dict[str, Any]:
+        program = self.program
+        skills = getattr(program, "neural_skills", {}) if program else {}
+        sid = receipt.get("skill_id")
+        entry = skills.get(sid) if isinstance(skills, dict) else None
+        checks = {
+            "format": receipt.get("format") == "organforge-neural-skill-receipt-v1",
+            "skill_bound": entry is not None,
+            "evidence_never_certified": (
+                receipt.get("evidence_level") == "statistical_skill"
+                and receipt.get("certification_scope") == "statistical_only"
+                and receipt.get("certified") is False
+            ),
+            "program_digest": (
+                not program
+                or receipt.get("program_digest") == program.program_digest()
+            ),
+        }
+        if entry is not None:
+            checks["skill_spec_sha256"] = (
+                receipt.get("skill_spec_sha256") == entry.get("skill_spec_sha256")
+            )
+            checks["socket_sha256"] = (
+                receipt.get("socket_sha256") == entry.get("socket_sha256")
+            )
+            checks["host_fingerprint_ref"] = (
+                receipt.get("host_fingerprint_ref") == entry.get("host_fingerprint_ref")
+            )
+            checks["gate"] = receipt.get("gate") == entry.get("gate")
+        base = {k: v for k, v in receipt.items() if k != "receipt_sha256"}
+        checks["receipt_sha256"] = (
+            receipt.get("receipt_sha256") == sha256_canonical(base)
+        )
+        return {"ok": all(checks.values()), "checks": checks}
 
     def replay_receipt(self, receipt: dict[str, Any],
                        *, prompt: str | None = None,

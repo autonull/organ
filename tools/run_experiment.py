@@ -75,6 +75,7 @@ def main(argv=None) -> int:
     p.add_argument("--error-probe-threshold", type=float)
     p.add_argument("--parse-completion-only", action="store_true")
     p.add_argument("--output", required=True)
+    p.add_argument("--socket-out", default=None)
     args = p.parse_args(argv)
     model_path = args.model_path or resolve_hf_model_path(args.model_id)
     device = (
@@ -122,7 +123,7 @@ def main(argv=None) -> int:
         replicate_from=args.replicate_from,
         answer_final_weight=args.answer_final_weight,
     )
-    result = run_experiment(cfg, args.output)
+    result = run_experiment(cfg, args.output, socket_out=args.socket_out)
     print(json.dumps(result["summary"], indent=2, sort_keys=True))
     return 0 if result["summary"]["invariants_ok"] else 1
 

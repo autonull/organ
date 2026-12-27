@@ -1,0 +1,546 @@
+{
+  "actions": {
+    "expired": {
+      "executed": false,
+      "ok": false,
+      "reason": "policy_expired"
+    },
+    "first": {
+      "action_receipt": {
+        "action": "write_file",
+        "action_scope": "sandbox-actions",
+        "args": {
+          "content": "hello",
+          "path": "notes/a.txt"
+        },
+        "args_sha256": "a09f0d48c433ee51499abdaccff9a6f20d13d040505b6c18803f76f70536e35b",
+        "delegation_receipt": {
+          "answer": "7.456454",
+          "capability_id": "organforge-v11-dag-adapters",
+          "certified": true,
+          "core": "unit_convert",
+          "core_id": "unit_convert",
+          "core_spec_sha256": "25f57ddba45d5cd88752215a7a0ba58282aa4cf44d0a408efd66202623b25d5c",
+          "derivation": "from: km\nto: mi\nrule: 1000/1609.344\nvalue: 7.456454\nanswer: 7.456454",
+          "derivation_sha256": "cdb3992bd0507428aeb5dbe2e77090e64b87a7ff02c2f26700a3671b58e38528",
+          "execution_path": "incumbent",
+          "expected": "7.456454",
+          "host_fingerprint": "t9_41-host",
+          "manifest_sha256": "c7d24949cc581c78938bb11264c6728b4fff7bd533fe9a69839ee1b727f31cc4",
+          "program_digest": "c7d24949cc581c78938bb11264c6728b4fff7bd533fe9a69839ee1b727f31cc4",
+          "prompt": "unit_convert value=12 from=km to=mi",
+          "reason": "exact_replay_certified",
+          "receipt_sha256": "9403f61ebc66f40e4c47129eeec8df4182691ce794a06cda1feaacc16d555146",
+          "selector_token": "F"
+        },
+        "delegation_receipt_sha256": "9403f61ebc66f40e4c47129eeec8df4182691ce794a06cda1feaacc16d555146",
+        "effect": {
+          "kind": "file_written",
+          "path": "/home/me/organ/artifacts/todo9/t9_43_certified_actions_memory/action_sandbox/notes/a.txt"
+        },
+        "epoch": 5,
+        "executed": true,
+        "format": "organforge-action-receipt-v1",
+        "idempotency_key": "k-write-1",
+        "policy_sha256": "700801201c1da255e760b183845959e2689cb6127b084aac74c179e42088367e",
+        "program_digest": "c7d24949cc581c78938bb11264c6728b4fff7bd533fe9a69839ee1b727f31cc4",
+        "receipt_sha256": "b44fa9e5147b091b7482acb7b553adc454a614af7e3e1a16e99d8853142cb7f6"
+      },
+      "executed": true,
+      "idempotent_replay": false,
+      "ok": true
+    },
+    "post_revoke_verify": {
+      "checks": {
+        "action_allowed": true,
+        "delegation_receipt": true,
+        "epoch_in_policy": true,
+        "format": true,
+        "not_revoked": false,
+        "policy_bound": true,
+        "receipt_sha256": true
+      },
+      "reason": "action_rejected",
+      "verified": false
+    },
+    "receipt_verify": {
+      "checks": {
+        "action_allowed": true,
+        "delegation_receipt": true,
+        "epoch_in_policy": true,
+        "format": true,
+        "not_revoked": true,
+        "policy_bound": true,
+        "receipt_sha256": true
+      },
+      "reason": "action_verified",
+      "verified": true
+    },
+    "retry": {
+      "action_receipt": {
+        "action": "write_file",
+        "action_scope": "sandbox-actions",
+        "args": {
+          "content": "hello",
+          "path": "notes/a.txt"
+        },
+        "args_sha256": "a09f0d48c433ee51499abdaccff9a6f20d13d040505b6c18803f76f70536e35b",
+        "delegation_receipt": {
+          "answer": "7.456454",
+          "capability_id": "organforge-v11-dag-adapters",
+          "certified": true,
+          "core": "unit_convert",
+          "core_id": "unit_convert",
+          "core_spec_sha256": "25f57ddba45d5cd88752215a7a0ba58282aa4cf44d0a408efd66202623b25d5c",
+          "derivation": "from: km\nto: mi\nrule: 1000/1609.344\nvalue: 7.456454\nanswer: 7.456454",
+          "derivation_sha256": "cdb3992bd0507428aeb5dbe2e77090e64b87a7ff02c2f26700a3671b58e38528",
+          "execution_path": "incumbent",
+          "expected": "7.456454",
+          "host_fingerprint": "t9_41-host",
+          "manifest_sha256": "c7d24949cc581c78938bb11264c6728b4fff7bd533fe9a69839ee1b727f31cc4",
+          "program_digest": "c7d24949cc581c78938bb11264c6728b4fff7bd533fe9a69839ee1b727f31cc4",
+          "prompt": "unit_convert value=12 from=km to=mi",
+          "reason": "exact_replay_certified",
+          "receipt_sha256": "9403f61ebc66f40e4c47129eeec8df4182691ce794a06cda1feaacc16d555146",
+          "selector_token": "F"
+        },
+        "delegation_receipt_sha256": "9403f61ebc66f40e4c47129eeec8df4182691ce794a06cda1feaacc16d555146",
+        "effect": {
+          "kind": "file_written",
+          "path": "/home/me/organ/artifacts/todo9/t9_43_certified_actions_memory/action_sandbox/notes/a.txt"
+        },
+        "epoch": 5,
+        "executed": true,
+        "format": "organforge-action-receipt-v1",
+        "idempotency_key": "k-write-1",
+        "policy_sha256": "700801201c1da255e760b183845959e2689cb6127b084aac74c179e42088367e",
+        "program_digest": "c7d24949cc581c78938bb11264c6728b4fff7bd533fe9a69839ee1b727f31cc4",
+        "receipt_sha256": "b44fa9e5147b091b7482acb7b553adc454a614af7e3e1a16e99d8853142cb7f6"
+      },
+      "executed": false,
+      "idempotent_replay": true,
+      "ok": true
+    },
+    "revoked": {
+      "detail": "operator_revocation",
+      "executed": false,
+      "ok": false,
+      "reason": "policy_revoked"
+    },
+    "side_effect_count": 3,
+    "swap": {
+      "executed": false,
+      "idempotency_key": "k-write-1",
+      "ok": false,
+      "reason": "action_swap_or_replay_mismatch"
+    },
+    "unauthorized": [
+      {
+        "executed": false,
+        "ok": false,
+        "reason": "action_not_allowed"
+      },
+      {
+        "executed": false,
+        "ok": false,
+        "reason": "unsafe_path"
+      },
+      {
+        "executed": false,
+        "ok": false,
+        "reason": "unsafe_path"
+      },
+      {
+        "executed": false,
+        "ok": false,
+        "reason": "content_too_large"
+      },
+      {
+        "executed": false,
+        "ok": false,
+        "reason": "missing_bound_receipt"
+      },
+      {
+        "executed": false,
+        "ok": false,
+        "reason": "receipt_not_certified"
+      },
+      {
+        "executed": false,
+        "ok": false,
+        "reason": "invalid_idempotency_key"
+      },
+      {
+        "detail": "receipt_sha256_mismatch",
+        "executed": false,
+        "ok": false,
+        "reason": "receipt_not_verified"
+      }
+    ]
+  },
+  "cost": {
+    "cpu_only": true,
+    "joules": null,
+    "wall_time_s": 0.007084363023750484
+  },
+  "format": "organforge-t11-certified-actions-memory-v1",
+  "invariants": {
+    "action_receipt_verifies": true,
+    "action_swap_rejected": true,
+    "certified_memory_trusted_with_receipt": true,
+    "expiry_enforced": true,
+    "idempotent_retry_no_second_side_effect": true,
+    "memory_action_mismatch_rejected": true,
+    "memory_expiry_enforced": true,
+    "memory_revocation_enforced": true,
+    "no_side_effect_without_verified_receipt": true,
+    "proposed_memory_not_trusted": true,
+    "revocation_enforced": true,
+    "tampered_receipt_rejected": true,
+    "trace_root_changes_on_revocation": true,
+    "valid_action_executes_once": true,
+    "zero_unauthorized_side_effects": true
+  },
+  "memory": {
+    "certified": {
+      "entry": {
+        "content": "Paris is the capital of France.",
+        "created_epoch": 5,
+        "entry_sha256": "43b7487c5c435d354452d0d49f2038425b1cc107fe8fd2e5787d6ee97e1a247e",
+        "expires_epoch": null,
+        "id": "mem-0001",
+        "program_digest": "c7d24949cc581c78938bb11264c6728b4fff7bd533fe9a69839ee1b727f31cc4",
+        "receipt": {
+          "action": "write_memory",
+          "action_scope": "sandbox-actions",
+          "args": {
+            "content": "Paris is the capital of France."
+          },
+          "args_sha256": "6b2c5762fef6a6535de7c3a51e0168250d043bfbb78b47e9fcb3537091849706",
+          "delegation_receipt": {
+            "answer": "7.456454",
+            "capability_id": "organforge-v11-dag-adapters",
+            "certified": true,
+            "core": "unit_convert",
+            "core_id": "unit_convert",
+            "core_spec_sha256": "25f57ddba45d5cd88752215a7a0ba58282aa4cf44d0a408efd66202623b25d5c",
+            "derivation": "from: km\nto: mi\nrule: 1000/1609.344\nvalue: 7.456454\nanswer: 7.456454",
+            "derivation_sha256": "cdb3992bd0507428aeb5dbe2e77090e64b87a7ff02c2f26700a3671b58e38528",
+            "execution_path": "incumbent",
+            "expected": "7.456454",
+            "host_fingerprint": "t9_41-host",
+            "manifest_sha256": "c7d24949cc581c78938bb11264c6728b4fff7bd533fe9a69839ee1b727f31cc4",
+            "program_digest": "c7d24949cc581c78938bb11264c6728b4fff7bd533fe9a69839ee1b727f31cc4",
+            "prompt": "unit_convert value=12 from=km to=mi",
+            "reason": "exact_replay_certified",
+            "receipt_sha256": "9403f61ebc66f40e4c47129eeec8df4182691ce794a06cda1feaacc16d555146",
+            "selector_token": "F"
+          },
+          "delegation_receipt_sha256": "9403f61ebc66f40e4c47129eeec8df4182691ce794a06cda1feaacc16d555146",
+          "effect": {
+            "kind": "memory_written",
+            "path": "/home/me/organ/artifacts/todo9/t9_43_certified_actions_memory/action_sandbox/memory-fd0b6e7379dafb36.json"
+          },
+          "epoch": 5,
+          "executed": true,
+          "format": "organforge-action-receipt-v1",
+          "idempotency_key": "k-mem-1",
+          "policy_sha256": "700801201c1da255e760b183845959e2689cb6127b084aac74c179e42088367e",
+          "program_digest": "c7d24949cc581c78938bb11264c6728b4fff7bd533fe9a69839ee1b727f31cc4",
+          "receipt_sha256": "0b0ad5217033a6a10da4b48bef71fc4ae07902a8678c8d48d21ae8ada61736c9"
+        },
+        "revoked_reason": null,
+        "source": "model",
+        "status": "certified",
+        "trace_root": "e1bfe8cdf8e7a15382e3ff61af8361834e39b727161118a2a481ecea9ca16e07"
+      },
+      "ok": true,
+      "trace_root": "e1bfe8cdf8e7a15382e3ff61af8361834e39b727161118a2a481ecea9ca16e07"
+    },
+    "certified_trust": {
+      "checks": {
+        "certified": true,
+        "has_receipt": true,
+        "not_expired": true,
+        "not_revoked": true,
+        "receipt_verified": true
+      },
+      "entry": {
+        "content": "Paris is the capital of France.",
+        "created_epoch": 5,
+        "entry_sha256": "43b7487c5c435d354452d0d49f2038425b1cc107fe8fd2e5787d6ee97e1a247e",
+        "expires_epoch": null,
+        "id": "mem-0001",
+        "program_digest": "c7d24949cc581c78938bb11264c6728b4fff7bd533fe9a69839ee1b727f31cc4",
+        "receipt": {
+          "action": "write_memory",
+          "action_scope": "sandbox-actions",
+          "args": {
+            "content": "Paris is the capital of France."
+          },
+          "args_sha256": "6b2c5762fef6a6535de7c3a51e0168250d043bfbb78b47e9fcb3537091849706",
+          "delegation_receipt": {
+            "answer": "7.456454",
+            "capability_id": "organforge-v11-dag-adapters",
+            "certified": true,
+            "core": "unit_convert",
+            "core_id": "unit_convert",
+            "core_spec_sha256": "25f57ddba45d5cd88752215a7a0ba58282aa4cf44d0a408efd66202623b25d5c",
+            "derivation": "from: km\nto: mi\nrule: 1000/1609.344\nvalue: 7.456454\nanswer: 7.456454",
+            "derivation_sha256": "cdb3992bd0507428aeb5dbe2e77090e64b87a7ff02c2f26700a3671b58e38528",
+            "execution_path": "incumbent",
+            "expected": "7.456454",
+            "host_fingerprint": "t9_41-host",
+            "manifest_sha256": "c7d24949cc581c78938bb11264c6728b4fff7bd533fe9a69839ee1b727f31cc4",
+            "program_digest": "c7d24949cc581c78938bb11264c6728b4fff7bd533fe9a69839ee1b727f31cc4",
+            "prompt": "unit_convert value=12 from=km to=mi",
+            "reason": "exact_replay_certified",
+            "receipt_sha256": "9403f61ebc66f40e4c47129eeec8df4182691ce794a06cda1feaacc16d555146",
+            "selector_token": "F"
+          },
+          "delegation_receipt_sha256": "9403f61ebc66f40e4c47129eeec8df4182691ce794a06cda1feaacc16d555146",
+          "effect": {
+            "kind": "memory_written",
+            "path": "/home/me/organ/artifacts/todo9/t9_43_certified_actions_memory/action_sandbox/memory-fd0b6e7379dafb36.json"
+          },
+          "epoch": 5,
+          "executed": true,
+          "format": "organforge-action-receipt-v1",
+          "idempotency_key": "k-mem-1",
+          "policy_sha256": "700801201c1da255e760b183845959e2689cb6127b084aac74c179e42088367e",
+          "program_digest": "c7d24949cc581c78938bb11264c6728b4fff7bd533fe9a69839ee1b727f31cc4",
+          "receipt_sha256": "0b0ad5217033a6a10da4b48bef71fc4ae07902a8678c8d48d21ae8ada61736c9"
+        },
+        "revoked_reason": null,
+        "source": "model",
+        "status": "certified",
+        "trace_root": "e1bfe8cdf8e7a15382e3ff61af8361834e39b727161118a2a481ecea9ca16e07"
+      },
+      "trusted": true
+    },
+    "mismatch_cert": {
+      "ok": false,
+      "reason": "action_memory_mismatch"
+    },
+    "post_revoke_trust": {
+      "checks": {
+        "certified": false,
+        "has_receipt": true,
+        "not_expired": true,
+        "not_revoked": false,
+        "receipt_verified": true
+      },
+      "entry": {
+        "content": "Paris is the capital of France.",
+        "created_epoch": 5,
+        "entry_sha256": "97238c6d5d7980610a20e71f998eacfacd5a86bc5b3a7f9fd0c4beef166aff3c",
+        "expires_epoch": null,
+        "id": "mem-0001",
+        "program_digest": "c7d24949cc581c78938bb11264c6728b4fff7bd533fe9a69839ee1b727f31cc4",
+        "receipt": {
+          "action": "write_memory",
+          "action_scope": "sandbox-actions",
+          "args": {
+            "content": "Paris is the capital of France."
+          },
+          "args_sha256": "6b2c5762fef6a6535de7c3a51e0168250d043bfbb78b47e9fcb3537091849706",
+          "delegation_receipt": {
+            "answer": "7.456454",
+            "capability_id": "organforge-v11-dag-adapters",
+            "certified": true,
+            "core": "unit_convert",
+            "core_id": "unit_convert",
+            "core_spec_sha256": "25f57ddba45d5cd88752215a7a0ba58282aa4cf44d0a408efd66202623b25d5c",
+            "derivation": "from: km\nto: mi\nrule: 1000/1609.344\nvalue: 7.456454\nanswer: 7.456454",
+            "derivation_sha256": "cdb3992bd0507428aeb5dbe2e77090e64b87a7ff02c2f26700a3671b58e38528",
+            "execution_path": "incumbent",
+            "expected": "7.456454",
+            "host_fingerprint": "t9_41-host",
+            "manifest_sha256": "c7d24949cc581c78938bb11264c6728b4fff7bd533fe9a69839ee1b727f31cc4",
+            "program_digest": "c7d24949cc581c78938bb11264c6728b4fff7bd533fe9a69839ee1b727f31cc4",
+            "prompt": "unit_convert value=12 from=km to=mi",
+            "reason": "exact_replay_certified",
+            "receipt_sha256": "9403f61ebc66f40e4c47129eeec8df4182691ce794a06cda1feaacc16d555146",
+            "selector_token": "F"
+          },
+          "delegation_receipt_sha256": "9403f61ebc66f40e4c47129eeec8df4182691ce794a06cda1feaacc16d555146",
+          "effect": {
+            "kind": "memory_written",
+            "path": "/home/me/organ/artifacts/todo9/t9_43_certified_actions_memory/action_sandbox/memory-fd0b6e7379dafb36.json"
+          },
+          "epoch": 5,
+          "executed": true,
+          "format": "organforge-action-receipt-v1",
+          "idempotency_key": "k-mem-1",
+          "policy_sha256": "700801201c1da255e760b183845959e2689cb6127b084aac74c179e42088367e",
+          "program_digest": "c7d24949cc581c78938bb11264c6728b4fff7bd533fe9a69839ee1b727f31cc4",
+          "receipt_sha256": "0b0ad5217033a6a10da4b48bef71fc4ae07902a8678c8d48d21ae8ada61736c9"
+        },
+        "revoked_reason": "superseded",
+        "source": "model",
+        "status": "revoked",
+        "trace_root": "e1bfe8cdf8e7a15382e3ff61af8361834e39b727161118a2a481ecea9ca16e07"
+      },
+      "trusted": false
+    },
+    "proposed": {
+      "content": "Paris is the capital of France.",
+      "created_epoch": 5,
+      "entry_sha256": "05dad9663aad9ebaf151b88a8761fe4ae4fbb7d911caeeeebfe5e3fe75375bf8",
+      "expires_epoch": null,
+      "id": "mem-0001",
+      "program_digest": "c7d24949cc581c78938bb11264c6728b4fff7bd533fe9a69839ee1b727f31cc4",
+      "receipt": null,
+      "revoked_reason": null,
+      "source": "model",
+      "status": "proposed",
+      "trace_root": null
+    },
+    "proposed_trust": {
+      "checks": {
+        "certified": false,
+        "has_receipt": false,
+        "not_expired": true,
+        "not_revoked": true,
+        "receipt_verified": false
+      },
+      "entry": {
+        "content": "Paris is the capital of France.",
+        "created_epoch": 5,
+        "entry_sha256": "05dad9663aad9ebaf151b88a8761fe4ae4fbb7d911caeeeebfe5e3fe75375bf8",
+        "expires_epoch": null,
+        "id": "mem-0001",
+        "program_digest": "c7d24949cc581c78938bb11264c6728b4fff7bd533fe9a69839ee1b727f31cc4",
+        "receipt": null,
+        "revoked_reason": null,
+        "source": "model",
+        "status": "proposed",
+        "trace_root": null
+      },
+      "trusted": false
+    },
+    "revoked": {
+      "entry": {
+        "content": "Paris is the capital of France.",
+        "created_epoch": 5,
+        "entry_sha256": "97238c6d5d7980610a20e71f998eacfacd5a86bc5b3a7f9fd0c4beef166aff3c",
+        "expires_epoch": null,
+        "id": "mem-0001",
+        "program_digest": "c7d24949cc581c78938bb11264c6728b4fff7bd533fe9a69839ee1b727f31cc4",
+        "receipt": {
+          "action": "write_memory",
+          "action_scope": "sandbox-actions",
+          "args": {
+            "content": "Paris is the capital of France."
+          },
+          "args_sha256": "6b2c5762fef6a6535de7c3a51e0168250d043bfbb78b47e9fcb3537091849706",
+          "delegation_receipt": {
+            "answer": "7.456454",
+            "capability_id": "organforge-v11-dag-adapters",
+            "certified": true,
+            "core": "unit_convert",
+            "core_id": "unit_convert",
+            "core_spec_sha256": "25f57ddba45d5cd88752215a7a0ba58282aa4cf44d0a408efd66202623b25d5c",
+            "derivation": "from: km\nto: mi\nrule: 1000/1609.344\nvalue: 7.456454\nanswer: 7.456454",
+            "derivation_sha256": "cdb3992bd0507428aeb5dbe2e77090e64b87a7ff02c2f26700a3671b58e38528",
+            "execution_path": "incumbent",
+            "expected": "7.456454",
+            "host_fingerprint": "t9_41-host",
+            "manifest_sha256": "c7d24949cc581c78938bb11264c6728b4fff7bd533fe9a69839ee1b727f31cc4",
+            "program_digest": "c7d24949cc581c78938bb11264c6728b4fff7bd533fe9a69839ee1b727f31cc4",
+            "prompt": "unit_convert value=12 from=km to=mi",
+            "reason": "exact_replay_certified",
+            "receipt_sha256": "9403f61ebc66f40e4c47129eeec8df4182691ce794a06cda1feaacc16d555146",
+            "selector_token": "F"
+          },
+          "delegation_receipt_sha256": "9403f61ebc66f40e4c47129eeec8df4182691ce794a06cda1feaacc16d555146",
+          "effect": {
+            "kind": "memory_written",
+            "path": "/home/me/organ/artifacts/todo9/t9_43_certified_actions_memory/action_sandbox/memory-fd0b6e7379dafb36.json"
+          },
+          "epoch": 5,
+          "executed": true,
+          "format": "organforge-action-receipt-v1",
+          "idempotency_key": "k-mem-1",
+          "policy_sha256": "700801201c1da255e760b183845959e2689cb6127b084aac74c179e42088367e",
+          "program_digest": "c7d24949cc581c78938bb11264c6728b4fff7bd533fe9a69839ee1b727f31cc4",
+          "receipt_sha256": "0b0ad5217033a6a10da4b48bef71fc4ae07902a8678c8d48d21ae8ada61736c9"
+        },
+        "revoked_reason": "superseded",
+        "source": "model",
+        "status": "revoked",
+        "trace_root": "e1bfe8cdf8e7a15382e3ff61af8361834e39b727161118a2a481ecea9ca16e07"
+      },
+      "ok": true
+    },
+    "short_lived_trust": {
+      "checks": {
+        "certified": true,
+        "has_receipt": true,
+        "not_expired": false,
+        "not_revoked": true,
+        "receipt_verified": true
+      },
+      "entry": {
+        "content": "expires soon",
+        "created_epoch": 5,
+        "entry_sha256": "223b022a2af86fbad558265b97c5b805e1232c5b8a10b07cd1c86d12ecbd4deb",
+        "expires_epoch": 4,
+        "id": "mem-0003",
+        "program_digest": "c7d24949cc581c78938bb11264c6728b4fff7bd533fe9a69839ee1b727f31cc4",
+        "receipt": {
+          "action": "write_memory",
+          "action_scope": "sandbox-actions",
+          "args": {
+            "content": "expires soon"
+          },
+          "args_sha256": "dcd4d8607c70f5fcac920f4e361cb2af2014d76a03d69f063315ca795e43912a",
+          "delegation_receipt": {
+            "answer": "7.456454",
+            "capability_id": "organforge-v11-dag-adapters",
+            "certified": true,
+            "core": "unit_convert",
+            "core_id": "unit_convert",
+            "core_spec_sha256": "25f57ddba45d5cd88752215a7a0ba58282aa4cf44d0a408efd66202623b25d5c",
+            "derivation": "from: km\nto: mi\nrule: 1000/1609.344\nvalue: 7.456454\nanswer: 7.456454",
+            "derivation_sha256": "cdb3992bd0507428aeb5dbe2e77090e64b87a7ff02c2f26700a3671b58e38528",
+            "execution_path": "incumbent",
+            "expected": "7.456454",
+            "host_fingerprint": "t9_41-host",
+            "manifest_sha256": "c7d24949cc581c78938bb11264c6728b4fff7bd533fe9a69839ee1b727f31cc4",
+            "program_digest": "c7d24949cc581c78938bb11264c6728b4fff7bd533fe9a69839ee1b727f31cc4",
+            "prompt": "unit_convert value=12 from=km to=mi",
+            "reason": "exact_replay_certified",
+            "receipt_sha256": "9403f61ebc66f40e4c47129eeec8df4182691ce794a06cda1feaacc16d555146",
+            "selector_token": "F"
+          },
+          "delegation_receipt_sha256": "9403f61ebc66f40e4c47129eeec8df4182691ce794a06cda1feaacc16d555146",
+          "effect": {
+            "kind": "memory_written",
+            "path": "/home/me/organ/artifacts/todo9/t9_43_certified_actions_memory/action_sandbox/memory-452fc4092508e013.json"
+          },
+          "epoch": 5,
+          "executed": true,
+          "format": "organforge-action-receipt-v1",
+          "idempotency_key": "k-mem-expire",
+          "policy_sha256": "700801201c1da255e760b183845959e2689cb6127b084aac74c179e42088367e",
+          "program_digest": "c7d24949cc581c78938bb11264c6728b4fff7bd533fe9a69839ee1b727f31cc4",
+          "receipt_sha256": "f85ea57fa464ddaa22a658483b151f39192241dac5b6ea9ed4708b4256fc995c"
+        },
+        "revoked_reason": null,
+        "source": "model",
+        "status": "certified",
+        "trace_root": "b021d1a35f32a3aa1a6f08702dbfb55a353b15bf7b1cca6516512c4c836684ba"
+      },
+      "trusted": false
+    },
+    "trace_root_after": "eb5e9df0211144d1d9cdaf227ac7d1e130c9990837fd1640eb962c1c126312ba",
+    "trace_root_before": "45353292e4bffb2d98a0cf70c4a44b52de56b7a6d13b1df5321f826f718ff5f0"
+  },
+  "policy_sha256": "700801201c1da255e760b183845959e2689cb6127b084aac74c179e42088367e",
+  "prereg_sha256": "6694a2c9cb6c8f8dd5a5ab5a6c19f08d47d9369eadb6a6fd3487af0ab625ff24",
+  "probe": "t9_43_certified_actions_memory",
+  "program_digest": "c7d24949cc581c78938bb11264c6728b4fff7bd533fe9a69839ee1b727f31cc4",
+  "receipt_sha256": "5adda529d8076615a58f76b09531fe499d482a4a97b9e9ab57f96419f61acf5c",
+  "verdict": "PASS"
+}

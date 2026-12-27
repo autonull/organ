@@ -1,0 +1,150 @@
+{
+  "artifact_hashes": [
+    {
+      "bytes": 2163,
+      "path": "artifacts/todo9/t9_38_hybrid_program_scoreboard/preregistration.md",
+      "sha256": "aed482ba98555091fdd9f115e30512796dbc674ab9da0cce03508ce43cff8abe"
+    },
+    {
+      "bytes": 11445,
+      "path": "artifacts/todo9/t9_38_hybrid_program_scoreboard/report.json",
+      "sha256": "c76b63f17264ed9698ddc21540f151becff6f6718de1120e879f76c5cd64dffa"
+    },
+    {
+      "bytes": 36864,
+      "path": "artifacts/todo9/t9_38_hybrid_program_scoreboard/run.db",
+      "sha256": "8177ccf18962dae6d765cb76868cff29ae03e16306774d5b10a50919a8bf4475"
+    },
+    {
+      "bytes": 69677,
+      "path": "artifacts/todo9/t9_38_hybrid_program_scoreboard/control_program_manifest.json",
+      "sha256": "440f097caf327dc2a270087efa378f6ed9c76a27d00014ae4efe0ce04c2c0b96"
+    },
+    {
+      "bytes": 38621,
+      "path": "artifacts/todo9/t9_38_hybrid_program_scoreboard/socket.pt",
+      "sha256": "8098cd38d5690b85dd922b3b7b95cef594bc642ea7eeffe482823bd15146ebbb"
+    },
+    {
+      "bytes": 543,
+      "path": "artifacts/todo9/t9_39_routed_serving_cache/preregistration.md",
+      "sha256": "81292fb105f24469cee5bf35eaac5aad419dbaa9b90fef8b6263d37418d51794"
+    },
+    {
+      "bytes": 4999,
+      "path": "artifacts/todo9/t9_39_routed_serving_cache/report.json",
+      "sha256": "3ef9ee7089231effd159e4340cd79ed99bee9790bda154a985dc6a4566d02ee0"
+    },
+    {
+      "bytes": 28672,
+      "path": "artifacts/todo9/t9_39_routed_serving_cache/run.db",
+      "sha256": "6528124e4d3cd3fb618411796d9847cf612920ac0718b517328f63b2c8a88fe0"
+    },
+    {
+      "bytes": 68376,
+      "path": "artifacts/todo9/t9_39_routed_serving_cache/control_program_manifest.json",
+      "sha256": "1cf224c22e95d474b11b3f73324086d0fc6193cf45923146d577816ab6310ca2"
+    },
+    {
+      "bytes": 38621,
+      "path": "artifacts/todo9/t9_39_routed_serving_cache/socket.pt",
+      "sha256": "91629fdc16e7ae406d0d087bcf3bf2002d694b8ab58f7fd8758b990e241c5d02"
+    },
+    {
+      "bytes": 551,
+      "path": "artifacts/todo9/t9_40_declarative_self_extension/preregistration.md",
+      "sha256": "8f0d910ad2286be1d03e735d25910c87fcf15a8e689822eb27aff2788f95e8cf"
+    },
+    {
+      "bytes": 10837,
+      "path": "artifacts/todo9/t9_40_declarative_self_extension/report.json",
+      "sha256": "b960dd22511e406c45161d9d1fa577d601ea67cd1b5ff9b106a548130dfac3bf"
+    },
+    {
+      "bytes": 32768,
+      "path": "artifacts/todo9/t9_40_declarative_self_extension/run.db",
+      "sha256": "d014181e7def21abae7e0a1e90a6a708494e52a10cb49f740670777af557623b"
+    },
+    {
+      "bytes": 9143,
+      "path": "artifacts/todo9/t9_40_declarative_self_extension/control_program_manifest.json",
+      "sha256": "101618d97364f29e1e9bfa7d32ab5e08ea6474df1d6f7b4ff70929fcdc249f85"
+    },
+    {
+      "bytes": 469,
+      "path": "artifacts/todo9/t9_41_pipeline_dag_adapters/preregistration.md",
+      "sha256": "68ebede9f65be59e62f03c5726c33150696e4db6578a2a7374d123efd061cabb"
+    },
+    {
+      "bytes": 7968,
+      "path": "artifacts/todo9/t9_41_pipeline_dag_adapters/report.json",
+      "sha256": "a016563835d82d1c156249fcb897ee12af8a26bc580107919f5a5abddd151c75"
+    },
+    {
+      "bytes": 32768,
+      "path": "artifacts/todo9/t9_41_pipeline_dag_adapters/run.db",
+      "sha256": "b90a0df99f57b0de6deac1443c02600e7ad23d23847fddaf5e244bd099da2d30"
+    },
+    {
+      "bytes": 74957,
+      "path": "artifacts/todo9/t9_41_pipeline_dag_adapters/control_program_manifest.json",
+      "sha256": "3d4fe3f84a68e04f3d3422083c292f7020f6f19361b4f0b3d52e49ac3c8a3bb5"
+    },
+    {
+      "bytes": 371,
+      "path": "artifacts/todo9/t9_42_external_anchor_keys/preregistration.md",
+      "sha256": "4d8b11c282fdc854af0a2bc1cfa53680cf5257fdb452c8d9d3a7ac88e068e735"
+    },
+    {
+      "bytes": 7179,
+      "path": "artifacts/todo9/t9_42_external_anchor_keys/report.json",
+      "sha256": "59da6a41fdbacf14599ac003bfe92a53b6fb2064353dcf23f94517c4cb0379a3"
+    },
+    {
+      "bytes": 32768,
+      "path": "artifacts/todo9/t9_42_external_anchor_keys/run.db",
+      "sha256": "7bb9cbb3a01b7492a10484313fcab054f9737b03a55ffc03847aa756de52095d"
+    },
+    {
+      "bytes": 427,
+      "path": "artifacts/todo9/t9_43_certified_actions_memory/preregistration.md",
+      "sha256": "6694a2c9cb6c8f8dd5a5ab5a6c19f08d47d9369eadb6a6fd3487af0ab625ff24"
+    },
+    {
+      "bytes": 23248,
+      "path": "artifacts/todo9/t9_43_certified_actions_memory/report.json",
+      "sha256": "52eab78c3c8989aa95fce12864f888db58c8efab9c2a4b8b8af3d6b17f3e174a"
+    },
+    {
+      "bytes": 45056,
+      "path": "artifacts/todo9/t9_43_certified_actions_memory/run.db",
+      "sha256": "902722033a07e39ac7474483939b3058707897e1de4ce967b29ae04772a5a876"
+    },
+    {
+      "bytes": 444,
+      "path": "artifacts/todo9/t9_44_modest_hardware_close/preregistration.md",
+      "sha256": "4df874783733a7fc466d6b5df8161b07e3047feea540b79903e6d690e84aa3f0"
+    },
+    {
+      "bytes": 14287,
+      "path": "artifacts/todo9/t9_44_modest_hardware_close/report.json",
+      "sha256": "fc716340e0cc7e7a228635e6a714bb65960b870cc2a938d6f27f7f3956c03be7"
+    },
+    {
+      "bytes": 36864,
+      "path": "artifacts/todo9/t9_44_modest_hardware_close/run.db",
+      "sha256": "06a0759776b74c142bc013a1a13bbf8430dc962656e39fad0fcd150b17d52c30"
+    }
+  ],
+  "commands": [
+    "organforge prove --json",
+    "python tools/verify_artifacts.py",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -q",
+    "python -m organforge.experiments.defect_check",
+    "python tools/verify_todo9.py",
+    "python tools/verify_todo10.py",
+    "python tools/verify_todo11.py",
+    "python tools/run_v11_demo.py"
+  ],
+  "format": "organforge-t11-reproduce-bundle-v1"
+}

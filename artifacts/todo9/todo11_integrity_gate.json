@@ -1,0 +1,87 @@
+{
+  "checks": {
+    "artifacts": {
+      "checked": 292,
+      "failed": 0,
+      "ok": true
+    },
+    "control_program_manifests": {
+      "ok": true,
+      "results": [
+        {
+          "ok": true,
+          "path": "artifacts/todo9/t9_38_hybrid_program_scoreboard/control_program_manifest.json"
+        },
+        {
+          "ok": true,
+          "path": "artifacts/todo9/t9_39_routed_serving_cache/control_program_manifest.json"
+        },
+        {
+          "ok": true,
+          "path": "artifacts/todo9/t9_40_declarative_self_extension/control_program_manifest.json"
+        },
+        {
+          "ok": true,
+          "path": "artifacts/todo9/t9_41_pipeline_dag_adapters/control_program_manifest.json"
+        }
+      ]
+    },
+    "defect_check": {
+      "ok": true
+    },
+    "prove": {
+      "ok": true
+    },
+    "pytest": {
+      "ok": true,
+      "tail": "706 passed, 89 skipped in 75.26s (0:01:15)"
+    },
+    "sealed_verdicts": {
+      "ok": true,
+      "results": {
+        "t9_38_hybrid_program_scoreboard/report.json": {
+          "actual": "PASS",
+          "expected": "PASS",
+          "ok": true
+        },
+        "t9_39_routed_serving_cache/report.json": {
+          "actual": "PASS",
+          "expected": "PASS",
+          "ok": true
+        },
+        "t9_40_declarative_self_extension/report.json": {
+          "actual": "PASS",
+          "expected": "PASS",
+          "ok": true
+        },
+        "t9_41_pipeline_dag_adapters/report.json": {
+          "actual": "PASS",
+          "expected": "PASS",
+          "ok": true
+        },
+        "t9_42_external_anchor_keys/report.json": {
+          "actual": "PASS",
+          "expected": "PASS",
+          "ok": true
+        },
+        "t9_43_certified_actions_memory/report.json": {
+          "actual": "PASS",
+          "expected": "PASS",
+          "ok": true
+        },
+        "t9_44_modest_hardware_close/report.json": {
+          "actual": "PASS",
+          "expected": "PASS",
+          "ok": true
+        }
+      }
+    },
+    "verify_todo10.py": {
+      "ok": true
+    },
+    "verify_todo9.py": {
+      "ok": true
+    }
+  },
+  "overall": "PASS"
+}

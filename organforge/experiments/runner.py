@@ -604,6 +604,7 @@ def _load_replicated(
 def run_experiment(
     config: ExperimentConfig,
     output_dir: str | Path | None = None,
+    socket_out: str | Path | None = None,
 ) -> dict[str, Any]:
     """Run a canonical experiment and optionally write manifest/records/receipt."""
     started = time.perf_counter()
@@ -752,6 +753,15 @@ def run_experiment(
             sample_weights=sample_weights if config.trainer != "ce_e2e" else None,
         )
     socket = socket.to(next(wrapper.parameters()).device)
+    socket_artifact: dict[str, Any] | None = None
+    if socket_out is not None:
+        out_path = Path(socket_out)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        torch.save(socket.state_dict(), out_path)
+        socket_artifact = {
+            "path": str(out_path),
+            "sha256": hashlib.sha256(out_path.read_bytes()).hexdigest(),
+        }
     if config.device != "cpu" and torch.cuda.is_available():
         torch.cuda.empty_cache()
     host_mutated = host_fingerprint(wrapper) != train_result.host_fingerprint_before
@@ -806,6 +816,8 @@ def run_experiment(
         ],
         "train_item_ids": train_ids,
     }
+    if socket_artifact is not None:
+        manifest["socket_artifact"] = socket_artifact
     m_hash = manifest_hash(manifest)
 
     records: list[dict[str, Any]] = []

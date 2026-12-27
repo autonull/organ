@@ -1,7 +1,7 @@
 {
   "checks": {
     "artifacts": {
-      "checked": 284,
+      "checked": 292,
       "failed": 0,
       "ok": true
     },
@@ -82,6 +82,22 @@
         },
         {
           "ok": true,
+          "path": "artifacts/todo9/t9_38_hybrid_program_scoreboard/control_program_manifest.json"
+        },
+        {
+          "ok": true,
+          "path": "artifacts/todo9/t9_39_routed_serving_cache/control_program_manifest.json"
+        },
+        {
+          "ok": true,
+          "path": "artifacts/todo9/t9_40_declarative_self_extension/control_program_manifest.json"
+        },
+        {
+          "ok": true,
+          "path": "artifacts/todo9/t9_41_pipeline_dag_adapters/control_program_manifest.json"
+        },
+        {
+          "ok": true,
           "path": "artifacts/todo9/t9_5_cpr/control_program_manifest.json"
         },
         {
@@ -102,7 +118,7 @@
     },
     "pytest": {
       "ok": true,
-      "tail": "700 passed, 89 skipped in 80.33s (0:01:20)"
+      "tail": "706 passed, 89 skipped in 75.83s (0:01:15)"
     },
     "sealed_verdicts": {
       "ok": true,

@@ -1,0 +1,2305 @@
+{
+  "authorized_pipelines": {},
+  "core_refs": [
+    "z8_ledger",
+    "z4_kv_arith",
+    "ast_boolean",
+    "bbh_boolean",
+    "gsm8k_arith",
+    "unit_convert",
+    "date_arith",
+    "json_query",
+    "py_ast_eval",
+    "regex_extract",
+    "sql_query",
+    "cidr_arith",
+    "calendar_arith"
+  ],
+  "declarative_cores": {
+    "ast_boolean": {
+      "spec": {
+        "core_id": "ast_boolean",
+        "format": "organforge-declarative-core-v1",
+        "input": {
+          "empty_line_ok": true,
+          "field_regex": "([A-Za-z_]+)=([^\\s;]+)",
+          "line": "first",
+          "strip_nonempty": true
+        },
+        "program": [
+          {
+            "op": "parse_fields"
+          },
+          {
+            "exclude_prefixes": [
+              "end with",
+              "answer"
+            ],
+            "op": "find_line",
+            "patterns": [
+              "\\b(True|False)\\b",
+              "\\b(and|or|not)\\b"
+            ],
+            "strip_suffix_regex": "\\s+is\\s*$",
+            "var": "expr_line"
+          },
+          {
+            "cond": [
+              "eq",
+              [
+                "var",
+                "expr_line"
+              ],
+              [
+                "literal",
+                ""
+              ]
+            ],
+            "else": [],
+            "op": "if",
+            "then": [
+              {
+                "op": "fail",
+                "reason": "parse_failed"
+              }
+            ]
+          },
+          {
+            "body": [
+              {
+                "expr": [
+                  "safe_bool",
+                  [
+                    "var",
+                    "expr_line"
+                  ]
+                ],
+                "op": "let",
+                "var": "evaluation"
+              }
+            ],
+            "catch": {
+              "EvaluatorDisagreement": "evaluator_disagreement",
+              "SyntaxError": "eval_failed",
+              "TypeError": "eval_failed",
+              "ValueError": "eval_failed"
+            },
+            "op": "try"
+          },
+          {
+            "expr": [
+              "get",
+              [
+                "var",
+                "evaluation"
+              ],
+              "ast_eval"
+            ],
+            "op": "let",
+            "var": "ast_eval"
+          },
+          {
+            "expr": [
+              "get",
+              [
+                "var",
+                "evaluation"
+              ],
+              "independent_eval"
+            ],
+            "op": "let",
+            "var": "independent_eval"
+          },
+          {
+            "expr": [
+              "get",
+              [
+                "var",
+                "evaluation"
+              ],
+              "answer"
+            ],
+            "op": "let",
+            "var": "answer"
+          },
+          {
+            "answer_expr": [
+              "var",
+              "answer"
+            ],
+            "derivation_template": "expr: {expr_line}\nast_eval: {ast_eval}\nindependent_eval: {independent_eval}\nanswer: {answer}",
+            "op": "return"
+          }
+        ],
+        "tables": {
+          "constants": {
+            "error_prefix": "eval_failed",
+            "evaluate_prefix": "Evaluate:"
+          }
+        }
+      },
+      "spec_sha256": "ac44243ad8229d04e4f660a955ff516e9e608e56581d53833cc7ccb9e2622bfa"
+    },
+    "bbh_boolean": {
+      "spec": {
+        "core_id": "bbh_boolean",
+        "format": "organforge-declarative-core-v1",
+        "input": {
+          "empty_line_ok": true,
+          "field_regex": "([A-Za-z_]+)=([^\\s;]+)",
+          "line": "first",
+          "strip_nonempty": true
+        },
+        "program": [
+          {
+            "op": "parse_fields"
+          },
+          {
+            "direction": "last",
+            "exclude_prefixes": [
+              "answer"
+            ],
+            "op": "find_line",
+            "patterns": [
+              "\\b(True|False)\\b",
+              "\\b(and|or|not)\\b"
+            ],
+            "strip_suffix_regex": "\\s+is\\s*$",
+            "var": "expr_line"
+          },
+          {
+            "cond": [
+              "eq",
+              [
+                "var",
+                "expr_line"
+              ],
+              [
+                "literal",
+                ""
+              ]
+            ],
+            "else": [],
+            "op": "if",
+            "then": [
+              {
+                "op": "fail",
+                "reason": "parse_failed"
+              }
+            ]
+          },
+          {
+            "body": [
+              {
+                "expr": [
+                  "safe_bool",
+                  [
+                    "var",
+                    "expr_line"
+                  ]
+                ],
+                "op": "let",
+                "var": "evaluation"
+              }
+            ],
+            "catch": {
+              "EvaluatorDisagreement": "evaluator_disagreement",
+              "SyntaxError": "eval_failed",
+              "TypeError": "eval_failed",
+              "ValueError": "eval_failed"
+            },
+            "op": "try"
+          },
+          {
+            "expr": [
+              "get",
+              [
+                "var",
+                "evaluation"
+              ],
+              "ast_eval"
+            ],
+            "op": "let",
+            "var": "ast_eval"
+          },
+          {
+            "expr": [
+              "get",
+              [
+                "var",
+                "evaluation"
+              ],
+              "independent_eval"
+            ],
+            "op": "let",
+            "var": "independent_eval"
+          },
+          {
+            "expr": [
+              "get",
+              [
+                "var",
+                "evaluation"
+              ],
+              "answer"
+            ],
+            "op": "let",
+            "var": "answer"
+          },
+          {
+            "answer_expr": [
+              "var",
+              "answer"
+            ],
+            "derivation_template": "expr: {expr_line}\nast_eval: {ast_eval}\nindependent_eval: {independent_eval}\nanswer: {answer}",
+            "op": "return"
+          }
+        ],
+        "tables": {
+          "constants": {
+            "error_prefix": "eval_failed",
+            "evaluate_prefix": "Evaluate:"
+          }
+        }
+      },
+      "spec_sha256": "1a37870ff5b666e6fe70806456b3e76189b756b800c6b8adafceea43aad51674"
+    },
+    "calendar_arith": {
+      "spec": {
+        "core_id": "calendar_arith",
+        "format": "organforge-declarative-core-v1",
+        "input": {
+          "empty_line_ok": true,
+          "field_regex": "([A-Za-z_]+)=([^\\s;]+)",
+          "line": "first"
+        },
+        "program": [
+          {
+            "op": "parse_fields"
+          },
+          {
+            "body": [
+              {
+                "expr": [
+                  "get_or",
+                  [
+                    "var",
+                    "fields"
+                  ],
+                  "op",
+                  [
+                    "literal",
+                    ""
+                  ]
+                ],
+                "op": "let",
+                "var": "op"
+              },
+              {
+                "cond": [
+                  "eq",
+                  [
+                    "var",
+                    "op"
+                  ],
+                  [
+                    "literal",
+                    "weekday"
+                  ]
+                ],
+                "else": [
+                  {
+                    "cond": [
+                      "eq",
+                      [
+                        "var",
+                        "op"
+                      ],
+                      [
+                        "literal",
+                        "month_days"
+                      ]
+                    ],
+                    "else": [
+                      {
+                        "cond": [
+                          "eq",
+                          [
+                            "var",
+                            "op"
+                          ],
+                          [
+                            "literal",
+                            "add_business_days"
+                          ]
+                        ],
+                        "else": [
+                          {
+                            "cond": [
+                              "eq",
+                              [
+                                "var",
+                                "op"
+                              ],
+                              [
+                                "literal",
+                                "next_weekday"
+                              ]
+                            ],
+                            "else": [
+                              {
+                                "cond": [
+                                  "eq",
+                                  [
+                                    "var",
+                                    "op"
+                                  ],
+                                  [
+                                    "literal",
+                                    "nth_weekday"
+                                  ]
+                                ],
+                                "else": [
+                                  {
+                                    "cond": [
+                                      "eq",
+                                      [
+                                        "var",
+                                        "op"
+                                      ],
+                                      [
+                                        "literal",
+                                        "month_shift"
+                                      ]
+                                    ],
+                                    "else": [
+                                      {
+                                        "cond": [
+                                          "eq",
+                                          [
+                                            "var",
+                                            "op"
+                                          ],
+                                          [
+                                            "literal",
+                                            "recurrence"
+                                          ]
+                                        ],
+                                        "else": [
+                                          {
+                                            "op": "fail",
+                                            "reason": "unknown_op"
+                                          }
+                                        ],
+                                        "op": "if",
+                                        "then": [
+                                          {
+                                            "expr": [
+                                              "join",
+                                              [
+                                                "literal",
+                                                ","
+                                              ],
+                                              [
+                                                "date_recurrence",
+                                                [
+                                                  "get",
+                                                  [
+                                                    "var",
+                                                    "fields"
+                                                  ],
+                                                  "start"
+                                                ],
+                                                [
+                                                  "get",
+                                                  [
+                                                    "var",
+                                                    "fields"
+                                                  ],
+                                                  "rule"
+                                                ],
+                                                [
+                                                  "get_or",
+                                                  [
+                                                    "var",
+                                                    "fields"
+                                                  ],
+                                                  "interval",
+                                                  [
+                                                    "literal",
+                                                    "1"
+                                                  ]
+                                                ],
+                                                [
+                                                  "get",
+                                                  [
+                                                    "var",
+                                                    "fields"
+                                                  ],
+                                                  "count"
+                                                ]
+                                              ]
+                                            ],
+                                            "op": "let",
+                                            "var": "result"
+                                          }
+                                        ]
+                                      }
+                                    ],
+                                    "op": "if",
+                                    "then": [
+                                      {
+                                        "expr": [
+                                          "month_shift",
+                                          [
+                                            "get",
+                                            [
+                                              "var",
+                                              "fields"
+                                            ],
+                                            "date"
+                                          ],
+                                          [
+                                            "get",
+                                            [
+                                              "var",
+                                              "fields"
+                                            ],
+                                            "months"
+                                          ]
+                                        ],
+                                        "op": "let",
+                                        "var": "result"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "op": "if",
+                                "then": [
+                                  {
+                                    "expr": [
+                                      "nth_weekday",
+                                      [
+                                        "get",
+                                        [
+                                          "var",
+                                          "fields"
+                                        ],
+                                        "year"
+                                      ],
+                                      [
+                                        "get",
+                                        [
+                                          "var",
+                                          "fields"
+                                        ],
+                                        "month"
+                                      ],
+                                      [
+                                        "get",
+                                        [
+                                          "var",
+                                          "fields"
+                                        ],
+                                        "weekday"
+                                      ],
+                                      [
+                                        "get",
+                                        [
+                                          "var",
+                                          "fields"
+                                        ],
+                                        "n"
+                                      ]
+                                    ],
+                                    "op": "let",
+                                    "var": "result"
+                                  }
+                                ]
+                              }
+                            ],
+                            "op": "if",
+                            "then": [
+                              {
+                                "expr": [
+                                  "next_weekday",
+                                  [
+                                    "get",
+                                    [
+                                      "var",
+                                      "fields"
+                                    ],
+                                    "date"
+                                  ],
+                                  [
+                                    "get",
+                                    [
+                                      "var",
+                                      "fields"
+                                    ],
+                                    "weekday"
+                                  ]
+                                ],
+                                "op": "let",
+                                "var": "result"
+                              }
+                            ]
+                          }
+                        ],
+                        "op": "if",
+                        "then": [
+                          {
+                            "expr": [
+                              "add_business_days",
+                              [
+                                "get",
+                                [
+                                  "var",
+                                  "fields"
+                                ],
+                                "start"
+                              ],
+                              [
+                                "get",
+                                [
+                                  "var",
+                                  "fields"
+                                ],
+                                "days"
+                              ]
+                            ],
+                            "op": "let",
+                            "var": "result"
+                          }
+                        ]
+                      }
+                    ],
+                    "op": "if",
+                    "then": [
+                      {
+                        "expr": [
+                          "month_days",
+                          [
+                            "get",
+                            [
+                              "var",
+                              "fields"
+                            ],
+                            "year"
+                          ],
+                          [
+                            "get",
+                            [
+                              "var",
+                              "fields"
+                            ],
+                            "month"
+                          ]
+                        ],
+                        "op": "let",
+                        "var": "result"
+                      }
+                    ]
+                  }
+                ],
+                "op": "if",
+                "then": [
+                  {
+                    "expr": [
+                      "date_weekday",
+                      [
+                        "get",
+                        [
+                          "var",
+                          "fields"
+                        ],
+                        "date"
+                      ]
+                    ],
+                    "op": "let",
+                    "var": "result"
+                  }
+                ]
+              },
+              {
+                "expr": [
+                  "sorted_kv_text",
+                  [
+                    "var",
+                    "fields"
+                  ],
+                  [
+                    "literal",
+                    "op"
+                  ]
+                ],
+                "op": "let",
+                "var": "other_fields"
+              },
+              {
+                "answer_expr": [
+                  "var",
+                  "result"
+                ],
+                "derivation_template": "op: {op}\n{other_fields}\nresult: {result}\nanswer: {result}",
+                "op": "return"
+              }
+            ],
+            "catch": {
+              "KeyError": "calendar_error:KeyError",
+              "TypeError": "calendar_error:TypeError",
+              "ValueError": "calendar_error:ValueError"
+            },
+            "op": "try"
+          }
+        ],
+        "tables": {
+          "ops": [
+            "weekday",
+            "month_days",
+            "add_business_days",
+            "next_weekday",
+            "nth_weekday",
+            "month_shift",
+            "recurrence"
+          ]
+        }
+      },
+      "spec_sha256": "d12986219e91ca0e6456b9dcf1efa068060b9051b2130ec71dc9627994958092"
+    },
+    "cidr_arith": {
+      "spec": {
+        "core_id": "cidr_arith",
+        "format": "organforge-declarative-core-v1",
+        "input": {
+          "field_regex": "([A-Za-z_]+)=([^\\s;]+)",
+          "line": "first"
+        },
+        "program": [
+          {
+            "op": "parse_fields"
+          },
+          {
+            "body": [
+              {
+                "expr": [
+                  "get_or",
+                  [
+                    "var",
+                    "fields"
+                  ],
+                  "op",
+                  [
+                    "literal",
+                    ""
+                  ]
+                ],
+                "op": "let",
+                "var": "op"
+              },
+              {
+                "cond": [
+                  "eq",
+                  [
+                    "var",
+                    "op"
+                  ],
+                  [
+                    "literal",
+                    "network"
+                  ]
+                ],
+                "else": [
+                  {
+                    "cond": [
+                      "eq",
+                      [
+                        "var",
+                        "op"
+                      ],
+                      [
+                        "literal",
+                        "broadcast"
+                      ]
+                    ],
+                    "else": [
+                      {
+                        "cond": [
+                          "eq",
+                          [
+                            "var",
+                            "op"
+                          ],
+                          [
+                            "literal",
+                            "prefix"
+                          ]
+                        ],
+                        "else": [
+                          {
+                            "cond": [
+                              "eq",
+                              [
+                                "var",
+                                "op"
+                              ],
+                              [
+                                "literal",
+                                "num_addresses"
+                              ]
+                            ],
+                            "else": [
+                              {
+                                "cond": [
+                                  "eq",
+                                  [
+                                    "var",
+                                    "op"
+                                  ],
+                                  [
+                                    "literal",
+                                    "contains"
+                                  ]
+                                ],
+                                "else": [
+                                  {
+                                    "cond": [
+                                      "eq",
+                                      [
+                                        "var",
+                                        "op"
+                                      ],
+                                      [
+                                        "literal",
+                                        "overlaps"
+                                      ]
+                                    ],
+                                    "else": [
+                                      {
+                                        "cond": [
+                                          "eq",
+                                          [
+                                            "var",
+                                            "op"
+                                          ],
+                                          [
+                                            "literal",
+                                            "ip_to_int"
+                                          ]
+                                        ],
+                                        "else": [
+                                          {
+                                            "cond": [
+                                              "eq",
+                                              [
+                                                "var",
+                                                "op"
+                                              ],
+                                              [
+                                                "literal",
+                                                "int_to_ip"
+                                              ]
+                                            ],
+                                            "else": [
+                                              {
+                                                "cond": [
+                                                  "eq",
+                                                  [
+                                                    "var",
+                                                    "op"
+                                                  ],
+                                                  [
+                                                    "literal",
+                                                    "ip_version"
+                                                  ]
+                                                ],
+                                                "else": [
+                                                  {
+                                                    "op": "fail",
+                                                    "reason": "unknown_op"
+                                                  }
+                                                ],
+                                                "op": "if",
+                                                "then": [
+                                                  {
+                                                    "expr": [
+                                                      "ip_version",
+                                                      [
+                                                        "get",
+                                                        [
+                                                          "var",
+                                                          "fields"
+                                                        ],
+                                                        "ip"
+                                                      ]
+                                                    ],
+                                                    "op": "let",
+                                                    "var": "result"
+                                                  }
+                                                ]
+                                              }
+                                            ],
+                                            "op": "if",
+                                            "then": [
+                                              {
+                                                "expr": [
+                                                  "int_to_ip",
+                                                  [
+                                                    "get",
+                                                    [
+                                                      "var",
+                                                      "fields"
+                                                    ],
+                                                    "value"
+                                                  ],
+                                                  [
+                                                    "get_or",
+                                                    [
+                                                      "var",
+                                                      "fields"
+                                                    ],
+                                                    "version",
+                                                    [
+                                                      "literal",
+                                                      "4"
+                                                    ]
+                                                  ]
+                                                ],
+                                                "op": "let",
+                                                "var": "result"
+                                              }
+                                            ]
+                                          }
+                                        ],
+                                        "op": "if",
+                                        "then": [
+                                          {
+                                            "expr": [
+                                              "ip_to_int",
+                                              [
+                                                "get",
+                                                [
+                                                  "var",
+                                                  "fields"
+                                                ],
+                                                "ip"
+                                              ]
+                                            ],
+                                            "op": "let",
+                                            "var": "result"
+                                          }
+                                        ]
+                                      }
+                                    ],
+                                    "op": "if",
+                                    "then": [
+                                      {
+                                        "expr": [
+                                          "ip_overlaps",
+                                          [
+                                            "get",
+                                            [
+                                              "var",
+                                              "fields"
+                                            ],
+                                            "a"
+                                          ],
+                                          [
+                                            "get",
+                                            [
+                                              "var",
+                                              "fields"
+                                            ],
+                                            "b"
+                                          ]
+                                        ],
+                                        "op": "let",
+                                        "var": "result"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "op": "if",
+                                "then": [
+                                  {
+                                    "expr": [
+                                      "ip_contains",
+                                      [
+                                        "get",
+                                        [
+                                          "var",
+                                          "fields"
+                                        ],
+                                        "ip"
+                                      ],
+                                      [
+                                        "get",
+                                        [
+                                          "var",
+                                          "fields"
+                                        ],
+                                        "cidr"
+                                      ]
+                                    ],
+                                    "op": "let",
+                                    "var": "result"
+                                  }
+                                ]
+                              }
+                            ],
+                            "op": "if",
+                            "then": [
+                              {
+                                "expr": [
+                                  "ip_network_info",
+                                  [
+                                    "get",
+                                    [
+                                      "var",
+                                      "fields"
+                                    ],
+                                    "cidr"
+                                  ],
+                                  [
+                                    "literal",
+                                    "num_addresses"
+                                  ]
+                                ],
+                                "op": "let",
+                                "var": "result"
+                              }
+                            ]
+                          }
+                        ],
+                        "op": "if",
+                        "then": [
+                          {
+                            "expr": [
+                              "ip_network_info",
+                              [
+                                "get",
+                                [
+                                  "var",
+                                  "fields"
+                                ],
+                                "cidr"
+                              ],
+                              [
+                                "literal",
+                                "prefix"
+                              ]
+                            ],
+                            "op": "let",
+                            "var": "result"
+                          }
+                        ]
+                      }
+                    ],
+                    "op": "if",
+                    "then": [
+                      {
+                        "expr": [
+                          "ip_network_info",
+                          [
+                            "get",
+                            [
+                              "var",
+                              "fields"
+                            ],
+                            "cidr"
+                          ],
+                          [
+                            "literal",
+                            "broadcast"
+                          ]
+                        ],
+                        "op": "let",
+                        "var": "result"
+                      }
+                    ]
+                  }
+                ],
+                "op": "if",
+                "then": [
+                  {
+                    "expr": [
+                      "ip_network_info",
+                      [
+                        "get",
+                        [
+                          "var",
+                          "fields"
+                        ],
+                        "cidr"
+                      ],
+                      [
+                        "literal",
+                        "network"
+                      ]
+                    ],
+                    "op": "let",
+                    "var": "result"
+                  }
+                ]
+              },
+              {
+                "expr": [
+                  "sorted_kv_text",
+                  [
+                    "var",
+                    "fields"
+                  ],
+                  [
+                    "literal",
+                    "op"
+                  ]
+                ],
+                "op": "let",
+                "var": "other_fields"
+              },
+              {
+                "answer_expr": [
+                  "var",
+                  "result"
+                ],
+                "derivation_template": "op: {op}\n{other_fields}\nresult: {result}\nanswer: {result}",
+                "op": "return"
+              }
+            ],
+            "catch": {
+              "KeyError": "cidr_error:KeyError",
+              "ValueError": "cidr_error:ValueError"
+            },
+            "op": "try"
+          }
+        ],
+        "tables": {
+          "ops": [
+            "network",
+            "broadcast",
+            "prefix",
+            "num_addresses",
+            "contains",
+            "overlaps",
+            "ip_to_int",
+            "int_to_ip",
+            "ip_version"
+          ]
+        }
+      },
+      "spec_sha256": "d39af74e908489f678d50fae3b689fffde13f6b2c98b9141a62c2c283d1b0444"
+    },
+    "date_arith": {
+      "spec": {
+        "core_id": "date_arith",
+        "format": "organforge-declarative-core-v1",
+        "input": {
+          "field_regex": "([A-Za-z_]+)=([^\\s;]+)",
+          "line": "first"
+        },
+        "program": [
+          {
+            "op": "parse_fields"
+          },
+          {
+            "body": [
+              {
+                "expr": [
+                  "parse_date",
+                  [
+                    "get",
+                    [
+                      "var",
+                      "fields"
+                    ],
+                    "start"
+                  ]
+                ],
+                "op": "let",
+                "var": "start"
+              },
+              {
+                "expr": [
+                  "get",
+                  [
+                    "var",
+                    "fields"
+                  ],
+                  "op"
+                ],
+                "op": "let",
+                "var": "op"
+              },
+              {
+                "cond": [
+                  "in_table",
+                  "ops",
+                  [
+                    "var",
+                    "op"
+                  ]
+                ],
+                "else": [
+                  {
+                    "op": "fail",
+                    "reason": "unknown_op"
+                  }
+                ],
+                "op": "if",
+                "then": [
+                  {
+                    "cond": [
+                      "eq",
+                      [
+                        "var",
+                        "op"
+                      ],
+                      [
+                        "literal",
+                        "days_between"
+                      ]
+                    ],
+                    "else": [
+                      {
+                        "expr": [
+                          "get",
+                          [
+                            "var",
+                            "fields"
+                          ],
+                          "value"
+                        ],
+                        "op": "let",
+                        "var": "value_str"
+                      },
+                      {
+                        "cond": [
+                          "eq",
+                          [
+                            "var",
+                            "op"
+                          ],
+                          [
+                            "literal",
+                            "add_days"
+                          ]
+                        ],
+                        "else": [
+                          {
+                            "expr": [
+                              "date_sub",
+                              [
+                                "var",
+                                "start"
+                              ],
+                              [
+                                "var",
+                                "value_str"
+                              ]
+                            ],
+                            "op": "let",
+                            "var": "result"
+                          }
+                        ],
+                        "op": "if",
+                        "then": [
+                          {
+                            "expr": [
+                              "date_add",
+                              [
+                                "var",
+                                "start"
+                              ],
+                              [
+                                "var",
+                                "value_str"
+                              ]
+                            ],
+                            "op": "let",
+                            "var": "result"
+                          }
+                        ]
+                      }
+                    ],
+                    "op": "if",
+                    "then": [
+                      {
+                        "expr": [
+                          "parse_date",
+                          [
+                            "get",
+                            [
+                              "var",
+                              "fields"
+                            ],
+                            "end"
+                          ]
+                        ],
+                        "op": "let",
+                        "var": "end"
+                      },
+                      {
+                        "expr": [
+                          "date_diff",
+                          [
+                            "var",
+                            "start"
+                          ],
+                          [
+                            "var",
+                            "end"
+                          ]
+                        ],
+                        "op": "let",
+                        "var": "result"
+                      },
+                      {
+                        "expr": [
+                          "get",
+                          [
+                            "var",
+                            "fields"
+                          ],
+                          "end"
+                        ],
+                        "op": "let",
+                        "var": "value_str"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "bindings": {},
+                "op": "let_template",
+                "template": "{result}",
+                "var": "answer"
+              },
+              {
+                "answer_expr": [
+                  "var",
+                  "answer"
+                ],
+                "derivation_template": "start: {start}\nop: {op}\nvalue: {value_str}\nresult: {result}\nanswer: {answer}",
+                "op": "return"
+              }
+            ],
+            "catch": {
+              "KeyError": "parse_failed:KeyError",
+              "ValueError": "parse_failed:ValueError"
+            },
+            "op": "try"
+          }
+        ],
+        "tables": {
+          "ops": [
+            "days_between",
+            "add_days",
+            "sub_days"
+          ]
+        }
+      },
+      "spec_sha256": "86a00d14c8da75f136a362827a0c87d69ab1df3305572535b03594fabf84104a"
+    },
+    "json_query": {
+      "spec": {
+        "core_id": "json_query",
+        "format": "organforge-declarative-core-v1",
+        "input": {
+          "field_regex": "([A-Za-z_]+)=([^\\s;]+)",
+          "line": "first",
+          "strip_nonempty": true
+        },
+        "program": [
+          {
+            "op": "parse_fields"
+          },
+          {
+            "op": "parse_payload",
+            "prefix": "json:",
+            "var": "raw"
+          },
+          {
+            "expr": [
+              "get_or",
+              [
+                "var",
+                "fields"
+              ],
+              "path",
+              [
+                "literal",
+                ""
+              ]
+            ],
+            "op": "let",
+            "var": "path"
+          },
+          {
+            "body": [
+              {
+                "expr": [
+                  "parse_json",
+                  [
+                    "var",
+                    "raw"
+                  ]
+                ],
+                "op": "let",
+                "var": "doc"
+              }
+            ],
+            "catch": {
+              "JSONDecodeError": "parse_failed:JSONDecodeError",
+              "ValueError": "parse_failed:ValueError"
+            },
+            "op": "try"
+          },
+          {
+            "body": [
+              {
+                "expr": [
+                  "json_path",
+                  [
+                    "var",
+                    "doc"
+                  ],
+                  [
+                    "var",
+                    "path"
+                  ]
+                ],
+                "op": "let",
+                "var": "value"
+              }
+            ],
+            "catch": {
+              "KeyError": "path_not_found"
+            },
+            "op": "try"
+          },
+          {
+            "expr": [
+              "json_dumps",
+              [
+                "var",
+                "value"
+              ]
+            ],
+            "op": "let",
+            "var": "answer"
+          },
+          {
+            "answer_expr": [
+              "var",
+              "answer"
+            ],
+            "derivation_template": "path: {path}\nvalue: {answer}\nanswer: {answer}",
+            "op": "return"
+          }
+        ],
+        "tables": {
+          "payload_prefixes": [
+            "json:"
+          ]
+        }
+      },
+      "spec_sha256": "1ee4f9c58239a7457d1ef30e451fc8590cc8220fc9b990ee8207cda4255ce47f"
+    },
+    "py_ast_eval": {
+      "spec": {
+        "core_id": "py_ast_eval",
+        "format": "organforge-declarative-core-v1",
+        "input": {
+          "field_regex": "([A-Za-z_]+)=([^\\s;]+)",
+          "line": "first"
+        },
+        "program": [
+          {
+            "op": "parse_fields"
+          },
+          {
+            "expr": [
+              "strip",
+              [
+                "after",
+                [
+                  "first_line"
+                ],
+                [
+                  "literal",
+                  "expr="
+                ]
+              ]
+            ],
+            "op": "let",
+            "var": "expr"
+          },
+          {
+            "body": [
+              {
+                "expr": [
+                  "safe_arith",
+                  [
+                    "var",
+                    "expr"
+                  ]
+                ],
+                "op": "let",
+                "var": "evaluation"
+              }
+            ],
+            "catch": {
+              "EvaluatorDisagreement": "evaluator_disagreement",
+              "OverflowError": "eval_failed:OverflowError",
+              "SyntaxError": "eval_failed:SyntaxError",
+              "TypeError": "eval_failed:TypeError",
+              "ValueError": "eval_failed:ValueError",
+              "ZeroDivisionError": "eval_failed:ZeroDivisionError"
+            },
+            "op": "try"
+          },
+          {
+            "expr": [
+              "get",
+              [
+                "var",
+                "evaluation"
+              ],
+              "ast_eval"
+            ],
+            "op": "let",
+            "var": "ast_eval"
+          },
+          {
+            "expr": [
+              "get",
+              [
+                "var",
+                "evaluation"
+              ],
+              "exact_eval"
+            ],
+            "op": "let",
+            "var": "exact_eval"
+          },
+          {
+            "expr": [
+              "get",
+              [
+                "var",
+                "evaluation"
+              ],
+              "answer"
+            ],
+            "op": "let",
+            "var": "answer"
+          },
+          {
+            "answer_expr": [
+              "var",
+              "answer"
+            ],
+            "derivation_template": "expr: {expr}\nast_eval: {ast_eval}\nexact_eval: {exact_eval}\nanswer: {answer}",
+            "op": "return"
+          }
+        ],
+        "tables": {
+          "constants": {
+            "marker": "expr=",
+            "quantum": "0.000001"
+          }
+        }
+      },
+      "spec_sha256": "56d2504433427bd4331dea4833901962aa11239c9b196372f2030b0f7a8bd251"
+    },
+    "regex_extract": {
+      "spec": {
+        "core_id": "regex_extract",
+        "format": "organforge-declarative-core-v1",
+        "input": {
+          "field_regex": "([A-Za-z_]+)=([^\\s;]+)",
+          "line": "first"
+        },
+        "program": [
+          {
+            "op": "parse_fields"
+          },
+          {
+            "expr": [
+              "get_or",
+              [
+                "var",
+                "fields"
+              ],
+              "pattern",
+              [
+                "literal",
+                ""
+              ]
+            ],
+            "op": "let",
+            "var": "pid"
+          },
+          {
+            "key_expr": [
+              "var",
+              "pid"
+            ],
+            "on_missing": "unknown_pattern",
+            "op": "lookup",
+            "table": "patterns",
+            "var": "pattern_entry"
+          },
+          {
+            "expr": [
+              "strip",
+              [
+                "after",
+                [
+                  "first_line"
+                ],
+                [
+                  "literal",
+                  "text="
+                ]
+              ]
+            ],
+            "op": "let",
+            "var": "text"
+          },
+          {
+            "expr": [
+              "regex_findall",
+              [
+                "get",
+                [
+                  "var",
+                  "pattern_entry"
+                ],
+                "regex"
+              ],
+              [
+                "var",
+                "text"
+              ]
+            ],
+            "op": "let",
+            "var": "matches"
+          },
+          {
+            "cond": [
+              "eq",
+              [
+                "var",
+                "matches"
+              ],
+              [
+                "literal",
+                []
+              ]
+            ],
+            "else": [
+              {
+                "expr": [
+                  "join",
+                  [
+                    "literal",
+                    ","
+                  ],
+                  [
+                    "var",
+                    "matches"
+                  ]
+                ],
+                "op": "let",
+                "var": "joined"
+              },
+              {
+                "expr": [
+                  "var",
+                  "joined"
+                ],
+                "op": "let",
+                "var": "answer"
+              }
+            ],
+            "op": "if",
+            "then": [
+              {
+                "expr": [
+                  "literal",
+                  ""
+                ],
+                "op": "let",
+                "var": "joined"
+              },
+              {
+                "expr": [
+                  "literal",
+                  "NONE"
+                ],
+                "op": "let",
+                "var": "answer"
+              }
+            ]
+          },
+          {
+            "answer_expr": [
+              "var",
+              "answer"
+            ],
+            "derivation_template": "pattern: {pid}\nmatches: {joined}\nanswer: {answer}",
+            "op": "return"
+          }
+        ],
+        "tables": {
+          "patterns": {
+            "email": {
+              "regex": "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}"
+            },
+            "hex_color": {
+              "regex": "#[0-9a-fA-F]{6}\\b"
+            },
+            "integer": {
+              "regex": "-?\\d+"
+            },
+            "iso_date": {
+              "regex": "\\d{4}-\\d{2}-\\d{2}"
+            },
+            "word": {
+              "regex": "[A-Za-z]{4,}"
+            }
+          }
+        }
+      },
+      "spec_sha256": "baf806c608126841ea8c44102a4bac4cbbabb4ec15cd92c1f4f1b676fb42e765"
+    },
+    "sql_query": {
+      "spec": {
+        "core_id": "sql_query",
+        "format": "organforge-declarative-core-v1",
+        "input": {
+          "empty_line_ok": true,
+          "field_regex": "([A-Za-z_]+)=([^\\s;]+)",
+          "line": "first",
+          "strip_nonempty": true
+        },
+        "program": [
+          {
+            "op": "parse_fields"
+          },
+          {
+            "op": "parse_optional_payload",
+            "prefix": "rows:",
+            "var": "rows_raw"
+          },
+          {
+            "op": "parse_optional_payload",
+            "prefix": "query:",
+            "var": "query"
+          },
+          {
+            "body": [
+              {
+                "expr": [
+                  "get_or",
+                  [
+                    "var",
+                    "fields"
+                  ],
+                  "table",
+                  [
+                    "literal",
+                    ""
+                  ]
+                ],
+                "op": "let",
+                "var": "table"
+              },
+              {
+                "expr": [
+                  "sql_exec",
+                  [
+                    "var",
+                    "table"
+                  ],
+                  [
+                    "var",
+                    "rows_raw"
+                  ],
+                  [
+                    "var",
+                    "query"
+                  ]
+                ],
+                "op": "let",
+                "var": "result"
+              },
+              {
+                "expr": [
+                  "get",
+                  [
+                    "var",
+                    "result"
+                  ],
+                  "columns"
+                ],
+                "op": "let",
+                "var": "columns"
+              },
+              {
+                "expr": [
+                  "get",
+                  [
+                    "var",
+                    "result"
+                  ],
+                  "rows"
+                ],
+                "op": "let",
+                "var": "answer"
+              },
+              {
+                "answer_expr": [
+                  "var",
+                  "answer"
+                ],
+                "derivation_template": "query: {query}\ncolumns: {columns}\nrows: {answer}\nanswer: {answer}",
+                "op": "return"
+              }
+            ],
+            "catch": {
+              "JSONDecodeError": "sql_error:JSONDecodeError",
+              "KeyError": "sql_error:KeyError",
+              "TypeError": "sql_error:TypeError",
+              "ValueError": "sql_error:ValueError"
+            },
+            "op": "try"
+          }
+        ],
+        "tables": {
+          "constants": {
+            "error_prefix": "sql_error:"
+          }
+        }
+      },
+      "spec_sha256": "4d45d98e8b8ab15e3774ab34a16350dd8ff0818b59ba68898fb40ef4f6d3c37c"
+    },
+    "unit_convert": {
+      "spec": {
+        "core_id": "unit_convert",
+        "format": "organforge-declarative-core-v1",
+        "input": {
+          "field_regex": "([A-Za-z_]+)=([^\\s;]+)",
+          "line": "first"
+        },
+        "program": [
+          {
+            "op": "parse_fields"
+          },
+          {
+            "body": [
+              {
+                "expr": [
+                  "to_decimal",
+                  [
+                    "get",
+                    [
+                      "var",
+                      "fields"
+                    ],
+                    "value"
+                  ]
+                ],
+                "op": "let",
+                "var": "value"
+              },
+              {
+                "expr": [
+                  "lower",
+                  [
+                    "get",
+                    [
+                      "var",
+                      "fields"
+                    ],
+                    "from"
+                  ]
+                ],
+                "op": "let",
+                "var": "src"
+              },
+              {
+                "expr": [
+                  "lower",
+                  [
+                    "get",
+                    [
+                      "var",
+                      "fields"
+                    ],
+                    "to"
+                  ]
+                ],
+                "op": "let",
+                "var": "dst"
+              }
+            ],
+            "catch": {
+              "InvalidOperation": "parse_failed:InvalidOperation",
+              "KeyError": "parse_failed:KeyError"
+            },
+            "op": "try"
+          },
+          {
+            "cond": [
+              "or",
+              [
+                "in_table",
+                "temp_units",
+                [
+                  "var",
+                  "src"
+                ]
+              ],
+              [
+                "in_table",
+                "temp_units",
+                [
+                  "var",
+                  "dst"
+                ]
+              ]
+            ],
+            "else": [
+              {
+                "key_expr": [
+                  "var",
+                  "src"
+                ],
+                "on_missing": "unknown_or_incompatible_unit",
+                "op": "lookup",
+                "table": "units",
+                "var": "src_entry"
+              },
+              {
+                "key_expr": [
+                  "var",
+                  "dst"
+                ],
+                "on_missing": "unknown_or_incompatible_unit",
+                "op": "lookup",
+                "table": "units",
+                "var": "dst_entry"
+              },
+              {
+                "cond": [
+                  "eq",
+                  [
+                    "get",
+                    [
+                      "var",
+                      "src_entry"
+                    ],
+                    "group"
+                  ],
+                  [
+                    "get",
+                    [
+                      "var",
+                      "dst_entry"
+                    ],
+                    "group"
+                  ]
+                ],
+                "else": [
+                  {
+                    "op": "fail",
+                    "reason": "unknown_or_incompatible_unit"
+                  }
+                ],
+                "op": "if",
+                "then": []
+              },
+              {
+                "expr": [
+                  "arith",
+                  "div",
+                  [
+                    "arith",
+                    "mul",
+                    [
+                      "var",
+                      "value"
+                    ],
+                    [
+                      "to_decimal",
+                      [
+                        "get",
+                        [
+                          "var",
+                          "src_entry"
+                        ],
+                        "factor"
+                      ]
+                    ]
+                  ],
+                  [
+                    "to_decimal",
+                    [
+                      "get",
+                      [
+                        "var",
+                        "dst_entry"
+                      ],
+                      "factor"
+                    ]
+                  ]
+                ],
+                "op": "let",
+                "var": "result"
+              },
+              {
+                "bindings": {
+                  "dst_factor": [
+                    "get",
+                    [
+                      "var",
+                      "dst_entry"
+                    ],
+                    "factor"
+                  ],
+                  "src_factor": [
+                    "get",
+                    [
+                      "var",
+                      "src_entry"
+                    ],
+                    "factor"
+                  ]
+                },
+                "op": "let_template",
+                "template": "{src_factor}/{dst_factor}",
+                "var": "rule"
+              }
+            ],
+            "op": "if",
+            "then": [
+              {
+                "cond": [
+                  "and",
+                  [
+                    "in_table",
+                    "temp_units",
+                    [
+                      "var",
+                      "src"
+                    ]
+                  ],
+                  [
+                    "in_table",
+                    "temp_units",
+                    [
+                      "var",
+                      "dst"
+                    ]
+                  ]
+                ],
+                "else": [
+                  {
+                    "op": "fail",
+                    "reason": "temperature_unit_mismatch"
+                  }
+                ],
+                "op": "if",
+                "then": []
+              },
+              {
+                "dst": "dst",
+                "op": "apply_temp",
+                "src": "src",
+                "value": "value",
+                "var": "result"
+              },
+              {
+                "bindings": {},
+                "op": "let_template",
+                "template": "{src}->C-> {dst}",
+                "var": "rule"
+              }
+            ]
+          },
+          {
+            "expr": [
+              "var",
+              "result"
+            ],
+            "normalize": true,
+            "op": "let_format",
+            "quantum": "0.000001",
+            "var": "answer"
+          },
+          {
+            "answer_expr": [
+              "var",
+              "answer"
+            ],
+            "derivation_template": "from: {src}\nto: {dst}\nrule: {rule}\nvalue: {answer}\nanswer: {answer}",
+            "extra": {
+              "rule": [
+                "var",
+                "rule"
+              ]
+            },
+            "op": "return"
+          }
+        ],
+        "tables": {
+          "temp_from_c": {
+            "c": [],
+            "f": [
+              {
+                "op": "mul",
+                "value": "9"
+              },
+              {
+                "op": "div",
+                "value": "5"
+              },
+              {
+                "op": "add",
+                "value": "32"
+              }
+            ],
+            "k": [
+              {
+                "op": "add",
+                "value": "273.15"
+              }
+            ]
+          },
+          "temp_to_c": {
+            "c": [],
+            "f": [
+              {
+                "op": "sub",
+                "value": "32"
+              },
+              {
+                "op": "mul",
+                "value": "5"
+              },
+              {
+                "op": "div",
+                "value": "9"
+              }
+            ],
+            "k": [
+              {
+                "op": "sub",
+                "value": "273.15"
+              }
+            ]
+          },
+          "temp_units": [
+            "c",
+            "f",
+            "k"
+          ],
+          "units": {
+            "cm": {
+              "factor": "0.01",
+              "group": "length"
+            },
+            "day": {
+              "factor": "86400",
+              "group": "time"
+            },
+            "ft": {
+              "factor": "0.3048",
+              "group": "length"
+            },
+            "g": {
+              "factor": "0.001",
+              "group": "mass"
+            },
+            "h": {
+              "factor": "3600",
+              "group": "time"
+            },
+            "in": {
+              "factor": "0.0254",
+              "group": "length"
+            },
+            "kg": {
+              "factor": "1",
+              "group": "mass"
+            },
+            "km": {
+              "factor": "1000",
+              "group": "length"
+            },
+            "lb": {
+              "factor": "0.45359237",
+              "group": "mass"
+            },
+            "m": {
+              "factor": "1",
+              "group": "length"
+            },
+            "mg": {
+              "factor": "0.000001",
+              "group": "mass"
+            },
+            "mi": {
+              "factor": "1609.344",
+              "group": "length"
+            },
+            "min": {
+              "factor": "60",
+              "group": "time"
+            },
+            "mm": {
+              "factor": "0.001",
+              "group": "length"
+            },
+            "oz": {
+              "factor": "0.028349523125",
+              "group": "mass"
+            },
+            "s": {
+              "factor": "1",
+              "group": "time"
+            },
+            "yd": {
+              "factor": "0.9144",
+              "group": "length"
+            }
+          }
+        }
+      },
+      "spec_sha256": "e475683b7750d22c9f20dd33145f54772a37e5486d6b551eb08ed0fe79ec2bba"
+    }
+  },
+  "evidence": {},
+  "execution_modes": {
+    "ast_boolean": "incumbent",
+    "bbh_boolean": "dual",
+    "calendar_arith": "incumbent",
+    "cidr_arith": "dual",
+    "date_arith": "declarative",
+    "gsm8k_arith": "incumbent",
+    "json_query": "dual",
+    "py_ast_eval": "declarative",
+    "regex_extract": "incumbent",
+    "sql_query": "incumbent",
+    "unit_convert": "incumbent",
+    "z4_kv_arith": "incumbent",
+    "z8_ledger": "incumbent"
+  },
+  "gate": {
+    "at_most_one_core": true,
+    "false_fire_max": 0,
+    "mixed_prompts_n": 200,
+    "neutral_chat_n": 200,
+    "neutral_kl_max": 0.0,
+    "own_task_recall_floor": 0.9,
+    "route_steal_max": 0.0,
+    "verified_coverage_floor": 0.6
+  },
+  "host_fingerprints": {
+    "SmolLM2-135M-Instruct": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0"
+  },
+  "hybrid_routing": {
+    "abstain_threshold": 0.0,
+    "at_most_one_active": true,
+    "fallback_order": [
+      "exact_core",
+      "neural_skill",
+      "abstain"
+    ],
+    "neural_skill_id": "agnews_classifier",
+    "policy": "deterministic",
+    "skill_prefix": "agnews::"
+  },
+  "metadata": {
+    "coverage_stats": {
+      "source": "T9_38_sealed_scoreboard",
+      "statistical_only": true
+    },
+    "examples": {
+      "agnews_classifier": [
+        "agnews:: classify this headline"
+      ]
+    },
+    "version": "v11"
+  },
+  "neural_skills": {
+    "agnews_classifier": {
+      "bus_layer": 28,
+      "gate": {
+        "accuracy": {
+          "base": 0.21875,
+          "matched_lora": 0.3828125,
+          "null": 0.21875,
+          "organ": 0.625,
+          "prompt_only": 0.203125,
+          "sham": 0.171875
+        },
+        "certification_scope": "statistical_only",
+        "claimed_evidence_level": "statistical_skill",
+        "verdict": "PASS"
+      },
+      "host_fingerprint_ref": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+      "selector_token": "agnews::",
+      "skill_id": "hf_public_agnews_instruct",
+      "skill_spec_sha256": "da24ef25a38403fa5df9fde360f440a5113959da4d4c6dd7b5b1078059130aba",
+      "socket_sha256": "8098cd38d5690b85dd922b3b7b95cef594bc642ea7eeffe482823bd15146ebbb",
+      "split_sha256": "bc580184d0cb9cd5ebf62ffa441b55fe87daecbf0e03292f0c4324afe26b288d",
+      "trainer_recipe": "ce_e2e|rank=8|lr=0.02|steps=300|scale=10.0|prefill_only|chat_template"
+    }
+  },
+  "prereg_sha256": "aed482ba98555091fdd9f115e30512796dbc674ab9da0cce03508ce43cff8abe",
+  "program_id": "organforge-v11-hybrid-agnews-exact",
+  "receipt_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "schema_version": "v10.1",
+  "selector_tokens": {
+    "A": "z8_ledger",
+    "B": "z4_kv_arith",
+    "C": "ast_boolean",
+    "D": "bbh_boolean",
+    "E": "gsm8k_arith",
+    "F": "unit_convert",
+    "G": "date_arith",
+    "H": "json_query",
+    "I": "py_ast_eval",
+    "J": "regex_extract",
+    "K": "sql_query",
+    "L": "cidr_arith",
+    "Q": "QUIET_HOST",
+    "S": "calendar_arith"
+  },
+  "verifier": {
+    "certifier": "organforge.grounding.cpr.certify_core",
+    "core_specs_sha256": "6a238ccaa3a27881ebb15b6c4677037a88ddff4761b24b259e7159e4a66bac45",
+    "protocol": "one_token_delegation",
+    "receipt_verifier": "organforge.grounding.cpr.verify_delegation_receipt",
+    "selector_tokens": {
+      "A": "z8_ledger",
+      "B": "z4_kv_arith",
+      "C": "ast_boolean",
+      "D": "bbh_boolean",
+      "E": "gsm8k_arith",
+      "F": "unit_convert",
+      "G": "date_arith",
+      "H": "json_query",
+      "I": "py_ast_eval",
+      "J": "regex_extract",
+      "K": "sql_query",
+      "L": "cidr_arith",
+      "Q": "QUIET_HOST",
+      "S": "calendar_arith"
+    }
+  }
+}

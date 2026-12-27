@@ -1,0 +1,132 @@
+{
+  "mutated": [
+    {
+      "core_id": "z4_kv_arith",
+      "derivation": "answer: 999999",
+      "expected": "-14.290000000",
+      "prompt": "a=2.54; b=10.89; c=5.94; compute=((a - b) - c)\nDerive step by step using '<<expr=result>>' annotations. End with 'answer: <number>'.",
+      "rejected": true
+    },
+    {
+      "core_id": "z8_ledger",
+      "derivation": "answer: 999999",
+      "expected": "-49",
+      "prompt": "ledger balance=7; DEPOSIT 26; WITHDRAW 39; WITHDRAW 43; question=balance_after_step_3\nDerive step by step. End with 'answer: <number>'.",
+      "rejected": true
+    }
+  ],
+  "valid": [
+    {
+      "core_id": "z4_kv_arith",
+      "derivation": "answer: -14.290000000",
+      "expected": "-14.290000000",
+      "prompt": "a=2.54; b=10.89; c=5.94; compute=((a - b) - c)\nDerive step by step using '<<expr=result>>' annotations. End with 'answer: <number>'.",
+      "spec_sha256": "cf79f1baccd9ecfb6b0724a390b5e7b3699f8643416ffaf85cbde7f75039cdbb"
+    },
+    {
+      "core_id": "z4_kv_arith",
+      "derivation": "answer: 15.985200000",
+      "expected": "15.985200000",
+      "prompt": "a=9.19; b=1.08; c=6.06; compute=((a * b) + c)\nDerive step by step using '<<expr=result>>' annotations. End with 'answer: <number>'.",
+      "spec_sha256": "cf79f1baccd9ecfb6b0724a390b5e7b3699f8643416ffaf85cbde7f75039cdbb"
+    },
+    {
+      "core_id": "z4_kv_arith",
+      "derivation": "answer: 50.370000000",
+      "expected": "50.370000000",
+      "prompt": "a=8.58; b=1.61; c=7.47; compute=((a * 5) + c)\nDerive step by step using '<<expr=result>>' annotations. End with 'answer: <number>'.",
+      "spec_sha256": "cf79f1baccd9ecfb6b0724a390b5e7b3699f8643416ffaf85cbde7f75039cdbb"
+    },
+    {
+      "core_id": "z4_kv_arith",
+      "derivation": "answer: 4.797500000",
+      "expected": "4.797500000",
+      "prompt": "a=2.75; b=1.59; c=1.01; d=2.44; compute=(((a + 2) * c) * 1)\nDerive step by step using '<<expr=result>>' annotations. End with 'answer: <number>'.",
+      "spec_sha256": "cf79f1baccd9ecfb6b0724a390b5e7b3699f8643416ffaf85cbde7f75039cdbb"
+    },
+    {
+      "core_id": "z4_kv_arith",
+      "derivation": "answer: 341.254400000",
+      "expected": "341.254400000",
+      "prompt": "a=5.68; b=7.51; c=8.38; d=2.6; compute=(((a * b) * 4) * 2)\nDerive step by step using '<<expr=result>>' annotations. End with 'answer: <number>'.",
+      "spec_sha256": "cf79f1baccd9ecfb6b0724a390b5e7b3699f8643416ffaf85cbde7f75039cdbb"
+    },
+    {
+      "core_id": "z4_kv_arith",
+      "derivation": "answer: -5.740000000",
+      "expected": "-5.740000000",
+      "prompt": "a=2.26; b=11.32; c=4.72; compute=((a - 4) - 4)\nDerive step by step using '<<expr=result>>' annotations. End with 'answer: <number>'.",
+      "spec_sha256": "cf79f1baccd9ecfb6b0724a390b5e7b3699f8643416ffaf85cbde7f75039cdbb"
+    },
+    {
+      "core_id": "z4_kv_arith",
+      "derivation": "answer: 94.614000000",
+      "expected": "94.614000000",
+      "prompt": "a=11.3; b=9.24; c=6.38; d=9.07; compute=(((a + 4) * c) - 3)\nDerive step by step using '<<expr=result>>' annotations. End with 'answer: <number>'.",
+      "spec_sha256": "cf79f1baccd9ecfb6b0724a390b5e7b3699f8643416ffaf85cbde7f75039cdbb"
+    },
+    {
+      "core_id": "z4_kv_arith",
+      "derivation": "answer: 10.950000000",
+      "expected": "10.950000000",
+      "prompt": "a=11.87; b=7.87; c=2.95; d=4.01; compute=(((a - b) + c) + 4)\nDerive step by step using '<<expr=result>>' annotations. End with 'answer: <number>'.",
+      "spec_sha256": "cf79f1baccd9ecfb6b0724a390b5e7b3699f8643416ffaf85cbde7f75039cdbb"
+    },
+    {
+      "core_id": "z8_ledger",
+      "derivation": "answer: -49",
+      "expected": "-49",
+      "prompt": "ledger balance=7; DEPOSIT 26; WITHDRAW 39; WITHDRAW 43; question=balance_after_step_3\nDerive step by step. End with 'answer: <number>'.",
+      "spec_sha256": "d93340f578d1d6a28d70d40406507404e48cb74149c7b1975eed3716e02ba67d"
+    },
+    {
+      "core_id": "z8_ledger",
+      "derivation": "answer: 68",
+      "expected": "68",
+      "prompt": "ledger balance=79; DEPOSIT 14; WITHDRAW 24; WITHDRAW 1; question=final_balance\nDerive step by step. End with 'answer: <number>'.",
+      "spec_sha256": "d93340f578d1d6a28d70d40406507404e48cb74149c7b1975eed3716e02ba67d"
+    },
+    {
+      "core_id": "z8_ledger",
+      "derivation": "answer: 30",
+      "expected": "30",
+      "prompt": "ledger balance=24; DEPOSIT 20; WITHDRAW 37; DEPOSIT 23; question=final_balance\nDerive step by step. End with 'answer: <number>'.",
+      "spec_sha256": "d93340f578d1d6a28d70d40406507404e48cb74149c7b1975eed3716e02ba67d"
+    },
+    {
+      "core_id": "z8_ledger",
+      "derivation": "answer: 188",
+      "expected": "188",
+      "prompt": "ledger balance=94; DEPOSIT 36; DEPOSIT 21; DEPOSIT 17; DEPOSIT 20; question=final_balance\nDerive step by step. End with 'answer: <number>'.",
+      "spec_sha256": "d93340f578d1d6a28d70d40406507404e48cb74149c7b1975eed3716e02ba67d"
+    },
+    {
+      "core_id": "z8_ledger",
+      "derivation": "answer: 1",
+      "expected": "1",
+      "prompt": "ledger balance=51; WITHDRAW 38; WITHDRAW 43; DEPOSIT 10; DEPOSIT 21; question=balance_after_step_4\nDerive step by step. End with 'answer: <number>'.",
+      "spec_sha256": "d93340f578d1d6a28d70d40406507404e48cb74149c7b1975eed3716e02ba67d"
+    },
+    {
+      "core_id": "z8_ledger",
+      "derivation": "answer: -51",
+      "expected": "-51",
+      "prompt": "ledger balance=38; DEPOSIT 14; WITHDRAW 17; WITHDRAW 43; WITHDRAW 43; question=final_balance\nDerive step by step. End with 'answer: <number>'.",
+      "spec_sha256": "d93340f578d1d6a28d70d40406507404e48cb74149c7b1975eed3716e02ba67d"
+    },
+    {
+      "core_id": "z8_ledger",
+      "derivation": "answer: 25",
+      "expected": "25",
+      "prompt": "ledger balance=93; WITHDRAW 48; WITHDRAW 20; question=balance_after_step_2\nDerive step by step. End with 'answer: <number>'.",
+      "spec_sha256": "d93340f578d1d6a28d70d40406507404e48cb74149c7b1975eed3716e02ba67d"
+    },
+    {
+      "core_id": "z8_ledger",
+      "derivation": "answer: 66",
+      "expected": "66",
+      "prompt": "ledger balance=54; DEPOSIT 12; WITHDRAW 12; question=balance_after_step_1\nDerive step by step. End with 'answer: <number>'.",
+      "spec_sha256": "d93340f578d1d6a28d70d40406507404e48cb74149c7b1975eed3716e02ba67d"
+    }
+  ]
+}

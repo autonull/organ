@@ -19,6 +19,45 @@ into 7 consolidated vertical probes, `t9_38`–`t9_44`. No sealed ID
 
 ---
 
+## 0.1 Implementation progress (sealed 2026-12-27)
+
+**All 7 planned probes (`t9_38`–`t9_44`) are implemented and sealed PASS.**
+Integrity gate: `artifacts/todo9/todo11_integrity_gate.json` (`overall: PASS`;
+`prove`, 292 artifacts, 706 passed / 89 skipped tests, `defect_check`,
+TODO9/TODO10/TODO11 gates all PASS); Markdown reports:
+`artifacts/todo9/t9_38_hybrid_program_scoreboard.md` …
+`t9_44_modest_hardware_close.md`.
+
+| Wave / probe | Status | Sealed evidence | Headline |
+|---|---|---|---|
+| W15 `t9_38_hybrid_program_scoreboard` | **PASS** | `artifacts/todo9/t9_38_hybrid_program_scoreboard/` | Hybrid manifest/runtime over 13 exact cores + AG News neural skill; real SmolLM2-135M-Instruct confirmation organ 0.625 vs max control 0.383 (effect +0.242, McNemar p=0.0, net +52); 23/23 exact panel certified, 0 wrong certified, 0 false fires; `BaseMut=0`; legacy v10 digests unchanged |
+| W16 `t9_39_routed_serving_cache` | **PASS** | `artifacts/todo9/t9_39_routed_serving_cache/` | Fresh socket routes all 13 cores including `calendar_arith` `S` (260/260 held-out certified, 0 false fires/200 neutral); paraphrase/noise 50/52 each, 0 wrong; verified cache hits receipt-byte-equivalent, tampered/stale/wrong-key/invalidated rejected, lower latency |
+| W17 `t9_40_declarative_self_extension` | **PASS** | `artifacts/todo9/t9_40_declarative_self_extension/` | Bounded loop/dynamic arithmetic specs for `z4_kv_arith` and `z8_ledger`, 0 mismatches over 168 prompts/core; fuzz rejects malicious specs; verifier-authority admission blocks self-admission; accepted specs digest-bound/replayable |
+| W18 `t9_41_pipeline_dag_adapters` | **PASS** | `artifacts/todo9/t9_41_pipeline_dag_adapters/` | Replayable v3 DAG fan-out/merge, bounded retry, comparison/range/regex/field-transform predicates; tampered DAG/receipt rejected; v1/v2 receipts unchanged; Python/HTTP/CLI/tool-schema adapter parity incl. live local HTTP |
+| W18 `t9_42_external_anchor_keys` | **PASS** | `artifacts/todo9/t9_42_external_anchor_keys/` | Key rotation/revocation + trust-root snapshots; rotated keys verify old receipts; revoked/expired/wrong keys rejected; anchor/gossip/witness proofs verify offline; equivocation/rollback/tamper rejected |
+| W19 `t9_43_certified_actions_memory` | **PASS** | `artifacts/todo9/t9_43_certified_actions_memory/` | Proof-carrying action gateway (scope/expiry/revocation/idempotency/replay-swap) with 0 unauthorized side effects; memory proposed/certified/revoked provenance + trace roots |
+| W19 `t9_44_modest_hardware_close` | **PASS** | `artifacts/todo9/t9_44_modest_hardware_close/` | Real external reasoner Qwen2.5-0.5B-Instruct: exact-panel success 0.000 baseline → 1.000 via adapter delegation, 0 wrong certified; prior probes offline-verified; reproduce bundle + `tools/run_v11_demo.py` |
+
+**New reusable components:** `capability/cache.py`,
+`grounding/self_extension.py`, `capability/pipeline_dag.py`,
+`capability/adapters.py`, `capability/anchors.py`,
+`capability/actions.py`; additive v11 fields in
+`capability/control_program.py` and neural-skill dispatch/receipts in
+`capability/runtime.py`; `experiments/runner.py` optional `socket_out`
+(no default/manifest change); declarative `loop`/`var_arith`/limits plus
+`z4_kv_arith`/`z8_ledger` specs in `grounding/declarative_core.py`.
+
+**Remaining work / boundaries (not part of sealed v11 claims):** broad
+BFCL/τ-bench expansion, simultaneous multi-skill composition, learned
+abstention/error-probe promotion on new skills, wild grounding, unattended
+autonomy, new model backends beyond thin adapters, dashboard polish,
+longer-horizon memory/retrieval, and admitting further exact/declarative cores
+(including `gsm8k_arith` self-extension) through the same preregistration +
+oracle/differential/dual/fuzz admission contract. Next-session entry point is
+`verify_todo11.py` + `tools/run_v11_demo.py`; new probes reserve `t9_45+`.
+
+---
+
 ## 0. v11 target result and success metrics
 
 **Central v11 result:** on modest hardware, one portable **hybrid capability
@@ -352,14 +391,22 @@ cores through the same manifest/runtime/admission contracts.
 
 ---
 
-## 10. First 5 actions for the next session
+## 10. Next actions after v11 close (remaining work)
 
-1. Read `TODO10.md` sealed ledger and this file; run the integrity gate baseline.
-2. Write T9_38 pre-registration (hybrid manifest/runtime + real-model public
-   scoreboard) and run a tiny dev smoke; then seal T9_38.
-3. Pre-register and seal T9_39 routed 13-core serving + verified cache with
-   legacy manifest compatibility and stale/tamper gates.
-4. Design T9_40 additive hybrid fields + legacy digest test before any real run;
-   keep exact and statistical certification scopes separate.
-5. Only after W15/W16 pass or publish HOLD, begin T9_40 declarative/self-extension
-   and T9_41 protocol/adapter work; defer T9_42–T9_44 to their dependencies.
+1. Run the full gate baseline: `python tools/verify_todo11.py` (calls
+   `prove`, artifacts, pytest, defect_check, TODO9/TODO10 gates) and the
+   one-command demo `python tools/run_v11_demo.py`.
+2. Keep sealed `t9_38`–`t9_44` verdicts and TODO9/TODO10 artifacts unchanged;
+   reserve `t9_45+` for any new approved probe and pre-register before runs.
+3. For new declarative/hybrid cores, reuse the T9_40 verifier-authority
+   admission contract: human preregistration, independent oracle,
+   differential/dual agreement, grammar/resource fuzz, digest binding, and
+   manifest entry only after all gates pass.
+4. Preserve the evidence split in all future scoreboards: exact certified
+   answers (`exact_certified` / `per_answer`) separate from learned skill
+   predictions (`statistical_skill` / `statistical_only`); statistical outputs
+   are never counted as certified.
+5. Future candidates (explicitly unsealed): broader BFCL/τ-bench panels,
+   simultaneous composition promotion, learned abstention/error-probe
+   promotion, wild grounding, unattended autonomy, additional model backends,
+   dashboard polish, and longer-horizon memory/retrieval. HOLD remains valid.

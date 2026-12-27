@@ -137,15 +137,79 @@ energy covers NVML-observed GPU arms only, with no fabricated estimates and
 open-world code execution; the declarative surface covers only existing
 `unit_convert`, `date_arith`, `json_query`, `regex_extract`, `py_ast_eval`,
 `cidr_arith`, `sql_query`, `ast_boolean`, `bbh_boolean`, and the new
-`calendar_arith` core (expanding breadth to the remaining curriculum cores and
-admitting further declarative cores remains unsealed); unified runtime
-`execution_modes` cover those 10 declarative specs (the three remaining
-curriculum cores stay incumbent), and the declarative boolean certifier is
-stricter than the incumbent on compact intermediate-line derivations; W15
-routed 13-core serving and the verified-result certificate cache remain
-unsealed, as do external Merkle anchoring/key lifecycle and certified actions/
-memory; branching pipelines are sealed for deterministic field/`prev` rules
-with v2 replay-checked decision logs; gated research tracks stay disabled.
+`calendar_arith` core (at TODO10 close, expanding breadth to the remaining
+curriculum cores remained unsealed; TODO11 v11 below seals `z4_kv_arith` and
+`z8_ledger`); unified runtime `execution_modes` cover those 10 declarative
+specs (the three remaining curriculum cores stay incumbent), and the
+declarative boolean certifier is stricter than the incumbent on compact
+intermediate-line derivations; branching pipelines are sealed for
+deterministic field/`prev` rules with v2 replay-checked decision logs; gated
+research tracks stay disabled.
+
+---
+
+## Shipped capability program (TODO11 v11)
+TODO11 closes the hybrid certified capability program across seven sealed
+probes (`t9_38`–`t9_44`). Every report separates `exact_certified` /
+`per_answer` evidence from `statistical_skill` / `statistical_only` evidence;
+statistical predictions are never counted or serialized as certified. Gate:
+`artifacts/todo9/todo11_integrity_gate.json`.
+```bash
+python tools/run_hybrid_program_scoreboard.py
+python tools/run_routed_serving_cache.py
+python tools/run_declarative_self_extension.py
+python tools/run_pipeline_dag_adapters.py
+python tools/run_external_anchor_keys.py
+python tools/run_certified_actions_memory.py
+python tools/run_modest_hardware_close.py
+python tools/run_v11_demo.py
+python tools/make_t11_reports.py
+python tools/verify_todo11.py
+```
+Sealed results (all offline-verifiable; reports in `artifacts/todo9/t9_3*.md`–`t9_44_modest_hardware_close.md`):
+- **Hybrid program + real public scoreboard (`t9_38_hybrid_program_scoreboard`,
+  PASS):** one `ControlProgramManifest` carries 13 exact cores plus an
+  `agnews_classifier` neural skill bound by socket/skill/split/host hashes;
+  SmolLM2-135M-Instruct AG News confirmation: organ 0.625 vs max control
+  0.383 (base 0.219, sham 0.172, null 0.219, prompt-only 0.203, matched-LoRA
+  0.383), effect 0.242 >= 0.10, exact McNemar p=0.0, net corrected +52;
+  23/23 exact panel certified, 0 wrong certified, 0 false fires, `BaseMut=0`.
+- **Routed 13-core serving + verified cache (`t9_39_routed_serving_cache`,
+  PASS):** fresh socket routes all 13 cores including `calendar_arith`
+  selector `S` (20/core held-out, 260/260 certified, 0 false fires over 200
+  neutral prompts; paraphrase/noise 50/52 each with 0 wrong);
+  `capability/cache.py` hits are receipt-byte-equivalent, tampered/stale/
+  wrong-key rejected, invalidation proven, cache latency lower, cache-free
+  offline verify unchanged.
+- **Declarative completeness + self-extension (`t9_40_declarative_self_extension`,
+  PASS):** bounded `loop` + dynamic variable arithmetic express `z4_kv_arith`
+  and `z8_ledger` with 0 solver/dual/certifier mismatches over 168 prompts per
+  core; grammar/resource fuzz rejects malicious specs; model proposals cannot
+  self-admit; accepted specs are digest-bound, preregistered, and replayable.
+- **DAG pipelines + product adapters (`t9_41_pipeline_dag_adapters`, PASS):**
+  replayable v3 DAG with fan-out/merge, bounded retry, and comparison/range/
+  regex/field-transform predicates; tampered receipts/specs rejected; v1/v2
+  receipts unchanged; Python SDK, live local HTTP, CLI, and OpenAI/MCP-style
+  tool schemas return identical answers/statuses/receipts.
+- **Portable trust (`t9_42_external_anchor_keys`, PASS):** rotated keys verify
+  historical receipts, revoked/expired/wrong keys rejected; simulated
+  anchor/gossip/witness proofs verify offline; equivocation, rollback, and
+  tampered proofs rejected.
+- **Certified actions + memory (`t9_43_certified_actions_memory`, PASS):**
+  proof-carrying policy-bound gateway enforces scope, expiry, revocation,
+  idempotency/exactly-once, and replay/action-swap rejection; 0 unauthorized
+  side effects; memory provenance proposed/certified/revoked with trace roots.
+- **Modest-hardware close (`t9_44_modest_hardware_close`, PASS):** real
+  external reasoner Qwen2.5-0.5B-Instruct raises exact-panel task success from
+  0.000 raw baseline to 1.000 via adapter delegation with 0 wrong certified
+  claims (RTX 3080, 0 trainable host params, joules `null`); all prior probes
+  verify offline; reproduce bundle + one-command demo included.
+Honest v11 boundaries: learned skills are statistical-only; hybrid routing
+activates at most one arm (multi-skill composition remains gated); learned
+abstention/wild grounding/unattended autonomy/new model backends and broad
+BFCL/τ-bench remain deferred; `calendar_arith` uses selector `S` and
+`z4_kv_arith`/`z8_ledger` now have bounded declarative specs; no sealed TODO9/
+TODO10 verdict changed and all legacy manifests/receipts verify unchanged.
 
 ## Prior capability layer (TODO9 v9)
 `CapabilityManifest` + `CapabilityProgram` (`organforge/capability/program.py`)
