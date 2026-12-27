@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import copy
+from pathlib import Path
 
 import pytest
 
@@ -9,8 +10,11 @@ from organforge.capability.control_program import (
     ControlProgramManifest,
     new_control_program,
 )
+from organforge.evidence.receipts import ReceiptError
+from organforge.evidence.verify import verify_standalone_receipt
 from organforge.grounding.cpr import core_spec_digest
 from organforge.grounding.declarative_core import (
+    cidr_arith_declarative_spec,
     date_arith_declarative_spec,
     declarative_certify,
     declarative_spec_digest,
@@ -25,6 +29,10 @@ from organforge.grounding.dual_core import dual_answer
 from organforge.grounding.exact_cores_extra import (
     SOLVERS,
     certify as certify_extra,
+)
+from organforge.grounding.exact_ops_cores import (
+    SOLVERS as OPS_SOLVERS,
+    certify as certify_ops,
 )
 
 
@@ -119,6 +127,9 @@ def test_manifest_binds_declarative_spec_without_changing_legacy_digests():
     )
     assert core_spec_digest("py_ast_eval") == (
         "3e2b793c7d996d359d096b9d63677512d31d0c705cd0c61ff5a9233fa3d85bb1"
+    )
+    assert core_spec_digest("cidr_arith") == (
+        "74f2cf7a78d368e21221c24e19765999b26946f071e9d56edbd3edbcff0f738c"
     )
 
 
@@ -423,3 +434,100 @@ def test_declarative_ast_rejects_malicious_spec_and_binds_manifest():
         },
     })
     assert tampered.verify_integrity()["checks"]["declarative_cores"] is False
+
+
+def test_declarative_cidr_arith_matches_incumbent_and_dual_path():
+    spec = cidr_arith_declarative_spec()
+    validation = validate_declarative_spec(spec)
+    assert validation["valid"] is True
+    assert validation["safe"] is True
+    assert validation["no_eval_exec_import"] is True
+    prompts = [
+        "cidr_arith op=network cidr=192.168.1.10/24",
+        "cidr_arith op=broadcast cidr=192.168.1.10/24",
+        "cidr_arith op=prefix cidr=192.168.1.10/24",
+        "cidr_arith op=num_addresses cidr=192.168.1.10/24",
+        "cidr_arith op=network cidr=2001:db8::1/64",
+        "cidr_arith op=contains cidr=192.168.1.0/24 ip=192.168.1.5",
+        "cidr_arith op=contains cidr=192.168.1.0/24 ip=10.0.0.1",
+        "cidr_arith op=overlaps a=192.168.1.0/24 b=192.168.1.128/25",
+        "cidr_arith op=ip_to_int ip=1.2.3.4",
+        "cidr_arith op=ip_to_int ip=2001:db8::1",
+        "cidr_arith op=int_to_ip version=4 value=16909060",
+        "cidr_arith op=int_to_ip value=16909060",
+        "cidr_arith op=int_to_ip version=6 value=1",
+        "cidr_arith op=ip_version ip=2001:db8::1",
+        "cidr_arith op=prefix z=1 cidr=10.0.0.0/8 a=2",
+        "cidr_arith op=network",
+        "cidr_arith op=network cidr=bad",
+        "cidr_arith op=unknown cidr=1.2.3.4/24",
+        "cidr_arith cidr=1.2.3.4/24",
+        "cidr_arith op=int_to_ip version=5 value=1",
+    ]
+    for prompt in prompts:
+        incumbent = OPS_SOLVERS["cidr_arith"](prompt)
+        declarative = execute_declarative_core(spec, prompt)
+        assert declarative == incumbent
+        if incumbent["solved"]:
+            dual = dual_answer("cidr_arith", prompt)
+            assert dual["solved"] is True
+            assert dual["answer"] == incumbent["answer"]
+    prompt = "cidr_arith op=prefix z=1 cidr=10.0.0.0/8 a=2"
+    derivation = OPS_SOLVERS["cidr_arith"](prompt)["derivation"]
+    expected = OPS_SOLVERS["cidr_arith"](prompt)["answer"]
+    assert declarative_certify(spec, prompt, derivation, expected) == certify_ops(
+        "cidr_arith", prompt, derivation, expected
+    )
+    bad = derivation.replace("result: 8", "result: 9")
+    assert declarative_certify(spec, prompt, bad, expected)["certified"] is False
+
+
+def test_declarative_cidr_rejects_malicious_spec_and_binds_manifest():
+    spec = cidr_arith_declarative_spec()
+    for expr in (
+        ["ip_network_info", ["literal", "x"]],
+        ["ip_contains", ["literal", "x"]],
+        ["ip_to_int"],
+        ["sorted_kv_text", ["literal", {}]],
+        ["eval", ["literal", "1+1"]],
+    ):
+        bad = copy.deepcopy(spec)
+        bad["program"][1]["body"][0]["expr"] = expr
+        assert validate_declarative_spec(bad)["valid"] is False
+    bad_template = copy.deepcopy(spec)
+    bad_template["program"][1]["body"][3]["derivation_template"] = "{0.__class__}"
+    assert validate_declarative_spec(bad_template)["valid"] is False
+    spec_sha = declarative_spec_digest(spec)
+    cores = [
+        "z8_ledger", "z4_kv_arith", "ast_boolean", "bbh_boolean",
+        "gsm8k_arith", "unit_convert", "date_arith", "json_query",
+        "py_ast_eval", "regex_extract", "sql_query", "cidr_arith",
+    ]
+    declared = new_control_program(
+        program_id="cidr-declared", core_refs=cores, prereg_sha256="0" * 64,
+        declarative_cores={
+            "cidr_arith": {"spec": spec, "spec_sha256": spec_sha}
+        },
+    )
+    assert declared.verify_integrity()["ok"] is True
+    tampered = ControlProgramManifest.from_dict({
+        **declared.to_dict(),
+        "declarative_cores": {
+            "cidr_arith": {"spec": spec, "spec_sha256": "0" * 64}
+        },
+    })
+    assert tampered.verify_integrity()["checks"]["declarative_cores"] is False
+
+
+def test_declarative_cidr_frozen_receipts_verify_offline():
+    root = Path(__file__).resolve().parents[3]
+    receipts = root / "artifacts/todo9/t9_31_declarative_cidr_expansion/receipts"
+    valid = sorted((receipts / "valid").glob("*.json"))
+    mutated = sorted((receipts / "mutated").glob("*.json"))
+    assert len(valid) == 2
+    assert len(mutated) == 7
+    for path in valid:
+        assert verify_standalone_receipt(path)["verified"] is True
+    for path in mutated:
+        with pytest.raises(ReceiptError):
+            verify_standalone_receipt(path)

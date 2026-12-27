@@ -1,0 +1,18 @@
+{
+  "answer": "42540766455115120690651626429398154848",
+  "capability_id": "organforge-cpr-v10-declarative-cidr-expansion",
+  "certified": true,
+  "core": "cidr_arith",
+  "core_id": "cidr_arith",
+  "core_spec_sha256": "74f2cf7a78d368e21221c24e19765999b26946f071e9d56edbd3edbcff0f738c",
+  "derivation": "op: ip_to_int\nip: 2001:db8:8da1:6acf:24de:ef65:ac10:7e60\nresult: 42540766455115120690651626429398154848\nanswer: 42540766455115120690651626429398154848",
+  "derivation_sha256": "6d94cb7d629e749656067ffd7a1c7ccf700c3cfd1c4b390fc26d741c5549492b",
+  "expected": "42540766455115120690651626429398154848",
+  "host_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "manifest_sha256": "01321ecb3cbd2e841689247987414fe32d5f7224c201e9529fee01009f2c5fb6",
+  "program_digest": "01321ecb3cbd2e841689247987414fe32d5f7224c201e9529fee01009f2c5fb6",
+  "prompt": "cidr_arith op=ip_to_int ip=2001:db8:8da1:6acf:24de:ef65:ac10:7e60",
+  "reason": "exact_replay_certified",
+  "receipt_sha256": "116854e00b6db28257c410db69f95c3d25e236d434979f269fce02843dff56d7",
+  "selector_token": "L"
+}

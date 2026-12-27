@@ -1,0 +1,18 @@
+{
+  "answer": "107.57.229.255",
+  "capability_id": "organforge-cpr-v10-declarative-cidr-expansion",
+  "certified": true,
+  "core": "cidr_arith",
+  "core_id": "cidr_arith",
+  "core_spec_sha256": "74f2cf7a78d368e21221c24e19765999b26946f071e9d56edbd3edbcff0f738c",
+  "derivation": "tampered derivation",
+  "derivation_sha256": "4291af4f0252b170cdb22b9e4ad0418f71d2343407efe649cee716c6f0cf746b",
+  "expected": "107.57.229.255",
+  "host_fingerprint": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0",
+  "manifest_sha256": "01321ecb3cbd2e841689247987414fe32d5f7224c201e9529fee01009f2c5fb6",
+  "program_digest": "01321ecb3cbd2e841689247987414fe32d5f7224c201e9529fee01009f2c5fb6",
+  "prompt": "cidr_arith op=broadcast cidr=107.57.228.0/23",
+  "reason": "exact_replay_certified",
+  "receipt_sha256": "c08f586a44fc2f4297b2c5a40af542c8615652dc6e7525cce95eab7b31f302f8",
+  "selector_token": "L"
+}

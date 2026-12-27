@@ -11,6 +11,7 @@ any existing CORE_SPECS entry or core spec digest.
 from __future__ import annotations
 
 import datetime
+import ipaddress
 import json
 import re
 from decimal import Decimal, InvalidOperation
@@ -161,6 +162,23 @@ def _validate_expr(expr: Any, tables: dict[str, Any], errors: list[str],
             errors.append("invalid_safe_arith_expression")
         else:
             _validate_expr(expr[1], tables, errors, depth + 1)
+    elif tag in {"ip_network_info", "ip_contains", "ip_overlaps", "int_to_ip"}:
+        if len(expr) != 3:
+            errors.append(f"invalid_{tag}_expression")
+        else:
+            _validate_expr(expr[1], tables, errors, depth + 1)
+            _validate_expr(expr[2], tables, errors, depth + 1)
+    elif tag in {"ip_to_int", "ip_version"}:
+        if len(expr) != 2:
+            errors.append(f"invalid_{tag}_expression")
+        else:
+            _validate_expr(expr[1], tables, errors, depth + 1)
+    elif tag == "sorted_kv_text":
+        if len(expr) != 3:
+            errors.append("invalid_sorted_kv_text_expression")
+        else:
+            _validate_expr(expr[1], tables, errors, depth + 1)
+            _validate_expr(expr[2], tables, errors, depth + 1)
     elif tag == "arith":
         if len(expr) != 4 or expr[1] not in {"add", "sub", "mul", "div"}:
             errors.append("invalid_arith_expression")
@@ -772,6 +790,90 @@ def _eval_expr(expr: Any, env: dict[str, Any], tables: dict[str, Any]) -> Any:
         return sep.join(items)
     if tag == "safe_arith":
         return _safe_arith_eval(_eval_expr(expr[1], env, tables))
+    if tag == "ip_network_info":
+        cidr = _eval_expr(expr[1], env, tables)
+        attr = _eval_expr(expr[2], env, tables)
+        if not isinstance(cidr, str) or not isinstance(attr, str):
+            raise DslRuntimeError("ValueError", "ip_network_non_string")
+        try:
+            network = ipaddress.ip_network(cidr, strict=False)
+        except ValueError as exc:
+            raise DslRuntimeError("ValueError", str(exc)) from exc
+        if attr == "network":
+            return str(network.network_address)
+        if attr == "broadcast":
+            return str(network.broadcast_address)
+        if attr == "prefix":
+            return str(network.prefixlen)
+        if attr == "num_addresses":
+            return str(network.num_addresses)
+        raise DslRuntimeError("ValueError", f"unknown_network_attr:{attr}")
+    if tag == "ip_contains":
+        ip_text = _eval_expr(expr[1], env, tables)
+        cidr = _eval_expr(expr[2], env, tables)
+        if not isinstance(ip_text, str) or not isinstance(cidr, str):
+            raise DslRuntimeError("ValueError", "ip_contains_non_string")
+        try:
+            return (
+                ipaddress.ip_address(ip_text)
+                in ipaddress.ip_network(cidr, strict=False)
+            )
+        except ValueError as exc:
+            raise DslRuntimeError("ValueError", str(exc)) from exc
+    if tag == "ip_overlaps":
+        left = _eval_expr(expr[1], env, tables)
+        right = _eval_expr(expr[2], env, tables)
+        if not isinstance(left, str) or not isinstance(right, str):
+            raise DslRuntimeError("ValueError", "ip_overlaps_non_string")
+        try:
+            return ipaddress.ip_network(left, strict=False).overlaps(
+                ipaddress.ip_network(right, strict=False)
+            )
+        except ValueError as exc:
+            raise DslRuntimeError("ValueError", str(exc)) from exc
+    if tag == "ip_to_int":
+        ip_text = _eval_expr(expr[1], env, tables)
+        if not isinstance(ip_text, str):
+            raise DslRuntimeError("ValueError", "ip_to_int_non_string")
+        try:
+            return int(ipaddress.ip_address(ip_text))
+        except ValueError as exc:
+            raise DslRuntimeError("ValueError", str(exc)) from exc
+    if tag == "int_to_ip":
+        value_raw = _eval_expr(expr[1], env, tables)
+        version_raw = _eval_expr(expr[2], env, tables)
+        try:
+            value = int(str(value_raw))
+            version = int(str(version_raw))
+        except ValueError as exc:
+            raise DslRuntimeError("ValueError", str(exc)) from exc
+        if version == 4:
+            if not (0 <= value < 2 ** 32):
+                raise DslRuntimeError("ValueError", "IPv4 integer out of range")
+            return str(ipaddress.IPv4Address(value))
+        if version == 6:
+            if not (0 <= value < 2 ** 128):
+                raise DslRuntimeError("ValueError", "IPv6 integer out of range")
+            return str(ipaddress.IPv6Address(value))
+        raise DslRuntimeError("ValueError", "unsupported IP version")
+    if tag == "ip_version":
+        ip_text = _eval_expr(expr[1], env, tables)
+        if not isinstance(ip_text, str):
+            raise DslRuntimeError("ValueError", "ip_version_non_string")
+        try:
+            return ipaddress.ip_address(ip_text).version
+        except ValueError as exc:
+            raise DslRuntimeError("ValueError", str(exc)) from exc
+    if tag == "sorted_kv_text":
+        data = _eval_expr(expr[1], env, tables)
+        skip = _eval_expr(expr[2], env, tables)
+        if not isinstance(data, dict) or not isinstance(skip, str):
+            raise DslRuntimeError("ValueError", "sorted_kv_invalid")
+        return "\n".join(
+            f"{key}: {data[key]}"
+            for key in sorted(data)
+            if key != skip
+        )
     raise DslRuntimeError("ValueError", f"unknown_expr:{tag}")
 
 
@@ -1317,10 +1419,91 @@ def py_ast_eval_declarative_spec() -> dict[str, Any]:
     }
 
 
+def cidr_arith_declarative_spec() -> dict[str, Any]:
+    """Declarative expression of the existing `cidr_arith` exact core."""
+    branches: list[tuple[str, Any]] = [
+        ("network", ["ip_network_info",
+                     ["get", ["var", "fields"], "cidr"],
+                     ["literal", "network"]]),
+        ("broadcast", ["ip_network_info",
+                       ["get", ["var", "fields"], "cidr"],
+                       ["literal", "broadcast"]]),
+        ("prefix", ["ip_network_info",
+                    ["get", ["var", "fields"], "cidr"],
+                    ["literal", "prefix"]]),
+        ("num_addresses", ["ip_network_info",
+                           ["get", ["var", "fields"], "cidr"],
+                           ["literal", "num_addresses"]]),
+        ("contains", ["ip_contains",
+                      ["get", ["var", "fields"], "ip"],
+                      ["get", ["var", "fields"], "cidr"]]),
+        ("overlaps", ["ip_overlaps",
+                      ["get", ["var", "fields"], "a"],
+                      ["get", ["var", "fields"], "b"]]),
+        ("ip_to_int", ["ip_to_int", ["get", ["var", "fields"], "ip"]]),
+        ("int_to_ip", ["int_to_ip",
+                       ["get", ["var", "fields"], "value"],
+                       ["get_or", ["var", "fields"], "version",
+                        ["literal", "4"]]]),
+        ("ip_version", ["ip_version", ["get", ["var", "fields"], "ip"]]),
+    ]
+
+    def branch(index: int) -> list[dict[str, Any]]:
+        if index >= len(branches):
+            return [{"op": "fail", "reason": "unknown_op"}]
+        name, expr = branches[index]
+        return [{
+            "op": "if",
+            "cond": ["eq", ["var", "op"], ["literal", name]],
+            "then": [{"op": "let", "var": "result", "expr": expr}],
+            "else": branch(index + 1),
+        }]
+
+    return {
+        "format": FORMAT,
+        "core_id": "cidr_arith",
+        "input": {
+            "line": "first",
+            "field_regex": r"([A-Za-z_]+)=([^\s;]+)",
+        },
+        "tables": {
+            "ops": [name for name, _ in branches],
+        },
+        "program": [
+            {"op": "parse_fields"},
+            {
+                "op": "try",
+                "catch": {
+                    "KeyError": "cidr_error:KeyError",
+                    "ValueError": "cidr_error:ValueError",
+                },
+                "body": [
+                    {"op": "let", "var": "op",
+                     "expr": ["get_or", ["var", "fields"], "op",
+                              ["literal", ""]]},
+                    *branch(0),
+                    {"op": "let", "var": "other_fields",
+                     "expr": ["sorted_kv_text", ["var", "fields"],
+                              ["literal", "op"]]},
+                    {
+                        "op": "return",
+                        "answer_expr": ["var", "result"],
+                        "derivation_template": (
+                            "op: {op}\n{other_fields}\n"
+                            "result: {result}\nanswer: {result}"
+                        ),
+                    },
+                ],
+            },
+        ],
+    }
+
+
 __all__ = [
-    "FORMAT", "DslRuntimeError", "date_arith_declarative_spec",
-    "declarative_certify", "declarative_spec_digest",
-    "execute_declarative_core", "json_query_declarative_spec",
-    "py_ast_eval_declarative_spec", "regex_extract_declarative_spec",
-    "unit_convert_declarative_spec", "validate_declarative_spec",
+    "FORMAT", "DslRuntimeError", "cidr_arith_declarative_spec",
+    "date_arith_declarative_spec", "declarative_certify",
+    "declarative_spec_digest", "execute_declarative_core",
+    "json_query_declarative_spec", "py_ast_eval_declarative_spec",
+    "regex_extract_declarative_spec", "unit_convert_declarative_spec",
+    "validate_declarative_spec",
 ]

@@ -1,0 +1,427 @@
+{
+  "certification_equivalence": {
+    "mismatch_examples": [],
+    "mismatches": 0,
+    "mutation_cases_checked": 3000,
+    "mutations_rejected_by_both": 3000,
+    "valid_cases_checked": 600,
+    "valid_certified_by_both": 600
+  },
+  "core_id": "cidr_arith",
+  "equivalence": {
+    "dual_path_checked": 1037,
+    "dual_path_mismatch_examples": [],
+    "dual_path_mismatches": 0,
+    "malformed_prompts_checked": 33,
+    "mismatch_examples": [],
+    "mismatches": 0,
+    "n_prompts": 1070,
+    "prompt_categories": {
+      "generated": 1000,
+      "malformed": 33,
+      "systematic": 37
+    },
+    "python_solved_false": 32,
+    "python_solved_true": 1037
+  },
+  "existing_core_spec_sha256": "74f2cf7a78d368e21221c24e19765999b26946f071e9d56edbd3edbcff0f738c",
+  "existing_core_specs_sha256": "f6e319c6c350ec4a3d1f4ae91fc8a0b873a7ac0d02e78bd7395e8ed9d2ccef81",
+  "format": "organforge-t10-declarative-cidr-expansion-v1",
+  "golden_corpus": {
+    "frozen_core_covered": true,
+    "mutated_rejected": 7,
+    "mutations": [
+      "expected_change",
+      "answer_change",
+      "derivation_hash",
+      "core_spec_hash",
+      "host_fingerprint",
+      "expected_answer_rehashed",
+      "derivation_rehashed"
+    ],
+    "n_mutated": 7,
+    "n_valid": 2,
+    "ok": true,
+    "valid_verified": 2
+  },
+  "invariants": {
+    "builtins_eval_exec_not_used": true,
+    "existing_all_core_specs_digest_unchanged": true,
+    "existing_cidr_arith_digest_unchanged": true,
+    "existing_date_arith_digest_unchanged": true,
+    "existing_json_query_digest_unchanged": true,
+    "existing_py_ast_eval_digest_unchanged": true,
+    "existing_regex_extract_digest_unchanged": true,
+    "existing_unit_convert_digest_unchanged": true,
+    "golden_corpus_cidr_receipts_frozen_verified": true,
+    "golden_corpus_cli_verify": true,
+    "injection_prompt_equivalent_and_rejected": true,
+    "malicious_specs_all_rejected": true,
+    "manifest_declarative_core_bound": true,
+    "manifest_spec_digest_tamper_rejected": true,
+    "manifest_tamper_changes_program_digest": true,
+    "manifest_tamper_is_structural_valid_but_semantic_detected": true,
+    "manifest_wrong_core_binding_rejected": true,
+    "mutations_rejected_by_both": true,
+    "sealed_source_manifest_still_verifies": true,
+    "served_receipts_certified_verified": true,
+    "spec_valid_and_safe": true,
+    "static_no_forbidden_calls_or_imports": true,
+    "valid_derivations_certified_by_both": true,
+    "workspace_db_offline_verify": true,
+    "zero_certifier_mismatches": true,
+    "zero_dual_path_mismatches": true,
+    "zero_solver_mismatches": true
+  },
+  "manifest": {
+    "declarative_spec_sha256": "d39af74e908489f678d50fae3b689fffde13f6b2c98b9141a62c2c283d1b0444",
+    "final_integrity": {
+      "checks": {
+        "authorized_pipelines": true,
+        "core_refs_nonempty": true,
+        "core_specs": true,
+        "declarative_cores": true,
+        "evidence:prereg": true,
+        "evidence:receipt": true,
+        "evidence:workspace": true,
+        "gate_frozen": true,
+        "prereg_hash": true,
+        "schema": true,
+        "selector_map": true
+      },
+      "hashes": {
+        "evidence:prereg": "4aae81dad0b1f71be74db92983d14c8611d053f168dde48938e55a9552623e29",
+        "evidence:receipt": "ebe0a464a0f11c6e1d6202573f47f1d2d17325a346c065e4b9a4a48257fad851",
+        "evidence:workspace": "c90ab56d57ab8e71173b960a5f6c8b523989b4ca08a561ca993786a75fcccc7c"
+      },
+      "manifest_sha256": "0d4856392d3acdd1433b95cbaaa41871a2071bede688c5ab6462f2b494b540d4",
+      "ok": true,
+      "program_digest": "01321ecb3cbd2e841689247987414fe32d5f7224c201e9529fee01009f2c5fb6"
+    },
+    "pre_receipt_integrity": {
+      "checks": {
+        "authorized_pipelines": true,
+        "core_refs_nonempty": true,
+        "core_specs": true,
+        "declarative_cores": true,
+        "gate_frozen": true,
+        "prereg_hash": true,
+        "schema": true,
+        "selector_map": true
+      },
+      "hashes": {},
+      "manifest_sha256": "e02a808b93a32d564f8360fe79450ce2f42acc44d07a82ae4f3e432e78014a7c",
+      "ok": true,
+      "program_digest": "01321ecb3cbd2e841689247987414fe32d5f7224c201e9529fee01009f2c5fb6"
+    },
+    "program_digest": "01321ecb3cbd2e841689247987414fe32d5f7224c201e9529fee01009f2c5fb6",
+    "program_id": "organforge-cpr-v10-declarative-cidr-expansion",
+    "spec_digest_tamper_rejected": true,
+    "tampered_spec_changes_program_digest": true,
+    "tampered_spec_integrity_ok": true,
+    "tampered_spec_semantic_mismatch_detected": true,
+    "wrong_core_binding_rejected": true
+  },
+  "receipt_sha256": "3599190d6ade8ace60ec9254dd7b0ad254febf813fbded89def32da3ef6e3c76",
+  "sealed_cidr_arith_core_spec_sha256": "74f2cf7a78d368e21221c24e19765999b26946f071e9d56edbd3edbcff0f738c",
+  "sealed_core_specs_sha256": "f6e319c6c350ec4a3d1f4ae91fc8a0b873a7ac0d02e78bd7395e8ed9d2ccef81",
+  "sealed_date_arith_core_spec_sha256": "03e4ef343c408a6fc6c2156e27e602af8e51f10e88907158157bce7a23e3a9d4",
+  "sealed_json_query_core_spec_sha256": "bc7c2d77ace477691c2ace4d3456e521f8e48a247397542dccc0cfc34af56d77",
+  "sealed_py_ast_eval_core_spec_sha256": "3e2b793c7d996d359d096b9d63677512d31d0c705cd0c61ff5a9233fa3d85bb1",
+  "sealed_regex_extract_core_spec_sha256": "e409e93dfb4917f1f0ebf7aa55e0ba14e7a77ee196af51f22a7a2c54e607d708",
+  "sealed_unit_convert_core_spec_sha256": "25f57ddba45d5cd88752215a7a0ba58282aa4cf44d0a408efd66202623b25d5c",
+  "security": {
+    "builtins_eval_exec_monkeypatched_ok": true,
+    "details": [
+      {
+        "errors": [
+          "unknown_statement_op:exec"
+        ],
+        "executor_rejected": true,
+        "name": "unknown_statement_exec",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "unknown_expression_tag:eval"
+        ],
+        "executor_rejected": true,
+        "name": "unknown_expression_eval",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "top_level_keys_invalid:missing=[]:extra=['eval']"
+        ],
+        "executor_rejected": true,
+        "name": "extra_top_level_eval_key",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "invalid_in_table_expression"
+        ],
+        "executor_rejected": true,
+        "name": "unknown_table_reference",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "invalid_table:ops"
+        ],
+        "executor_rejected": true,
+        "name": "unsupported_float_data",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "invalid_return_template"
+        ],
+        "executor_rejected": true,
+        "name": "template_attribute_traversal",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "expression_depth_exceeded"
+        ],
+        "executor_rejected": true,
+        "name": "deep_expression_bomb",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "invalid_core_id"
+        ],
+        "executor_rejected": true,
+        "name": "invalid_core_id_dunder",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "invalid_let_var"
+        ],
+        "executor_rejected": true,
+        "name": "dunder_variable",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "format_mismatch"
+        ],
+        "executor_rejected": true,
+        "name": "wrong_format",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "invalid_ip_network_info_expression"
+        ],
+        "executor_rejected": true,
+        "name": "invalid_ip_network_info_arity",
+        "validator_rejected": true
+      },
+      {
+        "errors": [
+          "invalid_sorted_kv_text_expression"
+        ],
+        "executor_rejected": true,
+        "name": "invalid_sorted_kv_text_arity",
+        "validator_rejected": true
+      }
+    ],
+    "injection_prompt": "cidr_arith op=network cidr=__import__(\"os\")",
+    "injection_prompt_equivalent": true,
+    "injection_prompt_rejected": true,
+    "malicious_specs_n": 12,
+    "no_eval_exec_import": true,
+    "rejected_by_executor": 12,
+    "rejected_by_validator": 12,
+    "static_scan": {
+      "forbidden_call_nodes": [],
+      "forbidden_module_imports": [],
+      "scan_ok": true
+    }
+  },
+  "serving": {
+    "n_items": 20,
+    "n_served": 20,
+    "rows": [
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "cidr_arith op=broadcast cidr=107.57.228.0/23",
+        "receipt_sha256": "26cc98fd7b291446cdd7b6150b7f5fcc12adb394549d07f4137fa409ec2ea78b",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "cidr_arith op=ip_to_int ip=2001:db8:8da1:6acf:24de:ef65:ac10:7e60",
+        "receipt_sha256": "a1fed16d6b9e4a0f233835bcbc0e140cb191fb086d1e9ae73680b8ed1c5ab83b",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "cidr_arith op=prefix cidr=191.57.192.0/20",
+        "receipt_sha256": "0771933b54f08afa0d62861585daf6b59d15e27c82aa825e8530f04b5627058f",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "cidr_arith op=prefix cidr=213.198.24.0/21",
+        "receipt_sha256": "0b6e379b4bd18eb59d45f433c7ccba6084ee410858659fda12a7aa55068801a0",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "cidr_arith op=ip_to_int ip=35.66.207.112",
+        "receipt_sha256": "f6a3a6ecc7d3eaf42d725b9134f59c6bbe53642b3b9e538a52523f287de01a65",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "cidr_arith op=ip_version ip=2001:db8:d188:958c:8ad1:5252:2ec0:b029",
+        "receipt_sha256": "054aa2dec80964a0559a35206ff885b365f09fb49fafc02cacec74dea9aea439",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "cidr_arith op=num_addresses cidr=2001:db8:a288:104:7999:98d0::/92",
+        "receipt_sha256": "1f6008c2bd0b2f4f550650e7bd33e535c808bdf59dca7deb5a904cca09a7112b",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "cidr_arith op=ip_to_int ip=156.246.220.145",
+        "receipt_sha256": "2dcef87127a40cbd76d524d1b46da5b26e8e2ffa14f75b5967d4b586a2282c2e",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "cidr_arith op=int_to_ip version=6 value=42540766448826138478048562946403350821",
+        "receipt_sha256": "2d4a10069f9c875e1673bd6e042c2627607244589ea148981376fd2acf906b04",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "cidr_arith op=int_to_ip version=4 value=542274176",
+        "receipt_sha256": "6a36f8ec9e5fee5039da838a1c8846c70e127d8c16dfa5ca38e140d24cafe38f",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "cidr_arith op=ip_version ip=2001:db8:3936:be42:e810:41e9:318:6506",
+        "receipt_sha256": "1924360018e95b4b327abb59b915bfe86a9616a319431d4eaaad02c12e867c79",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "cidr_arith op=ip_to_int ip=37.16.99.114",
+        "receipt_sha256": "81d3a13cef5e378c68b94633166d693114e30f095d8610e4e47e90ad6cb50df1",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "cidr_arith op=num_addresses cidr=205.192.0.0/10",
+        "receipt_sha256": "2f7afe879709a4c3b6e86f435af3e34b831c5bfaa3b68e344958a9a4321ef6a2",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "cidr_arith op=broadcast cidr=2001:db8:fcc0::/43",
+        "receipt_sha256": "a628b8be6fb83b619b5a93877d96213c8672ac387c15ac9a078897ba90e22732",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "cidr_arith op=ip_to_int ip=62.32.10.206",
+        "receipt_sha256": "e0d2442e2e643065ef8a29964937373c4f29b991744f12149e01ec9038aaf5bf",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "cidr_arith op=ip_to_int ip=2001:db8:886a:87f6:c20b:74c8:e3de:d5c5",
+        "receipt_sha256": "82253ae65cd2143af0f5b101de049d995d402688717f6d2517b86c9fcda13b4f",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "cidr_arith op=ip_version ip=2001:db8:a992:6864:23ad:36ce:eaa1:ac10",
+        "receipt_sha256": "7edca337c528e7bad25e40efba2eccaeb2f9b11ba89fb9a25ac26d29fe2e8038",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "cidr_arith op=contains cidr=126.96.0.0/11 ip=126.119.155.79",
+        "receipt_sha256": "2995649cba31582bb42c3911571aeb4b98bdb72cf684d9645d60e9f6a10bef3e",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "cidr_arith op=network cidr=104.223.204.0/24",
+        "receipt_sha256": "519629f7b88751b7bf2f8028d855ed49527d83caf404acb707c301be89e06059",
+        "wrong_certified": false
+      },
+      {
+        "certified": true,
+        "offline_verified": true,
+        "prompt": "cidr_arith op=network cidr=28.68.0.0/14",
+        "receipt_sha256": "6e8e5feb738ec1cd74a7520c152191456a8080d495a2b5bb9d5ba736a9171c99",
+        "wrong_certified": false
+      }
+    ],
+    "workspace_db_cli_verify": true
+  },
+  "source_manifest": "artifacts/todo9/t9_16_ops_cores/control_program_manifest.json",
+  "source_manifest_integrity": {
+    "checks": {
+      "authorized_pipelines": true,
+      "core_refs_nonempty": true,
+      "core_specs": true,
+      "declarative_cores": true,
+      "evidence:prereg": true,
+      "evidence:receipt": true,
+      "gate_frozen": true,
+      "prereg_hash": true,
+      "schema": true,
+      "selector_map": true
+    },
+    "hashes": {
+      "evidence:prereg": "4aae81dad0b1f71be74db92983d14c8611d053f168dde48938e55a9552623e29",
+      "evidence:receipt": "a3f79f3664106179e8edc1d1dee82e169a24b53d1d26b37d17296a005d79e96b"
+    },
+    "manifest_sha256": "f8e1298ab4e4a57d1448afaf9fb1c1d3388eff941d151694d33095bd1ea4b98f",
+    "ok": true,
+    "program_digest": "e11e91a65361dc472e226bce9c735f5597690365127b37c119291f1417514474"
+  },
+  "spec_format": "organforge-declarative-core-v1",
+  "spec_sha256": "d39af74e908489f678d50fae3b689fffde13f6b2c98b9141a62c2c283d1b0444",
+  "spec_validation": {
+    "errors": [],
+    "n_statements": 24,
+    "no_eval_exec_import": true,
+    "operations_whitelisted": true,
+    "safe": true,
+    "valid": true
+  },
+  "verdict": "PASS",
+  "wall_time_s": 6.94
+}

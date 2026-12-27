@@ -52,6 +52,11 @@ Sealed evidence (all offline-verifiable; gate: `artifacts/todo9/todo10_integrity
   existing `py_ast_eval` (without importing `ast`): 1,061/1,061 solver matches,
   1,032/1,032 eligible dual-path matches, 3,000/3,000 mutations rejected,
   12/12 malicious specs rejected, existing digests unchanged.
+  `t9_31_declarative_cidr_expansion.md` adds whitelisted ipaddress/field
+  primitives for existing `cidr_arith`: 1,070/1,070 solver matches,
+  1,037/1,037 dual-path matches, 3,000/3,000 mutations rejected, frozen
+  offline receipts 2/2 valid and 7/7 mutated rejected, 12/12 malicious specs
+  rejected, existing digests unchanged.
 - **Economics, scale, robustness (Wave 3):** `t9_22_risk_coverage.md` —
   dev-only margin sweep over 12 cores: 0 wrong certified across all 12
   thresholds, accuracy on covered 1.000, published coverage/cost frontier
@@ -83,11 +88,11 @@ is preserved; coverage and false-fire rates are reported economic metrics
 energy covers NVML-observed GPU arms only, with no fabricated estimates and
 `joules=null` for CPU-only delegation; no host weight mutation; no arbitrary
 open-world code execution; the declarative surface covers only existing
-`unit_convert`, `date_arith`, `json_query`, `regex_extract`, and `py_ast_eval`
-(expanding breadth to further cores and admitting new declarative cores
-remains unsealed), and long-horizon tracks (branching pipelines,
-calendar/recurrence, certificate cache, external Merkle anchoring) remain
-unsealed; gated research tracks stay disabled.
+`unit_convert`, `date_arith`, `json_query`, `regex_extract`, `py_ast_eval`,
+and `cidr_arith` (expanding breadth to further cores and admitting new
+declarative cores remains unsealed), and long-horizon tracks (branching
+pipelines, calendar/recurrence, certificate cache, external Merkle anchoring)
+remain unsealed; gated research tracks stay disabled.
 
 ## Prior capability layer (TODO9 v9)
 `CapabilityManifest` + `CapabilityProgram` (`organforge/capability/program.py`)

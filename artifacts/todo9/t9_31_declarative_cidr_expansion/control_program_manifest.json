@@ -1,0 +1,504 @@
+{
+  "authorized_pipelines": {},
+  "core_refs": [
+    "z8_ledger",
+    "z4_kv_arith",
+    "ast_boolean",
+    "bbh_boolean",
+    "gsm8k_arith",
+    "unit_convert",
+    "date_arith",
+    "json_query",
+    "py_ast_eval",
+    "regex_extract",
+    "sql_query",
+    "cidr_arith"
+  ],
+  "declarative_cores": {
+    "cidr_arith": {
+      "spec": {
+        "core_id": "cidr_arith",
+        "format": "organforge-declarative-core-v1",
+        "input": {
+          "field_regex": "([A-Za-z_]+)=([^\\s;]+)",
+          "line": "first"
+        },
+        "program": [
+          {
+            "op": "parse_fields"
+          },
+          {
+            "body": [
+              {
+                "expr": [
+                  "get_or",
+                  [
+                    "var",
+                    "fields"
+                  ],
+                  "op",
+                  [
+                    "literal",
+                    ""
+                  ]
+                ],
+                "op": "let",
+                "var": "op"
+              },
+              {
+                "cond": [
+                  "eq",
+                  [
+                    "var",
+                    "op"
+                  ],
+                  [
+                    "literal",
+                    "network"
+                  ]
+                ],
+                "else": [
+                  {
+                    "cond": [
+                      "eq",
+                      [
+                        "var",
+                        "op"
+                      ],
+                      [
+                        "literal",
+                        "broadcast"
+                      ]
+                    ],
+                    "else": [
+                      {
+                        "cond": [
+                          "eq",
+                          [
+                            "var",
+                            "op"
+                          ],
+                          [
+                            "literal",
+                            "prefix"
+                          ]
+                        ],
+                        "else": [
+                          {
+                            "cond": [
+                              "eq",
+                              [
+                                "var",
+                                "op"
+                              ],
+                              [
+                                "literal",
+                                "num_addresses"
+                              ]
+                            ],
+                            "else": [
+                              {
+                                "cond": [
+                                  "eq",
+                                  [
+                                    "var",
+                                    "op"
+                                  ],
+                                  [
+                                    "literal",
+                                    "contains"
+                                  ]
+                                ],
+                                "else": [
+                                  {
+                                    "cond": [
+                                      "eq",
+                                      [
+                                        "var",
+                                        "op"
+                                      ],
+                                      [
+                                        "literal",
+                                        "overlaps"
+                                      ]
+                                    ],
+                                    "else": [
+                                      {
+                                        "cond": [
+                                          "eq",
+                                          [
+                                            "var",
+                                            "op"
+                                          ],
+                                          [
+                                            "literal",
+                                            "ip_to_int"
+                                          ]
+                                        ],
+                                        "else": [
+                                          {
+                                            "cond": [
+                                              "eq",
+                                              [
+                                                "var",
+                                                "op"
+                                              ],
+                                              [
+                                                "literal",
+                                                "int_to_ip"
+                                              ]
+                                            ],
+                                            "else": [
+                                              {
+                                                "cond": [
+                                                  "eq",
+                                                  [
+                                                    "var",
+                                                    "op"
+                                                  ],
+                                                  [
+                                                    "literal",
+                                                    "ip_version"
+                                                  ]
+                                                ],
+                                                "else": [
+                                                  {
+                                                    "op": "fail",
+                                                    "reason": "unknown_op"
+                                                  }
+                                                ],
+                                                "op": "if",
+                                                "then": [
+                                                  {
+                                                    "expr": [
+                                                      "ip_version",
+                                                      [
+                                                        "get",
+                                                        [
+                                                          "var",
+                                                          "fields"
+                                                        ],
+                                                        "ip"
+                                                      ]
+                                                    ],
+                                                    "op": "let",
+                                                    "var": "result"
+                                                  }
+                                                ]
+                                              }
+                                            ],
+                                            "op": "if",
+                                            "then": [
+                                              {
+                                                "expr": [
+                                                  "int_to_ip",
+                                                  [
+                                                    "get",
+                                                    [
+                                                      "var",
+                                                      "fields"
+                                                    ],
+                                                    "value"
+                                                  ],
+                                                  [
+                                                    "get_or",
+                                                    [
+                                                      "var",
+                                                      "fields"
+                                                    ],
+                                                    "version",
+                                                    [
+                                                      "literal",
+                                                      "4"
+                                                    ]
+                                                  ]
+                                                ],
+                                                "op": "let",
+                                                "var": "result"
+                                              }
+                                            ]
+                                          }
+                                        ],
+                                        "op": "if",
+                                        "then": [
+                                          {
+                                            "expr": [
+                                              "ip_to_int",
+                                              [
+                                                "get",
+                                                [
+                                                  "var",
+                                                  "fields"
+                                                ],
+                                                "ip"
+                                              ]
+                                            ],
+                                            "op": "let",
+                                            "var": "result"
+                                          }
+                                        ]
+                                      }
+                                    ],
+                                    "op": "if",
+                                    "then": [
+                                      {
+                                        "expr": [
+                                          "ip_overlaps",
+                                          [
+                                            "get",
+                                            [
+                                              "var",
+                                              "fields"
+                                            ],
+                                            "a"
+                                          ],
+                                          [
+                                            "get",
+                                            [
+                                              "var",
+                                              "fields"
+                                            ],
+                                            "b"
+                                          ]
+                                        ],
+                                        "op": "let",
+                                        "var": "result"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "op": "if",
+                                "then": [
+                                  {
+                                    "expr": [
+                                      "ip_contains",
+                                      [
+                                        "get",
+                                        [
+                                          "var",
+                                          "fields"
+                                        ],
+                                        "ip"
+                                      ],
+                                      [
+                                        "get",
+                                        [
+                                          "var",
+                                          "fields"
+                                        ],
+                                        "cidr"
+                                      ]
+                                    ],
+                                    "op": "let",
+                                    "var": "result"
+                                  }
+                                ]
+                              }
+                            ],
+                            "op": "if",
+                            "then": [
+                              {
+                                "expr": [
+                                  "ip_network_info",
+                                  [
+                                    "get",
+                                    [
+                                      "var",
+                                      "fields"
+                                    ],
+                                    "cidr"
+                                  ],
+                                  [
+                                    "literal",
+                                    "num_addresses"
+                                  ]
+                                ],
+                                "op": "let",
+                                "var": "result"
+                              }
+                            ]
+                          }
+                        ],
+                        "op": "if",
+                        "then": [
+                          {
+                            "expr": [
+                              "ip_network_info",
+                              [
+                                "get",
+                                [
+                                  "var",
+                                  "fields"
+                                ],
+                                "cidr"
+                              ],
+                              [
+                                "literal",
+                                "prefix"
+                              ]
+                            ],
+                            "op": "let",
+                            "var": "result"
+                          }
+                        ]
+                      }
+                    ],
+                    "op": "if",
+                    "then": [
+                      {
+                        "expr": [
+                          "ip_network_info",
+                          [
+                            "get",
+                            [
+                              "var",
+                              "fields"
+                            ],
+                            "cidr"
+                          ],
+                          [
+                            "literal",
+                            "broadcast"
+                          ]
+                        ],
+                        "op": "let",
+                        "var": "result"
+                      }
+                    ]
+                  }
+                ],
+                "op": "if",
+                "then": [
+                  {
+                    "expr": [
+                      "ip_network_info",
+                      [
+                        "get",
+                        [
+                          "var",
+                          "fields"
+                        ],
+                        "cidr"
+                      ],
+                      [
+                        "literal",
+                        "network"
+                      ]
+                    ],
+                    "op": "let",
+                    "var": "result"
+                  }
+                ]
+              },
+              {
+                "expr": [
+                  "sorted_kv_text",
+                  [
+                    "var",
+                    "fields"
+                  ],
+                  [
+                    "literal",
+                    "op"
+                  ]
+                ],
+                "op": "let",
+                "var": "other_fields"
+              },
+              {
+                "answer_expr": [
+                  "var",
+                  "result"
+                ],
+                "derivation_template": "op: {op}\n{other_fields}\nresult: {result}\nanswer: {result}",
+                "op": "return"
+              }
+            ],
+            "catch": {
+              "KeyError": "cidr_error:KeyError",
+              "ValueError": "cidr_error:ValueError"
+            },
+            "op": "try"
+          }
+        ],
+        "tables": {
+          "ops": [
+            "network",
+            "broadcast",
+            "prefix",
+            "num_addresses",
+            "contains",
+            "overlaps",
+            "ip_to_int",
+            "int_to_ip",
+            "ip_version"
+          ]
+        }
+      },
+      "spec_sha256": "d39af74e908489f678d50fae3b689fffde13f6b2c98b9141a62c2c283d1b0444"
+    }
+  },
+  "evidence": {
+    "prereg": "artifacts/todo9/preregistration.md",
+    "receipt": "artifacts/todo9/t9_31_declarative_cidr_expansion/run.db",
+    "workspace": "artifacts/todo9/t9_31_declarative_cidr_expansion/workspace/db.sqlite"
+  },
+  "gate": {
+    "at_most_one_core": true,
+    "false_fire_max": 0,
+    "mixed_prompts_n": 200,
+    "neutral_chat_n": 200,
+    "neutral_kl_max": 0.0,
+    "own_task_recall_floor": 0.9,
+    "route_steal_max": 0.0,
+    "verified_coverage_floor": 0.6
+  },
+  "host_fingerprints": {
+    "SmolLM2-135M-Instruct": "c84c5aed3b7ee625f58b434b7a7a07083c1c8ae1d8a9a9c8adc9d068242562a0"
+  },
+  "metadata": {
+    "scope": "declarative expansion (cidr_arith)",
+    "spec_sha256": "d39af74e908489f678d50fae3b689fffde13f6b2c98b9141a62c2c283d1b0444",
+    "verdict": "PASS"
+  },
+  "prereg_sha256": "4aae81dad0b1f71be74db92983d14c8611d053f168dde48938e55a9552623e29",
+  "program_id": "organforge-cpr-v10-declarative-cidr-expansion",
+  "receipt_sha256": "ebe0a464a0f11c6e1d6202573f47f1d2d17325a346c065e4b9a4a48257fad851",
+  "schema_version": "v10.1",
+  "selector_tokens": {
+    "A": "z8_ledger",
+    "B": "z4_kv_arith",
+    "C": "ast_boolean",
+    "D": "bbh_boolean",
+    "E": "gsm8k_arith",
+    "F": "unit_convert",
+    "G": "date_arith",
+    "H": "json_query",
+    "I": "py_ast_eval",
+    "J": "regex_extract",
+    "K": "sql_query",
+    "L": "cidr_arith",
+    "Q": "QUIET_HOST"
+  },
+  "verifier": {
+    "certifier": "organforge.grounding.cpr.certify_core",
+    "core_specs_sha256": "f6e319c6c350ec4a3d1f4ae91fc8a0b873a7ac0d02e78bd7395e8ed9d2ccef81",
+    "protocol": "one_token_delegation",
+    "receipt_verifier": "organforge.grounding.cpr.verify_delegation_receipt",
+    "selector_tokens": {
+      "A": "z8_ledger",
+      "B": "z4_kv_arith",
+      "C": "ast_boolean",
+      "D": "bbh_boolean",
+      "E": "gsm8k_arith",
+      "F": "unit_convert",
+      "G": "date_arith",
+      "H": "json_query",
+      "I": "py_ast_eval",
+      "J": "regex_extract",
+      "K": "sql_query",
+      "L": "cidr_arith",
+      "Q": "QUIET_HOST"
+    }
+  }
+}
